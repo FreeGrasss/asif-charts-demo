@@ -37,6 +37,7 @@ jobs:
           python ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
           python ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
           python ../scripts/piomas.py || echo "::warning::PIOMAS script failed"
+          python ../scripts/temperature.py || echo "::warning::Temperature script failed"
 
       - name: Give data files stable names
         working-directory: charts

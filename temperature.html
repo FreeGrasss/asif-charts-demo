@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arctic temperature | ASIF Charts</title>
+<meta name="description" content="Daily Arctic air temperature charts from DMI and ERA5, updated automatically.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>ASIF Charts</h1>
+  <p>How warm is the Arctic right now? Updated automatically every day.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Daily charts</a><a href="temperature.html" class="active">Temperature</a><a href="longterm.html">Long-term</a><a href="live.html">Maps &amp; live</a><a href="links.html">Links &amp; sources</a></nav></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>Temperature north of 80°N</h2><span class="src">Source: Danish Meteorological Institute (DMI)</span></div>
+  <p class="intro">The classic DMI graph: the daily mean temperature over the central Arctic, north of 80°N, compared with DMI's climate curve for 1958-2002.</p>
+  <div class="grid" id="panel">
+    <figure class="card wide" style="margin:0">
+      <img src="charts/DMI%2080N%201.png" alt="DMI daily mean temperature north of 80N" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>Daily mean temperature north of 80°N · <a href="charts/DMI_80N.csv" download>data (CSV)</a></figcaption>
+    </figure>
+  </div>
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Whole Arctic (66.5-90°N)</h2><span class="src">Source: ERA5 via Climate Reanalyzer</span></div>
+  <p class="intro">The average 2 m air temperature over the whole Arctic, from the ERA5 reanalysis. The shaded band shows the coldest and warmest values for each day since 1979.</p>
+  <div class="grid" id="panel2">
+    <figure class="card wide" style="margin:0">
+      <img src="charts/ERA5%20Arctic%201.png" alt="ERA5 Arctic daily 2 m temperature" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>Daily 2 m temperature, Arctic average · <a href="charts/ERA5_Arctic_T2.csv" download>data (CSV)</a></figcaption>
+    </figure>
+  </div>
+</main>
+
+<footer>
+  Data: <a href="https://download.dmi.dk/pub/plus80N_temperatureindex/">DMI plus80N temperature index</a> ·
+  <a href="https://climatereanalyzer.org/">Climate Reanalyzer, University of Maine</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+  const lb = document.getElementById("lightbox");
+  document.querySelector("main").addEventListener("click", e => {
+    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
+  });
+  lb.onclick = () => lb.classList.remove("open");
+</script>
+</body>
+</html>

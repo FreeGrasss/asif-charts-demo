@@ -12,7 +12,7 @@
 <header>
   <h1>ASIF Charts</h1>
   <p>Live maps and graphs straight from the sources, like the old ASIG.</p>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Daily charts</a><a href="longterm.html">Long-term</a><a href="live.html" class="active">Maps &amp; live</a><a href="links.html">Links &amp; sources</a></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Daily charts</a><a href="temperature.html">Temperature</a><a href="longterm.html">Long-term</a><a href="live.html" class="active">Maps &amp; live</a><a href="links.html">Links &amp; sources</a></nav></div>
 </header>
 
 <main id="panel">
@@ -23,7 +23,8 @@
 <footer>
   Images: <a href="https://nsidc.org/data/seaice_index">NSIDC Sea Ice Index</a> ·
   <a href="https://seaice.uni-bremen.de/">University of Bremen</a> ·
-  <a href="https://www.cpc.ncep.noaa.gov/">NOAA Climate Prediction Center</a><br>
+  <a href="https://www.cpc.ncep.noaa.gov/">NOAA Climate Prediction Center</a> ·
+  <a href="https://seaice.de/">seaice.de</a><br>
   Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
 </footer>
 
@@ -39,6 +40,7 @@
       { src: NSIDC + "N_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { src: BREMEN + "Arctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { src: BREMEN + "Arctic_AMSR2_visual.png", cap: "AMSR2 high-resolution view", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
+      { anim: "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif", cap: "AMSR2 Central Arctic concentration and leads (animation, about 13 MB)", by: "seaice.de", link: "https://seaice.de/", wide: true },
       { src: NSIDC + "N_stddev_timeseries.png", cap: "Arctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
     ]},
     { title: "Antarctic", items: [
@@ -55,7 +57,11 @@
   const esc = s => s.replace(/"/g, "&quot;");
   document.getElementById("sections").innerHTML = sections.map(sec => `
     <div class="panel-head" style="margin-top:1.5rem"><h2>${sec.title}</h2></div>
-    <div class="grid">${sec.items.map(it => `
+    <div class="grid">${sec.items.map(it => it.anim ? `
+      <figure class="card wide" style="margin:0">
+        <button class="tab" style="margin:1.5rem auto;display:block" onclick="this.replaceWith(Object.assign(document.createElement('img'),{src:'${esc(it.anim)}',alt:'${esc(it.cap)}',referrerPolicy:'no-referrer'}))">▶ Load animation</button>
+        <figcaption>${it.cap} · <a href="${esc(it.link)}">${it.by}</a></figcaption>
+      </figure>` : `
       <figure class="card ${it.wide ? "wide" : ""}" style="margin:0">
         <img src="${esc(it.src)}" alt="${esc(it.cap)}" loading="lazy" referrerpolicy="no-referrer"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))">
