@@ -5,6 +5,7 @@
 - Picks come from data/picks.json; papers listed by DOI get their title,
   authors, journal and year filled in from Crossref.
 """
+import html
 import json
 import pathlib
 import re
@@ -33,7 +34,7 @@ def fetch(url):
 
 def clean(text):
     text = re.sub(r"<[^>]+>", " ", text or "")
-    return re.sub(r"\s+", " ", text).strip()
+    return html.unescape(re.sub(r"\s+", " ", text)).strip()
 
 
 def read_feed(name, url):

@@ -31,7 +31,7 @@
   <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><span class="src">Arctic sea ice board</span></div>
   <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Melting season charts</h2><span class="src">The most recent melting season, March to September</span></div>
+  <div class="panel-head" style="margin-top:2rem"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <section id="panel" role="tabpanel"></section>
 
@@ -60,9 +60,14 @@
   ];
   const captions = {1: "Daily loss and gain", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the September minimum"};
   const order = [2, 1, 3, 4];
+  document.getElementById("season-title").textContent = melting ? "Melting season charts" : "Freezing season charts";
+  document.getElementById("season-note").textContent = melting ? "Updated twice a day, March to September" : "The melting season charts take over in March";
+  if (!melting) { captions[4] = "Projection of the March maximum"; captions[1] = "Daily gain and loss"; }
   const tabs = document.getElementById("tabs");
   const panel = document.getElementById("panel");
-  const enc = s => "charts/melt/" + encodeURIComponent(s);
+  const month = new Date().getMonth() + 1;
+  const melting = month >= 3 && month <= 9;
+  const enc = s => (melting ? "charts/melt/" : "charts/") + encodeURIComponent(s);
 
   function show(ds) {
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
@@ -104,7 +109,7 @@
     const posts = (d.arctic_sea_ice || []).slice(0, 6);
     document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
       <a class="post card" href="${esc(p.url)}">
-        <span class="post-meta">${esc(p.author)} · ${ago(p.date)}</span>
+        <span class="post-meta">${ago(p.date)}</span>
         <strong>${esc(p.topic)}</strong>
         <span class="post-text">${esc(p.excerpt)}</span>
       </a>`).join("") : '<p class="feed-src">No recent posts found.</p>';
