@@ -3,30 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASIF Charts (demo)</title>
+<title>ASIF Charts: daily Arctic sea ice charts</title>
+<meta name="description" content="Daily updated Arctic sea ice extent and area charts from NSIDC, OSI SAF and JAXA, made by members of the Arctic Sea Ice Forum.">
 <style>
-  body { margin: 0; font-family: system-ui, sans-serif; background: #f4f7fa; color: #1c2b39; }
-  header { background: #1f4e79; color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
-  header h1 { margin: 0 0 .5rem; font-size: 2rem; }
-  header p { margin: 0; opacity: .85; }
-  main { max-width: 760px; margin: 2rem auto; padding: 0 1.5rem; line-height: 1.6; }
-  .card { background: #fff; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-  a { color: #1f4e79; }
-  footer { text-align: center; font-size: .85rem; color: #6b7a88; padding: 2rem 1rem; }
+  :root {
+    --ink: #13293d;
+    --ink-soft: #4a6075;
+    --ice: #eaf3f8;
+    --line: #d5e3ec;
+    --accent: #1b6ca8;
+    --accent-dark: #0f4c7a;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--ice); line-height: 1.55; }
+  a { color: var(--accent); }
+
+  header {
+    background: linear-gradient(160deg, #0b2a45 0%, #14466e 55%, #2a7bb4 100%);
+    color: #fff; padding: 3.5rem 1.25rem 4.5rem; text-align: center; position: relative; overflow: hidden;
+  }
+  header::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
+    background: var(--ice); clip-path: polygon(0 60%, 12% 35%, 24% 55%, 38% 25%, 52% 50%, 66% 30%, 80% 52%, 92% 34%, 100% 48%, 100% 100%, 0 100%);
+  }
+  header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
+  header p { margin: .6rem auto 0; max-width: 620px; opacity: .88; font-size: 1.05rem; }
+  .updated { display: inline-block; margin-top: 1.2rem; padding: .35rem .9rem; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .9rem; }
+
+  main { max-width: 1100px; margin: -1rem auto 0; padding: 0 1.25rem 2rem; position: relative; }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+  .tab {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: .6rem 1.1rem;
+    border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .tab:hover { border-color: var(--accent); }
+  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: 1rem; }
+  .panel-head h2 { margin: 0; font-size: 1.5rem; }
+  .panel-head .src { color: var(--ink-soft); font-size: .95rem; }
+
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem; box-shadow: 0 2px 8px rgba(19,41,61,.05); }
+  .card.wide { grid-column: 1 / -1; }
+  .card img { width: 100%; height: auto; display: block; border-radius: 8px; cursor: zoom-in; }
+  .card .missing { padding: 3rem 1rem; text-align: center; color: var(--ink-soft); font-size: .95rem; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+
+  .extras { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+  .extras a, .extras summary { font-weight: 600; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem 1rem; margin-top: 1rem; }
+  details summary { cursor: pointer; color: var(--accent); }
+  details pre { white-space: pre-wrap; font-size: .85rem; margin: .75rem 0 0; color: var(--ink); }
+
+  .about { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .about .card { padding: 1.1rem 1.25rem; }
+  .about h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
+  .about p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+
+  footer { text-align: center; color: var(--ink-soft); font-size: .88rem; padding: 2rem 1rem 3rem; }
+
+  .lightbox { position: fixed; inset: 0; background: rgba(8,20,32,.9); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 10; cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
 </style>
 </head>
 <body>
+
 <header>
   <h1>ASIF Charts</h1>
-  <p>Arctic and Antarctic sea ice charts, updated automatically. Demo version.</p>
+  <p>Arctic sea ice extent and area from NSIDC, OSI SAF and JAXA. Updated automatically every day.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
 </header>
+
 <main>
-  <div class="card">
-    <h2>Coming soon</h2>
-    <p>This is a demo of a charts page for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>, in the spirit of the old <a href="https://sites.google.com/view/asigraphs">Arctic Sea Ice Graphs (ASIG)</a> page.</p>
-    <p>First charts planned: Arctic sea ice extent, Antarctic sea ice extent and PIOMAS volume, each compared with previous years and updated every day.</p>
-  </div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section id="panel" role="tabpanel"></section>
+
+  <section class="about">
+    <div class="card">
+      <h3>Made by forum members</h3>
+      <p>These charts come from scripts written by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Join the discussion there.</p>
+    </div>
+    <div class="card">
+      <h3>In the spirit of the ASIG</h3>
+      <p>A modern take on the old <a href="https://sites.google.com/view/asigraphs">Arctic Sea Ice Graphs</a> page: all the important charts in one place.</p>
+    </div>
+    <div class="card">
+      <h3>Want to add a chart?</h3>
+      <p>The site and all scripts live on <a href="https://github.com/FreeGrasss/asif-charts-demo">GitHub</a>. Send in your script or add it yourself.</p>
+    </div>
+  </section>
 </main>
-<footer>Made by members of the Arctic Sea Ice Forum.</footer>
+
+<footer>
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC Sea Ice Index</a> ·
+  <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> ·
+  <a href="https://ads.nipr.ac.jp/vishop/">JAXA / ADS-NIPR</a><br>
+  Charts by FreeGrass. Demo version.
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  const datasets = [
+    { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
+    { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
+    { id: "osisaf-extent",label: "OSI SAF Extent", file: "OSI SAF Extent", data: "OSI_SAF_Extent", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
+    { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
+    { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" }
+  ];
+  const captions = ["Freezing season so far", "Compared with key years", "Ranking", "Projection"];
+  const tabs = document.getElementById("tabs");
+  const panel = document.getElementById("panel");
+  const enc = s => "charts/" + encodeURIComponent(s);
+
+  function show(ds) {
+    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
+    const cards = [1, 2, 3, 4].map(n => `
+      <figure class="card ${n === 1 ? "wide" : ""}" style="margin:0">
+        <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n - 1]}" loading="lazy"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      </figure>`).join("");
+    panel.innerHTML = `
+      <div class="panel-head"><h2>${ds.label}</h2><span class="src">Source: ${ds.source}</span></div>
+      <div class="grid">${cards}</div>
+      <details id="report"><summary>Daily text report</summary><pre>Loading…</pre></details>
+      <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
+    fetch(enc(ds.data + "_Text_Report.txt"), { cache: "no-store" })
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => panel.querySelector("#report pre").textContent = t)
+      .catch(() => panel.querySelector("#report").remove());
+    history.replaceState(null, "", "#" + ds.id);
+  }
+
+  datasets.forEach(ds => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
+    b.onclick = () => show(ds);
+    tabs.appendChild(b);
+  });
+  show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
+
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+
+  const lb = document.getElementById("lightbox");
+  panel.addEventListener("click", e => {
+    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
+  });
+  lb.onclick = () => lb.classList.remove("open");
+</script>
 </body>
 </html>

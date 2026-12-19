@@ -1,0 +1,56 @@
+name: Update charts
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+    - cron: "17 14 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-charts.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-charts
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install pandas numpy matplotlib openpyxl
+
+      - name: Run chart scripts
+        working-directory: charts
+        run: |
+          python ../scripts/freezing_nsidc_osisaf.py
+          python ../scripts/freezing_jaxa.py
+
+      - name: Give data files stable names
+        working-directory: charts
+        run: |
+          shopt -s nullglob
+          for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
+            mv -f "$f" "${f%_*}.${f##*.}"
+          done
+          date -u +"%Y-%m-%d %H:%M UTC" > updated.txt
+
+      - name: Save new charts
+        run: |
+          git config user.name "asif-charts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add charts
+          git diff --cached --quiet || git commit -m "Daily chart update"
+          git pull --rebase
+          git push
