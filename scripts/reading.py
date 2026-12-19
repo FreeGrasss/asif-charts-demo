@@ -69,7 +69,45 @@ def crossref(doi):
     }
 
 
+FORUM = "https://forum.arctic-sea-ice.net/index.php?action=.xml;type=rss2;sa=recent;limit=40"
+FORUM_BOARDS = {"all": "", "arctic_sea_ice": ";board=3"}
+
+
+def read_forum(extra):
+    root = ET.fromstring(fetch(FORUM + extra))
+    posts = []
+    for it in root.iter("item"):
+        title = clean(it.findtext("title"))
+        title = title[4:] if title.startswith("Re: ") else title
+        text = clean(it.findtext("description"))
+        try:
+            iso = parsedate_to_datetime(it.findtext("pubDate") or "").isoformat()
+        except Exception:
+            iso = ""
+        posts.append({
+            "topic": title,
+            "url": (it.findtext("link") or "").strip(),
+            "author": clean(it.findtext("{http://purl.org/dc/elements/1.1/}creator") or it.findtext("author")),
+            "date": iso,
+            "excerpt": (text[:220] + "…") if len(text) > 220 else text,
+        })
+    return posts
+
+
+def forum():
+    out = {}
+    for key, extra in FORUM_BOARDS.items():
+        try:
+            out[key] = read_forum(extra)
+            print(f"[forum] {key}: {len(out[key])} posts")
+        except Exception as e:
+            print(f"[forum] {key} failed: {e}")
+            out[key] = []
+    (ROOT / "data" / "forum.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+
+
 def main():
+    forum()
     out = {}
     for kind, feeds in FEEDS.items():
         items = []

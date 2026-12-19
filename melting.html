@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melting season | ASIF Charts</title>
+<meta name="description" content="The Arctic melting season: charts, maps and the latest discussion from the Arctic Sea Ice Forum.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>The Melting Season</h1>
+  <p>Charts, maps and the latest from the forum, all in one place.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Daily charts</a><a href="temperature.html">Temperature</a><a href="melting.html" class="active">Melting season</a><a href="longterm.html">Long-term</a><a href="live.html">Maps &amp; live</a><a href="reading.html">Reading</a><a href="links.html">Links &amp; sources</a></nav></div>
+</header>
+
+<main>
+  <section class="cta card">
+    <div>
+      <h2>Join the discussion</h2>
+      <p>The forum follows every day of the season, from the first melt ponds to the September minimum. The 2027 melting season thread opens in spring. Until then, the conversation continues in the freezing season thread.</p>
+    </div>
+    <div class="cta-buttons">
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,4550.0.html">Freezing season thread</a>
+      <a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">All Arctic sea ice topics</a>
+    </div>
+  </section>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><span class="src">Arctic sea ice board</span></div>
+  <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Melting season charts</h2><span class="src">The most recent melting season, March to September</span></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section id="panel" role="tabpanel"></section>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>The ice right now</h2></div>
+  <div class="grid" id="live">
+    <figure class="card" style="margin:0"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 Arctic sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_extent_hires.png" alt="NSIDC Arctic sea ice extent today" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+  </div>
+  <p class="extras" style="margin-top:1rem"><a href="live.html">More maps and live images →</a> &nbsp; <a href="reading.html">Research and news →</a></p>
+</main>
+
+<footer>
+  Forum posts: <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a> ·
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> · <a href="https://seaice.uni-bremen.de/">University of Bremen</a><br>
+  Charts developed by Gerontocrat, Freegrass edition. Demo version.
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script>
+  const datasets = [
+    { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
+    { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
+    { id: "osisaf-extent",label: "OSI SAF Extent", file: "OSI SAF Extent", data: "OSI_SAF_Extent", report: "OSI SAF_Extent", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
+    { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" }
+  ];
+  const captions = {1: "Daily loss and gain", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the September minimum"};
+  const order = [2, 1, 3, 4];
+  const tabs = document.getElementById("tabs");
+  const panel = document.getElementById("panel");
+  const enc = s => "charts/melt/" + encodeURIComponent(s);
+
+  function show(ds) {
+    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
+    const cards = order.map(n => `
+      <figure class="card ${n <= 2 ? "wide" : ""}" style="margin:0">
+        <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+        <figcaption>${captions[n]}</figcaption>
+      </figure>`).join("");
+    panel.innerHTML = `
+      <p class="feed-src">${ds.label} · Source: ${ds.source}</p>
+      <div class="grid">${cards}</div>
+      <details id="report"><summary>Daily text report</summary><pre>Loading…</pre></details>
+      <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
+    fetch(enc((ds.report || ds.data) + "_Text_Report.txt"), { cache: "no-store" })
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => panel.querySelector("#report pre").textContent = t)
+      .catch(() => panel.querySelector("#report").remove());
+    
+  }
+
+  datasets.forEach(ds => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
+    b.onclick = () => show(ds);
+    tabs.appendChild(b);
+  });
+  show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
+
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
+    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const posts = (d.arctic_sea_ice || []).slice(0, 6);
+    document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
+      <a class="post card" href="${esc(p.url)}">
+        <span class="post-meta">${esc(p.author)} · ${ago(p.date)}</span>
+        <strong>${esc(p.topic)}</strong>
+        <span class="post-text">${esc(p.excerpt)}</span>
+      </a>`).join("") : '<p class="feed-src">No recent posts found.</p>';
+  }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
+
+  const lb = document.getElementById("lightbox");
+  document.getElementById("live").addEventListener("click", e => {
+    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
+  });
+  panel.addEventListener("click", e => {
+    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
+  });
+  lb.onclick = () => lb.classList.remove("open");
+</script>
+</body>
+</html>

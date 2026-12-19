@@ -40,14 +40,15 @@ jobs:
           python ../scripts/piomas.py || echo "::warning::PIOMAS script failed"
           python ../scripts/temperature.py || echo "::warning::Temperature script failed"
           python ../scripts/reading.py || echo "::warning::Reading script failed"
+          mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed")
 
       - name: Give data files stable names
         working-directory: charts
         run: |
           shopt -s nullglob
-          for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
+          for d in . melt; do (cd "$d" && for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
             mv -f "$f" "${f%_*}.${f##*.}"
-          done
+          done); done
           date -u +"%Y-%m-%d %H:%M UTC" > updated.txt
 
       - name: Save new charts
