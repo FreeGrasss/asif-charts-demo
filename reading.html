@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading | ASIF Charts</title>
+<meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>ASIF Charts</h1>
+  <p>Research, news and the best of the forum, about Arctic sea ice and the rest of the cryosphere.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Daily charts</a><a href="temperature.html">Temperature</a><a href="longterm.html">Long-term</a><a href="live.html">Maps &amp; live</a><a href="reading.html" class="active">Reading</a><a href="links.html">Links &amp; sources</a></nav></div>
+</header>
+
+<main>
+  <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it on the <a href="https://forum.arctic-sea-ice.net/">forum</a>.</p>
+  <div id="picks" class="links"></div>
+  <div class="links" style="margin-top:1rem">
+    <section class="card"><h2>Latest research</h2><p class="feed-src">New papers in The Cryosphere (EGU)</p><ul id="research" class="feed"><li>Loading…</li></ul></section>
+    <section class="card"><h2>In the news</h2><p class="feed-src">Arctic and Antarctic sea ice, Greenland</p><ul id="news" class="feed"><li>Loading…</li></ul></section>
+  </div>
+</main>
+
+<footer>
+  Research feed: <a href="https://tc.copernicus.org/">The Cryosphere</a> · Paper details: <a href="https://www.crossref.org/">Crossref</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+</footer>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const li = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<br><em>${esc(it.note)}</em>` : ""}</li>`;
+  fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    document.getElementById("picks").innerHTML = d.picks.map(sec => `
+      <section class="card"><h2>${esc(sec.title)}</h2>
+        ${sec.items.filter(i => i.title).length ? `<ul class="feed">${sec.items.filter(i => i.title).map(li).join("")}</ul>`
+          : `<p class="feed-src">Nothing here yet. Suggestions welcome on the forum!</p>`}
+      </section>`).join("");
+    for (const k of ["research", "news"])
+      document.getElementById(k).innerHTML = (d[k] || []).map(li).join("") || "<li>Nothing new right now.</li>";
+  }).catch(() => {
+    for (const k of ["research", "news"]) document.getElementById(k).innerHTML = "<li>Being collected. Check back soon.</li>";
+  });
+</script>
+</body>
+</html>

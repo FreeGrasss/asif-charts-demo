@@ -73,3 +73,9 @@ footer { text-align: center; color: var(--ink-soft); font-size: .88rem; padding:
 .links li { margin: .3rem 0; }
 .links li span { color: var(--ink-soft); font-size: .9rem; }
 .intro { max-width: 760px; color: var(--ink-soft); margin: 0 0 1.25rem; }
+.feed { list-style: none; padding: 0 !important; }
+.feed li { padding: .55rem 0; border-bottom: 1px solid var(--line); margin: 0 !important; }
+.feed li:last-child { border-bottom: 0; }
+.feed li span { display: block; font-size: .85rem; }
+.feed li em { color: var(--ink-soft); font-size: .9rem; }
+.feed-src { margin: -.25rem 0 .5rem; color: var(--ink-soft); font-size: .9rem; }

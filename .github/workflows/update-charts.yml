@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - "scripts/**"
+      - "data/picks.json"
       - ".github/workflows/update-charts.yml"
 
 permissions:
@@ -38,6 +39,7 @@ jobs:
           python ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
           python ../scripts/piomas.py || echo "::warning::PIOMAS script failed"
           python ../scripts/temperature.py || echo "::warning::Temperature script failed"
+          python ../scripts/reading.py || echo "::warning::Reading script failed"
 
       - name: Give data files stable names
         working-directory: charts
@@ -52,7 +54,7 @@ jobs:
         run: |
           git config user.name "asif-charts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add charts
+          git add charts data
           git diff --cached --quiet || git commit -m "Daily chart update"
           git pull --rebase
           git push

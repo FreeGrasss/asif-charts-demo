@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Builds data/reading.json for the Reading page of ASIF Charts.
+
+- Latest research and news come from RSS feeds (see FEEDS below).
+- Picks come from data/picks.json; papers listed by DOI get their title,
+  authors, journal and year filled in from Crossref.
+"""
+import json
+import pathlib
+import re
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+
+UA = {"User-Agent": "ASIF-Charts (Arctic Sea Ice Forum members; mailto via GitHub FreeGrasss/asif-charts-demo)"}
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FEEDS = {
+    "research": [
+        ("The Cryosphere (EGU journal)", "https://tc.copernicus.org/xml/rss2_0.xml"),
+    ],
+    "news": [
+        ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+greenland+ice+sheet&hl=en-US&gl=US&ceid=US:en"),
+        ("NSIDC", "https://nsidc.org/feed"),
+    ],
+}
+MAX_ITEMS = {"research": 15, "news": 20}
+
+
+def fetch(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=45) as r:
+        return r.read()
+
+
+def clean(text):
+    text = re.sub(r"<[^>]+>", " ", text or "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def read_feed(name, url):
+    root = ET.fromstring(fetch(url))
+    items = []
+    for it in root.iter("item"):
+        title = clean(it.findtext("title"))
+        link = (it.findtext("link") or "").strip()
+        date = it.findtext("pubDate") or ""
+        source = clean(it.findtext("source")) or name
+        try:
+            iso = parsedate_to_datetime(date).date().isoformat()
+        except Exception:
+            iso = ""
+        if source != name and title.endswith(" - " + source):
+            title = title[: -len(source) - 3]
+        if title and link:
+            items.append({"title": title, "url": link, "date": iso, "source": source})
+    print(f"[reading] {name}: {len(items)} items")
+    return items
+
+
+def crossref(doi):
+    data = json.loads(fetch("https://api.crossref.org/works/" + urllib.parse.quote(doi)))["message"]
+    authors = data.get("author", [])
+    names = [a.get("family", "") for a in authors[:2]]
+    by = names[0] + (" and " + names[1] if len(authors) == 2 else " et al." if len(authors) > 2 else "")
+    year = (data.get("issued", {}).get("date-parts") or [[None]])[0][0]
+    return {
+        "title": clean((data.get("title") or [""])[0]),
+        "source": f"{by}, {(data.get('container-title') or [''])[0]} ({year})",
+        "url": "https://doi.org/" + doi,
+    }
+
+
+def main():
+    out = {}
+    for kind, feeds in FEEDS.items():
+        items = []
+        for name, url in feeds:
+            try:
+                items += read_feed(name, url)
+            except Exception as e:
+                print(f"[reading] {name} failed: {e}")
+        seen, unique = set(), []
+        for it in sorted(items, key=lambda x: x["date"], reverse=True):
+            key = it["title"].lower()
+            if key not in seen:
+                seen.add(key)
+                unique.append(it)
+        out[kind] = unique[: MAX_ITEMS[kind]]
+
+    picks = json.loads((ROOT / "data" / "picks.json").read_text())
+    for sec in picks["sections"]:
+        for it in sec["items"]:
+            if it.get("doi"):
+                try:
+                    it.update(crossref(it["doi"]))
+                except Exception as e:
+                    print(f"[reading] DOI {it['doi']} failed: {e}")
+    out["picks"] = picks["sections"]
+
+    (ROOT / "data" / "reading.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    print("[reading] data/reading.json written")
+
+
+if __name__ == "__main__":
+    main()
