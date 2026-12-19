@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arctic temperature | ASIF Charts</title>
 <meta name="description" content="Daily Arctic air temperature charts from DMI and ERA5, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261219c">
+<link rel="stylesheet" href="style.css?v=20261219d">
 </head>
 <body>
 
@@ -43,17 +43,12 @@
   Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
 </footer>
 
-<div class="lightbox" id="lightbox"><img alt=""></div>
 <script>
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
-  const lb = document.getElementById("lightbox");
-  document.querySelector("main").addEventListener("click", e => {
-    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
-  });
-  lb.onclick = () => lb.classList.remove("open");
 </script>
+<script src="lightbox.js?v=1"></script>
 </body>
 </html>

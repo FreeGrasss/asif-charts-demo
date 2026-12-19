@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maps and live images | ASIF Charts</title>
 <meta name="description" content="Live Arctic and Antarctic sea ice maps and graphs from NSIDC, the University of Bremen and NOAA, in one place.">
-<link rel="stylesheet" href="style.css?v=20261219c">
+<link rel="stylesheet" href="style.css?v=20261219d">
 </head>
 <body>
 
@@ -30,7 +30,6 @@
   Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
 </footer>
 
-<div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
   const NSIDC = "https://nsidc.org/data/seaice_index/images/daily_images/";
@@ -38,8 +37,8 @@
   const AO = "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/";
   const sections = [
     { title: "Arctic", items: [
-      { src: NSIDC + "N_daily_extent_hires.png", cap: "Sea ice extent today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
-      { src: NSIDC + "N_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
+      { src: NSIDC + "N_daily_extent.png", full: NSIDC + "N_daily_extent_hires.png", cap: "Sea ice extent today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
+      { src: NSIDC + "N_daily_concentration.png", full: NSIDC + "N_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { src: BREMEN + "Arctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { src: BREMEN + "Arctic_AMSR2_visual.png", cap: "AMSR2 high-resolution view", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { anim: "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif", cap: "AMSR2 Central Arctic concentration and leads (animation, about 13 MB)", by: "seaice.de", link: "https://seaice.de/", wide: true },
@@ -72,7 +71,7 @@
         <figcaption>${it.cap} · <a href="${esc(it.link)}">${it.by}</a></figcaption>
       </figure>` : `
       <figure class="card ${it.wide ? "wide" : ""}" style="margin:0">
-        <img src="${esc(it.src)}" alt="${esc(it.cap)}" loading="lazy" referrerpolicy="no-referrer"
+        <img src="${esc(it.src)}"${it.full ? ` data-full="${esc(it.full)}"` : ""} alt="${esc(it.cap)}" loading="lazy" referrerpolicy="no-referrer"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))">
         <figcaption>${it.cap}${it.ascat ? ' <span class="ascat-date"></span>' : ""} · <a href="${esc(it.link)}">${it.by}</a></figcaption>
       </figure>`).join("")}
@@ -81,11 +80,7 @@
   fetch("charts/ascat/ascat_date.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
     if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
   });
-  const lb = document.getElementById("lightbox");
-  document.getElementById("panel").addEventListener("click", e => {
-    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
-  });
-  lb.onclick = () => lb.classList.remove("open");
 </script>
+<script src="lightbox.js?v=1"></script>
 </body>
 </html>
