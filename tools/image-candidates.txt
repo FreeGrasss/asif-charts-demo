@@ -1,6 +1,0 @@
-https://nsidc.org/data/seaice_index/images/daily_images/N_daily_extent_hires.png
-https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration_hires.png
-https://nsidc.org/data/seaice_index/images/daily_images/S_daily_extent_hires.png
-https://nsidc.org/data/seaice_index/images/daily_images/S_stddev_timeseries.png
-https://nsidc.org/data/seaice_index/images/daily_images/N_daily_extent.png
-https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration.png
