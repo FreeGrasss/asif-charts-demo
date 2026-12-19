@@ -1,0 +1,24 @@
+name: Check links
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["links.html"]
+  schedule:
+    - cron: "41 5 * * 1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every link on the links page
+        run: |
+          bad=0
+          for url in $(grep -oE 'href="https?://[^"]+"' links.html | sed 's/href="//;s/"$//' | sort -u); do
+            code=$(curl -sL -o /dev/null -w "%{http_code}" --max-time 30 -A "Mozilla/5.0 (ASIF Charts link check)" "$url" || echo 000)
+            echo "$code $url"
+            case "$code" in 2*|3*) ;; *) bad=1; echo "::warning::Broken link ($code): $url";; esac
+          done
+          exit 0

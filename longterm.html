@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-term charts | ASIF Charts</title>
+<meta name="description" content="Long-term Arctic sea ice volume charts from PIOMAS, updated automatically.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>ASIF Charts</h1>
+  <p>Long-term views of Arctic sea ice. Updated automatically.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <nav class="site-nav"><a href="./">Daily charts</a><a href="longterm.html" class="active">Long-term</a><a href="links.html">Links &amp; sources</a></nav>
+</header>
+
+<main>
+  <div class="panel-head"><h2>PIOMAS sea ice volume</h2><span class="src">Source: PIOMAS, University of Washington Polar Science Center</span></div>
+  <p class="intro">Extent only tells you how much surface the ice covers. Volume also counts how thick it is. PIOMAS is a model that combines observations with ocean and weather data to estimate the total volume of Arctic sea ice. New data comes out roughly once a month.</p>
+  <div class="grid" id="panel">
+    <figure class="card wide" style="margin:0">
+      <img src="charts/PIOMAS%20Volume%201.png" alt="PIOMAS daily sea ice volume per year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>Daily volume: this year compared with past decades and recent years</figcaption>
+    </figure>
+    <figure class="card wide" style="margin:0">
+      <img src="charts/PIOMAS%20Volume%202.png" alt="PIOMAS yearly maximum and minimum volume" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>Yearly maximum and minimum since 1979</figcaption>
+    </figure>
+  </div>
+  <div class="extras"><a href="charts/PIOMAS_Volume.csv" download>Download the data (CSV)</a></div>
+</main>
+
+<footer>
+  Data: <a href="https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/">PIOMAS, UW Polar Science Center</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+</footer>
+
+<div class="lightbox" id="lightbox"><img alt=""></div>
+<script>
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+  const lb = document.getElementById("lightbox");
+  document.getElementById("panel").addEventListener("click", e => {
+    if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }
+  });
+  lb.onclick = () => lb.classList.remove("open");
+</script>
+</body>
+</html>

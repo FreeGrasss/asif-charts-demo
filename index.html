@@ -5,71 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIF Charts: daily Arctic sea ice charts</title>
 <meta name="description" content="Daily updated Arctic sea ice extent and area charts from NSIDC, OSI SAF and JAXA, made by members of the Arctic Sea Ice Forum.">
-<style>
-  :root {
-    --ink: #13293d;
-    --ink-soft: #4a6075;
-    --ice: #eaf3f8;
-    --line: #d5e3ec;
-    --accent: #1b6ca8;
-    --accent-dark: #0f4c7a;
-    --card: #ffffff;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--ice); line-height: 1.55; }
-  a { color: var(--accent); }
-
-  header {
-    background: linear-gradient(160deg, #0b2a45 0%, #14466e 55%, #2a7bb4 100%);
-    color: #fff; padding: 3.5rem 1.25rem 4.5rem; text-align: center; position: relative; overflow: hidden;
-  }
-  header::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
-    background: var(--ice); clip-path: polygon(0 60%, 12% 35%, 24% 55%, 38% 25%, 52% 50%, 66% 30%, 80% 52%, 92% 34%, 100% 48%, 100% 100%, 0 100%);
-  }
-  header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
-  header p { margin: .6rem auto 0; max-width: 620px; opacity: .88; font-size: 1.05rem; }
-  .updated { display: inline-block; margin-top: 1.2rem; padding: .35rem .9rem; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .9rem; }
-
-  main { max-width: 1100px; margin: -1rem auto 0; padding: 0 1.25rem 2rem; position: relative; }
-
-  .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
-  .tab {
-    border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: .6rem 1.1rem;
-    border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer;
-  }
-  .tab:hover { border-color: var(--accent); }
-  .tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-  .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; margin-bottom: 1rem; }
-  .panel-head h2 { margin: 0; font-size: 1.5rem; }
-  .panel-head .src { color: var(--ink-soft); font-size: .95rem; }
-
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem; box-shadow: 0 2px 8px rgba(19,41,61,.05); }
-  .card.wide { grid-column: 1 / -1; }
-  .card img { width: 100%; height: auto; display: block; border-radius: 8px; cursor: zoom-in; }
-  .card figcaption { padding: .55rem .25rem .1rem; font-size: .9rem; color: var(--ink-soft); }
-  .card .missing { padding: 3rem 1rem; text-align: center; color: var(--ink-soft); font-size: .95rem; }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
-
-  .extras { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
-  .extras a, .extras summary { font-weight: 600; }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .75rem 1rem; margin-top: 1rem; }
-  details summary { cursor: pointer; color: var(--accent); }
-  details pre { white-space: pre-wrap; font-size: .85rem; margin: .75rem 0 0; color: var(--ink); }
-
-  .about { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .about .card { padding: 1.1rem 1.25rem; }
-  .about h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
-  .about p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
-
-  footer { text-align: center; color: var(--ink-soft); font-size: .88rem; padding: 2rem 1rem 3rem; }
-
-  .lightbox { position: fixed; inset: 0; background: rgba(8,20,32,.9); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 10; cursor: zoom-out; }
-  .lightbox.open { display: flex; }
-  .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -77,6 +13,7 @@
   <h1>ASIF Charts</h1>
   <p>Arctic sea ice extent and area from NSIDC, OSI SAF and JAXA. Updated automatically every day.</p>
   <div class="updated" id="updated">Last update: checking…</div>
+  <nav class="site-nav"><a href="./" class="active">Daily charts</a><a href="longterm.html">Long-term</a><a href="links.html">Links &amp; sources</a></nav>
 </header>
 
 <main>
