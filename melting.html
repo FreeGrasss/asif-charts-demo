@@ -52,6 +52,8 @@
 <div class="lightbox" id="lightbox"><img alt=""></div>
 
 <script>
+  const month = new Date().getMonth() + 1;
+  const melting = month >= 3 && month <= 9;
   const datasets = [
     { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
     { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
@@ -65,8 +67,6 @@
   if (!melting) { captions[4] = "Projection of the March maximum"; captions[1] = "Daily gain and loss"; }
   const tabs = document.getElementById("tabs");
   const panel = document.getElementById("panel");
-  const month = new Date().getMonth() + 1;
-  const melting = month >= 3 && month <= 9;
   const enc = s => (melting ? "charts/melt/" : "charts/") + encodeURIComponent(s);
 
   function show(ds) {
