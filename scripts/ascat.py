@@ -29,15 +29,17 @@ def main():
         ymd = datetime.datetime.strptime(jdate, "%Y%j").strftime("%Y%m%d")
         try:
             files = [l.strip() for l in fetch(f"{BASE}{ymd}_ASCATice-MetOp-C.txt").decode().splitlines() if l.strip()]
-            print(f"[ASCAT] {ymd}: {len(files)} files, e.g. {files[:2]}")
+
         except Exception as e:
             print(f"[ASCAT] {jdate}: no file list ({e})")
             continue
         got = 0
         for region in REGIONS:
-            match = next((f for f in files if f"_{region}" in f or f"-{region}" in f or region in f.split("/")[-1]), None)
-            if not match:
+            matches = sorted(f for f in files if f"Ice_{region}_GIF" in f)
+            if not matches:
                 continue
+            match = matches[-1]
+            newest = "-".join(match.split("/")[-5:-2])
             path = match if match.startswith("http") else SITE + "/" + match.lstrip("/")
             try:
                 (OUT / f"{region}.gif").write_bytes(fetch(path))
@@ -45,8 +47,8 @@ def main():
             except Exception as e:
                 print(f"[ASCAT] {region} failed: {e}")
         if got:
-            day = datetime.datetime.strptime(jdate, "%Y%j").date()
-            (OUT / "ascat_date.txt").write_text(day.isoformat())
+            day = newest
+            (OUT / "ascat_date.txt").write_text(day)
             print(f"[ASCAT] {got} images for {day}")
             return
     raise RuntimeError("No ASCAT images found")
