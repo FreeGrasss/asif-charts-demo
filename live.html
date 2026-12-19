@@ -42,15 +42,20 @@
       { src: NSIDC + "N_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { src: BREMEN + "Arctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { src: BREMEN + "Arctic_AMSR2_visual.png", cap: "AMSR2 high-resolution view", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
-      { src: "charts/ascat/NHe.gif", cap: "ASCAT radar: sea ice and ice types", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
       { anim: "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif", cap: "AMSR2 Central Arctic concentration and leads (animation, about 13 MB)", by: "seaice.de", link: "https://seaice.de/", wide: true },
       { src: NSIDC + "N_stddev_timeseries.png", cap: "Arctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
     ]},
     { title: "Antarctic", items: [
       { src: NSIDC + "S_daily_extent_hires.png", cap: "Sea ice extent today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { src: BREMEN + "Antarctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
-      { src: "charts/ascat/ANT.gif", cap: "ASCAT radar: sea ice and ice types", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
       { src: NSIDC + "S_stddev_timeseries.png", cap: "Antarctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
+    ]},
+    { title: "ASCAT radar", note: "Satellite radar sees through clouds and polar night. Brighter areas are usually older, rougher multiyear ice; darker areas are usually younger first-year ice.", items: [
+      { src: "charts/ascat/NHe.gif", cap: "Arctic", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
+      { src: "charts/ascat/ANT.gif", cap: "Antarctic", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
+      { src: "charts/ascat/ALA.gif", cap: "Alaska", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
+      { src: "charts/ascat/ROS.gif", cap: "Ross Sea", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
+      { src: "charts/ascat/WED.gif", cap: "Weddell Sea", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true }
     ]},
     { title: "Weather patterns", items: [
       { src: AO + "ao.obs.gif", cap: "Arctic Oscillation: recent observations", by: "NOAA CPC", link: AO + "ao.shtml" },
@@ -60,7 +65,7 @@
 
   const esc = s => s.replace(/"/g, "&quot;");
   document.getElementById("sections").innerHTML = sections.map(sec => `
-    <div class="panel-head" style="margin-top:1.5rem"><h2>${sec.title}</h2></div>
+    <div class="panel-head" style="margin-top:1.5rem"><h2>${sec.title}</h2></div>${sec.note ? `<p class="intro">${sec.note}</p>` : ""}
     <div class="grid">${sec.items.map(it => it.anim ? `
       <figure class="card wide" style="margin:0">
         <button class="tab" style="margin:1.5rem auto;display:block" onclick="this.replaceWith(Object.assign(document.createElement('img'),{src:'${esc(it.anim)}',alt:'${esc(it.cap)}',referrerPolicy:'no-referrer'}))">▶ Load animation</button>
