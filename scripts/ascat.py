@@ -26,8 +26,10 @@ def main():
     OUT.mkdir(exist_ok=True)
     dates = [l.split("|")[0].strip() for l in fetch(BASE + "ASCAT_ICE_dates.txt").decode().splitlines() if l.strip()]
     for jdate in reversed(dates):
+        ymd = datetime.datetime.strptime(jdate, "%Y%j").strftime("%Y%m%d")
         try:
-            files = [l.strip() for l in fetch(f"{BASE}{jdate}_ASCATice-MetOp-C.txt").decode().splitlines() if l.strip()]
+            files = [l.strip() for l in fetch(f"{BASE}{ymd}_ASCATice-MetOp-C.txt").decode().splitlines() if l.strip()]
+            print(f"[ASCAT] {ymd}: {len(files)} files, e.g. {files[:2]}")
         except Exception as e:
             print(f"[ASCAT] {jdate}: no file list ({e})")
             continue
