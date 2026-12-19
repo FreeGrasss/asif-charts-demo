@@ -21,7 +21,6 @@ FEEDS = {
     ],
     "news": [
         ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+greenland+ice+sheet&hl=en-US&gl=US&ceid=US:en"),
-        ("NSIDC", "https://nsidc.org/feed"),
     ],
 }
 MAX_ITEMS = {"research": 15, "news": 20}
@@ -60,7 +59,7 @@ def read_feed(name, url):
 def crossref(doi):
     data = json.loads(fetch("https://api.crossref.org/works/" + urllib.parse.quote(doi)))["message"]
     authors = data.get("author", [])
-    names = [a.get("family", "") for a in authors[:2]]
+    names = [(a.get("given", "") + " " + a["family"]).strip() if a.get("family") == "Community" else a.get("family", a.get("name", "")) for a in authors[:2]]
     by = names[0] + (" and " + names[1] if len(authors) == 2 else " et al." if len(authors) > 2 else "")
     year = (data.get("issued", {}).get("date-parts") or [[None]])[0][0]
     return {
