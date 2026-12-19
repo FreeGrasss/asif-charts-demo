@@ -40,6 +40,7 @@ jobs:
           python ../scripts/piomas.py || echo "::warning::PIOMAS script failed"
           python ../scripts/temperature.py || echo "::warning::Temperature script failed"
           python ../scripts/reading.py || echo "::warning::Reading script failed"
+          python ../scripts/ascat.py || echo "::warning::ASCAT script failed"
           mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed")
 
       - name: Give data files stable names

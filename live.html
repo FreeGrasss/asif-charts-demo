@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maps and live images | ASIF Charts</title>
 <meta name="description" content="Live Arctic and Antarctic sea ice maps and graphs from NSIDC, the University of Bremen and NOAA, in one place.">
-<link rel="stylesheet" href="style.css?v=20261219b">
+<link rel="stylesheet" href="style.css?v=20261219c">
 </head>
 <body>
 
 <header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>ASIF Charts</h1>
   <p>Live maps and graphs straight from the sources, like the old ASIG.</p>
   <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><a href="charts.html">Daily charts</a><a href="temperature.html">Temperature</a><a href="melting.html">Melting season</a><a href="longterm.html">Long-term</a><a href="live.html" class="active">Maps &amp; live</a><a href="links.html">Links &amp; sources</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
 <main id="panel">
@@ -24,7 +26,7 @@
   Images: <a href="https://nsidc.org/data/seaice_index">NSIDC Sea Ice Index</a> ·
   <a href="https://seaice.uni-bremen.de/">University of Bremen</a> ·
   <a href="https://www.cpc.ncep.noaa.gov/">NOAA Climate Prediction Center</a> ·
-  <a href="https://seaice.de/">seaice.de</a><br>
+  <a href="https://seaice.de/">seaice.de</a> · <a href="https://www.ospo.noaa.gov/">NOAA OSPO (ASCAT)</a><br>
   Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
 </footer>
 
@@ -40,12 +42,14 @@
       { src: NSIDC + "N_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { src: BREMEN + "Arctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { src: BREMEN + "Arctic_AMSR2_visual.png", cap: "AMSR2 high-resolution view", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
+      { src: "charts/ascat/NHe.gif", cap: "ASCAT radar: sea ice and ice types", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
       { anim: "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif", cap: "AMSR2 Central Arctic concentration and leads (animation, about 13 MB)", by: "seaice.de", link: "https://seaice.de/", wide: true },
       { src: NSIDC + "N_stddev_timeseries.png", cap: "Arctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
     ]},
     { title: "Antarctic", items: [
       { src: NSIDC + "S_daily_extent_hires.png", cap: "Sea ice extent today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { src: BREMEN + "Antarctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
+      { src: "charts/ascat/ANT.gif", cap: "ASCAT radar: sea ice and ice types", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
       { src: NSIDC + "S_stddev_timeseries.png", cap: "Antarctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
     ]},
     { title: "Weather patterns", items: [
@@ -65,10 +69,13 @@
       <figure class="card ${it.wide ? "wide" : ""}" style="margin:0">
         <img src="${esc(it.src)}" alt="${esc(it.cap)}" loading="lazy" referrerpolicy="no-referrer"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))">
-        <figcaption>${it.cap} · <a href="${esc(it.link)}">${it.by}</a></figcaption>
+        <figcaption>${it.cap}${it.ascat ? ' <span class="ascat-date"></span>' : ""} · <a href="${esc(it.link)}">${it.by}</a></figcaption>
       </figure>`).join("")}
     </div>`).join("");
 
+  fetch("charts/ascat/ascat_date.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
+    if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
+  });
   const lb = document.getElementById("lightbox");
   document.getElementById("panel").addEventListener("click", e => {
     if (e.target.tagName === "IMG") { lb.firstElementChild.src = e.target.src; lb.classList.add("open"); }

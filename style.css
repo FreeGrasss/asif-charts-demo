@@ -12,15 +12,17 @@ body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 a { color: var(--accent); }
 
 header {
-  background: linear-gradient(160deg, #0b2a45 0%, #14466e 55%, #2a7bb4 100%);
-  color: #fff; padding: 3.5rem 1.25rem 4.5rem; text-align: center; position: relative; overflow: hidden;
+  color: #fff; padding: 4.5rem 1.25rem 5.5rem; text-align: center; position: relative; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(6,24,42,.55) 0%, rgba(8,32,56,.72) 55%, rgba(10,40,68,.92) 100%),
+    url("assets/banner.jpg") center 40% / cover no-repeat, #0b2a45;
 }
 header::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 48px;
   background: var(--ice); clip-path: polygon(0 60%, 12% 35%, 24% 55%, 38% 25%, 52% 50%, 66% 30%, 80% 52%, 92% 34%, 100% 48%, 100% 100%, 0 100%);
 }
-header h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.02em; }
-header p { margin: .6rem auto 0; max-width: 620px; opacity: .88; font-size: 1.05rem; }
+header h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 3.6rem); letter-spacing: -0.03em; text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+header p { margin: .7rem auto 0; max-width: 640px; font-size: 1.1rem; opacity: .95; text-shadow: 0 1px 10px rgba(0,0,0,.5); }
 .updated { display: inline-block; margin-top: 1.2rem; padding: .35rem .9rem; border-radius: 999px; background: rgba(255,255,255,.14); font-size: .9rem; }
 
 main { max-width: 1100px; margin: -1rem auto 0; padding: 0 1.25rem 2rem; position: relative; }
@@ -91,3 +93,7 @@ footer { text-align: center; color: var(--ink-soft); font-size: .88rem; padding:
 .post:hover { border-color: var(--accent); }
 .post-meta { font-size: .82rem; color: var(--ink-soft); }
 .post-text { font-size: .9rem; color: var(--ink-soft); }
+header .eyebrow { display: inline-block; margin-bottom: .8rem; font-size: .8rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #bfe3f7; }
+header .credit { position: absolute; right: .9rem; bottom: 3.3rem; font-size: .72rem; opacity: .7; z-index: 1; }
+header .credit a { color: #fff; }
+.site-nav { backdrop-filter: blur(6px); background: rgba(255,255,255,.14) !important; }
