@@ -7,6 +7,7 @@
 """
 import html
 import json
+import time
 import pathlib
 import re
 import urllib.parse
@@ -21,11 +22,21 @@ FEEDS = {
         ("The Cryosphere (EGU journal)", "https://tc.copernicus.org/xml/rss2_0.xml"),
     ],
     "news": [
-        ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+greenland+ice+sheet&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+%22greenland+ice%22+OR+glacier+OR+permafrost+OR+cryosphere+when:7d&hl=en-US&gl=US&ceid=US:en"),
         ("Bing News", "https://www.bing.com/news/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+%22greenland+ice+sheet%22&format=rss"),
     ],
+    "climate": [
+        ("Google News", "https://news.google.com/rss/search?q=%22climate+change%22+OR+%22global+warming%22+OR+%22record+heat%22+OR+%22extreme+weather%22+OR+%22carbon+emissions%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
+    ],
+    "nature": [
+        ("Google News", "https://news.google.com/rss/search?q=biodiversity+OR+wildlife+OR+ecosystem+OR+%22coral+reef%22+OR+deforestation+OR+%22species+extinction%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
+    ],
+    "energy": [
+        ("Google News", "https://news.google.com/rss/search?q=%22renewable+energy%22+OR+%22solar+power%22+OR+%22wind+power%22+OR+%22green+hydrogen%22+OR+%22battery+storage%22+OR+%22electric+vehicles%22+OR+%22heat+pump%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
+    ],
 }
-MAX_ITEMS = {"research": 15, "news": 20}
+TOPIC_LABELS = {"news": "Ice & cryosphere", "climate": "Climate", "nature": "Nature", "energy": "Energy & green tech"}
+MAX_ITEMS = {"research": 15, "news": 20, "climate": 20, "nature": 20, "energy": 20}
 
 
 def fetch(url):
@@ -68,6 +79,34 @@ def read_feed(name, url):
             items.append({"title": title, "url": link, "date": iso, "source": source})
     print(f"[reading] {name}: {len(items)} items")
     return items
+
+
+STOP = set("a an the of to in on for and or with from by at as is are was were be has have had its it this that new says after over into about than more most how why what will can could may amid".split())
+
+
+def words(title):
+    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) > 2 and w not in STOP}
+
+
+def cluster(items):
+    """Group articles about the same story; a story's size is the number of different outlets covering it."""
+    groups = []
+    for it in items:
+        w = words(it["title"])
+        for g in groups:
+            if len(w & g["words"]) / max(1, min(len(w), len(g["words"]))) >= 0.5:
+                g["items"].append(it); g["words"] |= w
+                break
+        else:
+            groups.append({"words": set(w), "items": [it]})
+    stories = []
+    for g in groups:
+        g["items"].sort(key=lambda x: x["date"], reverse=True)
+        lead = dict(g["items"][0])
+        lead["outlets"] = len({x["source"] for x in g["items"]})
+        lead["also"] = [{"source": x["source"], "url": x["url"]} for x in g["items"][1:4]]
+        stories.append(lead)
+    return stories
 
 
 def crossref(doi):
@@ -120,6 +159,11 @@ def forum():
     (ROOT / "data" / "forum.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
 
 
+def pd_date(s):
+    import datetime as _dt
+    return _dt.date.fromisoformat(s[:10])
+
+
 def main():
     forum()
     old = {}
@@ -141,9 +185,15 @@ def main():
             if key not in seen:
                 seen.add(key)
                 unique.append(it)
+        if kind != "research":
+            unique = cluster(unique)
+            for st in unique:
+                st["topic"] = kind
+            unique.sort(key=lambda x: (x["date"], x["outlets"]), reverse=True)
         out[kind] = unique[: MAX_ITEMS[kind]] or old.get(kind, [])
         if not unique:
             print(f"[reading] {kind}: nothing new, keeping the previous list")
+        time.sleep(4)  # be gentle with the news sites
 
     picks = json.loads((ROOT / "data" / "picks.json").read_text())
     for sec in picks["sections"]:
@@ -154,6 +204,16 @@ def main():
                 except Exception as e:
                     print(f"[reading] DOI {it['doi']} failed: {e}")
     out["picks"] = picks["sections"]
+    # Top stories: the biggest stories of the last few days across all topics,
+    # ranked by how many different outlets cover them, then by date.
+    recent = []
+    newest = max((x["date"] for k in TOPIC_LABELS for x in out.get(k, []) if x.get("date")), default="")
+    for k in TOPIC_LABELS:
+        for x in out.get(k, []):
+            if x.get("date") and newest and (pd_date(newest) - pd_date(x["date"])).days <= 3:
+                recent.append(x)
+    out["top"] = sorted(recent, key=lambda x: (x.get("outlets", 1), x["date"]), reverse=True)[:12]
+    out["topics"] = TOPIC_LABELS
 
     (ROOT / "data" / "reading.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print("[reading] data/reading.json written")

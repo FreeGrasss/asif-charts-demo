@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIF Charts: Arctic sea ice news, research and charts</title>
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261220e">
+<link rel="stylesheet" href="style.css?v=20261220f">
 </head>
 <body>
 
@@ -19,8 +19,13 @@
 
 <main>
   <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
-  <div class="links">
-    <section class="card"><h2>In the news</h2><p class="feed-src">Arctic and Antarctic sea ice, Greenland</p><ul id="news" class="feed"><li>Loading…</li></ul></section>
+  <section class="card news-box">
+    <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, several times a day</span></div>
+    <nav class="tabs" id="news-tabs" style="margin-bottom:.5rem"></nav>
+    <p class="feed-src" id="news-note"></p>
+    <ul id="news" class="feed news-list"><li>Loading…</li></ul>
+  </section>
+  <div class="links" style="margin-top:1rem">
     <section class="card"><h2>Latest research</h2><p class="feed-src">New papers in The Cryosphere (EGU)</p><ul id="research" class="feed"><li>Loading…</li></ul></section>
   </div>
 
@@ -64,7 +69,26 @@
         ${sec.items.filter(i => i.title).length ? `<ul class="feed">${sec.items.filter(i => i.title).map(li).join("")}</ul>`
           : `<p class="feed-src">Nothing here yet. Suggestions welcome in the <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a>!</p>`}
       </section>`).join("");
-    for (const k of ["research", "news"])
+    const topics = Object.assign({ top: "Top stories" }, d.topics || { news: "Ice & cryosphere" });
+    const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them." };
+    const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
+    const story = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <span>${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span></li>`;
+    function showNews(k) {
+      for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
+      document.getElementById("news-note").textContent = notes[k] || "";
+      const all = (d[k] || []);
+      nlist.innerHTML = all.slice(0, 10).map(story).join("") || "<li>Nothing new right now.</li>";
+      const more = nlist.nextElementSibling; if (more && more.classList.contains("more")) more.remove();
+      if (all.length > 10) { const b = document.createElement("button"); b.className = "tab more"; b.style.marginTop = ".75rem"; b.textContent = "Show more";
+        b.onclick = () => { nlist.innerHTML = all.map(story).join(""); b.remove(); }; nlist.after(b); }
+    }
+    for (const [k, label] of Object.entries(topics)) {
+      if (!(d[k] || []).length) continue;
+      const b = document.createElement("button"); b.className = "tab"; b.dataset.k = k; b.textContent = label; b.onclick = () => showNews(k); ntabs.appendChild(b);
+    }
+    showNews((d.top || []).length ? "top" : "news");
+    for (const k of ["research"])
       { const all = d[k] || [], el = document.getElementById(k);
         el.innerHTML = all.slice(0, 8).map(li).join("") || "<li>Nothing new right now.</li>";
         if (all.length > 8) { const b = document.createElement("button"); b.className = "tab"; b.style.marginTop = ".75rem"; b.textContent = "Show more";

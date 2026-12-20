@@ -140,3 +140,7 @@ header { overflow: visible; }
   .nav-group:last-of-type .nav-menu { left: auto; right: 0; }
   header .credit { bottom: 3rem; }
 }
+.news-box { padding: 1.2rem 1.4rem !important; }
+.news-list li { padding: .65rem 0; }
+.news-list li a { font-weight: 600; }
+.outlets { color: var(--accent); font-weight: 700; }
