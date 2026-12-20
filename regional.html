@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regional seas | ASIF Charts</title>
 <meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC.">
-<link rel="stylesheet" href="style.css?v=20261220g">
+<link rel="stylesheet" href="style.css?v=20261220i">
 </head>
 <body>
 
@@ -48,15 +48,18 @@
   function show(r) {
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === r.id);
     region.innerHTML = ["Extent", "Area"].map(m => `
-      <figure class="card wide" style="margin:0"><img src="${enc(r.id + " " + m + ".png")}" alt="${r.name} sea ice ${m.toLowerCase()}" loading="lazy">
+      <figure class="card wide" style="margin:0"><img src="${enc(r.id + " " + m + ".png")}" data-gallery="${m}" alt="${r.name} sea ice ${m.toLowerCase()}" loading="lazy">
       <figcaption>${r.name}: sea ice ${m.toLowerCase()}${r[m.toLowerCase()] ? ` · ${r[m.toLowerCase()].date} ${r[m.toLowerCase()].year}: ${r[m.toLowerCase()].value.toFixed(3)} million km², ${rk(r[m.toLowerCase()])}` : ""}</figcaption></figure>`).join("");
     history.replaceState(null, "", "#" + r.id);
   }
   fetch("charts/regional/regional_status.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    window.galleries = {};
+    for (const m of ["Extent", "Area"])
+      window.galleries[m] = list.map(x => ({ src: enc(x.id + " " + m + ".png"), caption: `${x.name}: sea ice ${m.toLowerCase()}` }));
     list.forEach(r => { const b = document.createElement("button"); b.className = "tab"; b.role = "tab"; b.dataset.id = r.id; b.textContent = r.name; b.onclick = () => show(r); tabs.appendChild(b); });
     show(list.find(r => "#" + r.id === location.hash) || list.find(r => r.id === "Beaufort") || list[0]);
   }).catch(() => region.innerHTML = '<div class="missing">The regional charts are being generated. Check back soon.</div>');
 </script>
-<script src="lightbox.js?v=1"></script>
+<script src="lightbox.js?v=2"></script>
 </body>
 </html>
