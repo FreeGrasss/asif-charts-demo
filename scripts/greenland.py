@@ -140,7 +140,17 @@ def main():
     fig.savefig(OUT / "Greenland melt area.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
+    # rank this season's running total against earlier seasons on the same day of the season
+    doy = (last["date"] - start).days
+    same_day = []
+    for y, d in seasons.items():
+        s0 = d["date"].iloc[0]
+        row = d[(d["date"] - s0).dt.days == doy]
+        if len(row):
+            same_day.append(float(row["acc"].iloc[0]))
+    rank_high = 1 + sum(1 for v in same_day if v > last["acc"])
     status = {"date": f"{last['date']:%Y-%m-%d}", "acc": round(float(last["acc"]), 1), "smb": round(float(last["smb"]), 2),
+              "acc_rank_high": rank_high, "acc_seasons": len(same_day) + 1,
               "season": cur_label, "melt_peak": None if peak is None else round(float(peak["pct"]), 1)}
     (OUT / "greenland_status.json").write_text(json.dumps(status, indent=1))
     print(f"[Greenland] {status}")

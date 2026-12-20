@@ -57,6 +57,10 @@ jobs:
           done); done
           date -u +"%Y-%m-%d %H:%M UTC" > updated.txt
 
+      - name: Find highlights
+        working-directory: charts
+        run: python ../scripts/highlights.py || echo "::warning::Highlights script failed"
+
       - name: Save new charts
         run: |
           git config user.name "asif-charts-bot"

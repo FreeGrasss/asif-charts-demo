@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Highlights | ASIF Charts</title>
+<meta name="description" content="The most striking Arctic and climate numbers right now: records, big moves and unusual events, found automatically in the data.">
+<link rel="stylesheet" href="style.css?v=20261220g">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Highlights</h1>
+  <p>The most striking numbers right now: records, big moves and unusual events, found automatically in all the data on this site.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><a href="highlights.html" class="active">Highlights</a><a href="season.html">This season</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <p class="intro">Every time the site updates, a script goes through all the data looking for records and unusual events, and scores them by how exceptional they are. <span id="hl-updated"></span></p>
+  <div class="highlights" id="highlights"><p class="feed-src">Loading…</p></div>
+  <p class="intro" style="margin-top:1.5rem">Something here worth discussing? <a href="https://forum.arctic-sea-ice.net/">Bring it to the forum →</a></p>
+</main>
+
+<footer>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  fetch("data/highlights.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    document.getElementById("hl-updated").textContent = "Last check: " + d.updated + ".";
+    document.getElementById("highlights").innerHTML = d.items.map(h => `
+      <article class="card hl ${h.score >= 85 ? "hl-big" : ""}">
+        ${h.image ? `<img src="${esc(h.image)}" alt="" loading="lazy">` : ""}
+        <div class="hl-body">
+          <span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
+          <h3><a href="${esc(h.link)}">${esc(h.headline)}</a></h3>
+          <p>${esc(h.detail)}</p>
+        </div>
+      </article>`).join("") || '<p class="feed-src">Nothing exceptional right now.</p>';
+  }).catch(() => document.getElementById("highlights").innerHTML = '<p class="feed-src">The highlights are being collected. Check back soon.</p>');
+</script>
+<script src="lightbox.js?v=1"></script>
+</body>
+</html>

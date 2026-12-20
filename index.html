@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIF Charts: Arctic sea ice news, research and charts</title>
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261220f">
+<link rel="stylesheet" href="style.css?v=20261220g">
 </head>
 <body>
 
@@ -13,11 +13,13 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>ASIF Charts</h1>
   <p>News, research, charts and the best of the Arctic Sea Ice Forum. Arctic sea ice and the rest of the cryosphere, all in one place.</p>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">News &amp; research</a><a href="season.html">This season</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">News &amp; research</a><a href="highlights.html">Highlights</a><a href="season.html">This season</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
 <main>
+  <div class="panel-head"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
+  <div class="highlights compact" id="front-highlights"></div>
   <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
   <section class="card news-box">
     <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, several times a day</span></div>
@@ -63,6 +65,12 @@
         </span>
       </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
+  fetch("data/highlights.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const items = d.items.filter(h => h.category !== "News").slice(0, 4);
+    document.getElementById("front-highlights").innerHTML = items.map(h => `
+      <a class="card hl-mini" href="${esc(h.link)}"><span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
+      <strong>${esc(h.headline)}</strong><span class="post-text">${esc(h.detail)}</span></a>`).join("");
+  }).catch(() => document.getElementById("front-highlights").remove());
   fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     document.getElementById("picks").innerHTML = d.picks.map(sec => `
       <section class="card"><h2>${esc(sec.title)}</h2>

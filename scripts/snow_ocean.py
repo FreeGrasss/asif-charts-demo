@@ -99,7 +99,9 @@ def snow():
     ax.set_ylim(sub.min() * 0.9, sub.max() * 1.04)
     ax.legend(frameon=False, loc="upper left")
     save(fig, "Snow cover 2.png")
-    return {"snow_week": f"{cur} week {int(last['week'])}", "snow_month": f"{name} {int(lm['year'])}"}
+    return {"snow_week": f"{cur} week {int(last['week'])}", "snow_month": f"{name} {int(lm['year'])}",
+            "month_value": round(float(sub.iloc[-1]), 2), "month_rank_low": rank, "month_years": int(len(sub)),
+            "month_avg": round(float(avg), 2)}
 
 
 # ---------- Sea surface temperature (Climate Reanalyzer) ----------
@@ -134,7 +136,11 @@ def sst(region, label, fname):
     ax.set_xlim(BASE, BASE + datetime.timedelta(days=364))
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=7, frameon=False, fontsize=9)
     save(fig, fname)
-    return f"{d:%d %b %Y}"
+    day_vals = {y: series[str(y)][i] for y in years if i < len(series[str(y)]) and not np.isnan(series[str(y)][i])}
+    rank_warm = 1 + sum(1 for y, v in day_vals.items() if y != cur and v > c[i])
+    return {"date": f"{d:%Y-%m-%d}", "value": round(float(c[i]), 2),
+            "anomaly": round(float(c[i] - series[clim][i]), 2) if clim else None,
+            "rank_warm": rank_warm, "years": len(day_vals)}
 
 
 # ---------- Arctic Oscillation (NOAA CPC) ----------
@@ -158,7 +164,7 @@ def ao():
             transform=ax.transAxes, va="top", fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
     ax.legend(frameon=False, loc="lower left")
     save(fig, "AO.png")
-    return f"{last.index[-1]:%d %b %Y}"
+    return {"date": f"{last.index[-1]:%Y-%m-%d}", "value": round(float(last.iloc[-1]), 2)}
 
 
 def main():

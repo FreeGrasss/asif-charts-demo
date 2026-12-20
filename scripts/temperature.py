@@ -131,6 +131,12 @@ def era5_chart():
     fig.savefig("ERA5 Arctic 1.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     pd.DataFrame({str(y): series[str(y)][:366] for y in years}, index=days).to_csv("ERA5_Arctic_T2.csv", index_label="day")
+    vals = {y: series[str(y)][last_i] for y in years if y >= 1979 and not np.isnan(series[str(y)][last_i])}
+    clim_v = series["1991-2020"][last_i] if "1991-2020" in series else np.nan
+    json.dump({"date": f"{last_date:%Y-%m-%d}", "value": round(float(c[last_i]), 2),
+               "anomaly": None if np.isnan(clim_v) else round(float(c[last_i] - clim_v), 2),
+               "rank_warm": 1 + sum(1 for y, v in vals.items() if y != cur and v > c[last_i]), "years": len(vals)},
+              open("ERA5_Arctic_status.json", "w"), indent=1)
     print(f"[ERA5 Arctic] Latest: {last_date:%Y-%m-%d}")
 
 
