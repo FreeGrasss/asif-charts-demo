@@ -1,0 +1,31 @@
+name: Try scripts (development)
+# Runs the scripts listed in tools/try.txt and keeps their output as a downloadable
+# artifact, without touching the live site. For developing new charts.
+on:
+  push:
+    branches: [main]
+    paths: ["tools/try.txt"]
+  workflow_dispatch:
+concurrency: { group: try, cancel-in-progress: true }
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q matplotlib pandas numpy openpyxl xarray netCDF4 pillow
+      - name: Run
+        working-directory: charts
+        env:
+          EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
+          EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
+          JAXA_USERNAME: ${{ secrets.JAXA_USERNAME }}
+          JAXA_PASSWORD: ${{ secrets.JAXA_PASSWORD }}
+        run: |
+          before=$(mktemp); touch "$before"; sleep 1
+          grep -v '^#' ../tools/try.txt | while read -r cmd; do [ -n "$cmd" ] && { echo "### $cmd"; eval "$cmd" || echo "### FAILED: $cmd"; }; done
+          mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -exec cp --parents {} /tmp/out/ \;
+      - uses: actions/upload-artifact@v4
+        with: { name: out, path: /tmp/out, retention-days: 3 }

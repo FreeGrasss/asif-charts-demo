@@ -6,6 +6,7 @@ climate/CH4 1.png, climate/N2O 1.png, climate/SF6 1.png and climate/gases_status
 """
 import io
 import json
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -78,6 +79,88 @@ def chart(key, name, unit):
             "growth_rank": int((gr[inc] > yr[inc]).sum()) + 1, "years": int(len(gr))}
 
 
+STATIONS = [  # code, name, colour
+    ("alt", "Alert, Canada (82°N)", "#e10600"),
+    ("zep", "Ny-Ålesund, Svalbard (79°N)", "#d98c1f"),
+    ("sum", "Summit, Greenland (73°N)", "#7a5c99"),
+    ("brw", "Utqiaġvik (Barrow), Alaska (71°N)", "#2f7ca3"),
+    ("mlo", "Mauna Loa, Hawaii (20°N)", "#13293d"),
+]
+GML = "https://gml.noaa.gov/aftp/data/trace_gases/{g}/{kind}/surface/txt/{g}_{s}_surface-{kind2}_1_ccgg_{res}.txt"
+
+
+def gml_table(url):
+    rows = [l.split() for l in fetch(url).splitlines() if l.strip() and not l.startswith("#")]
+    head = None
+    for l in fetch(url).splitlines()[:300]:
+        if "data_fields" in l:
+            head = l.split(":", 1)[1].split()
+    if rows and not re.match(r"^-?[\d.]+$", rows[0][1]):
+        head, rows = rows[0], rows[1:]
+    df = pd.DataFrame(rows)
+    if head and len(head) == df.shape[1]:
+        df.columns = head
+    else:  # flask month files: site year month value
+        df = df.iloc[:, :4]; df.columns = ["site_code", "year", "month", "value"]
+    for c in df.columns[1:]:
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    df = df[df["value"] > 0]
+    if "qcflag" in df:
+        df = df[df["qcflag"].astype(str).str[0] == "."]
+    day = df["day"] if "day" in df else 15
+    df["date"] = pd.to_datetime(dict(year=df["year"], month=df["month"], day=day), errors="coerce")
+    return df.dropna(subset=["date"])
+
+
+def arctic_chart(status):
+    fig, axes = plt.subplots(2, 1, figsize=(12, 9.5), sharex=True)
+    last = None
+    for ax, (g, label, unit) in zip(axes, [("co2", "CO2", "ppm"), ("ch4", "Methane (CH4)", "ppb")]):
+        ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=0.6)
+        for code, name, color in STATIONS:
+            try:
+                d = gml_table(GML.format(g=g, kind="flask", kind2="flask", s=code, res="month"))
+            except Exception as e:
+                print(f"[gases] {g} {code}: {e}")
+                continue
+            d = d[d["date"] >= "1985-01-01"]
+            ax.plot(d["date"], d["value"], color=color, lw=2.4 if code == "mlo" else 1.3, label=name)
+            if code == "brw":
+                last = d["date"].max()
+                status.setdefault("arctic", {})[g] = {"station": "Utqiagvik", "month": f"{last:%Y-%m}", "value": round(float(d["value"].iloc[-1]), 1)}
+        ax.set_ylabel(f"{label} ({unit})", color=TITLE)
+    axes[0].legend(loc="upper left", fontsize=9, frameon=False)
+    axes[0].set_title(f"Greenhouse gases at Arctic stations and Mauna Loa, monthly flask samples"
+                      + (f" | to {last:%b %Y}" if last is not None else ""), fontsize=13, fontweight="bold", color=TITLE, pad=12)
+    axes[1].annotate("Data: NOAA Global Monitoring Laboratory, Carbon Cycle Greenhouse Gases flask network · Arctic air carries a bigger seasonal swing and more methane",
+                     xy=(1, 0), xycoords="axes fraction", xytext=(0, -38), textcoords="offset points", ha="right", fontsize=8, style="italic", color=TITLE)
+    fig.tight_layout()
+    fig.savefig(OUT / "Arctic gases.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def utqiagvik_chart():
+    fig, axes = plt.subplots(2, 1, figsize=(12, 9), sharex=True)
+    start = pd.Timestamp.today() - pd.Timedelta(days=3 * 365)
+    end = None
+    for ax, (g, label, unit) in zip(axes, [("co2", "CO2", "ppm"), ("ch4", "Methane (CH4)", "ppb")]):
+        ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=0.6)
+        for code, name, color in [("brw", "Utqiaġvik (Barrow), Alaska", RED), ("mlo", "Mauna Loa, Hawaii", TITLE)]:
+            d = gml_table(GML.format(g=g, kind="in-situ", kind2="insitu", s=code, res="DailyData"))
+            d = d[d["date"] >= start]
+            ax.plot(d["date"], d["value"], color=color, lw=1.2, label=name)
+            end = max(end or d["date"].max(), d["date"].max())
+        ax.set_ylabel(f"{label} ({unit})", color=TITLE)
+    axes[0].legend(loc="upper left", fontsize=9, frameon=False)
+    axes[0].set_title(f"Daily CO2 and methane in the Arctic air at Utqiaġvik | to {end:%d %b %Y}",
+                      fontsize=13, fontweight="bold", color=TITLE, pad=12)
+    axes[1].annotate("Data: NOAA Global Monitoring Laboratory, continuous in-situ measurements (daily means)",
+                     xy=(1, 0), xycoords="axes fraction", xytext=(0, -38), textcoords="offset points", ha="right", fontsize=8, style="italic", color=TITLE)
+    fig.tight_layout()
+    fig.savefig(OUT / "Utqiagvik daily.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
@@ -86,6 +169,11 @@ def main():
             status[key] = chart(key, name, unit)
         except Exception as e:
             print(f"[gases] {key} failed, keeping the previous chart: {e}")
+    for name, fn in [("Arctic stations", lambda: arctic_chart(status)), ("Utqiagvik daily", utqiagvik_chart)]:
+        try:
+            fn()
+        except Exception as e:
+            print(f"[gases] {name} failed, keeping the previous chart: {e}")
     if status:
         (OUT / "gases_status.json").write_text(json.dumps(status, indent=1))
     print(f"[gases] {status}")

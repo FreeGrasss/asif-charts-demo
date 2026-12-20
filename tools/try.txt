@@ -1,0 +1,4 @@
+# Commands run from charts/ by the Try workflow (development only)
+python ../scripts/gases.py
+python ../scripts/ice_maps.py
+python -c "import xarray as xr; ds=xr.open_dataset('https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice', decode_times=False); print(ds); print(ds.lat.values[:3], ds.lat.values[-3:], ds.lat.size, ds.lon.size)"
