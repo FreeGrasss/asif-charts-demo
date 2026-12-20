@@ -25,7 +25,7 @@ OUT = pathlib.Path("greenland")
 INK = "#13293d"
 CURRENT = "#e10600"
 PALETTE = ["#c7e3ef", "#9ccbe0", "#5fa8c8", "#2f7ca3", "#7a5c99", "#4c7a9e", "#9e5c7a", "#d98c1f"]
-CREDIT = "Data: Danish Meteorological Institute, Polar Portal (HARMONIE-AROME surface mass balance model)"
+CREDIT = "Data: DMI Polar Portal (HARMONIE-AROME model)"
 
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
