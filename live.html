@@ -57,9 +57,8 @@
       { watch: "ascat", src: "charts/ascat/ROS.gif", cap: "Ross Sea", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true },
       { watch: "ascat", src: "charts/ascat/WED.gif", cap: "Weddell Sea", by: "NOAA OSPO", link: "https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html", ascat: true }
     ]},
-    { title: "Weather patterns", items: [
-      { watch: "cpc_ao", src: AO + "ao.obs.gif", cap: "Arctic Oscillation: recent observations", by: "NOAA CPC", link: AO + "ao.shtml" },
-      { watch: "cpc_ao", src: AO + "ao.sprd2.gif", cap: "Arctic Oscillation: forecast", by: "NOAA CPC", link: AO + "ao.shtml" }
+    { title: "Weather patterns", note: "NOAA's own Arctic Oscillation graphs stopped updating in 2022, so we draw the index ourselves from NOAA's daily data. More weather maps (pressure, jet stream) are on our list.", items: [
+      { src: "charts/other/AO.png", cap: "Arctic Oscillation, daily, last 12 months (our chart from NOAA CPC data)", by: "NOAA CPC", link: "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml" }
     ]}
   ];
 
