@@ -71,11 +71,11 @@
     .replace(/\[color=([#a-z0-9]+)\]([\s\S]*?)\[\/color\]/gi, '<span style="color:$1">$2</span>')
     .replace(/\[\/?(size|font|center|quote|code)[^\]]*\]/gi, "");
   const datasets = [
+    { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" },
     { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
     { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
     { id: "osisaf-extent",label: "OSI SAF Extent", file: "OSI SAF Extent", data: "OSI_SAF_Extent", report: "OSI SAF_Extent", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
-    { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
-    { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" }
+    { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" }
   ];
   const captions = {1: "Daily loss and gain", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the September minimum", 5: "The whole year, January to December", 6: "Daily report"};
   const order = [6, 2, 1, 3, 4, 5];
