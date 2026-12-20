@@ -19,6 +19,11 @@
 </header>
 
 <main>
+  <section id="animations" hidden>
+    <div class="panel-head"><h2>Today's animations in full quality</h2><span class="src" id="anim-updated"></span></div>
+    <p class="intro">The original animations, sharper than on YouTube. Click a still to play it large. They're big files, so they only load when you click. Replaced every day; older ones are on YouTube below.</p>
+    <div class="grid" id="anim-grid"></div>
+  </section>
   <div id="featured"></div>
   <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
   <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
@@ -48,6 +53,19 @@
     document.getElementById("videos").insertAdjacentHTML("afterend",
       '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
   }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
+</script>
+<script>
+  // Full-quality GIFs live in a separate repository (FreeGrasss/asif-gifs) that keeps no history.
+  const GIFS = "https://freegrasss.github.io/asif-gifs/";
+  fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    if (!d.items || !d.items.length) return;
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    document.getElementById("anim-grid").innerHTML = d.items.map(a => `
+      <figure class="card" style="margin:0"><img src="${GIFS + encodeURIComponent(a.still)}" data-full="${GIFS + encodeURIComponent(a.file)}" alt="${esc(a.title)}" loading="lazy">
+        <figcaption>${esc(a.title)} · ${a.mb} MB · <a href="${GIFS + encodeURIComponent(a.file)}">open the GIF</a></figcaption></figure>`).join("");
+    document.getElementById("anim-updated").textContent = "Updated " + d.updated.replace("T", " ");
+    document.getElementById("animations").hidden = false;
+  }).catch(() => {});
 </script>
 <script src="lightbox.js?v=4"></script>
 </body>
