@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tara Polar Station | ASIF Charts</title>
+<meta name="description" content="Follow the Tara Polar Station drifting in the Arctic ice: buoy positions, drift track, ice, air and ocean temperatures, updated automatically.">
+<link rel="stylesheet" href="style.css?v=20261219d">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Tara Polar Station</h1>
+  <p>Drifting with the Arctic ice. Follow the expedition through its buoys, updated automatically.</p>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><a href="charts.html">Daily charts</a><a href="temperature.html">Temperature</a><a href="melting.html">Melting season</a><a href="tara.html" class="active">Tara</a><a href="longterm.html">Long-term</a><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section class="cta card">
+    <div>
+      <h2>Tara Polaris I</h2>
+      <p>The Tara Polar Station is a French drifting laboratory, 26 m long and 16 m wide, built to freeze into the Arctic sea ice and drift with it. It is planned to make ten expeditions of 14 to 18 months each, with more than 35 laboratories from 12 countries taking part. The buoys around the station send their measurements by satellite, and this page turns them into charts every day.</p>
+    </div>
+    <div class="cta-buttons">
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,4375.0.html">Follow Tara on the forum</a>
+      <a class="btn ghost" href="https://fondationtaraocean.org/en/schooner/tara-polar-station/">Tara Ocean Foundation</a>
+    </div>
+  </section>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Where is it now?</h2><span class="src" id="updated-buoys"></span></div>
+  <div class="links" id="status"></div>
+
+  <div class="grid" style="margin-top:1rem">
+    <figure class="card" style="margin:0"><img src="charts/tara/Tara%20drift.png" alt="Drift of the Tara buoys" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Drift since deployment</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="https://data.meereisportal.de/maps/buoys/X/exped_map_Tara_Polaris_1_2026.png" alt="Expedition map" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))"><figcaption>Expedition map · <a href="https://data.meereisportal.de/relaunch/buoy.php?buoytype=all&amp;region=n&amp;buoystate=all&amp;expedition=Tara_Polaris_1_2026&amp;lang=en">meereisportal.de (AWI)</a></figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Snow, ice and air</h2></div>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/tara/Tara%20ice%20temp.png" alt="Temperature along the thermistor chain" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Temperature through air, snow, ice and water, measured by a chain of sensors</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/tara/Tara%20air.png" alt="Air temperature and pressure" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Air temperature and air pressure at the station</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>The ocean below</h2></div>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/tara/Tara%20ocean.png" alt="Ocean temperature and salinity" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ocean temperature and salinity from 10 to 75 m deep</figcaption></figure>
+  </div>
+</main>
+
+<footer>
+  Buoy data: <a href="https://data.meereisportal.de/">Alfred Wegener Institute / meereisportal.de</a> · Expedition: <a href="https://fondationtaraocean.org/en/schooner/tara-polar-station/">Tara Ocean Foundation</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+</footer>
+
+<script>
+  fetch("charts/tara/tara_status.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    document.getElementById("status").innerHTML = list.map(b => `
+      <section class="card"><h2>${b.buoy}</h2>
+        <p class="feed-src">${b.type}</p>
+        <p style="margin:.3rem 0 0"><strong>${b.lat.toFixed(2)}°N, ${b.lon.toFixed(2)}°E</strong><br>
+        <span class="feed-src">Last report ${b.time} UTC · ${(90 - b.lat).toFixed(1) * 111 | 0} km from the North Pole</span></p>
+      </section>`).join("");
+  }).catch(() => document.getElementById("status").innerHTML = '<p class="feed-src">Buoy positions are being collected. Check back soon.</p>');
+</script>
+<script src="lightbox.js?v=1"></script>
+</body>
+</html>
