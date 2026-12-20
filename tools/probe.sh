@@ -1,10 +1,8 @@
 #!/bin/bash
 UA="Mozilla/5.0 (ASIF Charts test)"
-L(){ curl -sL --max-time 60 -A "$UA" "$1" | grep -oE 'href="[^"?/][^"]*"' | sed 's/href=//' | tr '\n' ' ' | cut -c1-900; echo; }
-echo "=== OSI SAF timeseries"; L https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/
-L https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/
-for r in bar; do L "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/$r/"; done
-echo "=== OSI SAF v3p0 root"; L https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/
-echo "=== JAXA VISHOP data"; L https://ads.nipr.ac.jp/vishop/data/SeaIceExtentGraph/
-curl -sL --max-time 60 -A "$UA" https://ads.nipr.ac.jp/vishop/data/SeaIceExtentGraph/seasonal_n.csv | head -3 | cut -c1-300
-for u in https://ads.nipr.ac.jp/vishop/data/SeaIceExtentGraph/regional_n.csv https://ads.nipr.ac.jp/vishop/data/SeaIceExtentGraph/area_n.csv; do echo "-- $u"; curl -sL -o /tmp/f -w "%{http_code}\n" --max-time 30 -A "$UA" "$u"; head -2 /tmp/f | cut -c1-200; done
+B=https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries
+curl -sL --max-time 60 -A "$UA" $B/barents/ | grep -oE 'href="[^"?/][^"]*"' | tr '\n' ' '; echo
+F=$(curl -sL -A "$UA" $B/barents/ | grep -oE 'href="ice_extent[^"]*daily\.txt"' | head -1 | sed 's/href="//;s/"//'); echo "file $F"
+curl -sL -A "$UA" "$B/barents/$F" | head -12; echo ...; curl -sL -A "$UA" "$B/barents/$F" | tail -3
+echo "=== NSIDC Greenland images last-modified"
+for i in greenland_daily_melt.png greenland_cumulative_melt.png greenland_daily_melt_plot.png; do echo "$i $(curl -sI -A "$UA" https://nsidc.org/greenland-today/images/$i | grep -i last-modified)"; done
