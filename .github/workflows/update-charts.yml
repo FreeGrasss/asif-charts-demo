@@ -66,6 +66,7 @@ jobs:
       - name: Find highlights
         working-directory: charts
         run: |
+          python ../scripts/report_cards.py || echo "::warning::Report cards failed"
           python ../scripts/source_watch.py || echo "::warning::Source check failed"
           python ../scripts/highlights.py || echo "::warning::Highlights script failed"
 
