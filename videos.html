@@ -36,7 +36,7 @@
     window.scrollTo({ top: document.getElementById("featured").offsetTop - 20, behavior: "smooth" });
   }
   fetch("data/videos.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const vs = d.videos || [];
+    const vs = (d.videos || []).slice(0, 6);  // show the 6 newest; older ones are on the channel
     if (!vs.length) throw 0;
     document.getElementById("videos").innerHTML = vs.map((v, i) => `
       <button class="card video-card" data-i="${i}">
@@ -44,6 +44,8 @@
         <strong>${esc(v.title)}</strong><span class="feed-src">${esc(v.channel)} · ${esc(v.date)}</span>
       </button>`).join("");
     document.querySelectorAll(".video-card").forEach(b => b.onclick = () => play(vs[+b.dataset.i]));
+    document.getElementById("videos").insertAdjacentHTML("afterend",
+      '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
   }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
 </script>
 <script src="lightbox.js?v=4"></script>
