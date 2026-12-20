@@ -1,1 +1,8 @@
 # Commands run from charts/ by the Try workflow (development only)
+curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/ | grep -oE 'href="[^"?]+"' | head -20
+curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/png/ | grep -oE 'href="[^"?]+"' | tail -5
+curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/png/2026/ | grep -oE 'href="[^"?]+"' | tail -6
+curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/netcdf/ | grep -oE 'href="[^"?]+"' | head -20
+curl -s https://data.seaice.uni-bremen.de/amsr2/today/ | grep -oE 'href="[^"?]+"' | head -30
+curl -s https://data.seaice.uni-bremen.de/amsr2/daybefore/ | grep -oE 'href="[^"?]+"' | head -10
+curl -s https://data.seaice.uni-bremen.de/grid_coordinates/ | grep -oE 'href="[^"?]+"' | head -10
