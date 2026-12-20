@@ -113,3 +113,13 @@
         <strong>${s.name}</strong> <span>${s.stale ? "paused since " + (s.stale_since || s.last) : s.last ? "last update " + s.last : (s.note || "")}${s.resumed ? " · updating again since " + s.resumed : ""}</span></li>`).join("");
     }).catch(() => {});
 })();
+
+// Floating "back to top" button, appears after scrolling down.
+(function () {
+  const b = document.createElement("button");
+  b.className = "to-top"; b.setAttribute("aria-label", "Back to the top"); b.textContent = "↑ Top";
+  b.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+  document.body.appendChild(b);
+  const toggle = () => b.classList.toggle("show", window.scrollY > 600);
+  window.addEventListener("scroll", toggle, { passive: true }); toggle();
+})();

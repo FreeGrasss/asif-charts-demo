@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live images | ASIF Charts</title>
 <meta name="description" content="Live Arctic and Antarctic sea ice maps and graphs from NSIDC, the University of Bremen and NOAA, in one place.">
-<link rel="stylesheet" href="style.css?v=20261220m">
+<link rel="stylesheet" href="style.css?v=20261220n">
 </head>
 <body>
 
@@ -38,7 +38,6 @@
   const AO = "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/";
   const sections = [
     { title: "Arctic", items: [
-      { watch: "nsidc_arctic_maps", src: NSIDC + "N_daily_extent.png", full: NSIDC + "N_daily_extent_hires.png", cap: "Sea ice extent today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { watch: "nsidc_arctic_maps", src: NSIDC + "N_daily_concentration.png", full: NSIDC + "N_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { watch: "bremen", src: BREMEN + "Arctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { watch: "bremen", src: BREMEN + "Arctic_AMSR2_visual.png", cap: "AMSR2 high-resolution view", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
@@ -46,7 +45,7 @@
       { watch: "nsidc_graphs", src: NSIDC + "N_stddev_timeseries.png", cap: "Arctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
     ]},
     { title: "Antarctic", items: [
-      { watch: "nsidc_antarctic_maps", src: NSIDC + "S_daily_extent_hires.png", cap: "Sea ice extent today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
+      { watch: "nsidc_antarctic_maps", src: NSIDC + "S_daily_concentration.png", full: NSIDC + "S_daily_concentration_hires.png", cap: "Sea ice concentration today", by: "NSIDC", link: "https://nsidc.org/data/seaice_index" },
       { watch: "bremen", src: BREMEN + "Antarctic_AMSR2_nic.png", cap: "AMSR2 sea ice concentration", by: "University of Bremen", link: "https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/" },
       { watch: "nsidc_graphs", src: NSIDC + "S_stddev_timeseries.png", cap: "Antarctic extent compared with the 1981-2010 average", by: "NSIDC", link: "https://nsidc.org/data/seaice_index", wide: true }
     ]},
@@ -82,6 +81,6 @@
     if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
   });
 </script>
-<script src="lightbox.js?v=3"></script>
+<script src="lightbox.js?v=4"></script>
 </body>
 </html>
