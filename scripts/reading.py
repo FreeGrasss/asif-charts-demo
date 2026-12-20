@@ -135,8 +135,49 @@ def crossref(doi):
     }
 
 
-FORUM = "https://forum.arctic-sea-ice.net/index.php?action=.xml;type=rss2;sa=recent;limit=40"
+FORUM = "https://forum.arctic-sea-ice.net/index.php?action=.xml;type=rss2;sa=recent;limit=100"
 FORUM_BOARDS = {"all": "", "arctic_sea_ice": ";board=3"}
+
+
+LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com", "postimg", "ibb.co", "tinypic",
+             "facebook.com", "instagram.com", "tiktok.com", "x.com/", "twitter.com", "bsky.app", "threads.net",
+             "youtube.com", "youtu.be", "nullschool.net", "worldview.earthdata", "google.com/maps", "drive.google",
+             "dropbox.com", "sites.google.com")
+IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".mp4", ".pdf")
+
+
+def article_links(raw_html):
+    links = []
+    for u in re.findall(r'href="(https?://[^"]+)"', raw_html or ""):
+        u = html.unescape(u).split("#")[0]
+        low = u.lower()
+        if any(x in low for x in LINK_SKIP) or low.split("?")[0].endswith(IMG_EXT):
+            continue
+        if u not in links:
+            links.append(u)
+    return links
+
+
+def preview(url):
+    """Title, summary and preview image an article provides for link sharing (Open Graph tags)."""
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ASIF-Charts link preview)",
+                                               "Accept": "text/html"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        final = r.geturl()
+        page = r.read(400_000).decode("utf-8", "replace")
+    def meta(*names):
+        for n in names:
+            m = re.search(r'<meta[^>]+(?:property|name)=["\']' + re.escape(n) + r'["\'][^>]*content=["\']([^"\']+)', page, re.I) or \
+                re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\']' + re.escape(n) + r'["\']', page, re.I)
+            if m:
+                return html.unescape(m.group(1)).strip()
+        return ""
+    title = meta("og:title", "twitter:title") or html.unescape((re.search(r"<title[^>]*>(.*?)</title>", page, re.S | re.I) or [None, ""])[1]).strip()
+    image = meta("og:image", "twitter:image")
+    if image and image.startswith("/"):
+        image = urllib.parse.urljoin(final, image)
+    return {"title": clean(title)[:200], "summary": clean(meta("og:description", "description", "twitter:description"))[:300],
+            "image": image if image.startswith("http") else "", "site": meta("og:site_name") or urllib.parse.urlparse(final).netloc.replace("www.", "")}
 
 
 def read_forum(extra):
@@ -151,6 +192,8 @@ def read_forum(extra):
         except Exception:
             iso = ""
         posts.append({
+            "links": article_links(it.findtext("description")),
+            "board": clean(it.findtext("category")),
             "topic": title,
             "url": (it.findtext("link") or "").strip(),
             "author": clean(it.findtext("{http://purl.org/dc/elements/1.1/}creator") or it.findtext("author")),
@@ -170,6 +213,40 @@ def forum():
             print(f"[forum] {key} failed: {e}")
             out[key] = []
     (ROOT / "data" / "forum.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    shared_news(out)
+
+
+def shared_news(feeds):
+    """Articles that forum members linked to in their posts, with a link preview. Builds up over time."""
+    path = ROOT / "data" / "shared.json"
+    try:
+        store = {x["url"]: x for x in json.loads(path.read_text())}
+    except Exception:
+        store = {}
+    seen_posts = {}
+    for p in feeds.get("all", []) + feeds.get("arctic_sea_ice", []):
+        for u in p.get("links", []):
+            if u not in seen_posts:
+                seen_posts[u] = p
+    fetched = 0
+    for url, p in seen_posts.items():
+        if url in store:
+            continue
+        if fetched >= 30:
+            break
+        fetched += 1
+        item = {"url": url, "post": p["url"], "topic": p["topic"], "board": p.get("board", ""), "date": p["date"]}
+        try:
+            item.update(preview(url))
+        except Exception as e:
+            item.update({"title": "", "summary": "", "image": "", "site": urllib.parse.urlparse(url).netloc.replace("www.", "")})
+            print(f"[shared] no preview for {url[:70]}: {str(e)[:60]}")
+        if not item["title"]:
+            item["title"] = item["site"]
+        store[url] = item
+    items = sorted(store.values(), key=lambda x: x.get("date", ""), reverse=True)[:120]
+    path.write_text(json.dumps(items, indent=1, ensure_ascii=False))
+    print(f"[shared] {len(items)} shared articles, {fetched} new previews")
 
 
 def pd_date(s):

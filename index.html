@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIF Charts: Arctic sea ice news, research and charts</title>
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261220j">
+<link rel="stylesheet" href="style.css?v=20261220k">
 </head>
 <body>
 
@@ -71,17 +71,22 @@
       <a class="card hl-mini" href="${esc(h.link)}"><span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
       <strong>${esc(h.headline)}</strong><span class="post-text">${esc(h.detail)}</span></a>`).join("");
   }).catch(() => document.getElementById("front-highlights").remove());
-  fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x).catch(() => window.__shared = []);
+  window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     document.getElementById("picks").innerHTML = d.picks.map(sec => `
       <section class="card"><h2>${esc(sec.title)}</h2>
         ${sec.items.filter(i => i.title).length ? `<ul class="feed">${sec.items.filter(i => i.title).map(li).join("")}</ul>`
           : `<p class="feed-src">Nothing here yet. Suggestions welcome in the <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a>!</p>`}
       </section>`).join("");
-    const topics = Object.assign({ top: "Top stories" }, d.topics || { news: "Ice & cryosphere" });
-    const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them." };
+    const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum" }, d.topics || { news: "Ice & cryosphere" });
+    const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them.",
+                    shared: "Articles that forum members posted in their threads, newest first." };
+    d.shared = (window.__shared || []).map(a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10),
+                                                   via: a.post, topic: a.topic }));
     const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
     const story = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-      <span>${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span></li>`;
+      <span>${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : "",
+               it.via ? `shared in <a href="${esc(it.via)}">${esc(it.topic)}</a>` : ""].filter(Boolean).join(" · ")}</span></li>`;
     function showNews(k) {
       for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
       document.getElementById("news-note").textContent = notes[k] || "";
@@ -103,7 +108,7 @@
           b.onclick = () => { el.innerHTML = all.map(li).join(""); b.remove(); }; el.after(b); } }
   }).catch(() => {
     for (const k of ["research", "news"]) document.getElementById(k).innerHTML = "<li>Being collected. Check back soon.</li>";
-  });
+  }));
 </script>
 <script src="lightbox.js?v=2"></script>
 </body>

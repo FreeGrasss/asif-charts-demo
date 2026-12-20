@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This season | ASIF Charts</title>
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261220j">
+<link rel="stylesheet" href="style.css?v=20261220k">
 </head>
 <body>
 
@@ -29,6 +29,9 @@
       <a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">All Arctic sea ice topics</a>
     </div>
   </section>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
+  <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
 
   <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><span class="src">Arctic sea ice board</span></div>
   <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
@@ -115,6 +118,21 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 
+  const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere"];
+  const shareCard = a => `
+      <article class="card share">
+        ${a.image ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="share-img"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
+        <div class="share-body">
+          <span class="post-meta">${esc(a.site)}</span>
+          <a class="share-title" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
+          ${a.summary ? `<span class="post-text">${esc(a.summary)}</span>` : ""}
+          <span class="share-from">Shared in <a href="${esc(a.post)}">${esc(a.topic)}</a> · <a href="${esc(a.post)}">Discuss on the forum →</a></span>
+        </div>
+      </article>`;
+  fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    const ice = list.filter(a => ICE_BOARDS.some(b => (a.board || "").includes(b)));
+    document.getElementById("shared").innerHTML = (ice.length ? ice : list).slice(0, 9).map(shareCard).join("") || '<p class="feed-src">No articles shared yet.</p>';
+  }).catch(() => document.getElementById("shared").innerHTML = '<p class="feed-src">The shared articles are being collected. Check back soon.</p>');
   const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
     return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
