@@ -1,2 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-mkdir -p asig && cd asig && python ../../tools/asig_inventory.py
+mkdir -p asig && cd asig && SKIP_LINKS=1 python ../../tools/asig_inventory.py | grep IMG | head -40

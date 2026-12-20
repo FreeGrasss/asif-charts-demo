@@ -36,17 +36,26 @@ n = 0
 for it in items:
     if "img" in it:
         n += 1
-        st, ct, lm, data = get(it["img"].split("=w")[0] + "=w900")
+        import time
+        for u in (it["img"], it["img"].split("=w")[0] + "=w900", it["img"].split("=")[0]):
+            st, ct, lm, data = get(u)
+            if data:
+                break
+            time.sleep(2)
+        it["status"] = st
+        time.sleep(0.5)
         it["file"] = f"{n:03d}_{it['page']}.png"
         (OUT / it["file"]).write_bytes(data)
         if it["alt"].startswith("http"):
             s2, ct2, lm2, _ = get(it["alt"], 2000)
             it["alt_status"] = f"{s2} {ct2} {lm2}"
 links = sorted({it["link"] for it in items if "link" in it})
-for l in links:
-    st, ct, lm, _ = get(l, 2000)
-    print("LINK", st, lm, l)
+import os
+if not os.environ.get("SKIP_LINKS"):
+    for l in links:
+        st, ct, lm, _ = get(l, 2000)
+        print("LINK", st, lm, l)
 (OUT / "inventory.json").write_text(json.dumps(items, indent=1))
 for it in items:
     if "heading" in it: print("##", it["page"], "|", it["heading"])
-    elif "img" in it: print("IMG", it["file"], "| alt:", it["alt"][:120], "|", it.get("alt_status", ""))
+    elif "img" in it: print("IMG", it["file"], it.get("status"), "| alt:", it["alt"][:120], "|", it.get("alt_status", ""))
