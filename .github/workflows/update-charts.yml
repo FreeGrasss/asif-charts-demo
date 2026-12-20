@@ -30,7 +30,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install packages
-        run: pip install pandas numpy matplotlib openpyxl
+        run: pip install pandas numpy matplotlib openpyxl xarray netCDF4
 
       - name: Run chart scripts
         working-directory: charts
@@ -44,6 +44,8 @@ jobs:
           python ../scripts/tara.py || echo "::warning::Tara script failed"
           python ../scripts/regional.py || echo "::warning::Regional script failed"
           python ../scripts/snow_ocean.py || echo "::warning::Snow/ocean script failed"
+          python ../scripts/greenland.py || echo "::warning::Greenland script failed"
+          timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"
           mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed")
 
       - name: Give data files stable names

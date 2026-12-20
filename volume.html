@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea ice volume | ASIF Charts</title>
+<meta name="description" content="Arctic sea ice volume and thickness: daily model volume, thickness maps and PIOMAS, updated automatically.">
+<link rel="stylesheet" href="style.css?v=20261220e">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Sea ice volume</h1>
+  <p>Extent shows how much surface the ice covers. Volume also counts how thick it is. Updated automatically.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="volume.html" class="active">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="melting.html">Melting season</a><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>Daily volume from the US Navy model</h2><span class="src">Source: ESPC-D V02 (HYCOM + CICE), via HYCOM.org</span></div>
+  <p class="intro">The US Navy runs a global ocean and sea ice model every day. We read its ice thickness and concentration and add them up into a total Arctic volume. It is a model, not a measurement, but it updates daily, while PIOMAS publishes about once a month.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/volume/HYCOM%20volume.png" alt="Daily Arctic sea ice volume from the HYCOM/CICE model" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily volume, each year on top of each other · <a href="charts/volume/hycom_volume.csv" download>data (CSV)</a></figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/volume/HYCOM%20thickness%20map.png" alt="Arctic sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness on the latest day</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>PIOMAS</h2><span class="src">Source: PIOMAS, University of Washington Polar Science Center</span></div>
+  <p class="intro">PIOMAS combines a model with observations and goes back to 1979, so it shows the long-term decline best. The PIOMAS team usually publishes new data about once a month. The date of the latest available data is shown in the chart title.</p>
+  <div class="grid" id="panel">
+    <figure class="card wide" style="margin:0"><img src="charts/PIOMAS%20Volume%201.png" alt="PIOMAS daily sea ice volume per year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily volume: this year compared with past decades and recent years</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/PIOMAS%20Volume%202.png" alt="PIOMAS yearly maximum and minimum volume" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yearly maximum and minimum since 1979 · <a href="charts/PIOMAS_Volume.csv" download>data (CSV)</a></figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Measured from space</h2><span class="src">CryoSat-2 and SMOS (AWI, ESA)</span></div>
+  <p class="intro">Satellites measure ice thickness directly, from October to April (in summer, melt ponds make the measurements unreliable). We are working on adding these European satellite measurements here.</p>
+</main>
+
+<footer>
+  Data: <a href="https://www.hycom.org/">HYCOM.org / US Navy ESPC</a> · <a href="https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/">PIOMAS, UW Polar Science Center</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+</script>
+<script src="lightbox.js?v=1"></script>
+</body>
+</html>

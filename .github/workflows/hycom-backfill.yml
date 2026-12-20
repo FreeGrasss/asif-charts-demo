@@ -1,0 +1,39 @@
+name: HYCOM volume backfill (one-time)
+
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "How many missing days to compute"
+        default: "1000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-charts
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas numpy matplotlib xarray netCDF4
+      - name: Compute missing days
+        working-directory: charts
+        env:
+          HYCOM_BACKFILL: ${{ github.event.inputs.days }}
+        run: timeout 330m python ../scripts/hycom.py || echo "::warning::stopped early, the table keeps what was done"
+      - name: Save
+        run: |
+          git config user.name "asif-charts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add charts/volume
+          git diff --cached --quiet || git commit -m "HYCOM volume backfill"
+          git pull --rebase
+          git push

@@ -15,7 +15,7 @@ MENU = [
         ("Regional seas", "regional.html"),
         ("Temperature", "temperature.html"),
         ("Snow &amp; ocean", "snow.html"),
-        ("Long-term", "longterm.html"),
+        ("Volume", "volume.html"),
     ]),
     ("Topics", [
         ("Melting season", "melting.html"),

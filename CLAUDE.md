@@ -23,7 +23,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 |---|---|
 | `index.html` | Front page: news, research, latest forum posts, picks |
 | `charts.html` | Daily extent and area charts (NSIDC, OSI SAF, JAXA) |
-| `temperature.html`, `longterm.html`, `regional.html`, `snow.html` | Chart pages |
+| `temperature.html`, `volume.html`, `regional.html`, `snow.html` | Chart pages (`longterm.html` and `reading.html` only redirect) |
 | `melting.html`, `tara.html` | Topic pages: charts + live images + forum links |
 | `live.html` | Live images hotlinked from the sources (NSIDC, Bremen, NOAA, ASCAT, seaice.de) |
 | `links.html` | Curated link list |
@@ -46,7 +46,8 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - Only hotlink live images from institutes (NSIDC, NOAA, Bremen, AWI, DMI). Not from sites run by individuals (for example Tropical Tidbits) without their permission: link to them instead.
 
 ### Charts
-- Python with matplotlib, pandas and numpy only (plus openpyxl). Keep dependencies minimal.
+- Python with matplotlib, pandas and numpy (plus openpyxl, and xarray + netCDF4 for gridded data). Keep dependencies minimal; add new ones to the workflow's `pip install` line.
+- Slow sources (like the HYCOM model server) run under `timeout` in the workflow and retry with pauses. Long one-time jobs get their own workflow (see `hycom-backfill.yml`) in the same `update-charts` concurrency group.
 - Scripts are run from inside `charts/` and write their output there (or in a subfolder of it).
 - **File names never change** (for example `NSIDC Extent 1.png`), so pages can always link to the latest version. Dates go in the chart title, not the file name.
 - Put the latest data date in the chart title, so stale data is always visible.
