@@ -132,7 +132,8 @@ def drift_chart(tracks):
     ax.set_aspect("equal"); ax.set_xticks([]); ax.set_yticks([])
     ax.grid(False)
     ax.legend(loc="upper left", frameon=True, fontsize=9)
-    ax.text(0.01, 0.01, "○ start   ● latest position   (North Pole is up)", transform=ax.transAxes, fontsize=8, color=INK)
+    ax.text(0.99, 0.99, "○ start   ● latest position\nNorth Pole is up", transform=ax.transAxes, fontsize=8, color=INK,
+            ha="right", va="top", bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
     credit(fig)
     fig.savefig(OUT / "Tara drift.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -148,7 +149,7 @@ def ice_temp_chart(df, buoy):
     t = mdates.date2num(df["time"])
     im = ax.pcolormesh(t, np.arange(1, len(cols) + 1), data, cmap="RdYlBu_r", vmin=-35, vmax=0, shading="nearest")
     ax.invert_yaxis()
-    ax.set_ylabel("Sensor along the chain (1 = top, in the air; 2 cm apart)", color=INK)
+    ax.set_ylabel("Sensor number along the chain (1 = top, in the air)", color=INK)
     ax.xaxis_date(); date_axis(ax); ax.grid(False)
     cb = fig.colorbar(im, ax=ax, pad=0.01); cb.set_label("°C", color=INK)
     ax.text(0.01, 0.02, "Cold colours at the top: air and snow. The colder layer creeping down shows the ice growing.",
