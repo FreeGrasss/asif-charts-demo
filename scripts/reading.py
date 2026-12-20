@@ -22,6 +22,7 @@ FEEDS = {
     ],
     "news": [
         ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+greenland+ice+sheet&hl=en-US&gl=US&ceid=US:en"),
+        ("Bing News", "https://www.bing.com/news/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+%22greenland+ice+sheet%22&format=rss"),
     ],
 }
 MAX_ITEMS = {"research": 15, "news": 20}
@@ -38,11 +39,23 @@ def clean(text):
 
 
 def read_feed(name, url):
-    root = ET.fromstring(fetch(url))
+    import time
+    for attempt in range(3):
+        try:
+            raw = fetch(url)
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(20)
+    root = ET.fromstring(raw)
     items = []
     for it in root.iter("item"):
         title = clean(it.findtext("title"))
         link = (it.findtext("link") or "").strip()
+        if "bing.com/news/apiclick" in link:
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(link).query)
+            link = q.get("url", [link])[0]
         date = it.findtext("pubDate") or ""
         source = clean(it.findtext("source")) or name
         try:
@@ -109,6 +122,11 @@ def forum():
 
 def main():
     forum()
+    old = {}
+    try:
+        old = json.loads((ROOT / "data" / "reading.json").read_text())
+    except Exception:
+        pass
     out = {}
     for kind, feeds in FEEDS.items():
         items = []
@@ -123,7 +141,9 @@ def main():
             if key not in seen:
                 seen.add(key)
                 unique.append(it)
-        out[kind] = unique[: MAX_ITEMS[kind]]
+        out[kind] = unique[: MAX_ITEMS[kind]] or old.get(kind, [])
+        if not unique:
+            print(f"[reading] {kind}: nothing new, keeping the previous list")
 
     picks = json.loads((ROOT / "data" / "picks.json").read_text())
     for sec in picks["sections"]:
