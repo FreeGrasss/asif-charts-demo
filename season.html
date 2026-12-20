@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This season | ASIF Charts</title>
+<meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
+<link rel="stylesheet" href="style.css?v=20261220e">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1 id="season-h1">This season</h1>
+  <p id="season-sub">Charts, maps and the latest from the forum, all in one place.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><a href="season.html" class="active">This season</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section class="cta card">
+    <div>
+      <h2>Join the discussion</h2>
+      <p id="season-cta">The forum follows every day of the season. Join the conversation in the season thread.</p>
+    </div>
+    <div class="cta-buttons">
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,4550.0.html">Freezing season thread</a>
+      <a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">All Arctic sea ice topics</a>
+    </div>
+  </section>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><span class="src">Arctic sea ice board</span></div>
+  <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section id="panel" role="tabpanel"></section>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>The ice right now</h2></div>
+  <div class="grid" id="live">
+    <figure class="card" style="margin:0"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 Arctic sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_extent_hires.png" alt="NSIDC Arctic sea ice extent today" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+  </div>
+  <p class="extras" style="margin-top:1rem"><a href="live.html">More maps and live images →</a> &nbsp; <a href="./">Research and news →</a></p>
+</main>
+
+<footer>
+  Forum posts: <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a> ·
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> · <a href="https://seaice.uni-bremen.de/">University of Bremen</a><br>
+  Charts developed by Gerontocrat, Freegrass edition. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+
+<script>
+  const month = new Date().getMonth() + 1;
+  const melting = month >= 3 && month <= 9;
+  const datasets = [
+    { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
+    { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
+    { id: "osisaf-extent",label: "OSI SAF Extent", file: "OSI SAF Extent", data: "OSI_SAF_Extent", report: "OSI SAF_Extent", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
+    { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
+    { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" }
+  ];
+  const captions = {1: "Daily loss and gain", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the September minimum"};
+  const order = [2, 1, 3, 4];
+  const now = new Date(), yr = now.getFullYear(), mo = now.getMonth() + 1;
+  const seasonName = melting ? `The ${yr} melting season` : `The ${mo >= 10 ? yr : yr - 1}/${String((mo >= 10 ? yr : yr - 1) + 1).slice(2)} freezing season`;
+  document.getElementById("season-h1").textContent = seasonName;
+  document.title = seasonName + " | ASIF Charts";
+  document.getElementById("season-sub").textContent = melting
+    ? "From the first melt ponds to the September minimum: charts, maps and the latest from the forum."
+    : "From the September minimum to the March maximum: charts, maps and the latest from the forum.";
+  document.getElementById("season-cta").textContent = melting
+    ? "The forum follows every day of the melting season, from the first melt ponds to the September minimum."
+    : "The forum follows every day of the freezing season, from the September minimum to the March maximum. The melting season thread opens in spring.";
+  document.getElementById("season-title").textContent = melting ? "Melting season charts" : "Freezing season charts";
+  document.getElementById("season-note").textContent = melting ? "Updated twice a day, March to September" : "The melting season charts take over in March";
+  if (!melting) { captions[4] = "Projection of the March maximum"; captions[1] = "Daily gain and loss"; }
+  const tabs = document.getElementById("tabs");
+  const panel = document.getElementById("panel");
+  const enc = s => (melting ? "charts/melt/" : "charts/") + encodeURIComponent(s);
+
+  function show(ds) {
+    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
+    const cards = order.map(n => `
+      <figure class="card ${n <= 2 ? "wide" : ""}" style="margin:0">
+        <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"
+             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+        <figcaption>${captions[n]}</figcaption>
+      </figure>`).join("");
+    panel.innerHTML = `
+      <p class="feed-src">${ds.label} · Source: ${ds.source}</p>
+      <div class="grid">${cards}</div>
+      <details id="report"><summary>Daily text report</summary><pre>Loading…</pre></details>
+      <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
+    fetch(enc((ds.report || ds.data) + "_Text_Report.txt"), { cache: "no-store" })
+      .then(r => r.ok ? r.text() : Promise.reject())
+      .then(t => panel.querySelector("#report pre").textContent = t)
+      .catch(() => panel.querySelector("#report").remove());
+    
+  }
+
+  datasets.forEach(ds => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
+    b.onclick = () => show(ds);
+    tabs.appendChild(b);
+  });
+  show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
+
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+
+  const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
+    return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
+    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const posts = (d.arctic_sea_ice || []).slice(0, 6);
+    document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
+      <div class="post card">
+        <span class="post-meta">${ago(p.date)}</span>
+        <a class="post-title" href="${esc(p.url)}"><strong>${esc(p.topic)}</strong></a>
+        <span class="post-text">${esc(p.excerpt)}</span>
+        <span class="post-actions">
+          <a class="post-btn" href="${esc(p.url)}">Read on the forum</a>
+          ${replyUrl(p.url) ? `<a class="post-btn reply" href="${esc(replyUrl(p.url))}" title="Opens the forum's reply form with this post quoted">↩ Reply</a>` : ""}
+        </span>
+      </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
+  }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
+</script>
+<script src="lightbox.js?v=1"></script>
+</body>
+</html>

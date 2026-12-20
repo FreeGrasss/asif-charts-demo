@@ -24,7 +24,8 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `index.html` | Front page: news, research, latest forum posts, picks |
 | `charts.html` | Daily extent and area charts (NSIDC, OSI SAF, JAXA) |
 | `temperature.html`, `volume.html`, `regional.html`, `snow.html` | Chart pages (`longterm.html` and `reading.html` only redirect) |
-| `melting.html`, `tara.html` | Topic pages: charts + live images + forum links |
+| `season.html` | This season: follows the calendar (freezing Oct-Feb, melting Mar-Sep), forum posts, charts, maps |
+| `tara.html` | Topic page: charts + live images + forum links |
 | `live.html` | Live images hotlinked from the sources (NSIDC, Bremen, NOAA, ASCAT, seaice.de) |
 | `links.html` | Curated link list |
 | `contribute.html` | How to help, in plain language |
