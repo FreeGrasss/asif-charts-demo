@@ -17,6 +17,7 @@ import re
 import urllib.request
 import zipfile
 
+import matplotlib.colors as mcolors
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
@@ -144,15 +145,20 @@ def ice_temp_chart(df, buoy):
         df = df[df["filter_flag_gps ()"] == 0]
     cols = [c for c in df.columns if re.match(r"T\d+ \(degC\)", c)]
     data = df[cols].to_numpy(dtype=float).T
+    # Cut off the sensors deep in the water, which hardly change: keep everything down to
+    # the last sensor that is clearly colder than seawater, plus a margin.
+    cold = np.where(np.nanmin(data, axis=1) < -2.6)[0]
+    keep = min(len(cols), (cold[-1] + 1 + 20) if len(cold) else len(cols))
+    data, cols = data[:keep], cols[:keep]
     fig, ax = plt.subplots(figsize=(12, 6.5))
     style(ax, f"Tara Polar Station: temperature along the thermistor chain ({buoy})")
     t = mdates.date2num(df["time"])
-    im = ax.pcolormesh(t, np.arange(1, len(cols) + 1), data, cmap="RdYlBu_r", vmin=-35, vmax=0, shading="nearest")
+    im = ax.pcolormesh(t, np.arange(1, len(cols) + 1), data, cmap="RdYlBu_r", norm=mcolors.TwoSlopeNorm(vmin=-35, vcenter=-8, vmax=0), shading="nearest")
     ax.invert_yaxis()
     ax.set_ylabel("Sensor number along the chain (1 = top, in the air)", color=INK)
     ax.xaxis_date(); date_axis(ax); ax.grid(False)
-    cb = fig.colorbar(im, ax=ax, pad=0.01); cb.set_label("°C", color=INK)
-    ax.text(0.01, 0.02, "Cold colours at the top: air and snow. The colder layer creeping down shows the ice growing.",
+    cb = fig.colorbar(im, ax=ax, pad=0.01, ticks=[-35, -30, -25, -20, -15, -10, -8, -6, -4, -2, 0]); cb.set_label("°C", color=INK)
+    ax.text(0.01, 0.02, "Top: air and snow (cold, changing with the weather). Middle: the ice. Bottom: seawater at about -1.8 °C.\nThe boundary between ice and water sinking over time shows the ice growing thicker from below.",
             transform=ax.transAxes, fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
     credit(fig)
     fig.savefig(OUT / "Tara ice temp.png", dpi=150, bbox_inches="tight", facecolor="white")

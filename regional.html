@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regional seas | ASIF Charts</title>
+<meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC.">
+<link rel="stylesheet" href="style.css?v=20261220d">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Regional seas</h1>
+  <p>Sea ice extent and area for every Arctic sea. Updated automatically every day.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html" class="active">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="longterm.html">Long-term</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="melting.html">Melting season</a><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>All seas at a glance</h2><span class="src">Source: NSIDC Sea Ice Index v4, regional data</span></div>
+  <p class="intro">Each small chart is one sea. Red is this year, blue the 2010s average, and the shaded band the lowest and highest values since 1979. Pick a sea below for the full charts.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/regional/Regional%20overview.png" alt="Sea ice extent for every Arctic sea" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Sea ice extent per sea</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Pick a sea</h2><span class="src" id="region-status"></span></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <div class="grid" id="region"></div>
+  <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Download the regional data (NSIDC)</a></div>
+</main>
+
+<footer>
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC Sea Ice Index v4, regional daily data</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+  const tabs = document.getElementById("tabs"), region = document.getElementById("region");
+  const enc = s => "charts/regional/" + encodeURIComponent(s);
+  const rk = m => m ? `${m.rank === 1 ? "lowest" : "#" + m.rank + " lowest"} of ${m.years} years` : "";
+  function show(r) {
+    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === r.id);
+    region.innerHTML = ["Extent", "Area"].map(m => `
+      <figure class="card wide" style="margin:0"><img src="${enc(r.id + " " + m + ".png")}" alt="${r.name} sea ice ${m.toLowerCase()}" loading="lazy">
+      <figcaption>${r.name}: sea ice ${m.toLowerCase()}${r[m.toLowerCase()] ? ` · ${r[m.toLowerCase()].date} ${r[m.toLowerCase()].year}: ${r[m.toLowerCase()].value.toFixed(3)} million km², ${rk(r[m.toLowerCase()])}` : ""}</figcaption></figure>`).join("");
+    history.replaceState(null, "", "#" + r.id);
+  }
+  fetch("charts/regional/regional_status.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    list.forEach(r => { const b = document.createElement("button"); b.className = "tab"; b.role = "tab"; b.dataset.id = r.id; b.textContent = r.name; b.onclick = () => show(r); tabs.appendChild(b); });
+    show(list.find(r => "#" + r.id === location.hash) || list.find(r => r.id === "Beaufort") || list[0]);
+  }).catch(() => region.innerHTML = '<div class="missing">The regional charts are being generated. Check back soon.</div>');
+</script>
+<script src="lightbox.js?v=1"></script>
+</body>
+</html>

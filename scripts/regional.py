@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Regional sea ice extent and area per Arctic sea, from the NSIDC Sea Ice Index
+regional daily data (G02135 v4).
+
+Writes to regional/ (run from the charts folder):
+  Regional overview.png           - every sea at a glance: this year vs the 2010s
+  <Region> Extent.png / Area.png  - one chart per sea and measure
+  regional_status.json            - latest values and ranking per sea
+"""
+import datetime
+import io
+import json
+import pathlib
+import urllib.request
+
+import matplotlib.dates as mdates
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+URL = "https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/N_Sea_Ice_Index_Regional_Daily_Data_G02135_v4.0.xlsx"
+UA = {"User-Agent": "ASIF-Charts (Arctic Sea Ice Forum members; daily chart update)"}
+OUT = pathlib.Path("regional")
+INK = "#13293d"
+CURRENT = "#e10600"
+RECENT = ["#7a5c99", "#4c7a9e", "#9e5c7a"]
+DECADES = {1980: "#c7e3ef", 1990: "#9ccbe0", 2000: "#5fa8c8", 2010: "#2f7ca3"}
+BASE = datetime.datetime(2000, 1, 1)  # leap year, matches the 366-row layout
+NAMES = {
+    "CanadianArchipelago": "Canadian Archipelago", "CentralArctic": "Central Arctic", "EastSiberian": "East Siberian",
+    "Greenland": "Greenland Sea", "Hudson": "Hudson Bay", "StLawrence": "St Lawrence", "Okhotsk": "Sea of Okhotsk",
+    "Baffin": "Baffin Bay", "Barents": "Barents Sea", "Beaufort": "Beaufort Sea", "Bering": "Bering Sea",
+    "Chukchi": "Chukchi Sea", "Kara": "Kara Sea", "Laptev": "Laptev Sea",
+}
+
+plt.rcParams["font.family"] = "sans-serif"
+plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
+
+
+def load():
+    req = urllib.request.Request(URL, headers=UA)
+    with urllib.request.urlopen(req, timeout=180) as r:
+        book = pd.read_excel(io.BytesIO(r.read()), sheet_name=None)
+    data = {}
+    for sheet, df in book.items():
+        if "-" not in sheet:
+            continue
+        region, measure = sheet.split("-")[:2]
+        years = [c for c in df.columns if str(c).isdigit()]
+        tbl = df[years].apply(pd.to_numeric, errors="coerce") / 1e6  # million km²
+        tbl.columns = [int(c) for c in years]
+        tbl.index = range(1, len(tbl) + 1)  # day of (leap) year 1..366
+        data.setdefault(region, {})[measure] = tbl
+    return data
+
+
+def latest(tbl):
+    cur = max(c for c in tbl.columns if tbl[c].notna().any())
+    s = tbl[cur].dropna()
+    return cur, int(s.index[-1]), float(s.iloc[-1])
+
+
+def style(ax, title, small=False):
+    ax.set_title(title, fontsize=9 if small else 12, fontweight="bold", color=INK, pad=6 if small else 12)
+    ax.set_facecolor("#eaf3f8")
+    ax.grid(True, linestyle="--", alpha=0.5)
+    for s in ax.spines.values():
+        s.set_color("#9bbfd4")
+    ax.tick_params(colors=INK, labelsize=7 if small else 10)
+
+
+def xdates(days):
+    return [BASE + datetime.timedelta(days=int(d) - 1) for d in days]
+
+
+def region_chart(name, label, measure, tbl):
+    cur, day, val = latest(tbl)
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    for dec, col in DECADES.items():
+        cols = [y for y in tbl.columns if dec <= y < dec + 10]
+        if cols:
+            ax.plot(xdates(tbl.index), tbl[cols].mean(axis=1), color=col, lw=2, label=f"{dec}s average")
+    for i, y in enumerate((cur - 3, cur - 2, cur - 1)):
+        if y in tbl:
+            ax.plot(xdates(tbl.index), tbl[y], color=RECENT[i], lw=1.3, ls=":", label=str(y))
+    ax.plot(xdates(tbl.index), tbl[cur], color=CURRENT, lw=2.8, label=str(cur))
+    past = tbl[[y for y in tbl.columns if y < cur]].loc[day].dropna()
+    rank = int((past < val).sum()) + 1
+    d = BASE + datetime.timedelta(days=day - 1)
+    style(ax, f"{label}: sea ice {measure.lower()} (million km²) | {d:%d %b} {cur}: {val:.3f}, "
+              f"{'lowest' if rank == 1 else f'#{rank} lowest'} of {len(past) + 1} years")
+    ax.set_ylabel(f"{measure} (million km²)", color=INK)
+    ax.xaxis.set_major_locator(mdates.MonthLocator())
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    ax.set_xlim(BASE, BASE + datetime.timedelta(days=365))
+    ax.set_ylim(bottom=0)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=8, frameon=False, fontsize=9)
+    ax.text(0.99, 0.98, "Data: NSIDC Sea Ice Index v4, regional daily data", transform=ax.transAxes,
+            ha="right", va="top", fontsize=8, style="italic", color=INK,
+            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    fig.savefig(OUT / f"{name} {measure}.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    return {"year": cur, "date": f"{d:%d %b}", "value": round(val, 3), "rank": rank, "years": len(past) + 1}
+
+
+def overview(data, order):
+    n = len(order)
+    cols = 4
+    rows = int(np.ceil(n / cols))
+    fig, axes = plt.subplots(rows, cols, figsize=(16, 3.3 * rows))
+    for ax in axes.flat[n:]:
+        ax.axis("off")
+    cur_year = None
+    for ax, (name, label) in zip(axes.flat, order):
+        tbl = data[name]["Extent"]
+        cur, day, val = latest(tbl)
+        cur_year = cur
+        cols10 = [y for y in tbl.columns if 2010 <= y < 2020]
+        avg = tbl[cols10].mean(axis=1)
+        x = xdates(tbl.index)
+        ax.fill_between(x, tbl[[y for y in tbl.columns if y < cur]].min(axis=1), tbl[[y for y in tbl.columns if y < cur]].max(axis=1), color="#c7e3ef", lw=0)
+        ax.plot(x, avg, color="#2f7ca3", lw=1.4)
+        ax.plot(x, tbl[cur], color=CURRENT, lw=2)
+        style(ax, label, small=True)
+        ax.xaxis.set_major_locator(mdates.MonthLocator(bymonth=[1, 4, 7, 10]))
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+        ax.set_xlim(BASE, BASE + datetime.timedelta(days=365))
+        ax.set_ylim(bottom=0)
+    fig.suptitle(f"Arctic seas at a glance: sea ice extent (million km²). Red: {cur_year}, blue: 2010s average, "
+                 f"shaded: range 1979-{cur_year - 1}", fontsize=13, fontweight="bold", color=INK, y=1.0)
+    fig.text(0.99, -0.01, "Data: NSIDC Sea Ice Index v4, regional daily data", ha="right", fontsize=8, style="italic", color=INK)
+    fig.tight_layout()
+    fig.savefig(OUT / "Regional overview.png", dpi=130, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    data = load()
+    order = sorted(((r, NAMES.get(r, r)) for r in data if "Extent" in data[r]), key=lambda x: x[1])
+    status = []
+    for name, label in order:
+        entry = {"id": name, "name": label}
+        for measure in ("Extent", "Area"):
+            if measure in data[name]:
+                entry[measure.lower()] = region_chart(name, label, measure, data[name][measure])
+        status.append(entry)
+    overview(data, order)
+    (OUT / "regional_status.json").write_text(json.dumps(status, indent=1))
+    print(f"[Regional] {len(status)} seas, latest {status[0]['extent']['date']} {status[0]['extent']['year']}")
+
+
+if __name__ == "__main__":
+    main()
