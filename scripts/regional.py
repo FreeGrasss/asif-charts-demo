@@ -27,8 +27,8 @@ RECENT = ["#7a5c99", "#4c7a9e", "#9e5c7a"]
 DECADES = {1980: "#c7e3ef", 1990: "#9ccbe0", 2000: "#5fa8c8", 2010: "#2f7ca3"}
 BASE = datetime.datetime(2000, 1, 1)  # leap year, matches the 366-row layout
 NAMES = {
-    "CanadianArchipelago": "Canadian Archipelago", "CentralArctic": "Central Arctic", "EastSiberian": "East Siberian",
-    "Greenland": "Greenland Sea", "Hudson": "Hudson Bay", "StLawrence": "St Lawrence", "Okhotsk": "Sea of Okhotsk",
+    "CanadianArchipelago": "Canadian Archipelago", "Central-Arctic": "Central Arctic", "East-Siberian": "East Siberian Sea",
+    "Greenland": "Greenland Sea", "Hudson": "Hudson Bay", "St-Lawrence": "Gulf of St Lawrence", "Okhotsk": "Sea of Okhotsk",
     "Baffin": "Baffin Bay", "Barents": "Barents Sea", "Beaufort": "Beaufort Sea", "Bering": "Bering Sea",
     "Chukchi": "Chukchi Sea", "Kara": "Kara Sea", "Laptev": "Laptev Sea",
 }
@@ -45,7 +45,7 @@ def load():
     for sheet, df in book.items():
         if "-" not in sheet:
             continue
-        region, measure = sheet.split("-")[:2]
+        region, measure = sheet.rsplit("-", 2)[:2]
         years = [c for c in df.columns if str(c).isdigit()]
         tbl = df[years].apply(pd.to_numeric, errors="coerce") / 1e6  # million km²
         tbl.columns = [int(c) for c in years]

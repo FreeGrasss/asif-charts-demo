@@ -11,6 +11,7 @@ Writes to other/ (run from the charts folder):
 import datetime
 import io
 import json
+import re
 import pathlib
 import urllib.request
 
@@ -104,10 +105,14 @@ def snow():
 # ---------- Sea surface temperature (Climate Reanalyzer) ----------
 def sst(region, label, fname):
     credit = "Data: NOAA OISST v2.1 via Climate Reanalyzer, University of Maine"
-    data = json.loads(fetch(f"https://climatereanalyzer.org/clim/sst_daily/json/oisst2.1_{region}_sst_day.json"))
+    data = json.loads(fetch(f"https://climatereanalyzer.org/clim/sst_daily/json_2clim/oisst2.1_{region}_sst_day.json"))
     series = {d["name"]: np.array([np.nan if v is None else v for v in d["data"]], dtype=float) for d in data}
     years = sorted(int(k) for k in series if k.isdigit())
     cur = years[-1]
+    if "Preliminary" in series:  # the newest days are published as preliminary values
+        c = series[str(cur)]
+        pre = series["Preliminary"][: len(c)]
+        series[str(cur)] = np.where(np.isnan(c), pre, c)
     days = np.arange(1, 367)
     x = [BASE + datetime.timedelta(days=int(d) - 1) for d in days]
     past = np.array([series[str(y)][:366] for y in years if y < cur])
@@ -135,8 +140,10 @@ def sst(region, label, fname):
 # ---------- Arctic Oscillation (NOAA CPC) ----------
 def ao():
     credit = "Data: NOAA Climate Prediction Center"
-    df = pd.read_csv(io.BytesIO(fetch("https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.index.b500101.current.ascii")),
-                     sep=r"\s+", header=None, names=["y", "m", "d", "ao"])
+    rows = re.findall(r"(\d{4})\s+(\d{1,2})\s+(\d{1,2})\s*(-?\d+\.\d+)",
+                      fetch("https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.index.b500101.current.ascii").decode())
+    df = pd.DataFrame(rows, columns=["y", "m", "d", "ao"]).astype({"y": int, "m": int, "d": int, "ao": float})
+    df = df[df["ao"] > -90]
     df["date"] = pd.to_datetime(dict(year=df.y, month=df.m, day=df.d))
     df = df.dropna().set_index("date")["ao"]
     last = df[df.index > df.index[-1] - pd.Timedelta(days=365)]
@@ -159,7 +166,6 @@ def main():
     status = {}
     for key, job in [("snow", snow),
                      ("sst_world", lambda: sst("world2", "World (60°S-60°N)", "SST World.png")),
-                     ("sst_natlan", lambda: sst("natlan1", "North Atlantic", "SST North Atlantic.png")),
                      ("ao", ao)]:
         try:
             status[key] = job()
