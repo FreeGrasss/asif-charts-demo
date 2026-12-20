@@ -59,6 +59,13 @@
 <script>
   const month = new Date().getMonth() + 1;
   const melting = month >= 3 && month <= 9;
+  // Show forum codes ([b], [i], [u], [color]) as real formatting; "Copy for the forum" keeps the codes.
+  const bb = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))
+    .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<strong>$1</strong>")
+    .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<em>$1</em>")
+    .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
+    .replace(/\[color=([#a-z0-9]+)\]([\s\S]*?)\[\/color\]/gi, '<span style="color:$1">$2</span>')
+    .replace(/\[\/?(size|font|center|quote|code)[^\]]*\]/gi, "");
   const datasets = [
     { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
     { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
@@ -103,7 +110,7 @@
     fetch(enc((ds.report || ds.data) + "_Text_Report.txt"), { cache: "no-store" })
       .then(r => r.ok ? r.text() : Promise.reject())
       .then(t => {
-        panel.querySelector("#report pre").textContent = t;
+        panel.querySelector("#report pre").innerHTML = bb(t);
         panel.querySelector("#dl-report").href = enc((ds.report || ds.data) + "_Text_Report.txt");
         const b = panel.querySelector("#copy-report");
         b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
