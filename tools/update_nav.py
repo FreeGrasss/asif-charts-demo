@@ -11,7 +11,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MENU = [
     ("This season", "index.html"),
     ("News &amp; research", "news.html"),
-    ("Highlights", "highlights.html"),
     ("Charts", [
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
