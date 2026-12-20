@@ -51,9 +51,7 @@ def style(ax, title, credit):
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     ax.set_xlim(BASE, BASE + datetime.timedelta(days=364))
-    ax.text(0.99, 0.02, credit, transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=8, style="italic", color=INK,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    ax.annotate(credit, xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=6, frameon=False, fontsize=9)
 
 

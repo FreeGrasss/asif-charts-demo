@@ -82,7 +82,7 @@ def style(ax, title):
 
 
 def credit(fig):
-    fig.text(0.99, 0.005, CREDIT, ha="right", va="bottom", fontsize=8, style="italic", color=INK)
+    fig.text(0.99, -0.02, CREDIT, ha="right", va="top", fontsize=8, style="italic", color=INK)
 
 
 def date_axis(ax):
@@ -158,8 +158,7 @@ def ice_temp_chart(df, buoy):
     ax.set_ylabel("Sensor number along the chain (1 = top, in the air)", color=INK)
     ax.xaxis_date(); date_axis(ax); ax.grid(False)
     cb = fig.colorbar(im, ax=ax, pad=0.01, ticks=[-35, -25, -15, -8, -6, -4, -2, 0]); cb.set_label("°C", color=INK)
-    ax.text(0.01, 0.02, "Top: air and snow (cold, changing with the weather). Middle: the ice. Bottom: seawater at about -1.8 °C.\nThe boundary between ice and water sinking over time shows the ice growing thicker from below.",
-            transform=ax.transAxes, fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.annotate("Top: air and snow (cold, changing with the weather). Middle: the ice. Bottom: seawater at about -1.8 °C.\nThe boundary between ice and water sinking over time shows the ice growing thicker from below.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
     credit(fig)
     fig.savefig(OUT / "Tara ice temp.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
@@ -175,8 +174,7 @@ def air_chart(df, buoy):
     ax2.set_ylabel("Air pressure (hPa)", color="#d98c1f")
     date_axis(ax)
     last = df.iloc[-1]
-    ax.text(0.01, 0.97, f"Latest ({last['time']:%d %b %H:%M} UTC): {last['air temperature (degC)']:.1f} °C, {last['barometric pressure (hPa)']:.0f} hPa",
-            transform=ax.transAxes, va="top", fontsize=9, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.annotate(f"Latest ({last['time']:%d %b %H:%M} UTC): {last['air temperature (degC)']:.1f} °C, {last['barometric pressure (hPa)']:.0f} hPa", xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=9, color=INK)
     credit(fig)
     fig.savefig(OUT / "Tara air.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)

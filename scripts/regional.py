@@ -96,9 +96,7 @@ def region_chart(name, label, measure, tbl):
     ax.set_xlim(BASE, BASE + datetime.timedelta(days=365))
     ax.set_ylim(bottom=0)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=8, frameon=False, fontsize=9)
-    ax.text(0.99, 0.98, "Data: NSIDC Sea Ice Index v4, regional daily data", transform=ax.transAxes,
-            ha="right", va="top", fontsize=8, style="italic", color=INK,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    ax.annotate("Data: NSIDC Sea Ice Index v4, regional daily data", xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
     fig.savefig(OUT / f"{name} {measure}.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return {"year": cur, "date": f"{d:%d %b}", "value": round(val, 3), "rank": None if full else rank, "years": len(past) + 1}

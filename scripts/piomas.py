@@ -96,9 +96,7 @@ def chart_daily(df):
     ax.set_xlim(base, base + datetime.timedelta(days=364))
     ax.set_ylim(bottom=0)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=8, frameon=False, fontsize=9)
-    ax.text(0.99, 0.98, "Data: PIOMAS, UW Polar Science Center", transform=ax.transAxes,
-            ha="right", va="top", fontsize=8, style="italic", color=INK,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    ax.annotate("Data: PIOMAS, UW Polar Science Center", xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
     fig.savefig("PIOMAS Volume 1.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -113,8 +111,7 @@ def chart_yearly(df):
     ax.set_ylabel("Volume (1000 km³)", color=INK)
     ax.set_ylim(bottom=0)
     ax.legend(frameon=False)
-    ax.text(0.99, 0.02, "Data: PIOMAS, UW Polar Science Center", transform=ax.transAxes,
-            ha="right", va="bottom", fontsize=8, style="italic", color=INK)
+    ax.annotate("Data: PIOMAS, UW Polar Science Center", xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
     fig.savefig("PIOMAS Volume 2.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

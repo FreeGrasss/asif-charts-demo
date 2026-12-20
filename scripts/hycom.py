@@ -140,10 +140,8 @@ def volume_chart(table):
     ax.xaxis.set_major_locator(mdates.MonthLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     ax.set_xlim(base, base + datetime.timedelta(days=364)); ax.set_ylim(bottom=0)
     ax.legend(loc="upper right", frameon=False)
-    ax.text(0.99, 0.02, CREDIT, transform=ax.transAxes, ha="right", va="bottom", fontsize=8, style="italic", color=INK,
-            bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
-    ax.text(0.01, 0.02, "Model data, available since August 2024. Daily values at 12:00 UTC.", transform=ax.transAxes,
-            fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    ax.annotate(CREDIT, xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
+    ax.annotate("Model data, available since August 2024. Daily values at 12:00 UTC.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
     fig.savefig(OUT / "HYCOM volume.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

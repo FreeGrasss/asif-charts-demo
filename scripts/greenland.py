@@ -52,8 +52,7 @@ def style(ax, title):
     for s in ax.spines.values():
         s.set_color("#9bbfd4")
     ax.tick_params(colors=INK)
-    ax.text(0.99, 0.02, CREDIT, transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
-            style="italic", color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    ax.annotate(CREDIT, xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
 
 
 def season_x(dates, start_year):
@@ -93,9 +92,8 @@ def main():
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     ax.set_xlim(pd.Timestamp(2000, 9, 1), pd.Timestamp(2001, 8, 31))
     ax.legend(loc="upper left", frameon=False, fontsize=9, ncol=2)
-    ax.text(0.01, 0.03, "Surface mass balance = snowfall minus melt and runoff at the surface.\n"
-            "It does not include ice lost by calving glaciers.", transform=ax.transAxes, fontsize=8, color=INK,
-            va="bottom", bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.annotate("Surface mass balance = snowfall minus melt and runoff at the surface.\n"
+            "It does not include ice lost by calving glaciers.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
     fig.savefig(OUT / "Greenland SMB accumulated.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

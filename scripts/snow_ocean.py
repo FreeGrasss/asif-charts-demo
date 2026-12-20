@@ -43,8 +43,7 @@ def style(ax, title, credit):
     for s in ax.spines.values():
         s.set_color("#9bbfd4")
     ax.tick_params(colors=INK)
-    ax.text(0.99, 0.02, credit, transform=ax.transAxes, ha="right", va="bottom", fontsize=8,
-            style="italic", color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
+    ax.annotate(credit, xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
 
 
 def save(fig, name):
@@ -160,8 +159,7 @@ def ao():
     style(ax, f"Arctic Oscillation index, daily | Latest: {last.index[-1]:%d-%b-%Y}, {last.iloc[-1]:+.2f}", credit)
     ax.set_ylabel("AO index", color=INK)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    ax.text(0.01, 0.97, "Positive (red): cold air tends to stay locked over the Arctic.\nNegative (blue): cold air tends to spill south, warmer air moves north.",
-            transform=ax.transAxes, va="top", fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
+    ax.annotate("Positive (red): cold air tends to stay locked over the Arctic.\nNegative (blue): cold air tends to spill south, warmer air moves north.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
     ax.legend(frameon=False, loc="lower left")
     save(fig, "AO.png")
     return {"date": f"{last.index[-1]:%Y-%m-%d}", "value": round(float(last.iloc[-1]), 2)}

@@ -22,14 +22,14 @@ FEEDS = {
         ("The Cryosphere (EGU journal)", "https://tc.copernicus.org/xml/rss2_0.xml"),
     ],
     "news": [
-        ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+%22greenland+ice%22+OR+glacier+OR+permafrost+OR+cryosphere+when:7d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News", "https://news.google.com/rss/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+%22greenland+ice%22+OR+%22glacier+melt%22+OR+%22glacier+retreat%22+OR+%22thawing+permafrost%22+OR+cryosphere+OR+%22ice+sheet%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
         ("Bing News", "https://www.bing.com/news/search?q=%22arctic+sea+ice%22+OR+%22antarctic+sea+ice%22+OR+%22greenland+ice+sheet%22&format=rss"),
     ],
     "climate": [
         ("Google News", "https://news.google.com/rss/search?q=%22climate+change%22+OR+%22global+warming%22+OR+%22record+heat%22+OR+%22extreme+weather%22+OR+%22carbon+emissions%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
     ],
     "nature": [
-        ("Google News", "https://news.google.com/rss/search?q=biodiversity+OR+wildlife+OR+ecosystem+OR+%22coral+reef%22+OR+deforestation+OR+%22species+extinction%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
+        ("Google News", "https://news.google.com/rss/search?q=%22biodiversity+loss%22+OR+%22coral+bleaching%22+OR+deforestation+OR+%22species+extinction%22+OR+%22wildlife+decline%22+OR+%22endangered+species%22+OR+%22ecosystem+collapse%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
     ],
     "energy": [
         ("Google News", "https://news.google.com/rss/search?q=%22renewable+energy%22+OR+%22solar+power%22+OR+%22wind+power%22+OR+%22green+hydrogen%22+OR+%22battery+storage%22+OR+%22electric+vehicles%22+OR+%22heat+pump%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
@@ -86,6 +86,19 @@ STOP = set("a an the of to in on for and or with from by at as is are was were b
 
 def words(title):
     return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) > 2 and w not in STOP}
+
+
+# Noise that matches the search words but isn't news about the subject
+BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay"}
+BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "baseball", "softball", "wrestling",
+               "obituary", "obituaries", "real estate", "for sale", "coupon", "horoscope", "recipe", "national park lodge",
+               "glacier national park hotel", "wolfpack", "varsity", "playoff"}
+
+
+def is_noise(it):
+    src = it.get("source", "").lower()
+    title = it.get("title", "").lower()
+    return any(b in src for b in BLOCK_SOURCES) or any(w in title for w in BLOCK_WORDS)
 
 
 def cluster(items):
@@ -186,7 +199,7 @@ def main():
                 seen.add(key)
                 unique.append(it)
         if kind != "research":
-            unique = cluster(unique)
+            unique = cluster([u for u in unique if not is_noise(u)])
             for st in unique:
                 st["topic"] = kind
             unique.sort(key=lambda x: (x["date"], x["outlets"]), reverse=True)
