@@ -20,7 +20,10 @@
 </header>
 
 <main>
-  <div class="panel-head"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
+  <div class="panel-head"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
+  <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
+
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
   <div class="highlights compact" id="front-highlights"></div>
   <section class="cta card">
     <div>
@@ -33,8 +36,6 @@
     </div>
   </section>
 
-  <div class="panel-head" style="margin-top:1.75rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
-  <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
 
   <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><span class="src">Arctic sea ice board</span></div>
   <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
@@ -155,7 +156,7 @@
     const e = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const items = d.items.filter(h => h.category !== "News").slice(0, 4);
     document.getElementById("front-highlights").innerHTML = items.map(h => `
-      <a class="card hl-mini" href="${e(h.link)}"><span class="hl-cat">${e(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
+      <a class="card hl-mini" href="highlights.html"><span class="hl-cat">${e(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
       <strong>${e(h.headline)}</strong><span class="post-text">${e(h.detail)}</span></a>`).join("");
   }).catch(() => { const el = document.getElementById("front-highlights"); if (el) el.remove(); });
   const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
