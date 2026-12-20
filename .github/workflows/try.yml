@@ -7,6 +7,8 @@ on:
     paths: ["tools/try.txt"]
   workflow_dispatch:
 concurrency: { group: try, cancel-in-progress: true }
+permissions:
+  contents: write
 jobs:
   try:
     runs-on: ubuntu-latest
@@ -27,5 +29,8 @@ jobs:
           before=$(mktemp); touch "$before"; sleep 1
           grep -v '^#' ../tools/try.txt | while read -r cmd; do [ -n "$cmd" ] && { echo "### $cmd"; eval "$cmd" || echo "### FAILED: $cmd"; }; done
           mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -exec cp --parents {} /tmp/out/ \;
-      - uses: actions/upload-artifact@v4
-        with: { name: out, path: /tmp/out, retention-days: 3 }
+      - name: Push the output to the try-output branch (never main)
+        run: |
+          cd /tmp/out && git init -q -b try-output && git add -A
+          git -c user.name=try -c user.email=try@example.com commit -qm "try output $(date -u +%F_%T)" || exit 0
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" try-output
