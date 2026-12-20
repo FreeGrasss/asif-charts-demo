@@ -146,7 +146,13 @@ LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com"
              # our own site and data portals: useful links, but not news articles
              "freegrasss.github.io", "asif-charts", "ads.nipr.ac.jp", "ospo.noaa.gov", "nsidc.org/data", "noaadata.apps.nsidc.org",
              "osisaf", "meereisportal.de", "climatereanalyzer.org", "polarportal.dk", "seaice.uni-bremen.de", "psc.apl.uw.edu",
-             "cpc.ncep.noaa.gov", "seaice.de", "github.com", "wikipedia.org", "archive.org", "doi.org/10.5194/egusphere")
+             "cpc.ncep.noaa.gov", "seaice.de", "github.com", "wikipedia.org", "archive.org", "doi.org/10.5194/egusphere",
+             # tools and viewers, not news
+             "slider.cira.colostate.edu", "rammb", "cira.colostate.edu", "windy.com", "ventusky.com", "zoom.earth",
+             "earthdata.nasa.gov", "eosdis", "polarview", "sentinel-hub", "browser.dataspace.copernicus", "apps.sentinel",
+             "tropicaltidbits.com", "weather.us", "meteociel", "wetterzentrale", "pivotalweather", "weathernerds",
+             "ncep.noaa.gov", "psl.noaa.gov", "ocean.dmi.dk", "nsidc.org/sea-ice-today/sea-ice-tools", "arctic-roos",
+             "lance.modaps", "firms.modaps", "maps.", "/maps/", "radar", "satellite-loop", "webcam")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".mp4", ".pdf")
 
 
@@ -183,7 +189,7 @@ def preview(url):
     site = meta("og:site_name") or urllib.parse.urlparse(final).netloc.replace("www.", "")
     og_type = meta("og:type").lower()
     title = clean(title)[:200]
-    return {"title": title, "summary": clean(meta("og:description", "description", "twitter:description"))[:300],
+    return {"final": final, "title": title, "summary": clean(meta("og:description", "description", "twitter:description"))[:300],
             "image": image if image.startswith("http") else "", "site": site,
             # a real article: it has its own title, and calls itself an article or has a preview image
             "article": bool(title) and title.lower() != site.lower() and (og_type in ("article", "news", "newsarticle") or bool(image))}
@@ -253,9 +259,12 @@ def shared_news(feeds):
             print(f"[shared] no preview for {url[:70]}: {str(e)[:60]}")
         if not item["title"]:
             item["title"] = item["site"]
+        if any(x in (item.get("final") or "").lower() for x in LINK_SKIP):
+            print(f"[shared] skipped tool/data link {url[:60]} -> {item.get('final', '')[:60]}")
+            continue
         store[url] = item
     for u in list(store):
-        if any(x in u.lower() for x in LINK_SKIP):
+        if any(x in (u + " " + (store[u].get("final") or "")).lower() for x in LINK_SKIP) or "SLIDER" in (store[u].get("title") or ""):
             del store[u]
     items = sorted(store.values(), key=lambda x: x.get("date", ""), reverse=True)[:120]
     path.write_text(json.dumps(items, indent=1, ensure_ascii=False))
