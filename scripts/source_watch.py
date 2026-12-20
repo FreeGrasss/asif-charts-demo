@@ -33,6 +33,7 @@ IMAGES = {
     "bremen": ("University of Bremen AMSR2 maps", "https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png", 4),
     "cpc_ao": ("NOAA CPC Arctic Oscillation graphs", "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.obs.gif", 5),
     "seaice_de": ("seaice.de AMSR2 leads animation", "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif", 4),
+    "psl_sst": ("NOAA PSL sea surface temperature anomaly map", "https://psl.noaa.gov/map/images/sst/sst.anom.month.gif", 40),
     "tara_map": ("meereisportal Tara expedition map", "https://data.meereisportal.de/maps/buoys/X/exped_map_Tara_Polaris_1_2026.png", 5),
 }
 
@@ -64,6 +65,7 @@ DATA = {
     "hycom": ("US Navy HYCOM/CICE ice model", lambda: csv_last(CHARTS / "volume" / "hycom_volume.csv"), 4),
     "greenland_dmi": ("DMI Polar Portal Greenland", lambda: status_date(CHARTS / "greenland" / "greenland_status.json"), 4),
     "ascat": ("NOAA ASCAT radar images", lambda: pd.Timestamp((CHARTS / "ascat" / "ascat_date.txt").read_text().strip()), 5),
+    "co2": ("NOAA Mauna Loa CO2", lambda: pd.Timestamp(json.loads((CHARTS / "climate" / "climate_status.json").read_text())["co2"]["date"]), 10),
     "tara_buoys": ("Tara Polar Station buoys", lambda: max(pd.Timestamp(b["time"]) for b in json.loads((CHARTS / "tara" / "tara_status.json").read_text())), 4),
 }
 

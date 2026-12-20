@@ -163,6 +163,25 @@ def other():
     return out
 
 
+# ---------- Climate ----------
+def climate():
+    st = load_json(CHARTS / "climate" / "climate_status.json") or {}
+    out = []
+    g = st.get("global_temp") or {}
+    if g.get("rank_warm") and g["rank_warm"] <= 2 and g.get("anomaly") is not None:
+        out.append(hl(80 if g["rank_warm"] == 1 else 65, "Climate",
+                      f"Global air temperature: {rank_words(g['rank_warm'], 'warmest')} for this date",
+                      f"{g['value']:.2f} °C on {g['date']}, {g['anomaly']:+.2f} °C compared with 1991-2020 (ERA5).",
+                      "climate.html", g["date"], "charts/climate/Global%20temp.png"))
+    c = st.get("co2") or {}
+    if c.get("daily"):
+        out.append(hl(45, "Climate", f"CO2 at Mauna Loa: {c['daily']:.1f} ppm",
+                      f"Measured on {c['date']}. In {c['growth_year']} CO2 rose {c['growth']:.2f} ppm"
+                      + (f", {rank_words(c['growth_rank'], 'largest')} yearly rise." if c['growth_rank'] <= 5 else "."),
+                      "climate.html", c["date"], "charts/climate/CO2%201.png"))
+    return out
+
+
 # ---------- Tara ----------
 def tara():
     st = load_json(CHARTS / "tara" / "tara_status.json") or []
@@ -207,7 +226,7 @@ def sources():
             for s in st.values() if s.get("resumed")]
 
 
-FINDERS = [sources, arctic_extent, regional, temperature, greenland, other, tara, news]
+FINDERS = [sources, climate, arctic_extent, regional, temperature, greenland, other, tara, news]
 
 
 def main():
