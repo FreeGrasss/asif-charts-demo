@@ -356,7 +356,7 @@ def generate_charts(df, metric):
         return f"{int(x):,}"
     plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(plus_minus_format))
     plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))
-    plt.gca().xaxis.set_major_locator(mdates.MonthLocator())
+    plt.gca().xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
     plt.xticks(rotation=45)
     plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
     for spine in ax.spines.values():
@@ -401,7 +401,7 @@ def generate_charts(df, metric):
     plt.ylabel(f"{metric} (km²)", fontsize=12, color=TEXT_COLOR)
     plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, p: format(int(x), ',')))
     plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))
-    plt.gca().xaxis.set_major_locator(mdates.MonthLocator())
+    plt.gca().xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
     plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
     for spine in ax.spines.values():
         spine.set_color(GRID_COLOR)

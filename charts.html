@@ -62,8 +62,8 @@
     { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
     { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" }
   ];
-  const captions = {1: "Daily gain and loss", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the March maximum"};
-  const order = [2, 1, 3, 4];
+  const captions = {1: "Daily gain and loss", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the March maximum", 5: "The whole year, January to December"};
+  const order = [2, 5, 1, 3, 4];
   const tabs = document.getElementById("tabs");
   const panel = document.getElementById("panel");
   const enc = s => "charts/" + encodeURIComponent(s);

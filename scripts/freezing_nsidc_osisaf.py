@@ -464,6 +464,7 @@ def generate_charts(df, source_name, metric):
     ax.set_facecolor(CHART_BG)
     ax.set_xlim([start_window, end_window])
 
+    ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15])); ax.xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))  # same ticks on every chart: 1st and 15th
     avg_df = decadal_mean(df[(df['season'] >= current_season - 10) & (df['season'] < current_season)], 'daily_change')
     plt.plot(avg_df['date_dt'], avg_df['val'], label="Average Daily Change of Last 10 years", color=HEADER_GRADIENT_LINE, linewidth=3)
 
@@ -516,6 +517,7 @@ def generate_charts(df, source_name, metric):
     ax.set_facecolor(CHART_BG)
     ax.set_xlim([start_window, end_window])
 
+    ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15])); ax.xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))  # same ticks on every chart: 1st and 15th
     for label, (x_dates, y_vals, color) in decadal_series.items():
         plt.plot(x_dates, y_vals, label=label, color=color, linewidth=2.5)
 
@@ -531,7 +533,7 @@ def generate_charts(df, source_name, metric):
     plt.ylabel(f"{metric} (km²)", fontsize=12, color=TEXT_COLOR)
     plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, p: format(int(x), ',')))
     plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))
-    plt.gca().xaxis.set_major_locator(mdates.MonthLocator())
+    plt.gca().xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
     plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
     for spine in ax.spines.values():
         spine.set_color(GRID_COLOR)
