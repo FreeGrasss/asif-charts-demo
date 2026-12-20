@@ -123,7 +123,7 @@ def region_chart(name, label, measure, tbl, src="nsidc"):
     rank = int((past < val - 0.0005).sum()) + 1
     d = BASE + datetime.timedelta(days=day - 1)
     verdict = "ice-covered, as every year on this date" if full else f"{'lowest' if rank == 1 else f'#{rank} lowest'} of {len(past) + 1} years"
-    style(ax, f"{label}: sea ice {measure.lower()} (million km²) | {d:%d %b} {cur}: {val:.3f}, {verdict}")
+    style(ax, f"{label} ({'OSI SAF' if src == 'osi' else 'NSIDC'}): sea ice {measure.lower()} (million km²) | {d:%d %b} {cur}: {val:.3f}, {verdict}")
     ax.set_ylabel(f"{measure} (million km²)", color=INK)
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
