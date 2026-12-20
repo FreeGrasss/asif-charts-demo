@@ -229,7 +229,7 @@ figcaption .report-actions { display: inline; }
 .nw-help .nw-tag { background: #fde8e6; color: #b3261e; }
 
 /* El Niño page status box */
-.enso-status { display: grid; grid-template-columns: 1.1fr 2fr; gap: 1.2rem; align-items: center; padding: 1.3rem 1.5rem !important; }
+.enso-status { margin-bottom: 1.2rem; display: grid; grid-template-columns: 1.1fr 2fr; gap: 1.2rem; align-items: center; padding: 1.3rem 1.5rem !important; }
 .enso-status.warm { background: linear-gradient(135deg, #fff1ee, #ffffff); border-left: 6px solid #e10600; }
 .enso-status.cold { background: linear-gradient(135deg, #eaf2fb, #ffffff); border-left: 6px solid #2b6cb0; }
 .enso-big strong { display: block; font-size: 1.9rem; line-height: 1.15; color: #13293d; margin-top: .3rem; }
