@@ -176,11 +176,24 @@ def tara():
 
 
 # ---------- News ----------
+NEWS_MUST = ("ice", "arctic", "antarctic", "greenland", "glacier", "permafrost", "climate", "warming", "heat",
+             "drought", "flood", "wildfire", "emission", "carbon", "sea level", "storm", "record", "temperature", "el niño", "la niña")
+NEWS_NEVER = ("basketball", "football", "soccer", "hockey", "baseball", "volleyball", "varsity", "playoff", "wolfpack",
+              "game", "season opener", "tickets", "obituary", "real estate", "recipe", "watching")
+
+
 def news():
+    """Only big stories about ice or climate: covered by at least 3 outlets, and clearly on topic."""
     d = load_json(ROOT / "data" / "reading.json") or {}
-    top = d.get("top") or []
+    top = [st for st in (d.get("top") or []) if st.get("topic") in ("news", "climate")]
     out = []
-    for i, st in enumerate(top[:2]):
+    for st in top:
+        t = st["title"].lower()
+        if any(w in t for w in NEWS_NEVER) or not any(w in t for w in NEWS_MUST):
+            continue
+        if len(out) >= 2:
+            break
+        i = len(out)
         if st.get("outlets", 1) >= 3:
             out.append(hl(70 - i * 10, "News", st["title"], f"Covered by {st['outlets']} news outlets, including {st['source']}.",
                           st["url"], st.get("date", "")))
