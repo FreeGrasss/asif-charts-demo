@@ -22,7 +22,7 @@
   <div class="panel-head"><h2>Temperature north of 80°N</h2><span class="src">Source: Danish Meteorological Institute (DMI)</span></div>
   <p class="intro">The classic DMI graph: the daily mean temperature over the central Arctic, north of 80°N, compared with DMI's climate curve for 1958-2002.</p>
   <div class="grid" id="panel" data-watch="dmi_80n" data-watch-mode="note">
-    <figure class="card wide" style="margin:0">
+    <figure class="card" style="margin:0">
       <img src="charts/DMI%2080N%201.png" alt="DMI daily mean temperature north of 80N" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
       <figcaption>Daily mean temperature north of 80°N · <a href="charts/DMI_80N.csv" download>data (CSV)</a></figcaption>
     </figure>
@@ -30,11 +30,28 @@
   <div class="panel-head" style="margin-top:1.75rem"><h2>Whole Arctic (66.5-90°N)</h2><span class="src">Source: ERA5 via Climate Reanalyzer</span></div>
   <p class="intro">The average 2 m air temperature over the whole Arctic, from the ERA5 reanalysis. The shaded band shows the coldest and warmest values for each day since 1979.</p>
   <div class="grid" id="panel2">
-    <figure class="card wide" style="margin:0">
+    <figure class="card" style="margin:0">
       <img src="charts/ERA5%20Arctic%201.png" alt="ERA5 Arctic daily 2 m temperature" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
       <figcaption>Daily 2 m temperature, Arctic average · <a href="charts/ERA5_Arctic_T2.csv" download>data (CSV)</a></figcaption>
     </figure>
+    <figure class="card" style="margin:0">
+      <img src="charts/Arctic%20anomaly%201.png" alt="Arctic temperature anomaly, last 365 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>How far above or below normal, every day of the last year</figcaption>
+    </figure>
   </div>
+  <div class="panel-head" style="margin-top:1.75rem"><h2>Cold to grow ice: freezing degree days</h2><span class="src">Source: ERA5 via Climate Reanalyzer</span></div>
+  <p class="intro">Every day below 0 °C adds to the total: a day at -20 °C adds 20. The more freezing degree days, the more cold there has been to grow ice. Counted from 1 September, over the whole Arctic.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0">
+      <img src="charts/Arctic%20FDD%201.png" alt="Arctic freezing degree days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>This freezing season against recent seasons and earlier decades</figcaption>
+    </figure>
+    <figure class="card" style="margin:0">
+      <img src="charts/Arctic%20yearly%201.png" alt="Arctic yearly temperature since 1940" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
+      <figcaption>Every year since 1940, compared with 1991-2020, and the world as a whole</figcaption>
+    </figure>
+  </div>
+  <p class="intro" style="margin-top:1rem">Talk about it on the forum: <a href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">Arctic sea ice board</a>.</p>
 </main>
 
 <footer>

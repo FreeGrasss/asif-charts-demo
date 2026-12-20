@@ -37,7 +37,7 @@ NEGATIVE_COLOR  = '#C94C4C'
 WHITE           = '#FFFFFF'
 GRID_COLOR      = '#8FB8C4'   
 
-N_RECORD_LOW_YEARS = 3
+N_RECORD_LOW_YEARS = 5
 LOOKBACK_YEARS = 15
 MIN_TINT = to_rgba(POSITIVE_COLOR, 0.18)
 MAX_TINT = to_rgba(NEGATIVE_COLOR, 0.18)
@@ -460,8 +460,8 @@ def generate_charts(df, source_name, metric):
 
     # --- DYNAMIC ROLLING WINDOW LOGIC ---
     curr_plot_date = datetime.date(2024, curr_date.month, curr_date.day)
-    start_window = curr_plot_date - datetime.timedelta(days=42)
-    end_window = curr_plot_date + datetime.timedelta(days=42)
+    start_window = curr_plot_date - datetime.timedelta(days=75)
+    end_window = curr_plot_date + datetime.timedelta(days=75)
 
     def decadal_mean(sub_df, value_col):
         avg_series = sub_df.groupby('day_of_year_dt')[value_col].mean()

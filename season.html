@@ -95,7 +95,7 @@
   function show(ds) {
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
     const cards = order.map(n => `
-      <figure class="card ${n <= 2 ? "wide" : ""}" style="margin:0">
+      <figure class="card" style="margin:0">
         <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
         <figcaption>${captions[n]}</figcaption>

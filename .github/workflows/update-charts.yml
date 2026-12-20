@@ -49,6 +49,7 @@ jobs:
           python ../scripts/snow_ocean.py || echo "::warning::Snow/ocean script failed"
           python ../scripts/greenland.py || echo "::warning::Greenland script failed"
           python ../scripts/climate.py || echo "::warning::Climate script failed"
+          python ../scripts/temperature_more.py || echo "::warning::Extra temperature charts failed"
           timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"
           mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed")
 

@@ -36,7 +36,7 @@ CURRENT_SEASON_COLOR = '#FF0000'
 WHITE           = '#FFFFFF'
 GRID_COLOR      = '#8FB8C4'   
 
-N_RECORD_LOW_YEARS = 3
+N_RECORD_LOW_YEARS = 5
 LOOKBACK_YEARS = 15
 MIN_TINT = to_rgba(NEGATIVE_COLOR, 0.18)
 MAX_TINT = to_rgba(POSITIVE_COLOR, 0.18)
@@ -297,8 +297,8 @@ def generate_charts(df, metric):
     
     curr_plot_year = 2023 if curr_date.month >= 7 else 2024
     curr_plot_date = datetime.date(curr_plot_year, curr_date.month, curr_date.day)
-    start_window = curr_plot_date - datetime.timedelta(days=42)
-    end_window = curr_plot_date + datetime.timedelta(days=42)
+    start_window = curr_plot_date - datetime.timedelta(days=75)
+    end_window = curr_plot_date + datetime.timedelta(days=75)
 
     base_dates = pd.date_range("2023-07-01", "2024-06-30")
 

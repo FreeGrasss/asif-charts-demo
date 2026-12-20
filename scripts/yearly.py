@@ -59,10 +59,17 @@ def chart(data_name, out_name, label, credit):
     # Lowest year on record at the yearly minimum (complete years only)
     full = df[(df["year"] < this) & (df["year"] > df["year"].min())]
     low_year = int(full.loc[full.groupby("year")["val"].idxmin()].sort_values("val").iloc[0]["year"])
-    for y, color, style, lw in [(low_year, "#7a3fa0", ":", 2.2), (prev, "#1f77b4", "--", 2.2)]:
+    recent = list(range(this - 10, this))
+    palette = ["#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
+               "#9467bd", "#2ca02c", "#ff7f0e", "#d4a017", "#1f77b4"]
+    years = ([low_year] if low_year not in recent else []) + recent
+    for y in years:
         d = df[df["year"] == y].sort_values("x")
-        ax.plot(d["x"], d["val"], color=color, ls=style, lw=lw,
-                label=f"{y}" + (" (lowest minimum)" if y == low_year else ""))
+        if y == low_year:
+            style = dict(color="#4b0082", ls=":", lw=2.2)
+        else:
+            style = dict(color=palette[recent.index(y)], ls="-", lw=2.0 if y == prev else 1.2)
+        ax.plot(d["x"], d["val"], label=f"{y}" + (" (lowest minimum)" if y == low_year else ""), **style)
 
     cur = df[df["year"] == this].sort_values("x")
     ax.plot(cur["x"], cur["val"], color=RED, lw=3.2, label=str(this), zorder=10)
@@ -78,9 +85,9 @@ def chart(data_name, out_name, label, credit):
     ax.set_ylabel("Million km²", color=TITLE)
     ax.set_title(f"{label}, whole year | As at {last:%d %b %Y}", fontsize=13,
                  fontweight="bold", color=TITLE, pad=12)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.12), ncol=7, fontsize=9, frameon=False)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=8, fontsize=9, frameon=False)
     ax.annotate(f"{credit} · Decade averages smoothed over 5 days · Chart: ASIF Charts",
-                xy=(1, 0), xycoords="axes fraction", xytext=(0, -70), textcoords="offset points",
+                xy=(1, 0), xycoords="axes fraction", xytext=(0, -104), textcoords="offset points",
                 ha="right", fontsize=8, style="italic", color=TITLE)
     fig.savefig(f"{out_name} 5.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)

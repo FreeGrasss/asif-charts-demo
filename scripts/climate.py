@@ -117,6 +117,7 @@ def global_temp():
     days = np.arange(1, 367)
     x = [BASE + datetime.timedelta(days=int(t) - 1) for t in days]
     past = np.array([series[str(y)][:366] for y in years if 1979 <= y < cur])
+    pd.DataFrame({str(y): series[str(y)][:366] for y in years}, index=days).to_csv(OUT / "ERA5_World_T2.csv", index_label="day")
     fig, ax = plt.subplots(figsize=(12, 6.5))
     ax.fill_between(x, np.nanmin(past, axis=0), np.nanmax(past, axis=0), color="#c7e3ef", lw=0, label=f"Range 1979-{cur - 1}")
     if "1991-2020" in series:
