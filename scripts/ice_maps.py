@@ -6,6 +6,8 @@
     maps/NSIDC vs last year.png      today compared with the same date last year
   EUMETSAT OSI SAF daily ice type (10 km netCDF), the near-real-time stand-in for ice age:
     maps/OSI SAF ice type.png        first-year and multi-year ice today
+  EUMETSAT OSI SAF ice drift (62.5 km, measured over two days):
+    maps/OSI SAF ice drift.png       where the ice is moving, and how fast
 Run from inside charts/. Writes maps/maps_status.json for the highlights.
 """
 import datetime as dt
@@ -203,11 +205,69 @@ def osi_type_maps(status):
     status["osi_type"] = {"date": f"{day}", "myi_mkm2": round(ar["myi"], 3), "fyi_mkm2": round(ar["fyi"], 3)}
 
 
+def osi_nc(kind, day):
+    import xarray as xr
+    raw = osi_file(kind, day) if kind != "drift_lr/merged" else None
+    if kind == "drift_lr/merged":
+        cat = fetch(OSI_CAT.format(kind=kind, y=day.year, m=day.month), tries=2)
+        names = sorted(set(re.findall(r"ice_drift_nh_[\w.-]*-" + day.strftime("%Y%m%d") + r"1200\.nc", cat.decode(errors="ignore")))) if cat else []
+        raw = fetch(OSI.format(kind=kind, y=day.year, m=day.month) + names[0], tries=2) if names else None
+    if raw is None:
+        return None
+    p = CACHE / f"_{kind.split('/')[0]}.nc"
+    p.write_bytes(raw)
+    ds = xr.open_dataset(p)
+    ds.load()
+    ds.close()
+    p.unlink(missing_ok=True)
+    return ds
+
+
+def osi_drift_map(status):
+    day = dt.date.today()
+    dr = None
+    for _ in range(6):
+        dr = osi_nc("drift_lr/merged", day)
+        if dr is not None:
+            break
+        day -= dt.timedelta(days=1)
+    if dr is None:
+        raise RuntimeError("no OSI SAF drift file in the last 6 days")
+    cc = osi_nc("conc", day)
+    fig, ax = plt.subplots(figsize=(8.6, 9))
+    ax.set_facecolor(OCEAN)
+    if cc is not None:
+        c = cc["ice_conc"].values.squeeze()
+        X, Y = np.meshgrid(cc["xc"].values, cc["yc"].values)
+        ax.pcolormesh(X, Y, np.where(np.isnan(c), 1, np.nan), cmap=mcolors.ListedColormap([LAND]), shading="auto", rasterized=True)
+        ax.pcolormesh(X, Y, np.where(c >= 15, c, np.nan), cmap=mcolors.ListedColormap(["#eef4f8"]), shading="auto", rasterized=True)
+    dx, dy = dr["dX"].values.squeeze(), dr["dY"].values.squeeze()     # km over 48 hours, along the grid axes
+    xs, ys = np.meshgrid(dr["xc"].values, dr["yc"].values)
+    hours = 48.0
+    speed = np.hypot(dx, dy) / hours * 24                              # km per day
+    ok = np.isfinite(speed)
+    q = ax.quiver(xs[ok], ys[ok], dx[ok], dy[ok], speed[ok], cmap="YlOrRd", clim=(0, 25), angles="xy",
+                  scale_units="xy", scale=1 / 6, width=0.0025, headwidth=3.5)
+    lim_x = (cc["xc"].values.min(), cc["xc"].values.max()) if cc is not None else (xs.min(), xs.max())
+    lim_y = (cc["yc"].values.min(), cc["yc"].values.max()) if cc is not None else (ys.min(), ys.max())
+    ax.set_xlim(-3300, 3000); ax.set_ylim(-3600, 3300); ax.set_aspect("equal")
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    ax.set_title(f"Sea ice drift over two days, measured from space | to {day:%d %b %Y}", fontsize=12.5,
+                 fontweight="bold", color=INK, pad=10)
+    fig.colorbar(q, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="max").set_label("Drift speed (km per day)", color=INK)
+    save(fig, "OSI SAF ice drift.png", "Data: EUMETSAT OSI SAF low-resolution ice drift (OSI-405), 62.5 km · Map: ASIF Charts",
+         "Arrows show where the ice moved in 48 hours (arrow length x6). Pale: ice cover. Grey: land.")
+    status["osi_drift"] = {"date": f"{day}", "mean_speed_km_day": round(float(np.nanmean(speed)), 1),
+                           "max_speed_km_day": round(float(np.nanmax(speed)), 1)}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     CACHE.mkdir(exist_ok=True)
     status = {}
-    for name, fn in [("NSIDC maps", nsidc_maps), ("OSI SAF ice type", osi_type_maps)]:
+    for name, fn in [("NSIDC maps", nsidc_maps), ("OSI SAF ice type", osi_type_maps), ("OSI SAF ice drift", osi_drift_map)]:
         try:
             fn(status)
         except Exception as e:

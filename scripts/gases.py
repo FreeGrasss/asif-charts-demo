@@ -103,7 +103,8 @@ def gml_table(url):
     else:  # flask month files: site year month value
         df = df.iloc[:, :4]; df.columns = ["site_code", "year", "month", "value"]
     for c in df.columns[1:]:
-        df[c] = pd.to_numeric(df[c], errors="coerce")
+        if c not in ("qcflag", "datetime", "midpoint_time"):
+            df[c] = pd.to_numeric(df[c], errors="coerce")
     df = df[df["value"] > 0]
     if "qcflag" in df:
         df = df[df["qcflag"].astype(str).str[0] == "."]
@@ -148,7 +149,6 @@ def utqiagvik_chart():
         ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=0.6)
         for code, name, color in [("brw", "Utqiaġvik (Barrow), Alaska", RED), ("mlo", "Mauna Loa, Hawaii", TITLE)]:
             d = gml_table(GML.format(g=g, kind="in-situ", kind2="insitu", s=code, res="DailyData"))
-            print(f"[gases] {g} {code} daily: {len(d)} rows, {d['date'].min()} to {d['date'].max()}, columns {list(d.columns)[:8]}")
             d = d[d["date"] >= start]
             ax.plot(d["date"], d["value"], color=color, lw=1.2, label=name)
             end = max(end or d["date"].max(), d["date"].max())

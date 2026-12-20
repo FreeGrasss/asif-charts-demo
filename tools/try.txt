@@ -1,5 +1,6 @@
 # Commands run from charts/ by the Try workflow (development only)
 python ../scripts/gases.py
 python ../scripts/ice_maps.py
-curl -s https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_brw_surface-insitu_1_ccgg_DailyData.txt | grep -v "^#" | head -3; curl -s https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_brw_surface-insitu_1_ccgg_DailyData.txt | grep "^#" | tail -3
-HYCOM_MAP_DAYS=8 timeout 30m python ../scripts/hycom_maps.py
+python ../scripts/icesat2.py
+HYCOM_MAP_DAYS=6 timeout 30m python ../scripts/hycom_maps.py
+ls -la hycom hycom/days | head -40

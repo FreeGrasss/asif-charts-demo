@@ -17,7 +17,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q matplotlib pandas numpy openpyxl xarray netCDF4 pillow
+      - run: pip install -q matplotlib pandas numpy openpyxl xarray netCDF4 pillow && (which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - uses: actions/cache@v4
+        with: { path: charts/hycom/days, key: 'hycom-days-${{ github.run_id }}', restore-keys: 'hycom-days-' }
       - name: Run
         working-directory: charts
         env:
@@ -28,7 +30,7 @@ jobs:
         run: |
           before=$(mktemp); touch "$before"; sleep 1
           grep -v '^#' ../tools/try.txt | while read -r cmd; do [ -n "$cmd" ] && { echo "### $cmd"; eval "$cmd" || echo "### FAILED: $cmd"; }; done
-          mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -exec cp --parents {} /tmp/out/ \;
+          mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -not -path './hycom/days/*' -exec cp --parents {} /tmp/out/ \;
       - name: Push the output to the try-output branch (never main)
         run: |
           cd /tmp/out && git init -q -b try-output && git add -A

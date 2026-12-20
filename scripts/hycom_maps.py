@@ -6,10 +6,8 @@ without cartopy: the lat/lon grid is projected to a north polar view here.
 
 Writes (run from inside charts/):
   hycom/HYCOM thickness.png       ice thickness, latest day
-  hycom/HYCOM drift.png           ice speed and direction, latest day
   hycom/HYCOM concentration.png   ice concentration, latest day
   hycom/HYCOM thickness 30 days.gif / .mp4   the last 30 days
-  hycom/HYCOM drift 30 days.gif / .mp4
 Daily fields are kept in hycom/days/ (cached between runs by the workflow, not in git).
 """
 import datetime as dt
@@ -107,7 +105,7 @@ def projection():
     return r * np.sin(a), -r * np.cos(a), a
 
 
-def canvas(title, size=(9, 9.6)):
+def canvas(title, size=(9, 8.4)):
     fig, ax = plt.subplots(figsize=size)
     ax.set_facecolor(OCEAN)
     ax.set_xlim(-LIM, LIM); ax.set_ylim(-LIM, LIM); ax.set_aspect("equal")
@@ -122,7 +120,7 @@ def draw_land(ax, x, y, c):
     ax.pcolormesh(x, y, np.where(np.isnan(c), 1, np.nan), cmap=mcolors.ListedColormap([LAND]), shading="auto", rasterized=True)
 
 
-def thickness_frame(d, x, y, day, size=(9, 9.6)):
+def thickness_frame(d, x, y, day, size=(9, 8.4)):
     h, c = d["sih"].astype(float), d["sic"].astype(float)
     fig, ax = canvas(f"Sea ice thickness, US Navy HYCOM/CICE | {day:%d %b %Y}", size)
     draw_land(ax, x, y, c)
@@ -175,7 +173,7 @@ def animate(kind, files, x, y, a):
     for k, f in enumerate(files):
         d = np.load(f)
         day = pd.Timestamp(f.stem)
-        fig = thickness_frame(d, x, y, day, (7, 7.5)) if kind == "thickness" else drift_frame(d, x, y, a, day, (7, 7.5))
+        fig = thickness_frame(d, x, y, day, (7, 6.6))
         fig.savefig(tmp / f"{k:03d}.png", dpi=90, facecolor="white")
         plt.close(fig)
     name = OUT / f"HYCOM {kind} 30 days"
@@ -205,7 +203,6 @@ def main():
     x, y, a = projection()
     d, day = np.load(files[-1]), pd.Timestamp(files[-1].stem)
     for name, make in [("HYCOM thickness.png", lambda: thickness_frame(d, x, y, day)),
-                       ("HYCOM drift.png", lambda: drift_frame(d, x, y, a, day)),
                        ("HYCOM concentration.png", lambda: concentration_frame(d, x, y, day))]:
         try:
             fig = make()
@@ -214,7 +211,7 @@ def main():
         except Exception as e:
             print(f"[hycom_maps] {name} failed: {e}")
     if len(files) >= 5 and shutil.which("ffmpeg"):
-        for kind in ("thickness", "drift"):
+        for kind in ("thickness",):   # the model's drift field has artefacts near the pole: drift comes from OSI SAF instead
             try:
                 animate(kind, files[-30:], x, y, a)
             except Exception as e:
