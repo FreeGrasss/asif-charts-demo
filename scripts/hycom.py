@@ -154,19 +154,23 @@ def thickness_map(ds, ti):
     r = 2 * R * np.tan(np.deg2rad(90 - LAT) / 2)
     a = np.deg2rad(LON + 45)  # rotate so Greenland/Canada sit at the bottom left, Siberia top right
     x, y = r * np.sin(a), -r * np.cos(a)
-    land = np.isnan(h)
-    hv = np.where((c >= 0.15) & ~land, h, np.nan)
+    land = np.isnan(c)  # the model has no concentration over land; open water is 0
+    hv = np.where((np.nan_to_num(c) >= 0.15) & ~land, np.nan_to_num(h), np.nan)
     fig, ax = plt.subplots(figsize=(9, 9))
-    ax.set_facecolor("#13293d")
+    ax.set_facecolor("#1d3d5c")
     ax.pcolormesh(x, y, np.where(land, 1, np.nan), cmap=mcolors.ListedColormap(["#c9c2b4"]), shading="auto")
     im = ax.pcolormesh(x, y, hv, cmap="viridis", vmin=0, vmax=4, shading="auto")
     lim = 3600
-    ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal")
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, extend="max"); cb.set_label("Ice thickness (m)", color=INK)
     when = to_time(ds["time"].values[ti])
     ax.set_title(f"Arctic sea ice thickness, US Navy HYCOM/CICE model | {when:%d %b %Y %H:%M} UTC",
                  fontsize=12, fontweight="bold", color=INK, pad=10)
     fig.text(0.98, 0.02, CREDIT, ha="right", fontsize=7, style="italic", color=INK)
+    fig.text(0.02, 0.02, "Dark blue: open water. Grey: land.", ha="left", fontsize=8, color=INK)
     fig.savefig(OUT / "HYCOM thickness map.png", dpi=130, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
