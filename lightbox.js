@@ -38,3 +38,14 @@
   window.addEventListener("mousemove", e => { if (!drag) return; stage.scrollLeft = drag.l - (e.clientX - drag.x); stage.scrollTop = drag.t - (e.clientY - drag.y); drag.moved = true; });
   window.addEventListener("mouseup", () => { if (drag && drag.moved) img.addEventListener("click", ev => ev.stopImmediatePropagation(), { capture: true, once: true }); drag = null; });
 })();
+
+// Drop-down menus: only one open at a time, close when clicking elsewhere.
+(function () {
+  const groups = document.querySelectorAll(".nav-group");
+  groups.forEach(g => g.addEventListener("toggle", () => {
+    if (g.open) groups.forEach(o => { if (o !== g) o.open = false; });
+  }));
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".nav-group")) groups.forEach(g => g.open = false);
+  });
+})();

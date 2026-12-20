@@ -1,0 +1,13 @@
+# Contributing to ASIF Charts
+
+Thanks for helping! The plain-language version is on the site: https://freegrasss.github.io/asif-charts-demo/contribute.html
+
+**Ask, share or discuss:** in the ASIG thread on the Arctic Sea Ice Forum: https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html
+
+**Working on the code with an AI assistant:** connect it to this repository and let it read `CLAUDE.md` first. That file has the rules for charts, pages, credits and copyright.
+
+**The short version of the rules**
+- The forum comes first: every page leads back to it.
+- Every chart credits its data source and its maker. Contributors' scripts are not changed without their OK.
+- No images without the owner's permission.
+- One change per pull request, with a clear description. Another maintainer reviews it before it goes live.
