@@ -30,7 +30,7 @@ jobs:
         run: |
           before=$(mktemp); touch "$before"; sleep 1
           grep -v '^#' ../tools/try.txt | while read -r cmd; do [ -n "$cmd" ] && { echo "### $cmd"; eval "$cmd" || echo "### FAILED: $cmd"; }; done
-          mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -not -path './hycom/days/*' -exec cp --parents {} /tmp/out/ \;
+          mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.jpg' -o -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -not -path './hycom/days/*' -exec cp --parents {} /tmp/out/ \;
       - name: Push the output to the try-output branch (never main)
         run: |
           cd /tmp/out && git init -q -b try-output && git add -A

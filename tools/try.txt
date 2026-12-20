@@ -1,2 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-python ../scripts/icesat2.py
+mkdir -p asig && cd asig && python ../../tools/asig_inventory.py
