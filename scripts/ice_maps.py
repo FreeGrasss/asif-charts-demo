@@ -6,7 +6,6 @@
     maps/NSIDC vs last year.png      today compared with the same date last year
   EUMETSAT OSI SAF daily ice type (10 km netCDF), the near-real-time stand-in for ice age:
     maps/OSI SAF ice type.png        first-year and multi-year ice today
-    maps/OSI SAF multi-year ice.png  multi-year ice area on this date, every year since 2005
 Run from inside charts/. Writes maps/maps_status.json for the highlights.
 """
 import datetime as dt
@@ -89,9 +88,9 @@ def base_map(land, title, size=(8.6, 10.6)):
 
 
 def save(fig, name, credit, note=""):
-    fig.text(0.98, 0.012, credit, ha="right", fontsize=7.5, style="italic", color=INK)
+    fig.text(0.98, 0.008, credit, ha="right", fontsize=7.5, style="italic", color=INK)
     if note:
-        fig.text(0.02, 0.012, note, ha="left", fontsize=8, color=INK)
+        fig.text(0.02, 0.035, note, ha="left", fontsize=8.5, color=INK)
     fig.savefig(OUT / name, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -175,7 +174,7 @@ def type_areas(t):
             "amb": float(np.sum(t == 4) * cell / 1e6)}
 
 
-def osi_type_maps(status, budget=24):
+def osi_type_maps(status):
     day = dt.date.today()
     t = None
     for _ in range(6):
@@ -199,49 +198,9 @@ def osi_type_maps(status, budget=24):
     save(fig, "OSI SAF ice type.png", "Data: EUMETSAT OSI SAF ice type (OSI-403), 10 km · Map: ASIF Charts",
          "Multi-year ice survived at least one summer melt.")
 
-    # multi-year ice on this date in every year (cached, filled in a few years per run)
-    cache = CACHE / "osi_myi_by_year.csv"
-    df = pd.read_csv(cache) if cache.exists() else pd.DataFrame(columns=["date", "myi", "fyi"])
-    df = df[df["date"] != f"{day}"]
-    df.loc[len(df)] = [f"{day}", ar["myi"], ar["fyi"]]
-    have = set(df["date"])
-    for y in range(day.year - 1, 2004, -1):
-        if budget <= 0:
-            break
-        d = day.replace(year=y)
-        if f"{d}" in have:
-            continue
-        budget -= 1
-        tt = ice_type(d)
-        if tt is None:
-            print(f"[ice_maps] no ice type file for {d}")
-            df.loc[len(df)] = [f"{d}", np.nan, np.nan]
-            continue
-        a = type_areas(tt)
-        df.loc[len(df)] = [f"{d}", a["myi"], a["fyi"]]
-    df.sort_values("date").to_csv(cache, index=False)
-    md = day.strftime("-%m-%d")
-    same = df[df["date"].str.endswith(md)].dropna().copy()
-    same["year"] = same["date"].str[:4].astype(int)
-    same = same.sort_values("year")
-    if len(same) >= 3:
-        fig, ax = plt.subplots(figsize=(12, 6.5))
-        ax.set_facecolor("#eaf3f8"); ax.grid(True, ls="--", color="#9fb7c6", alpha=.6, axis="y")
-        cols = [RED if y == day.year else "#3f5e78" for y in same["year"]]
-        ax.bar(same["year"], same["myi"], color=cols)
-        ax.set_ylabel("Multi-year ice area (million km²)", color=INK)
-        rank = int((same["myi"] < ar["myi"]).sum()) + 1
-        ax.set_title(f"Multi-year sea ice on {day:%d %B}, every year | {day.year}: {ar['myi']:.2f} million km² "
-                     f"({'lowest' if rank == 1 else f'{rank}th lowest'} of {len(same)})",
-                     fontsize=12.5, fontweight="bold", color=INK, pad=10)
-        ax.annotate("Data: EUMETSAT OSI SAF ice type (OSI-403) · Multi-year ice = ice that survived a summer · Chart: ASIF Charts",
-                    xy=(1, 0), xycoords="axes fraction", xytext=(0, -36), textcoords="offset points",
-                    ha="right", fontsize=8, style="italic", color=INK)
-        fig.savefig(OUT / "OSI SAF multi-year ice.png", dpi=150, bbox_inches="tight", facecolor="white")
-        plt.close(fig)
-        status["osi_type"] = {"date": f"{day}", "myi_mkm2": round(ar["myi"], 3), "rank_low": rank, "years": int(len(same))}
-    else:
-        status["osi_type"] = {"date": f"{day}", "myi_mkm2": round(ar["myi"], 3)}
+    # Year-to-year comparison left out on purpose: the ice type record changed algorithms over the
+    # years, so a bar per year would compare different products. NSIDC ice age (Earthdata) does that job.
+    status["osi_type"] = {"date": f"{day}", "myi_mkm2": round(ar["myi"], 3), "fyi_mkm2": round(ar["fyi"], 3)}
 
 
 def main():

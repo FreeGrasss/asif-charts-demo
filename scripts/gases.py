@@ -123,7 +123,8 @@ def arctic_chart(status):
             except Exception as e:
                 print(f"[gases] {g} {code}: {e}")
                 continue
-            d = d[d["date"] >= "1985-01-01"]
+            d = d[d["date"] >= "1985-01-01"].set_index("date")["value"]
+            d = d.resample("MS").mean().reset_index()   # gaps stay gaps instead of straight lines
             ax.plot(d["date"], d["value"], color=color, lw=2.4 if code == "mlo" else 1.3, label=name)
             if code == "brw":
                 last = d["date"].max()
@@ -147,6 +148,7 @@ def utqiagvik_chart():
         ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=0.6)
         for code, name, color in [("brw", "Utqiaġvik (Barrow), Alaska", RED), ("mlo", "Mauna Loa, Hawaii", TITLE)]:
             d = gml_table(GML.format(g=g, kind="in-situ", kind2="insitu", s=code, res="DailyData"))
+            print(f"[gases] {g} {code} daily: {len(d)} rows, {d['date'].min()} to {d['date'].max()}, columns {list(d.columns)[:8]}")
             d = d[d["date"] >= start]
             ax.plot(d["date"], d["value"], color=color, lw=1.2, label=name)
             end = max(end or d["date"].max(), d["date"].max())

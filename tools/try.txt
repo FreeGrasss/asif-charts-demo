@@ -1,5 +1,5 @@
 # Commands run from charts/ by the Try workflow (development only)
 python ../scripts/gases.py
 python ../scripts/ice_maps.py
-python -c "import xarray as xr; ds=xr.open_dataset('https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice', decode_times=False); print(ds); print(ds.lat.values[:3], ds.lat.values[-3:], ds.lat.size, ds.lon.size)"
-# rerun 1797791826
+curl -s https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_brw_surface-insitu_1_ccgg_DailyData.txt | grep -v "^#" | head -3; curl -s https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_brw_surface-insitu_1_ccgg_DailyData.txt | grep "^#" | tail -3
+HYCOM_MAP_DAYS=8 timeout 30m python ../scripts/hycom_maps.py
