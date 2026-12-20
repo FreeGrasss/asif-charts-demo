@@ -85,10 +85,11 @@ def region_chart(name, label, measure, tbl):
             ax.plot(xdates(tbl.index), tbl[y], color=RECENT[i], lw=1.3, ls=":", label=str(y))
     ax.plot(xdates(tbl.index), tbl[cur], color=CURRENT, lw=2.8, label=str(cur))
     past = tbl[[y for y in tbl.columns if y < cur]].loc[day].dropna()
-    rank = int((past < val).sum()) + 1
+    full = past.max() - past.min() < 0.01 * max(past.max(), 0.01) and abs(val - past.max()) < 0.01 * max(past.max(), 0.01)
+    rank = int((past < val - 0.0005).sum()) + 1
     d = BASE + datetime.timedelta(days=day - 1)
-    style(ax, f"{label}: sea ice {measure.lower()} (million km²) | {d:%d %b} {cur}: {val:.3f}, "
-              f"{'lowest' if rank == 1 else f'#{rank} lowest'} of {len(past) + 1} years")
+    verdict = "ice-covered, as every year on this date" if full else f"{'lowest' if rank == 1 else f'#{rank} lowest'} of {len(past) + 1} years"
+    style(ax, f"{label}: sea ice {measure.lower()} (million km²) | {d:%d %b} {cur}: {val:.3f}, {verdict}")
     ax.set_ylabel(f"{measure} (million km²)", color=INK)
     ax.xaxis.set_major_locator(mdates.MonthLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
@@ -100,7 +101,7 @@ def region_chart(name, label, measure, tbl):
             bbox=dict(facecolor="white", edgecolor="none", alpha=0.8))
     fig.savefig(OUT / f"{name} {measure}.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    return {"year": cur, "date": f"{d:%d %b}", "value": round(val, 3), "rank": rank, "years": len(past) + 1}
+    return {"year": cur, "date": f"{d:%d %b}", "value": round(val, 3), "rank": None if full else rank, "years": len(past) + 1}
 
 
 def overview(data, order):

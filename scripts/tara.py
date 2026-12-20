@@ -157,7 +157,7 @@ def ice_temp_chart(df, buoy):
     ax.invert_yaxis()
     ax.set_ylabel("Sensor number along the chain (1 = top, in the air)", color=INK)
     ax.xaxis_date(); date_axis(ax); ax.grid(False)
-    cb = fig.colorbar(im, ax=ax, pad=0.01, ticks=[-35, -30, -25, -20, -15, -10, -8, -6, -4, -2, 0]); cb.set_label("°C", color=INK)
+    cb = fig.colorbar(im, ax=ax, pad=0.01, ticks=[-35, -25, -15, -8, -6, -4, -2, 0]); cb.set_label("°C", color=INK)
     ax.text(0.01, 0.02, "Top: air and snow (cold, changing with the weather). Middle: the ice. Bottom: seawater at about -1.8 °C.\nThe boundary between ice and water sinking over time shows the ice growing thicker from below.",
             transform=ax.transAxes, fontsize=8, color=INK, bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
     credit(fig)

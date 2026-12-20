@@ -44,7 +44,7 @@
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
   const tabs = document.getElementById("tabs"), region = document.getElementById("region");
   const enc = s => "charts/regional/" + encodeURIComponent(s);
-  const rk = m => m ? `${m.rank === 1 ? "lowest" : "#" + m.rank + " lowest"} of ${m.years} years` : "";
+  const rk = m => !m ? "" : m.rank == null ? "fully ice-covered, as every year on this date" : `${m.rank === 1 ? "lowest" : "#" + m.rank + " lowest"} of ${m.years} years`;
   function show(r) {
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === r.id);
     region.innerHTML = ["Extent", "Area"].map(m => `
