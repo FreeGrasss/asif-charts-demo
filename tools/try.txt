@@ -1,2 +1,4 @@
 # Commands run from charts/ by the Try workflow (development only)
-mkdir -p asig && cd asig && SKIP_LINKS=1 python ../../tools/asig_inventory.py | grep IMG | head -40
+python ../scripts/ocean_enso.py
+curl -s https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for | head -6
+curl -s https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt | tail -3
