@@ -29,7 +29,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `links.html` | Curated link list |
 | `contribute.html` | How to help, in plain language |
 | `style.css` | All styling. Shared by every page |
-| `lightbox.js` | Image viewer (click to enlarge, click to zoom, drag to pan) |
+| `lightbox.js` | Image viewer (click to enlarge, click to zoom, drag to pan) and the drop-down menus |
 | `scripts/` | Python scripts that make charts and data |
 | `charts/` | Generated images and data. **Never edit by hand**, the workflow overwrites them |
 | `data/picks.json` | The "Worth reading" picks. Edit this to add papers, posts or explainers |
