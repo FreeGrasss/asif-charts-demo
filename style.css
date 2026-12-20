@@ -192,3 +192,10 @@ header { overflow: visible; }
 .report-actions { display: flex; gap: .5rem; }
 .report-actions .tab { text-decoration: none; font-size: .9rem; }
 .report pre { margin: .8rem 0 0; padding: 1rem; background: var(--ice); border-radius: 10px; font-size: .85rem; line-height: 1.5; white-space: pre-wrap; max-height: 420px; overflow: auto; }
+.paused { grid-column: 1 / -1; margin: 0; padding: .7rem 1rem; background: #fff4e5; border: 1px solid #f3d19e; border-radius: 10px; color: #7a4b00; font-size: .92rem; }
+.status-list { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: .3rem 1.5rem; }
+.status-list li { display: flex; align-items: baseline; gap: .5rem; flex-wrap: wrap; font-size: .92rem; }
+.status-list li span:last-child { color: var(--ink-soft); }
+.dot { width: .65rem; height: .65rem; border-radius: 50%; display: inline-block; flex: none; }
+.dot.good { background: #2e9e5b; } .dot.bad { background: #e10600; } .dot.unknown { background: #b3b3b3; }
+[hidden] { display: none !important; }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This season | ASIF Charts</title>
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261220l">
+<link rel="stylesheet" href="style.css?v=20261220m">
 </head>
 <body>
 
@@ -42,8 +42,8 @@
 
   <div class="panel-head" style="margin-top:2rem"><h2>The ice right now</h2></div>
   <div class="grid" id="live">
-    <figure class="card" style="margin:0"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 Arctic sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
-    <figure class="card" style="margin:0"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_extent_hires.png" alt="NSIDC Arctic sea ice extent today" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 Arctic sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="nsidc_arctic_maps"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_extent_hires.png" alt="NSIDC Arctic sea ice extent today" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
   </div>
   <p class="extras" style="margin-top:1rem"><a href="live.html">More maps and live images →</a> &nbsp; <a href="./">Research and news →</a></p>
 </main>
@@ -160,6 +160,6 @@
       </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
 </script>
-<script src="lightbox.js?v=2"></script>
+<script src="lightbox.js?v=3"></script>
 </body>
 </html>

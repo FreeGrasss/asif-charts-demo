@@ -86,3 +86,30 @@
     if (!e.target.closest(".nav-group")) groups.forEach(g => g.open = false);
   });
 })();
+
+// Source monitor: hide live images whose source has stopped updating, show them again when it resumes.
+// data-watch="key" on a figure (keys in data/sources.json). data-watch-mode="note" shows a notice instead of hiding.
+(function () {
+  const els = () => document.querySelectorAll("[data-watch]");
+  if (!els().length && !document.getElementById("source-status")) return;
+  fetch((document.querySelector('link[href^="style.css"]') ? "" : "") + "data/sources.json", { cache: "no-store" })
+    .then(r => r.json()).then(src => {
+      const apply = () => els().forEach(el => {
+        const s = src[el.dataset.watch]; if (!s) return;
+        if (el.dataset.watchMode === "note") {
+          if (s.stale && !el.querySelector(".paused")) {
+            const n = document.createElement("p"); n.className = "paused";
+            n.textContent = `${s.name} has not published new data since ${s.last}. This chart shows the latest available data and will update by itself when the source resumes.`;
+            el.prepend(n);
+          }
+        } else {
+          el.hidden = !!s.stale;
+        }
+      });
+      apply();
+      new MutationObserver(apply).observe(document.querySelector("main"), { childList: true, subtree: true });
+      const box = document.getElementById("source-status");
+      if (box) box.innerHTML = Object.values(src).map(s => `<li><span class="dot ${s.stale ? "bad" : s.last ? "good" : "unknown"}"></span>
+        <strong>${s.name}</strong> <span>${s.stale ? "paused since " + (s.stale_since || s.last) : s.last ? "last update " + s.last : (s.note || "")}${s.resumed ? " · updating again since " + s.resumed : ""}</span></li>`).join("");
+    }).catch(() => {});
+})();

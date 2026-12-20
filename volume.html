@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sea ice volume | ASIF Charts</title>
 <meta name="description" content="Arctic sea ice volume and thickness: daily model volume, thickness maps and PIOMAS, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261220l">
+<link rel="stylesheet" href="style.css?v=20261220m">
 </head>
 <body>
 
@@ -28,7 +28,7 @@
 
   <div class="panel-head" style="margin-top:2rem"><h2>PIOMAS</h2><span class="src">Source: PIOMAS, University of Washington Polar Science Center</span></div>
   <p class="intro">PIOMAS combines a model with observations and goes back to 1979, so it shows the long-term decline best. The PIOMAS team usually publishes new data about once a month. The date of the latest available data is shown in the chart title.</p>
-  <div class="grid" id="panel">
+  <div class="grid" id="panel" data-watch="piomas" data-watch-mode="note">
     <figure class="card wide" style="margin:0"><img src="charts/PIOMAS%20Volume%201.png" alt="PIOMAS daily sea ice volume per year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily volume: this year compared with past decades and recent years</figcaption></figure>
     <figure class="card wide" style="margin:0"><img src="charts/PIOMAS%20Volume%202.png" alt="PIOMAS yearly maximum and minimum volume" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yearly maximum and minimum since 1979 · <a href="charts/PIOMAS_Volume.csv" download>data (CSV)</a></figcaption></figure>
   </div>
@@ -49,6 +49,6 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
-<script src="lightbox.js?v=2"></script>
+<script src="lightbox.js?v=3"></script>
 </body>
 </html>

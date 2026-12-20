@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snow, Greenland and ocean | ASIF Charts</title>
 <meta name="description" content="Northern Hemisphere snow cover, Greenland surface mass balance, sea surface temperature and the Arctic Oscillation, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261220l">
+<link rel="stylesheet" href="style.css?v=20261220m">
 </head>
 <body>
 
@@ -25,13 +25,20 @@
     <figure class="card wide" style="margin:0"><img src="charts/other/Snow%20cover%201.png" alt="Northern Hemisphere snow cover, weekly" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Weekly snow cover: this year against the past</figcaption></figure>
     <figure class="card wide" style="margin:0"><img src="charts/other/Snow%20cover%202.png" alt="Snow cover for the latest month, every year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The latest complete month, every year since 1967</figcaption></figure>
   </div>
-
-  <div class="panel-head" style="margin-top:2rem"><h2>Greenland melt</h2><span class="src">Live from NSIDC Greenland Today</span></div>
-  <p class="intro">Where and how much the surface of the Greenland Ice Sheet is melting. The melt season runs from about May to September.</p>
+  <div class="panel-head" style="margin-top:2rem"><h2>Greenland Ice Sheet</h2><span class="src">Source: Danish Meteorological Institute, Polar Portal</span></div>
+  <p class="intro">How much the Greenland Ice Sheet gains from snowfall and loses to melt at its surface, every day, from the Danish Meteorological Institute's weather model. A season runs from 1 September to 31 August. This does not include ice lost by calving glaciers.</p>
   <div class="grid">
-    <figure class="card" style="margin:0"><img src="https://nsidc.org/greenland-today/images/greenland_daily_melt_tmb.png" data-full="https://nsidc.org/greenland-today/images/greenland_daily_melt.png" alt="Greenland daily melt map" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))"><figcaption>Melt on the latest day · <a href="https://nsidc.org/ice-sheets-today">NSIDC</a></figcaption></figure>
-    <figure class="card" style="margin:0"><img src="https://nsidc.org/greenland-today/images/greenland_cumulative_melt_tmb.png" data-full="https://nsidc.org/greenland-today/images/greenland_cumulative_melt.png" alt="Greenland cumulative melt days" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))"><figcaption>Melt days this season · <a href="https://nsidc.org/ice-sheets-today">NSIDC</a></figcaption></figure>
-    <figure class="card wide" style="margin:0"><img src="https://nsidc.org/greenland-today/images/greenland_daily_melt_plot_tmb.png" data-full="https://nsidc.org/greenland-today/images/greenland_daily_melt_plot.png" alt="Greenland melt extent through the season" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))"><figcaption>Melt area through the season · <a href="https://nsidc.org/ice-sheets-today">NSIDC</a></figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/greenland/Greenland%20SMB%20accumulated.png" alt="Greenland accumulated surface mass balance per season" loading="lazy"><figcaption>Accumulated surface mass balance: this season against earlier seasons</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/greenland/Greenland%20melt%20area.png" alt="Greenland melt area" loading="lazy"><figcaption>Share of the ice sheet surface that is melting, per year</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/greenland/Greenland%20SMB%20daily.png" alt="Greenland daily surface mass balance" loading="lazy"><figcaption>Daily gain (blue) and loss (red) this season</figcaption></figure>
+  </div>
+
+  <div data-watch="nsidc_greenland" hidden>
+    <div class="panel-head" style="margin-top:2rem"><h2>Greenland melt maps</h2><span class="src">Live from NSIDC Greenland Today</span></div>
+    <div class="grid">
+      <figure class="card" style="margin:0"><img src="https://nsidc.org/greenland-today/images/greenland_daily_melt_tmb.png" data-full="https://nsidc.org/greenland-today/images/greenland_daily_melt.png" alt="Greenland daily melt map" loading="lazy" referrerpolicy="no-referrer"><figcaption>Melt on the latest day · <a href="https://nsidc.org/ice-sheets-today">NSIDC</a></figcaption></figure>
+      <figure class="card" style="margin:0"><img src="https://nsidc.org/greenland-today/images/greenland_cumulative_melt_tmb.png" data-full="https://nsidc.org/greenland-today/images/greenland_cumulative_melt.png" alt="Greenland melt days this season" loading="lazy" referrerpolicy="no-referrer"><figcaption>Melt days this season · <a href="https://nsidc.org/ice-sheets-today">NSIDC</a></figcaption></figure>
+    </div>
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Ocean temperature</h2><span class="src">Source: NOAA OISST via Climate Reanalyzer</span></div>
@@ -58,6 +65,6 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
-<script src="lightbox.js?v=2"></script>
+<script src="lightbox.js?v=3"></script>
 </body>
 </html>

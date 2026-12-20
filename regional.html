@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regional seas | ASIF Charts</title>
-<meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC.">
-<link rel="stylesheet" href="style.css?v=20261220l">
+<meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC and OSI SAF.">
+<link rel="stylesheet" href="style.css?v=20261220m">
 </head>
 <body>
 
@@ -19,16 +19,17 @@
 </header>
 
 <main>
-  <div class="panel-head"><h2>All seas at a glance</h2><span class="src">Source: NSIDC Sea Ice Index v4, regional data</span></div>
+  <div class="panel-head"><h2>All seas at a glance</h2><span class="src" id="src-label">Source: NSIDC Sea Ice Index v4, regional data</span></div>
+  <nav class="tabs" id="src-tabs" style="margin-bottom:.75rem"><button class="tab" data-src="nsidc" aria-selected="true">NSIDC</button><button class="tab" data-src="osi">OSI SAF</button></nav>
   <p class="intro">Each small chart is one sea. Red is this year, blue the 2010s average, and the shaded band the lowest and highest values since 1979. Pick a sea below for the full charts.</p>
   <div class="grid">
-    <figure class="card wide" style="margin:0"><img src="charts/regional/Regional%20overview.png" alt="Sea ice extent for every Arctic sea" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Sea ice extent per sea</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img id="overview" src="charts/regional/Regional%20overview.png" alt="Sea ice extent for every Arctic sea" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Sea ice extent per sea</figcaption></figure>
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Pick a sea</h2><span class="src" id="region-status"></span></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <div class="grid" id="region"></div>
-  <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Download the regional data (NSIDC)</a></div>
+  <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Regional data from NSIDC</a> <a href="https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/">Regional data from OSI SAF</a></div>
 </main>
 
 <footer>
@@ -43,23 +44,37 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
   const tabs = document.getElementById("tabs"), region = document.getElementById("region");
+  const SRC = { nsidc: { prefix: "", status: "regional_status.json", label: "Source: NSIDC Sea Ice Index v4, regional data", overview: "Regional overview.png" },
+                osi:   { prefix: "OSI ", status: "regional_status_osi.json", label: "Source: EUMETSAT OSI SAF Sea Ice Index v3, regional data", overview: "Regional overview OSI.png" } };
   const enc = s => "charts/regional/" + encodeURIComponent(s);
   const rk = m => !m ? "" : m.rank == null ? "fully ice-covered, as every year on this date" : `${m.rank === 1 ? "lowest" : "#" + m.rank + " lowest"} of ${m.years} years`;
+  let src = new URLSearchParams(location.search).get("source") === "osi" ? "osi" : "nsidc", list = [], current = null;
   function show(r) {
+    current = r.id;
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === r.id);
+    const P = SRC[src].prefix;
     region.innerHTML = ["Extent", "Area"].map(m => `
-      <figure class="card wide" style="margin:0"><img src="${enc(r.id + " " + m + ".png")}" data-gallery="${m}" alt="${r.name} sea ice ${m.toLowerCase()}" loading="lazy">
+      <figure class="card wide" style="margin:0"><img src="${enc(P + r.id + " " + m + ".png")}" data-gallery="${m}" alt="${r.name} sea ice ${m.toLowerCase()}" loading="lazy">
       <figcaption>${r.name}: sea ice ${m.toLowerCase()}${r[m.toLowerCase()] ? ` · ${r[m.toLowerCase()].date} ${r[m.toLowerCase()].year}: ${r[m.toLowerCase()].value.toFixed(3)} million km², ${rk(r[m.toLowerCase()])}` : ""}</figcaption></figure>`).join("");
-    history.replaceState(null, "", "#" + r.id);
+    history.replaceState(null, "", (src === "osi" ? "?source=osi" : location.pathname.split("/").pop()) + "#" + r.id);
   }
-  fetch("charts/regional/regional_status.json", { cache: "no-store" }).then(r => r.json()).then(list => {
-    window.galleries = {};
-    for (const m of ["Extent", "Area"])
-      window.galleries[m] = list.map(x => ({ src: enc(x.id + " " + m + ".png"), caption: `${x.name}: sea ice ${m.toLowerCase()}` }));
-    list.forEach(r => { const b = document.createElement("button"); b.className = "tab"; b.role = "tab"; b.dataset.id = r.id; b.textContent = r.name; b.onclick = () => show(r); tabs.appendChild(b); });
-    show(list.find(r => "#" + r.id === location.hash) || list.find(r => r.id === "Beaufort") || list[0]);
-  }).catch(() => region.innerHTML = '<div class="missing">The regional charts are being generated. Check back soon.</div>');
+  function load() {
+    for (const b of document.querySelectorAll("#src-tabs .tab")) b.setAttribute("aria-selected", b.dataset.src === src);
+    document.getElementById("src-label").textContent = SRC[src].label;
+    const ov = document.getElementById("overview"); if (ov) ov.src = enc(SRC[src].overview);
+    fetch(enc(SRC[src].status), { cache: "no-store" }).then(r => r.json()).then(l => {
+      list = l; tabs.innerHTML = "";
+      window.galleries = {};
+      for (const m of ["Extent", "Area"])
+        window.galleries[m] = list.map(x => ({ src: enc(SRC[src].prefix + x.id + " " + m + ".png"), caption: `${x.name}: sea ice ${m.toLowerCase()} (${src === "osi" ? "OSI SAF" : "NSIDC"})` }));
+      list.forEach(r => { const b = document.createElement("button"); b.className = "tab"; b.role = "tab"; b.dataset.id = r.id; b.textContent = r.name; b.onclick = () => show(r); tabs.appendChild(b); });
+      const want = current || location.hash.slice(1) || "Beaufort";
+      show(list.find(r => r.id === want) || list[0]);
+    }).catch(() => region.innerHTML = '<div class="missing">The regional charts are being generated. Check back soon.</div>');
+  }
+  document.querySelectorAll("#src-tabs .tab").forEach(b => b.onclick = () => { src = b.dataset.src; load(); });
+  load();
 </script>
-<script src="lightbox.js?v=2"></script>
+<script src="lightbox.js?v=3"></script>
 </body>
 </html>

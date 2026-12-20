@@ -200,7 +200,14 @@ def news():
     return out
 
 
-FINDERS = [arctic_extent, regional, temperature, greenland, other, tara, news]
+def sources():
+    st = load_json(ROOT / "data" / "sources.json") or {}
+    return [hl(75, "Sources", f"{s['name']} is updating again",
+               f"After a pause, new data has been coming in since {s['resumed']}. Its images are back on the site.", "links.html", s["resumed"])
+            for s in st.values() if s.get("resumed")]
+
+
+FINDERS = [sources, arctic_extent, regional, temperature, greenland, other, tara, news]
 
 
 def main():

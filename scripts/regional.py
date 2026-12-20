@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Regional sea ice extent and area per Arctic sea, from the NSIDC Sea Ice Index
-regional daily data (G02135 v4).
+"""Regional sea ice extent and area per Arctic sea, from two sources:
+- NSIDC Sea Ice Index regional daily data (G02135 v4)
+- EUMETSAT OSI SAF Sea Ice Index v3 regional daily time series
 
 Writes to regional/ (run from the charts folder):
   Regional overview.png           - every sea at a glance: this year vs the 2010s
   <Region> Extent.png / Area.png  - one chart per sea and measure
-  regional_status.json            - latest values and ranking per sea
+  regional_status.json            - latest values and ranking per sea (NSIDC)
+  OSI ... and regional_status_osi.json - the same from OSI SAF
 """
 import datetime
 import io
@@ -33,6 +35,13 @@ NAMES = {
     "Chukchi": "Chukchi Sea", "Kara": "Kara Sea", "Laptev": "Laptev Sea",
 }
 
+OSI_BASE = "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/"
+OSI_REGIONS = {"baffin": "Baffin", "barents": "Barents", "beaufort": "Beaufort", "bering": "Bering", "canarch": "CanadianArchipelago",
+               "centralarc": "Central-Arctic", "chukchi": "Chukchi", "ess": "East-Siberian", "greenland": "Greenland",
+               "hudson": "Hudson", "kara": "Kara", "laptev": "Laptev", "lawrence": "St-Lawrence", "okhotsk": "Okhotsk"}
+SOURCES = {"nsidc": {"prefix": "", "credit": "Data: NSIDC Sea Ice Index v4, regional daily data", "status": "regional_status.json"},
+           "osi": {"prefix": "OSI ", "credit": "Data: EUMETSAT OSI SAF Sea Ice Index v3, regional daily data", "status": "regional_status_osi.json"}}
+
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
 
@@ -51,6 +60,31 @@ def load():
         tbl.columns = [int(c) for c in years]
         tbl.index = range(1, len(tbl) + 1)  # day of (leap) year 1..366
         data.setdefault(region, {})[measure] = tbl
+    return data
+
+
+def load_osi():
+    data = {}
+    for folder, region in OSI_REGIONS.items():
+        for measure, q in (("Extent", "extent"), ("Area", "area")):
+            url = f"{OSI_BASE}{folder}/ice_{q}_{folder}_sii-v3p0_daily.txt"
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                    raw = r.read().decode()
+            except Exception as e:
+                print(f"[Regional OSI] {folder} {q} failed: {e}")
+                continue
+            rows = []
+            for line in raw.splitlines():
+                parts = line.split()
+                if len(parts) >= 5 and not line.startswith("#"):
+                    y, m, d = int(parts[1]), int(parts[2]), int(parts[3])
+                    doy = datetime.date(2000, m, d).timetuple().tm_yday  # leap-year calendar, 1..366
+                    rows.append((y, doy, float(parts[4]) / 1e6))
+            df = pd.DataFrame(rows, columns=["year", "doy", "v"])
+            tbl = df.pivot_table(index="doy", columns="year", values="v").reindex(range(1, 367))
+            tbl = tbl.interpolate(limit=3, limit_area="inside")  # fill short gaps in the early record
+            data.setdefault(region, {})[measure] = tbl
     return data
 
 
@@ -73,7 +107,7 @@ def xdates(days):
     return [BASE + datetime.timedelta(days=int(d) - 1) for d in days]
 
 
-def region_chart(name, label, measure, tbl):
+def region_chart(name, label, measure, tbl, src="nsidc"):
     cur, day, val = latest(tbl)
     fig, ax = plt.subplots(figsize=(12, 6.5))
     for dec, col in DECADES.items():
@@ -96,13 +130,13 @@ def region_chart(name, label, measure, tbl):
     ax.set_xlim(BASE, BASE + datetime.timedelta(days=365))
     ax.set_ylim(bottom=0)
     ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=8, frameon=False, fontsize=9)
-    ax.annotate("Data: NSIDC Sea Ice Index v4, regional daily data", xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
-    fig.savefig(OUT / f"{name} {measure}.png", dpi=150, bbox_inches="tight", facecolor="white")
+    ax.annotate(SOURCES[src]["credit"], xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
+    fig.savefig(OUT / f"{SOURCES[src]['prefix']}{name} {measure}.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     return {"year": cur, "date": f"{d:%d %b}", "value": round(val, 3), "rank": None if full else rank, "years": len(past) + 1}
 
 
-def overview(data, order):
+def overview(data, order, src="nsidc"):
     n = len(order)
     cols = 4
     rows = int(np.ceil(n / cols))
@@ -125,28 +159,35 @@ def overview(data, order):
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
         ax.set_xlim(BASE, BASE + datetime.timedelta(days=365))
         ax.set_ylim(bottom=0)
-    fig.suptitle(f"Arctic seas at a glance: sea ice extent (million km²). Red: {cur_year}, blue: 2010s average, "
+    fig.suptitle(f"Arctic seas at a glance ({'OSI SAF' if src == 'osi' else 'NSIDC'}): sea ice extent (million km²). Red: {cur_year}, blue: 2010s average, "
                  f"shaded: range 1979-{cur_year - 1}", fontsize=13, fontweight="bold", color=INK, y=1.0)
-    fig.text(0.99, -0.01, "Data: NSIDC Sea Ice Index v4, regional daily data", ha="right", fontsize=8, style="italic", color=INK)
+    fig.text(0.99, -0.01, SOURCES[src]["credit"], ha="right", fontsize=8, style="italic", color=INK)
     fig.tight_layout()
-    fig.savefig(OUT / "Regional overview.png", dpi=130, bbox_inches="tight", facecolor="white")
+    fig.savefig(OUT / f"Regional overview{' OSI' if src == 'osi' else ''}.png", dpi=130, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
 
-def main():
-    OUT.mkdir(exist_ok=True)
-    data = load()
+def build(data, src):
     order = sorted(((r, NAMES.get(r, r)) for r in data if "Extent" in data[r]), key=lambda x: x[1])
     status = []
     for name, label in order:
         entry = {"id": name, "name": label}
         for measure in ("Extent", "Area"):
             if measure in data[name]:
-                entry[measure.lower()] = region_chart(name, label, measure, data[name][measure])
+                entry[measure.lower()] = region_chart(name, label, measure, data[name][measure], src)
         status.append(entry)
-    overview(data, order)
-    (OUT / "regional_status.json").write_text(json.dumps(status, indent=1))
-    print(f"[Regional] {len(status)} seas, latest {status[0]['extent']['date']} {status[0]['extent']['year']}")
+    overview(data, order, src)
+    (OUT / SOURCES[src]["status"]).write_text(json.dumps(status, indent=1))
+    print(f"[Regional {src}] {len(status)} seas, latest {status[0]['extent']['date']} {status[0]['extent']['year']}")
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    for src, loader in (("nsidc", load), ("osi", load_osi)):
+        try:
+            build(loader(), src)
+        except Exception as e:
+            print(f"[Regional {src}] failed: {e}")
 
 
 if __name__ == "__main__":
