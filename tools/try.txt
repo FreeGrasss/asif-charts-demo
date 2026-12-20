@@ -1,1 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
+HYCOM_MAP_DAYS=1 timeout 25m python ../scripts/hycom_maps.py

@@ -36,6 +36,9 @@ KEEP = 32           # days kept for the animations
 R = 6371.0
 LIM = 3700
 THICK = plt.get_cmap("nipy_spectral_r")
+# Finer steps where most of the ice is (0-2 m), coarser for the thick ice: the old Navy maps also used bands.
+BOUNDS = [0, 0.1, 0.25, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6, 1.8, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]
+NORM = mcolors.BoundaryNorm(BOUNDS, THICK.N, extend="max")
 
 
 def open_ds():
@@ -124,9 +127,9 @@ def thickness_frame(d, x, y, day, size=(9, 8.4)):
     h, c = d["sih"].astype(float), d["sic"].astype(float)
     fig, ax = canvas(f"Sea ice thickness, US Navy HYCOM/CICE | {day:%d %b %Y}", size)
     draw_land(ax, x, y, c)
-    im = ax.pcolormesh(x, y, np.where(np.nan_to_num(c) >= 0.15, h, np.nan), cmap=THICK, vmin=0, vmax=5,
+    im = ax.pcolormesh(x, y, np.where(np.nan_to_num(c) >= 0.15, h, np.nan), cmap=THICK, norm=NORM,
                        shading="auto", rasterized=True)
-    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, shrink=.8, extend="max")
+    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, shrink=.8, ticks=BOUNDS[:-1:2] + [5.0], spacing="uniform")
     cb.set_label("Ice thickness (m)", color=INK)
     fig.text(0.98, 0.015, CREDIT, ha="right", fontsize=7, style="italic", color=INK)
     fig.text(0.02, 0.015, "Dark blue: open water. Grey: land.", ha="left", fontsize=8, color=INK)
@@ -182,8 +185,8 @@ def animate(kind, files, x, y, a):
                     "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{name}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "%03d.png"),
-                    "-vf", "split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none",
-                    "-loop", "0", f"{name}.gif"], check=True)
+                    "-vf", "split[a][b];[a]palettegen=max_colors=128:reserve_transparent=0:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=none",
+                    "-gifflags", "-offsetting-transdiff", "-loop", "0", f"{name}.gif"], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"[hycom_maps] {name}: {len(files)} frames, gif {os.path.getsize(f'{name}.gif') / 1e6:.1f} MB")
 
