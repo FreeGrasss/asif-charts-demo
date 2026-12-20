@@ -10,23 +10,22 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # (label, page) for a plain link, or (label, [(label, page), ...]) for a drop-down group
 MENU = [
     ("This season", "index.html"),
-    ("News &amp; research", "news.html"),
+    ("Highlights", "highlights.html"),
     ("Charts", [
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
         ("Ice maps", "maps.html"),
+        ("Live images", "live.html"),
         ("Temperature", "temperature.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Climate", "climate.html"),
         ("Volume", "volume.html"),
+        ("Videos", "videos.html"),
     ]),
     ("Topics", [
         ("Tara Polar Station", "tara.html"),
     ]),
-    ("Images &amp; video", [
-        ("Live images", "live.html"),
-        ("Videos", "videos.html"),
-    ]),
+    ("News &amp; research", "news.html"),
     ("About", [
         ("Links &amp; sources", "links.html"),
         ("Help out", "contribute.html"),
