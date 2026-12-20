@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice maps | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness from HYCOM, SMOS and ICESat-2.">
+<link rel="stylesheet" href="style.css?v=20261220p">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Ice maps</h1>
+  <p>Daily maps drawn straight from the data: change, drift, ice age and thickness.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="news.html">News &amp; research</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html" class="active">Ice maps</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>Images &amp; video</summary><div class="nav-menu"><a href="live.html">Live images</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <p class="intro">Our own maps, drawn every day straight from the satellite and model data. Click a map to see it large, then use the arrows to step through them all. Talk about what you see in the <a href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">Arctic sea ice board</a> on the forum.</p>
+
+  <div class="panel-head"><h2>Where the ice is, and where it changed</h2><span class="src">Source: NSIDC Sea Ice Index (25 km)</span></div>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20change%207%20days.png" alt="Where the ice grew and retreated in the last 7 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Where the ice grew (blue) and retreated (red) in the last 7 days</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20vs%20last%20year.png" alt="Sea ice compared with the same date last year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Today compared with the same date last year</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20concentration.png" alt="Sea ice concentration today" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration today</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/OSI%20SAF%20ice%20drift.png" alt="Sea ice drift over two days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice drift over the last two days, measured from space (OSI SAF)</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Old ice and young ice</h2><span class="src">Source: EUMETSAT OSI SAF</span></div>
+  <p class="intro">Multi-year ice has survived at least one summer. It is thicker and tougher than first-year ice, which grew since the last minimum. The satellites tell them apart by how they reflect microwaves.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/maps/OSI%20SAF%20ice%20type.png" alt="First-year and multi-year sea ice today" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>First-year and multi-year ice today</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Thickness: the US Navy model (HYCOM)</h2><span class="src">Source: US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org</span></div>
+  <p class="intro">The classic HYCOM thickness map is back, with the same colours as the old Navy maps. It's a model, so treat the details with care, but it updates every day.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/hycom/HYCOM%20thickness.png" alt="HYCOM sea ice thickness" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest day</figcaption></figure>
+    <figure class="card" style="margin:0"><video src="charts/hycom/HYCOM%20thickness%2030%20days.mp4" controls loop muted playsinline preload="metadata" style="width:100%;display:block;border-radius:10px"></video><figcaption>The last 30 days · <a href="charts/hycom/HYCOM%20thickness%2030%20days.gif">GIF for the forum</a></figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/hycom/HYCOM%20concentration.png" alt="HYCOM sea ice concentration" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration in the model</figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="bremen_smos"><img src="https://data.seaice.uni-bremen.de/smos/curent_SIT.png" alt="SMOS thin ice thickness" loading="lazy" referrerpolicy="no-referrer"><figcaption>Thin ice thickness from the SMOS satellite (up to about 50 cm) · <a href="https://seaice.uni-bremen.de/thin-ice-thickness/">University of Bremen</a></figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Thickness measured from space (ICESat-2)</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
+  <p class="intro">NASA's ICESat-2 measures the height of the ice with a laser. Monthly maps, October to April only: over melting ice the method doesn't work. New months appear a few months after the fact.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20mean%20thickness.png" alt="ICESat-2 average thickness every winter" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Average thickness for every winter month since 2018</figcaption></figure>
+  </div>
+</main>
+
+<footer>
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC Sea Ice Index</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> · <a href="https://www.hycom.org/">HYCOM.org / US Navy</a> · <a href="https://seaice.uni-bremen.de/">University of Bremen</a> · <a href="https://nsidc.org/data/is2sitmogr4">NASA ICESat-2 / NSIDC</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

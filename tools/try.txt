@@ -1,6 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-python ../scripts/gases.py
-python ../scripts/ice_maps.py
 python ../scripts/icesat2.py
-HYCOM_MAP_DAYS=6 timeout 30m python ../scripts/hycom_maps.py
-ls -la hycom hycom/days | head -40

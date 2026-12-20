@@ -63,6 +63,26 @@ def read(path):
     return h, lat
 
 
+def nsidc_land(shape):
+    """Land mask from the NSIDC 25 km polar stereographic grid, which ICESat-2 L4 uses too."""
+    import io
+    from PIL import Image
+    day = pd.Timestamp.today() - pd.Timedelta(days=3)
+    url = (f"https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/geotiff/{day:%Y}/{day:%m}_{day:%b}/"
+           f"N_{day:%Y%m%d}_concentration_v4.0.tif")
+    try:
+        with urllib.request.urlopen(url, timeout=60) as r:
+            a = np.array(Image.open(io.BytesIO(r.read())))
+    except Exception as e:
+        print(f"[icesat2] no land mask: {e}")
+        return None
+    for cand in (a, a.T, a[::-1], a[::-1].T):
+        if cand.shape == shape:
+            return cand >= 2530
+    print(f"[icesat2] land mask shape {a.shape} doesn't match {shape}")
+    return None
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     netrc()
@@ -93,9 +113,9 @@ def main():
     h = latest_h
     fig, ax = plt.subplots(figsize=(8.6, 10.4))
     ax.set_facecolor(OCEAN)
-    if latest_lat is not None:
-        # land and the area outside the grid: no latitude data or, in the grid, no ocean values at all
-        ax.imshow(np.where(np.isnan(latest_lat), 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest")
+    land = nsidc_land(h.shape)
+    if land is not None:
+        ax.imshow(np.where(land, 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest")
     im = ax.imshow(np.where(h > 0, h, np.nan), cmap="nipy_spectral_r", vmin=0, vmax=5, interpolation="nearest")
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():

@@ -31,10 +31,22 @@ jobs:
           python-version: "3.12"
 
       - name: Install packages
-        run: pip install pandas numpy matplotlib openpyxl xarray netCDF4
+        run: |
+          pip install pandas numpy matplotlib openpyxl xarray netCDF4 pillow
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+
+      - name: Restore the HYCOM days (kept between runs, not in git)
+        uses: actions/cache@v4
+        with:
+          path: charts/hycom/days
+          key: hycom-days-${{ github.run_id }}
+          restore-keys: hycom-days-
 
       - name: Run chart scripts
         working-directory: charts
+        env:
+          EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
+          EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
         run: |
           python ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
           python ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
@@ -51,6 +63,9 @@ jobs:
           python ../scripts/climate.py || echo "::warning::Climate script failed"
           python ../scripts/gases.py || echo "::warning::Greenhouse gas script failed"
           python ../scripts/temperature_more.py || echo "::warning::Extra temperature charts failed"
+          python ../scripts/ice_maps.py || echo "::warning::Ice maps failed"
+          python ../scripts/icesat2.py || echo "::warning::ICESat-2 failed"
+          timeout 20m python ../scripts/hycom_maps.py || echo "::warning::HYCOM maps failed"
           timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"
           mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed")
 

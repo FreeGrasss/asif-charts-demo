@@ -15,7 +15,7 @@
   <h1>Sea ice volume</h1>
   <p>Extent shows how much surface the ice covers. Volume also counts how thick it is. Updated automatically.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="news.html">News &amp; research</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html" class="active">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>Images &amp; video</summary><div class="nav-menu"><a href="live.html">Live images</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="news.html">News &amp; research</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html">Ice maps</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html" class="active">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>Images &amp; video</summary><div class="nav-menu"><a href="live.html">Live images</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -34,8 +34,12 @@
     <figure class="card" style="margin:0"><img src="charts/PIOMAS%20Volume%202.png" alt="PIOMAS yearly maximum and minimum volume" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yearly maximum and minimum since 1979 · <a href="charts/PIOMAS_Volume.csv" download>data (CSV)</a></figcaption></figure>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Measured from space</h2><span class="src">CryoSat-2 and SMOS (AWI, ESA)</span></div>
-  <p class="intro">Satellites measure ice thickness directly, from October to April (in summer, melt ponds make the measurements unreliable). We are working on adding these European satellite measurements here.</p>
+  <div class="panel-head" style="margin-top:2rem"><h2>Measured from space</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
+  <p class="intro">Satellites measure ice thickness directly, from October to April (in summer, melt ponds make the measurements unreliable). NASA's ICESat-2 does it with a laser. More maps on the <a href="maps.html">Ice maps</a> page.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20mean%20thickness.png" alt="ICESat-2 average thickness every winter" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Average thickness for every winter month since 2018</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
+  </div>
 </main>
 
 <footer>
