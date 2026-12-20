@@ -27,7 +27,9 @@ import xarray as xr
 
 URL = "https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice"
 OUT = pathlib.Path("volume")
-CSV = OUT / "hycom_volume.csv"
+BACKFILL = "HYCOM_BACKFILL" in os.environ
+CSV = OUT / ("hycom_backfill.csv" if BACKFILL else "hycom_volume.csv")
+OTHER = OUT / ("hycom_volume.csv" if BACKFILL else "hycom_backfill.csv")
 STRIDE = 4            # use every 4th grid point for the volume sum (0.16 deg): plenty for a total
 MAP_STRIDE = 2        # finer grid for the map
 MAX_NEW_DAYS = int(os.environ.get("HYCOM_BACKFILL", "5"))
@@ -92,7 +94,8 @@ def update_table(ds):
     lat, lon = ds.lat.values, ds.lon.values
     i0 = int(np.searchsorted(lat, 40))
     table = pd.read_csv(CSV, parse_dates=["date"]) if CSV.exists() else pd.DataFrame(columns=["date", "volume", "extent", "area"])
-    have = set(pd.to_datetime(table["date"]).dt.normalize()) if len(table) else set()
+    other = pd.read_csv(OTHER, parse_dates=["date"]) if OTHER.exists() else table.iloc[0:0]
+    have = set(pd.to_datetime(pd.concat([table["date"], other["date"]])).dt.normalize())
     todo = sorted(d for d in noon if d not in have)
     todo = todo[-MAX_NEW_DAYS:] if MAX_NEW_DAYS < 50 else todo[:MAX_NEW_DAYS]
     new = []
@@ -110,6 +113,7 @@ def update_table(ds):
         table = pd.concat([table, pd.DataFrame(new)]).drop_duplicates("date").sort_values("date")
         table.to_csv(CSV, index=False)
     print(f"[HYCOM] table has {len(table)} days, added {len(new)}")
+    table = pd.concat([table, other]).drop_duplicates("date").sort_values("date")
     latest_i = len(times) - 1
     return table, latest_i, i0
 
@@ -181,6 +185,7 @@ def main():
     table, latest_i, _ = update_table(ds)
     if len(table):
         volume_chart(table)
+        table.to_csv(OUT / "hycom_volume_all.csv", index=False)
     try:
         thickness_map(ds, latest_i)
         print("[HYCOM] thickness map saved")

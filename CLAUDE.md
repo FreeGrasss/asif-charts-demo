@@ -48,7 +48,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 
 ### Charts
 - Python with matplotlib, pandas and numpy (plus openpyxl, and xarray + netCDF4 for gridded data). Keep dependencies minimal; add new ones to the workflow's `pip install` line.
-- Slow sources (like the HYCOM model server) run under `timeout` in the workflow and retry with pauses. Long one-time jobs get their own workflow (see `hycom-backfill.yml`) in the same `update-charts` concurrency group.
+- Slow sources (like the HYCOM model server) run under `timeout` in the workflow and retry with pauses. Long one-time jobs get their own workflow and concurrency group (see `hycom-backfill.yml`) and write to their own file, so they never block or collide with the regular updates.
 - Scripts are run from inside `charts/` and write their output there (or in a subfolder of it).
 - **File names never change** (for example `NSIDC Extent 1.png`), so pages can always link to the latest version. Dates go in the chart title, not the file name.
 - Put the latest data date in the chart title, so stale data is always visible.

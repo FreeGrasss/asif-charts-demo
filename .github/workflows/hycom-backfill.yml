@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-charts
+  group: hycom-backfill
   cancel-in-progress: false
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "asif-charts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add charts/volume
+          git add charts/volume/hycom_backfill.csv
           git diff --cached --quiet || git commit -m "HYCOM volume backfill"
           git pull --rebase
           git push
