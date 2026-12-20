@@ -71,7 +71,7 @@
       <a class="card hl-mini" href="${esc(h.link)}"><span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
       <strong>${esc(h.headline)}</strong><span class="post-text">${esc(h.detail)}</span></a>`).join("");
   }).catch(() => document.getElementById("front-highlights").remove());
-  window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x).catch(() => window.__shared = []);
+  window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x.filter(a => a.article !== false && a.title && a.title !== a.site)).catch(() => window.__shared = []);
   window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     document.getElementById("picks").innerHTML = d.picks.map(sec => `
       <section class="card"><h2>${esc(sec.title)}</h2>

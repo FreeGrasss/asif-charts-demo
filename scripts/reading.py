@@ -142,7 +142,11 @@ FORUM_BOARDS = {"all": "", "arctic_sea_ice": ";board=3"}
 LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com", "postimg", "ibb.co", "tinypic",
              "facebook.com", "instagram.com", "tiktok.com", "x.com/", "twitter.com", "bsky.app", "threads.net",
              "youtube.com", "youtu.be", "nullschool.net", "worldview.earthdata", "google.com/maps", "drive.google",
-             "dropbox.com", "sites.google.com")
+             "dropbox.com", "sites.google.com",
+             # our own site and data portals: useful links, but not news articles
+             "freegrasss.github.io", "asif-charts", "ads.nipr.ac.jp", "ospo.noaa.gov", "nsidc.org/data", "noaadata.apps.nsidc.org",
+             "osisaf", "meereisportal.de", "climatereanalyzer.org", "polarportal.dk", "seaice.uni-bremen.de", "psc.apl.uw.edu",
+             "cpc.ncep.noaa.gov", "seaice.de", "github.com", "wikipedia.org", "archive.org", "doi.org/10.5194/egusphere")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".mp4", ".pdf")
 
 
@@ -176,8 +180,13 @@ def preview(url):
     image = meta("og:image", "twitter:image")
     if image and image.startswith("/"):
         image = urllib.parse.urljoin(final, image)
-    return {"title": clean(title)[:200], "summary": clean(meta("og:description", "description", "twitter:description"))[:300],
-            "image": image if image.startswith("http") else "", "site": meta("og:site_name") or urllib.parse.urlparse(final).netloc.replace("www.", "")}
+    site = meta("og:site_name") or urllib.parse.urlparse(final).netloc.replace("www.", "")
+    og_type = meta("og:type").lower()
+    title = clean(title)[:200]
+    return {"title": title, "summary": clean(meta("og:description", "description", "twitter:description"))[:300],
+            "image": image if image.startswith("http") else "", "site": site,
+            # a real article: it has its own title, and calls itself an article or has a preview image
+            "article": bool(title) and title.lower() != site.lower() and (og_type in ("article", "news", "newsarticle") or bool(image))}
 
 
 def read_forum(extra):
@@ -239,11 +248,15 @@ def shared_news(feeds):
         try:
             item.update(preview(url))
         except Exception as e:
-            item.update({"title": "", "summary": "", "image": "", "site": urllib.parse.urlparse(url).netloc.replace("www.", "")})
+            item.update({"title": "", "summary": "", "image": "", "article": False,
+                         "site": urllib.parse.urlparse(url).netloc.replace("www.", "")})
             print(f"[shared] no preview for {url[:70]}: {str(e)[:60]}")
         if not item["title"]:
             item["title"] = item["site"]
         store[url] = item
+    for u in list(store):
+        if any(x in u.lower() for x in LINK_SKIP):
+            del store[u]
     items = sorted(store.values(), key=lambda x: x.get("date", ""), reverse=True)[:120]
     path.write_text(json.dumps(items, indent=1, ensure_ascii=False))
     print(f"[shared] {len(items)} shared articles, {fetched} new previews")

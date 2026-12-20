@@ -129,7 +129,8 @@
           <span class="share-from">Shared in <a href="${esc(a.post)}">${esc(a.topic)}</a> · <a href="${esc(a.post)}">Discuss on the forum →</a></span>
         </div>
       </article>`;
-  fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+  fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(all => {
+    const list = all.filter(a => a.article !== false && a.title && a.title !== a.site);
     const ice = list.filter(a => ICE_BOARDS.some(b => (a.board || "").includes(b)));
     document.getElementById("shared").innerHTML = (ice.length ? ice : list).slice(0, 9).map(shareCard).join("") || '<p class="feed-src">No articles shared yet.</p>';
   }).catch(() => document.getElementById("shared").innerHTML = '<p class="feed-src">The shared articles are being collected. Check back soon.</p>');
