@@ -22,7 +22,11 @@ import pandas as pd
 
 OUT = Path("climate")
 INK, BG, GRID, RED, BLUE = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600", "#2b6cb0"
-CR = "https://climatereanalyzer.org/clim/sst_daily/json_2clim/oisst2.1_natlan1_sst_day.json"
+CR_NAMES = ["natlan1", "natlan", "natl1", "natl", "n_atl", "atl_n"]
+CR = "https://climatereanalyzer.org/clim/sst_daily/json_2clim/oisst2.1_{}_sst_day.json"
+HEAT = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/heat_content_index.txt"
+SOI = "https://www.cpc.ncep.noaa.gov/data/indices/soi"
+MEI = "https://psl.noaa.gov/enso/mei/data/meiv2.data"
 ONI = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
 WEEKLY = "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
 BASE = dt.date(2000, 1, 1)
@@ -54,7 +58,16 @@ def credit(ax, text, y=-40):
 
 # ---------- North Atlantic ----------
 def north_atlantic(status):
-    data = json.loads(fetch(CR))
+    data = None
+    for n in CR_NAMES:
+        try:
+            data = json.loads(fetch(CR.format(n)))
+            print(f"[ocean_enso] North Atlantic file: {n}")
+            break
+        except Exception:
+            continue
+    if data is None:
+        raise RuntimeError("no North Atlantic file found at Climate Reanalyzer")
     series = {x["name"]: np.array([np.nan if v is None else v for v in x["data"]], dtype=float) for x in data}
     years = sorted(int(k) for k in series if k.isdigit())
     cur = years[-1]
@@ -135,7 +148,7 @@ def enso(status):
         a1.axhline(v, color=INK, lw=.6, ls="--")
     a1.set_ylabel("Oceanic Niño Index (°C)", color=INK)
     last = oni.index[-1]
-    phase = "El Niño" if oni.iloc[-1] >= 0.5 else "La Niña" if oni.iloc[-1] <= -0.5 else "neutral"
+    phase = strength(oni.iloc[-1])
     a1.set_title(f"El Niño and La Niña since 1950 | latest 3-month value: {oni.iloc[-1]:+.1f} °C ({phase})",
                  fontsize=12, fontweight="bold", color=INK, pad=12)
     a1.text(0.01, 0.95, "Red: El Niño (+0.5 °C or more). Blue: La Niña (-0.5 °C or less).", transform=a1.transAxes,
@@ -157,10 +170,185 @@ def enso(status):
                       "nino34_week": f"{w.index[-1]:%Y-%m-%d}", "nino34": float(w.iloc[-1])}
 
 
+def strength(v):
+    a = abs(v)
+    kind = "El Niño" if v >= 0.5 else "La Niña" if v <= -0.5 else "Neutral"
+    if kind == "Neutral":
+        return kind
+    return ("very strong " if a >= 2 else "strong " if a >= 1.5 else "moderate " if a >= 1 else "weak ") + kind
+
+
+def oni_series():
+    seasons = ["DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "SON", "OND", "NDJ"]
+    rows = [l.split() for l in fetch(ONI).decode().splitlines()[1:] if l.strip()]
+    return pd.Series({pd.Timestamp(int(r[1]), seasons.index(r[0]) + 1, 15): float(r[3]) for r in rows if r[0] in seasons}).sort_index()
+
+
+def weekly_regions():
+    rows = []
+    for l in fetch(WEEKLY).decode().splitlines():
+        if len(l) > 40 and l[1:3].isdigit():
+            d = pd.to_datetime(l[1:10], format="%d%b%Y")
+            vals = [float(l[i:i + 4]) for i in (19, 32, 45, 58)]   # anomalies: Niño 1+2, 3, 3.4, 4
+            rows.append((d, *vals))
+    return pd.DataFrame(rows, columns=["date", "Niño 1+2", "Niño 3", "Niño 3.4", "Niño 4"]).set_index("date")
+
+
+def enso_events(status):
+    """This El Niño against the strongest ones since 1950, lined up by month."""
+    oni = oni_series()
+    cur_year = oni.index[-1].year if oni.index[-1].month >= 4 else oni.index[-1].year - 1
+    events = [1972, 1982, 1997, 2015, 2023]
+    colors = ["#9fb3c2", "#7a5c99", "#d98c1f", "#2f7ca3", "#3e7c5a"]
+    fig, ax = plt.subplots(figsize=(12, 6.8))
+    style(ax)
+    months = pd.date_range("2000-01-01", periods=24, freq="MS")
+    for y, c in zip(events + [cur_year], colors + [RED]):
+        part = oni[(oni.index >= f"{y}-01-01") & (oni.index < f"{y + 2}-01-01")]
+        if part.empty:
+            continue
+        xs = [(d.year - y) * 12 + d.month - 1 for d in part.index]
+        cur = y == cur_year
+        ax.plot(xs, part.values, color=c, lw=3.2 if cur else 1.8, marker="o" if cur else None, ms=4,
+                label=f"{y}-{str(y + 1)[-2:]}" + (" (now)" if cur else f", peak {part.max():+.1f}"))
+    for v, lab in ((0.5, "El Niño"), (1.5, "strong"), (2.0, "very strong")):
+        ax.axhline(v, color=INK, lw=.6, ls="--")
+        ax.text(23.4, v + .04, lab, fontsize=8, color=INK, ha="right")
+    ax.axhline(0, color=INK, lw=.8)
+    ax.set_xticks(range(0, 24, 2))
+    ax.set_xticklabels([f"{m:%b}\n{'year 1' if i < 12 else 'year 2'}" for i, m in enumerate(months)][::2])
+    ax.set_ylabel("Oceanic Niño Index (°C)", color=INK)
+    ax.set_title(f"This El Niño against the strongest since 1950 | {oni.index[-1]:%b %Y}: {oni.iloc[-1]:+.2f} °C",
+                 fontsize=12, fontweight="bold", color=INK, pad=12)
+    ax.legend(loc="upper left", fontsize=9, frameon=False)
+    credit(ax, "Data: NOAA Climate Prediction Center, Oceanic Niño Index (3-month running mean, ERSSTv5) · Chart: ASIF Charts", -48)
+    fig.savefig(OUT / "ENSO events.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    peak = oni[oni.index >= f"{cur_year}-01-01"].max()
+    stronger = [y for y in sorted(set(oni.index.year)) if y < cur_year and oni[(oni.index >= f"{y}-01-01") & (oni.index < f"{y + 2}-01-01")].max() > peak]
+    status["enso_event"] = {"peak_so_far": round(float(peak), 2), "stronger_since_1950": len(set(stronger))}
+
+
+def enso_regions(status):
+    w = weekly_regions()
+    w = w[w.index >= w.index.max() - pd.Timedelta(days=365)]
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    style(ax)
+    for col, c in zip(w.columns, ["#d98c1f", "#7a5c99", RED, "#2f7ca3"]):
+        ax.plot(w.index, w[col], color=c, lw=3 if col == "Niño 3.4" else 1.8, label=col)
+    ax.axhline(0, color=INK, lw=.8)
+    ax.axhline(0.5, color=INK, lw=.6, ls="--")
+    ax.set_ylabel("Sea surface temperature anomaly (°C)", color=INK)
+    last = w.iloc[-1]
+    ax.set_title(f"The four Niño regions, weekly, last 12 months | week of {w.index[-1]:%d %b %Y}: Niño 3.4 {last['Niño 3.4']:+.1f} °C",
+                 fontsize=12, fontweight="bold", color=INK, pad=12)
+    ax.legend(loc="upper left", fontsize=9, frameon=False, ncol=4)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b\n%Y"))
+    ax.text(0.99, 0.03, "Niño 1+2: off Peru · Niño 3: east · Niño 3.4: centre (the main index) · Niño 4: west-central",
+            transform=ax.transAxes, ha="right", fontsize=8.5, color=INK)
+    credit(ax, "Data: NOAA Climate Prediction Center, weekly OISST anomalies vs 1991-2020 · Chart: ASIF Charts", -48)
+    fig.savefig(OUT / "ENSO regions.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
+def enso_heat_soi_mei(status):
+    fig, axes = plt.subplots(3, 1, figsize=(12, 11), sharex=True)
+    start = pd.Timestamp("2010-01-01")
+    # 1. Ocean heat content, equatorial Pacific, upper 300 m
+    rows = []
+    for l in fetch(HEAT).decode().splitlines():
+        p = l.split()
+        if len(p) >= 3 and p[0].isdigit() and len(p[0]) == 4:
+            rows.append((pd.Timestamp(int(p[0]), int(p[1]), 15), float(p[2])))
+    heat = pd.Series(dict(rows))
+    heat = heat[heat.index >= start]
+    # 2. Southern Oscillation Index: fixed-width, 6 characters per month
+    rows = []
+    lines = fetch(SOI).decode().splitlines()
+    standardized = [i for i, l in enumerate(lines) if "STANDARDIZED" in l.upper()]
+    for l in lines[standardized[-1] if standardized else 0:]:
+        if len(l) >= 10 and l[:4].isdigit():
+            y = int(l[:4])
+            for m in range(12):
+                v = l[4 + m * 6: 10 + m * 6].strip()
+                try:
+                    v = float(v)
+                except ValueError:
+                    continue
+                if v > -99:
+                    rows.append((pd.Timestamp(y, m + 1, 15), v))
+    soi = pd.Series(dict(rows)).sort_index()
+    soi = soi[soi.index >= start]
+    # 3. Multivariate ENSO Index v2: rows of 2-month seasons
+    rows = []
+    for l in fetch(MEI).decode().splitlines():
+        p = l.split()
+        if len(p) == 13 and p[0].isdigit():
+            for m, v in enumerate(p[1:]):
+                if float(v) > -99:
+                    rows.append((pd.Timestamp(int(p[0]), m + 1, 15), float(v)))
+    mei = pd.Series(dict(rows)).sort_index()
+    mei = mei[mei.index >= start]
+    for ax, s, name, note in [
+        (axes[0], heat, "Heat content anomaly (°C)", "Upper-ocean heat content, equatorial Pacific 130°E-80°W: the fuel for El Niño, it shows up months before the surface warms"),
+        (axes[1], soi, "Southern Oscillation Index", "Air pressure Tahiti minus Darwin. Negative (red): El Niño-like, weak trade winds. Positive (blue): La Niña-like"),
+        (axes[2], mei, "Multivariate ENSO Index", "Combines pressure, winds, sea and air temperature and cloudiness into one number")]:
+        style(ax)
+        warm = s.values >= 0 if name != "Southern Oscillation Index" else s.values < 0
+        ax.bar(s.index, s.values, width=25, color=np.where(warm, RED, BLUE))
+        ax.axhline(0, color=INK, lw=.8)
+        ax.set_ylabel(name, color=INK, fontsize=9.5)
+        ax.text(0.005, 0.97, note, transform=ax.transAxes, fontsize=8.5, color=INK, va="top",
+                bbox=dict(facecolor="white", edgecolor="none", alpha=.8, pad=2))
+        ax.text(0.995, 0.03, f"latest {s.index[-1]:%b %Y}: {s.iloc[-1]:+.2f}", transform=ax.transAxes, ha="right", fontsize=9,
+                fontweight="bold", color=INK)
+    axes[0].set_title("El Niño under the surface and in the air, since 2010", fontsize=12, fontweight="bold", color=INK, pad=12)
+    credit(axes[2], "Data: NOAA Climate Prediction Center (heat content, SOI), NOAA PSL (MEI.v2) · Chart: ASIF Charts")
+    fig.tight_layout()
+    fig.savefig(OUT / "ENSO ocean and air.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    status["enso_more"] = {"heat": round(float(heat.iloc[-1]), 2), "soi": round(float(soi.iloc[-1]), 2), "mei": round(float(mei.iloc[-1]), 2)}
+
+
+def enso_global(status):
+    """El Niño warms the whole planet a few months later: ONI against the global temperature anomaly."""
+    oni = oni_series()
+    path = OUT / "ERA5_World_T2.csv"
+    w = pd.read_csv(path)
+    rows = []
+    for col in w.columns[1:]:
+        v = w[col].values
+        for i, t in enumerate(v):
+            if pd.notna(t):
+                rows.append((pd.Timestamp(int(col), 1, 1) + pd.Timedelta(days=i), t))
+    g = pd.Series(dict(rows)).sort_index()
+    clim = g[(g.index.year >= 1991) & (g.index.year <= 2020)]
+    clim = clim.groupby(clim.index.dayofyear).mean()
+    an = g - clim.reindex(g.index.dayofyear).values
+    monthly = an.resample("MS").mean()
+    monthly.index = monthly.index + pd.Timedelta(days=14)
+    start = pd.Timestamp("1980-01-01")
+    fig, ax = plt.subplots(figsize=(12, 6.5))
+    style(ax)
+    o = oni[oni.index >= start]
+    ax.bar(o.index, o.values / 4, width=31, color=np.where(o.values >= 0, RED, BLUE), alpha=.45, label="Oceanic Niño Index (÷4, for scale)")
+    m = monthly[monthly.index >= start]
+    ax.plot(m.index, m.values, color=INK, lw=1.4, label="Global air temperature anomaly")
+    ax.axhline(0, color=INK, lw=.6)
+    ax.set_ylabel("°C compared with 1991-2020", color=INK)
+    ax.set_title("El Niño warms the whole planet: global temperature peaks a few months after an El Niño",
+                 fontsize=12, fontweight="bold", color=INK, pad=12)
+    ax.legend(loc="upper left", fontsize=9, frameon=False)
+    credit(ax, "Data: NOAA CPC (ONI), ERA5 via Climate Reanalyzer (global temperature) · Chart: ASIF Charts")
+    fig.savefig(OUT / "ENSO and global temperature.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
-    for name, fn in [("North Atlantic", north_atlantic), ("ENSO", enso)]:
+    for name, fn in [("North Atlantic", north_atlantic), ("ENSO", enso), ("ENSO events", enso_events),
+                     ("ENSO regions", enso_regions), ("ENSO ocean and air", enso_heat_soi_mei), ("ENSO and global temperature", enso_global)]:
         try:
             fn(status)
         except Exception as e:

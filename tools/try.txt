@@ -1,7 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-curl -s https://climatereanalyzer.org/clim/sst_daily/json_2clim/ | grep -oE 'oisst2\.1_[a-z0-9_]+_sst[a-z]*_day\.json' | sort -u | head -40
-curl -s https://climatereanalyzer.org/clim/sst_daily/ | grep -oE '[a-z0-9_./-]*json[a-z0-9_./-]*' | sort -u | head -20
-for u in https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/wkxzteq.gif https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/sstanim.gif https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/heat-last-year.gif https://www.cpc.ncep.noaa.gov/data/indices/soi https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/heat_content_index.txt https://psl.noaa.gov/enso/mei/data/meiv2.data https://www.ospo.noaa.gov/data/sst/contour/global.cf.gif https://iri.columbia.edu/our-expertise/climate/forecasts/enso/current/?enso_tab=enso-sst_table; do echo "$(curl -s -o /tmp/x -w '%{http_code} %{content_type}' -L --max-time 40 $u) $(stat -c%s /tmp/x) $(curl -sI -L --max-time 20 $u | grep -i last-modified | tail -1 | tr -d '\r') $u"; done
-curl -s https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/heat_content_index.txt | tail -3
-curl -s https://psl.noaa.gov/enso/mei/data/meiv2.data | tail -4
-curl -s https://www.cpc.ncep.noaa.gov/data/indices/soi | sed -n '1,4p;$p'
+python ../scripts/ocean_enso.py
