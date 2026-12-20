@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Needs work | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Everything the old Arctic Sea Ice Graphs page showed: what is back, what we can rebuild, and where we need help.">
+<link rel="stylesheet" href="style.css?v=20261220r">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Needs work</h1>
+  <p>Rebuilding the old Arctic Sea Ice Graphs, one chart at a time.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html">Ice maps</a><a href="live.html">Live images</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html" class="active">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <p class="intro" id="nw-intro"></p>
+  <section class="cta card" style="margin-bottom:1.5rem">
+    <div><h2>Can you help?</h2>
+      <p>Know where the data for one of these went, have a script, or made one of the originals? Tell us in the ASIG thread. You don't need to know how to code: describe the chart, and we'll look for the data.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Go to the ASIG thread</a></div>
+  </section>
+  <div id="nw"></div>
+</main>
+
+<footer>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  fetch("data/needs-work.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    document.getElementById("nw-intro").textContent = d.intro;
+    document.getElementById("nw").innerHTML = d.groups.map(g => `
+      <div class="panel-head" style="margin-top:1.75rem"><h2>${esc(g.title)}</h2><span class="src">${g.items.length} items</span></div>
+      <div class="nw-list">${g.items.map(it => `
+        <div class="card nw nw-${g.key}">
+          <span class="nw-tag">${g.key === "back" ? "Back" : g.key === "rebuild" ? "On our list" : "Help wanted"}</span>
+          <h3>${it.now ? `<a href="${esc(it.now)}">${esc(it.name)}</a>` : esc(it.name)}</h3>
+          ${it.was ? `<p class="nw-was">Originally: ${esc(it.was)}</p>` : ""}
+          <p>${esc(it.note)}</p>
+        </div>`).join("")}</div>`).join("");
+  });
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

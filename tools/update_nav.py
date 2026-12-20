@@ -29,6 +29,7 @@ MENU = [
     ("About", [
         ("Links &amp; sources", "links.html"),
         ("Help out", "contribute.html"),
+        ("Needs work", "needs-work.html"),
     ]),
 ]
 

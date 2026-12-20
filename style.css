@@ -216,3 +216,14 @@ figcaption .report-actions { display: inline; }
 .forum-post textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
 .fp-note { font-size: .85rem; color: #5b7083; margin: .4rem 0; }
 .fp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+
+/* Needs work page */
+.nw-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
+.nw { padding: 1rem 1.1rem !important; }
+.nw h3 { margin: .35rem 0 .3rem; font-size: 1.02rem; }
+.nw p { margin: .25rem 0; font-size: .92rem; }
+.nw-was { color: #5b7083; font-size: .85rem !important; }
+.nw-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .15rem .5rem; border-radius: 99px; }
+.nw-back .nw-tag { background: #e2f3e8; color: #1e6b3a; }
+.nw-rebuild .nw-tag { background: #e3eef8; color: #1b5d93; }
+.nw-help .nw-tag { background: #fde8e6; color: #b3261e; }

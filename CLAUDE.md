@@ -30,6 +30,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `tara.html` | Topic page: charts + live images + forum links |
 | `live.html` | Live images hotlinked from the sources (NSIDC, Bremen, NOAA, ASCAT, seaice.de) |
 | `links.html` | Curated link list |
+| `needs-work.html`, `data/needs-work.json` | The old ASIG charts: back, on our list, or help wanted. Edit the JSON when a chart comes back |
 | `contribute.html` | How to help, in plain language |
 | `style.css` | All styling. Shared by every page |
 | `lightbox.js` | Image viewer (click to enlarge, click to zoom, drag to pan) and the drop-down menus |
