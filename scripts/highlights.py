@@ -167,6 +167,24 @@ def other():
     return out
 
 
+# ---------- El Niño and the North Atlantic ----------
+def ocean_enso():
+    st = load_json(CHARTS / "climate" / "ocean_enso_status.json") or {}
+    out = []
+    e, ev, na = st.get("enso") or {}, st.get("enso_event") or {}, st.get("north_atlantic") or {}
+    if e.get("oni") is not None and abs(e["oni"]) >= 1.5:
+        strongest = ev.get("stronger_since_1950") == 0
+        out.append(hl(90 if strongest else 70, "Ocean",
+                      f"{e['phase'][0].upper() + e['phase'][1:]}" + (": the strongest since measurements began in 1950" if strongest else ""),
+                      f"Oceanic Niño Index {e['oni']:+.2f} °C ({e['oni_season']}); Niño 3.4 {e['nino34']:+.1f} °C in the week of {e['nino34_week']} (NOAA CPC).",
+                      "enso.html", e["nino34_week"], "charts/climate/ENSO%20events.png"))
+    if na.get("rank_warm") == 1:
+        out.append(hl(80, "Ocean", f"North Atlantic: the warmest sea surface for this date{SINCE}",
+                      f"{na['sst']:.2f} °C on {na['date']}, {na['anomaly']:+.2f} °C compared with 1991-2020, out of {na['years']} years (NOAA OISST).",
+                      "climate.html", na["date"], "charts/climate/North%20Atlantic%20SST.png"))
+    return out
+
+
 # ---------- Climate ----------
 def climate():
     st = load_json(CHARTS / "climate" / "climate_status.json") or {}
@@ -230,7 +248,7 @@ def sources():
             for s in st.values() if s.get("resumed")]
 
 
-FINDERS = [sources, climate, arctic_extent, regional, temperature, greenland, other, tara, news]
+FINDERS = [sources, climate, ocean_enso, arctic_extent, regional, temperature, greenland, other, tara, news]
 
 
 def main():

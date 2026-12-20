@@ -30,6 +30,8 @@ IMAGES = {
     "nsidc_arctic_maps": ("NSIDC Arctic concentration maps", NSIDC_IMG + "N_daily_concentration_hires.png", 4),
     "nsidc_antarctic_maps": ("NSIDC Antarctic maps", NSIDC_IMG + "S_daily_concentration_hires.png", 4),
     "nsidc_graphs": ("NSIDC extent graphs", NSIDC_IMG + "N_stddev_timeseries.png", 4),
+    "cpc_sstanim": ("NOAA CPC tropical Pacific SST animation", "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/sstanim.gif", 10),
+    "cpc_heat": ("NOAA CPC equatorial heat content", "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/heat-last-year.gif", 10),
     "bremen_smos": ("University of Bremen SMOS thin ice map", "https://data.seaice.uni-bremen.de/smos/curent_SIT.png", 4),
     "bremen": ("University of Bremen AMSR2 maps", "https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png", 4),
     "cpc_ao": ("NOAA CPC Arctic Oscillation graphs", "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.obs.gif", 5),
