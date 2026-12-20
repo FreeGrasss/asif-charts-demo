@@ -19,8 +19,6 @@
 </header>
 
 <main>
-  <div class="panel-head"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
-  <div class="highlights compact" id="front-highlights"></div>
   <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
   <section class="card news-box">
     <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, several times a day</span></div>
@@ -66,12 +64,6 @@
         </span>
       </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
-  fetch("data/highlights.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const items = d.items.filter(h => h.category !== "News").slice(0, 4);
-    document.getElementById("front-highlights").innerHTML = items.map(h => `
-      <a class="card hl-mini" href="${esc(h.link)}"><span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
-      <strong>${esc(h.headline)}</strong><span class="post-text">${esc(h.detail)}</span></a>`).join("");
-  }).catch(() => document.getElementById("front-highlights").remove());
   window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x.filter(a => a.article !== false && a.title && a.title !== a.site)).catch(() => window.__shared = []);
   window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     document.getElementById("picks").innerHTML = d.picks.map(sec => `
