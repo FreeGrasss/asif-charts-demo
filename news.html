@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News and research | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
+<link rel="stylesheet" href="style.css?v=20261220n">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>News &amp; research</h1>
+  <p>News, research, charts and the best of the Arctic Sea Ice Forum. Arctic sea ice and the rest of the cryosphere, all in one place.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="news.html" class="active">News &amp; research</a><a href="highlights.html">Highlights</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>Images &amp; video</summary><div class="nav-menu"><a href="live.html">Live images</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
+  <div class="highlights compact" id="front-highlights"></div>
+  <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
+  <section class="card news-box">
+    <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, several times a day</span></div>
+    <nav class="tabs" id="news-tabs" style="margin-bottom:.5rem"></nav>
+    <p class="feed-src" id="news-note"></p>
+    <ul id="news" class="feed news-list"><li>Loading…</li></ul>
+  </section>
+  <div class="links" style="margin-top:1rem">
+    <section class="card"><h2>Latest research</h2><p class="feed-src">New papers in The Cryosphere (EGU)</p><ul id="research" class="feed"><li>Loading…</li></ul></section>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Latest from the forum</h2><a class="src" href="https://forum.arctic-sea-ice.net/">Join the discussion →</a></div>
+  <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Worth reading</h2><span class="src">Picked by forum members</span></div>
+  <div id="picks" class="links"></div>
+</main>
+
+<footer>
+  Research feed: <a href="https://tc.copernicus.org/">The Cryosphere</a> · Paper details: <a href="https://www.crossref.org/">Crossref</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const li = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<em class="note">${esc(it.note)}</em>` : ""}</li>`;
+  const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
+    return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
+    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const posts = (d.all || []).slice(0, 6);
+    document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
+      <div class="post card">
+        <span class="post-meta">${ago(p.date)}</span>
+        <a class="post-title" href="${esc(p.url)}"><strong>${esc(p.topic)}</strong></a>
+        <span class="post-text">${esc(p.excerpt)}</span>
+        <span class="post-actions">
+          <a class="post-btn" href="${esc(p.url)}">Read on the forum</a>
+          ${replyUrl(p.url) ? `<a class="post-btn reply" href="${esc(replyUrl(p.url))}" title="Opens the forum's reply form with this post quoted">↩ Reply</a>` : ""}
+        </span>
+      </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
+  }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
+  fetch("data/highlights.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const items = d.items.filter(h => h.category !== "News").slice(0, 4);
+    document.getElementById("front-highlights").innerHTML = items.map(h => `
+      <a class="card hl-mini" href="${esc(h.link)}"><span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
+      <strong>${esc(h.headline)}</strong><span class="post-text">${esc(h.detail)}</span></a>`).join("");
+  }).catch(() => document.getElementById("front-highlights").remove());
+  window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x.filter(a => a.article !== false && a.title && a.title !== a.site)).catch(() => window.__shared = []);
+  window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    document.getElementById("picks").innerHTML = d.picks.map(sec => `
+      <section class="card"><h2>${esc(sec.title)}</h2>
+        ${sec.items.filter(i => i.title).length ? `<ul class="feed">${sec.items.filter(i => i.title).map(li).join("")}</ul>`
+          : `<p class="feed-src">Nothing here yet. Suggestions welcome in the <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a>!</p>`}
+      </section>`).join("");
+    const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum" }, d.topics || { news: "Ice & cryosphere" });
+    const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them.",
+                    shared: "Articles that forum members posted in their threads, newest first." };
+    d.shared = (window.__shared || []).map(a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10),
+                                                   via: a.post, topic: a.topic }));
+    const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
+    const story = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <span>${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : "",
+               it.via ? `shared in <a href="${esc(it.via)}">${esc(it.topic)}</a>` : ""].filter(Boolean).join(" · ")}</span></li>`;
+    function showNews(k) {
+      for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
+      document.getElementById("news-note").textContent = notes[k] || "";
+      const all = (d[k] || []);
+      nlist.innerHTML = all.slice(0, 10).map(story).join("") || "<li>Nothing new right now.</li>";
+      const more = nlist.nextElementSibling; if (more && more.classList.contains("more")) more.remove();
+      if (all.length > 10) { const b = document.createElement("button"); b.className = "tab more"; b.style.marginTop = ".75rem"; b.textContent = "Show more";
+        b.onclick = () => { nlist.innerHTML = all.map(story).join(""); b.remove(); }; nlist.after(b); }
+    }
+    for (const [k, label] of Object.entries(topics)) {
+      if (!(d[k] || []).length) continue;
+      const b = document.createElement("button"); b.className = "tab"; b.dataset.k = k; b.textContent = label; b.onclick = () => showNews(k); ntabs.appendChild(b);
+    }
+    showNews((d.top || []).length ? "top" : "news");
+    for (const k of ["research"])
+      { const all = d[k] || [], el = document.getElementById(k);
+        el.innerHTML = all.slice(0, 8).map(li).join("") || "<li>Nothing new right now.</li>";
+        if (all.length > 8) { const b = document.createElement("button"); b.className = "tab"; b.style.marginTop = ".75rem"; b.textContent = "Show more";
+          b.onclick = () => { el.innerHTML = all.map(li).join(""); b.remove(); }; el.after(b); } }
+  }).catch(() => {
+    for (const k of ["research", "news"]) document.getElementById(k).innerHTML = "<li>Being collected. Check back soon.</li>";
+  }));
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>
