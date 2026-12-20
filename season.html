@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>This season | ASIF Charts</title>
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261220k">
+<link rel="stylesheet" href="style.css?v=20261220l">
 </head>
 <body>
 
@@ -96,11 +96,18 @@
     panel.innerHTML = `
       <p class="feed-src">${ds.label} · Source: ${ds.source}</p>
       <div class="grid">${cards}</div>
-      <details id="report"><summary>Daily text report</summary><pre>Loading…</pre></details>
+      <section class="card report" id="report"><div class="report-head"><h3>Daily text report</h3>
+        <span class="report-actions"><button class="tab" id="copy-report">Copy for the forum</button><a class="tab" id="dl-report" download>Download</a></span></div>
+        <pre>Loading…</pre></section>
       <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
     fetch(enc((ds.report || ds.data) + "_Text_Report.txt"), { cache: "no-store" })
       .then(r => r.ok ? r.text() : Promise.reject())
-      .then(t => panel.querySelector("#report pre").textContent = t)
+      .then(t => {
+        panel.querySelector("#report pre").textContent = t;
+        panel.querySelector("#dl-report").href = enc((ds.report || ds.data) + "_Text_Report.txt");
+        const b = panel.querySelector("#copy-report");
+        b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
+      })
       .catch(() => panel.querySelector("#report").remove());
     
   }
