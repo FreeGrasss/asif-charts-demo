@@ -152,7 +152,7 @@ LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com"
              "earthdata.nasa.gov", "eosdis", "polarview", "sentinel-hub", "browser.dataspace.copernicus", "apps.sentinel",
              "tropicaltidbits.com", "weather.us", "meteociel", "wetterzentrale", "pivotalweather", "weathernerds",
              "ncep.noaa.gov", "psl.noaa.gov", "ocean.dmi.dk", "nsidc.org/sea-ice-today/sea-ice-tools", "arctic-roos",
-             "lance.modaps", "firms.modaps", "maps.", "/maps/", "radar", "satellite-loop", "webcam")
+             "lance.modaps", "firms.modaps", "google.com/maps", "satellite-loop", "webcam")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".mp4", ".pdf")
 
 
