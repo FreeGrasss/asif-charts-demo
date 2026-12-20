@@ -174,7 +174,7 @@ def animate(kind, files, x, y, a):
         d = np.load(f)
         day = pd.Timestamp(f.stem)
         fig = thickness_frame(d, x, y, day, (7, 6.6))
-        fig.savefig(tmp / f"{k:03d}.png", dpi=90, facecolor="white")
+        fig.savefig(tmp / f"{k:03d}.png", dpi=110, facecolor="white")
         plt.close(fig)
     name = OUT / f"HYCOM {kind} 30 days"
     # MP4 for the site (small), GIF for posting on the forum
@@ -182,7 +182,7 @@ def animate(kind, files, x, y, a):
                     "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{name}.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "%03d.png"),
-                    "-vf", "split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=none",
+                    "-vf", "split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=none",
                     "-loop", "0", f"{name}.gif"], check=True)
     shutil.rmtree(tmp, ignore_errors=True)
     print(f"[hycom_maps] {name}: {len(files)} frames, gif {os.path.getsize(f'{name}.gif') / 1e6:.1f} MB")
