@@ -6,7 +6,7 @@
 <title>News and research | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261220p">
+<link rel="stylesheet" href="style.css?v=20261220q">
 </head>
 <body>
 
@@ -85,9 +85,12 @@
     d.shared = (window.__shared || []).map(a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10),
                                                    via: a.post, topic: a.topic }));
     const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
-    const story = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+    window.__newsItems = [];
+    const story = it => { const n = window.__newsItems.push(it) - 1;
+      return `<li><a href="${esc(it.final || it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
       <span>${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : "",
-               it.via ? `shared in <a href="${esc(it.via)}">${esc(it.topic)}</a>` : ""].filter(Boolean).join(" · ")}</span></li>`;
+               it.via ? `shared in <a href="${esc(it.via)}">${esc(it.topic)}</a>` : "",
+               it.via ? "" : `<button class="linkbtn" onclick="forumPost(window.__newsItems[${n}])">Post on the forum</button>`].filter(Boolean).join(" · ")}</span></li>`; };
     function showNews(k) {
       for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
       document.getElementById("news-note").textContent = notes[k] || "";
@@ -111,6 +114,7 @@
     for (const k of ["research", "news"]) document.getElementById(k).innerHTML = "<li>Being collected. Check back soon.</li>";
   }));
 </script>
+<script src="forumpost.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

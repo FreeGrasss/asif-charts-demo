@@ -5,6 +5,7 @@
 - Picks come from data/picks.json; papers listed by DOI get their title,
   authors, journal and year filled in from Crossref.
 """
+import base64
 import html
 import json
 import time
@@ -228,6 +229,10 @@ def forum():
             print(f"[forum] {key} failed: {e}")
             out[key] = []
     (ROOT / "data" / "forum.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    try:
+        remember_threads(out)
+    except Exception as e:
+        print(f"[forum] thread list failed: {e}")
     shared_news(out)
 
 
@@ -274,6 +279,99 @@ def shared_news(feeds):
 def pd_date(s):
     import datetime as _dt
     return _dt.date.fromisoformat(s[:10])
+
+
+def gnews_target(url):
+    """Google News RSS links wrap the article; older-style ids carry the article URL inside."""
+    m = re.search(r"news\.google\.com/rss/articles/([^?/]+)", url)
+    if not m:
+        return url
+    gid = m.group(1)
+    try:
+        raw = base64.urlsafe_b64decode(gid + "===")
+        u = re.search(rb"https?://[\x21-\x7e]+", raw)
+        if u:
+            return u.group(0).decode("ascii", "ignore")
+    except Exception:
+        pass
+    # Newer ids are opaque: ask Google News for the article address, the way its own page does.
+    try:
+        req = urllib.request.Request(f"https://news.google.com/rss/articles/{gid}", headers={"User-Agent": "Mozilla/5.0"})
+        page = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+        sig = re.search(r'data-n-a-sg="([^"]+)"', page).group(1)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', page).group(1)
+        inner = ["garturlreq", [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+                                "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0], gid, int(ts), sig]
+        body = urllib.parse.urlencode({"f.req": json.dumps([[["Fbv4je", json.dumps(inner), None, "generic"]]])}).encode()
+        req = urllib.request.Request("https://news.google.com/_/DotsSplashUi/data/batchexecute", data=body,
+                                     headers={"User-Agent": "Mozilla/5.0",
+                                              "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"})
+        text = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+        arr = json.loads(text.split("\n\n")[1])
+        return json.loads(arr[0][2])[1]
+    except Exception as e:
+        print(f"[reading] could not resolve a Google News link: {str(e)[:60]}")
+        return None
+
+
+def enrich_news(out, budget=45):
+    """Give news items the real article address and the publisher's own short summary,
+    for the 'Post on the forum' button. Cached in data/news_previews.json."""
+    path = ROOT / "data" / "news_previews.json"
+    try:
+        cache = json.loads(path.read_text())
+    except Exception:
+        cache = {}
+    stats = {"cached": 0, "fetched": 0, "unresolved": 0}
+    for k in list(TOPIC_LABELS) + ["top"]:
+        for it in out.get(k, []):
+            c = cache.get(it["url"])
+            if c is None and budget > 0:
+                budget -= 1
+                target = gnews_target(it["url"]) or it["url"]
+                time.sleep(1)
+                c = {"date": it.get("date", "")}
+                try:
+                    pv = preview(target)
+                    if "news.google.com" in pv["final"]:
+                        stats["unresolved"] += 1
+                    else:
+                        c.update(final=pv["final"], summary=pv["summary"])
+                    stats["fetched"] += 1
+                except Exception as e:
+                    print(f"[reading] no preview for {it['title'][:50]}: {str(e)[:60]}")
+                cache[it["url"]] = c
+            elif c is not None:
+                stats["cached"] += 1
+            if c:
+                if c.get("final"):
+                    it["final"] = c["final"]
+                if c.get("summary"):
+                    it["summary"] = c["summary"]
+    cutoff = (pd_date(max([v.get("date", "") for v in cache.values()] or [""]) or "2000-01-01") if cache else None)
+    if cutoff is not None:
+        cache = {u: v for u, v in cache.items() if not v.get("date") or (cutoff - pd_date(v["date"])).days <= 14}
+    path.write_text(json.dumps(cache, indent=1, ensure_ascii=False))
+    print(f"[reading] news previews: {stats}")
+
+
+def remember_threads(feeds):
+    """Forum threads seen in the feed, with their board, for the 'Post on the forum' thread picker."""
+    path = ROOT / "data" / "threads.json"
+    try:
+        threads = json.loads(path.read_text())
+    except Exception:
+        threads = {}
+    for p in feeds.get("all", []) + feeds.get("arctic_sea_ice", []):
+        m = re.search(r"topic,(\d+)", p.get("url", ""))
+        if not m:
+            continue
+        t = threads.setdefault(m.group(1), {"name": p["topic"], "board": p.get("board", ""), "posts": 0, "last": ""})
+        t["name"], t["board"] = p["topic"], p.get("board", "") or t["board"]
+        if p.get("date", "") > t["last"]:
+            t["posts"] += 1
+            t["last"] = p.get("date", "")
+    path.write_text(json.dumps(threads, indent=1, ensure_ascii=False))
 
 
 def main():
@@ -326,6 +424,10 @@ def main():
                 recent.append(x)
     out["top"] = sorted(recent, key=lambda x: (x.get("outlets", 1), x["date"]), reverse=True)[:12]
     out["topics"] = TOPIC_LABELS
+    try:
+        enrich_news(out)
+    except Exception as e:
+        print(f"[reading] news previews failed: {e}")
 
     (ROOT / "data" / "reading.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     print("[reading] data/reading.json written")

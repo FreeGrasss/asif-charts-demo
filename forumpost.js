@@ -1,0 +1,70 @@
+// "Post on the forum": prepares a forum post for a news article (link, source, the publisher's own
+// summary as a quote), suggests the best ASIF thread, copies the text and opens that thread's reply page.
+(function () {
+  const FORUM = "https://forum.arctic-sea-ice.net/index.php";
+  // [words in the title or summary, thread name to look for in data/threads.json]
+  const RULES = [
+    [/thwaites/i, /thwaites/i], [/pine island/i, /pine island/i], [/antarctic sea ice/i, /antarctic sea ice/i],
+    [/nares/i, /nares/i], [/tara polar|tara station/i, /tara polar/i],
+    [/hydrogen/i, /hydrogen/i], [/wind (farm|turbine|power)|offshore wind/i, /wind turbine/i], [/nuclear/i, /nuclear/i],
+    [/\b(ev|evs|electric (car|vehicle)s?|car ?maker|tesla|byd)\b/i, /cars/i],
+    [/\b(grid|battery|batteries|storage|transmission|solar)\b/i, /electric grid/i],
+    [/geoengineer|solar radiation management|cloud brightening/i, /geoengineering/i],
+    [/data cent(er|re)/i, /data center/i], [/\b(ai|artificial intelligence|robot)/i, /robots and ai/i],
+    [/satellite|launch|orbit/i, /satellite news/i], [/extinct|biodiversity|species loss/i, /holocene extinction/i],
+    [/(hottest|warmest|temperature record|record heat)/i, /temperature records/i],
+    [/epa|trump administration|rollback/i, /assaults on science/i],
+    [/sea ice|arctic ice|ice extent/i, /arctic (freezing|melting) season/i],
+  ];
+  let threads = null;
+  const load = () => threads ? Promise.resolve(threads) :
+    fetch("data/threads.json", { cache: "no-store" }).then(r => r.json()).then(t => (threads = t)).catch(() => (threads = {}));
+  const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function suggest(text, topic) {
+    const list = Object.entries(threads).map(([id, t]) => ({ id, ...t }));
+    const find = re => list.filter(t => re.test(t.name)).sort((a, b) => b.id - a.id)[0];
+    for (const [words, name] of RULES) if (words.test(text)) { const t = find(name); if (t) return t.id; }
+    if (topic === "news") { const t = find(/arctic (freezing|melting) season/i); if (t) return t.id; }
+    return "";
+  }
+
+  function bbcode(it) {
+    const url = it.final || it.url;
+    let s = `[url=${url}][b]${it.title}[/b][/url]\n[i]${it.source || ""}${it.date ? ", " + it.date : ""}[/i]\n`;
+    if (it.summary) s += `[quote]${it.summary}[/quote]\n`;
+    return s;
+  }
+
+  function open(it) {
+    load().then(() => {
+      let dlg = document.getElementById("forum-post");
+      if (!dlg) { dlg = document.createElement("dialog"); dlg.id = "forum-post"; dlg.className = "forum-post"; document.body.appendChild(dlg); }
+      const sel = suggest(`${it.title} ${it.summary || ""}`, it.topic);
+      const boards = {};
+      for (const [id, t] of Object.entries(threads)) (boards[t.board || "Other"] ||= []).push([id, t.name]);
+      const options = Object.keys(boards).sort().map(b => `<optgroup label="${esc(b)}">` +
+        boards[b].sort((x, y) => x[1].localeCompare(y[1])).map(([id, n]) => `<option value="${id}"${id === sel ? " selected" : ""}>${esc(n)}</option>`).join("") +
+        "</optgroup>").join("");
+      dlg.innerHTML = `<form method="dialog">
+        <h3>Post this on the forum</h3>
+        <label>The post <small>(edit freely: add your own comment above the quote)</small>
+          <textarea rows="8">${esc(bbcode(it))}</textarea></label>
+        ${it.summary ? "" : '<p class="fp-note">No summary available for this article: the post has the link only. You can paste the intro yourself.</p>'}
+        <label>Thread <select><option value="">Choose a thread…</option>${options}</select></label>
+        <p class="fp-note">"Copy and open" copies the post and opens the reply page of the thread. Paste it there (Ctrl+V) and press Post.</p>
+        <div class="fp-actions"><button class="btn" value="go">Copy and open the thread</button>
+          <button class="tab" value="copy">Copy only</button><button class="tab" value="cancel">Close</button></div></form>`;
+      const ta = dlg.querySelector("textarea"), pick = dlg.querySelector("select");
+      dlg.onclose = () => {
+        if (dlg.returnValue === "go" || dlg.returnValue === "copy") navigator.clipboard.writeText(ta.value).catch(() => {});
+        if (dlg.returnValue === "go") {
+          const id = pick.value;
+          window.open(id ? `${FORUM}?action=post;topic=${id}.0` : `${FORUM}?action=recent`, "_blank", "noopener");
+        }
+      };
+      dlg.showModal();
+    });
+  }
+  window.forumPost = open;
+})();

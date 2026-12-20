@@ -206,3 +206,13 @@ header { overflow: visible; }
 /* Daily report card: forum-copy and download links in the caption */
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 figcaption .report-actions { display: inline; }
+
+/* "Post on the forum" dialog */
+.forum-post { max-width: 640px; width: calc(100% - 2rem); border: 0; border-radius: 14px; padding: 1.2rem 1.4rem; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.forum-post::backdrop { background: rgba(10,25,40,.55); }
+.forum-post h3 { margin: 0 0 .8rem; }
+.forum-post label { display: block; margin: .6rem 0; font-weight: 600; }
+.forum-post textarea, .forum-post select { display: block; width: 100%; margin-top: .3rem; font: inherit; font-weight: 400; padding: .5rem; border: 1px solid #b9cbd8; border-radius: 8px; box-sizing: border-box; }
+.forum-post textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+.fp-note { font-size: .85rem; color: #5b7083; margin: .4rem 0; }
+.fp-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
