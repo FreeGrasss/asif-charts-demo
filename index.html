@@ -156,7 +156,7 @@
     const e = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const items = d.items.filter(h => h.category !== "News").slice(0, 4);
     document.getElementById("front-highlights").innerHTML = items.map(h => `
-      <a class="card hl-mini" href="highlights.html"><span class="hl-cat">${e(h.category)}${h.score >= 90 ? " · Record" : ""}</span>
+      <a class="card hl-mini" href="highlights.html"><span class="hl-cat">${e(h.category)}${h.score >= 90 ? " · New extreme" : ""}</span>
       <strong>${e(h.headline)}</strong><span class="post-text">${e(h.detail)}</span></a>`).join("");
   }).catch(() => { const el = document.getElementById("front-highlights"); if (el) el.remove(); });
   const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
