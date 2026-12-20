@@ -117,3 +117,4 @@ header .credit a { color: #fff; }
 .post-btn:hover { border-color: var(--accent); }
 .post-btn.reply { background: var(--accent); color: #fff; border-color: var(--accent); }
 .post-btn.reply:hover { background: var(--accent-dark); }
+.feed li em.note { display: block; margin-top: .2rem; line-height: 1.45; }

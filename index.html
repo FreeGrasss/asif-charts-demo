@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIF Charts: Arctic sea ice news, research and charts</title>
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261220c">
+<link rel="stylesheet" href="style.css?v=20261220d">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
   const li = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-      <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<br><em>${esc(it.note)}</em>` : ""}</li>`;
+      <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<em class="note">${esc(it.note)}</em>` : ""}</li>`;
   const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
     return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
