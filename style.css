@@ -169,3 +169,13 @@ header { overflow: visible; }
 .zoom-stage { padding: 0 4.5rem 1rem; }
 .zoom.full .zoom-stage { padding: 0 1rem 1rem; }
 @media (max-width: 600px) { .zoom-stage { padding: 0 .5rem 1rem; } .zoom-nav.prev { left: .3rem; } .zoom-nav.next { right: .3rem; } }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.video-card { position: relative; display: flex; flex-direction: column; gap: .4rem; text-align: left; font: inherit; color: var(--ink); cursor: pointer; padding: .7rem !important; }
+.video-card img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; cursor: pointer; }
+.video-card .play { position: absolute; top: calc(.7rem + 28%); left: 50%; transform: translate(-50%, -50%); background: rgba(225,6,0,.9); color: #fff; border-radius: 12px; padding: .3rem 1rem; font-size: 1.3rem; }
+.video-card:hover { border-color: var(--accent); }
+.video-main { padding: 1rem !important; margin-bottom: 1rem; }
+.video-main h2 { margin: .8rem 0 .2rem; }
+.video-frame { position: relative; aspect-ratio: 16/9; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 10px; }
+.video-desc { white-space: pre-line; color: var(--ink-soft); }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videos | ASIF Charts</title>
+<meta name="description" content="Arctic weather and sea ice videos made by members of the Arctic Sea Ice Forum.">
+<link rel="stylesheet" href="style.css?v=20261220j">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Videos</h1>
+  <p>Arctic weather and sea ice animations made by forum members. New videos appear here automatically.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">News &amp; research</a><a href="highlights.html">Highlights</a><a href="season.html">This season</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; ocean</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="tara.html">Tara Polar Station</a></div></details><a href="live.html">Live images</a><a href="videos.html" class="active">Videos</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <div id="featured"></div>
+  <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
+  <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
+</main>
+
+<footer>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const player = id => `<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  function play(v) {
+    document.getElementById("featured").innerHTML = `<section class="card video-main">${player(v.id)}
+      <h2>${esc(v.title)}</h2><p class="feed-src">${esc(v.channel)} · ${esc(v.date)}</p>${v.description ? `<p class="video-desc">${esc(v.description)}</p>` : ""}</section>`;
+    window.scrollTo({ top: document.getElementById("featured").offsetTop - 20, behavior: "smooth" });
+  }
+  fetch("data/videos.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const vs = d.videos || [];
+    if (!vs.length) throw 0;
+    document.getElementById("videos").innerHTML = vs.map((v, i) => `
+      <button class="card video-card" data-i="${i}">
+        <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span>
+        <strong>${esc(v.title)}</strong><span class="feed-src">${esc(v.channel)} · ${esc(v.date)}</span>
+      </button>`).join("");
+    document.querySelectorAll(".video-card").forEach(b => b.onclick = () => play(vs[+b.dataset.i]));
+  }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
+</script>
+<script src="lightbox.js?v=2"></script>
+</body>
+</html>
