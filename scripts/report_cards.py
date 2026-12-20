@@ -76,7 +76,7 @@ def card(src, out):
         fig.text((W - 50) / W, 1 - 62 / H, f"as at {date}", fontsize=15, color="#cfe3ef", va="top", ha="right")
     rank = next((re.search(r"is\s+(\d+\w+)\s+(lowest|highest)", f) for f in facts if re.search(r"is\s+\d+\w+\s+(lowest|highest)", f)), None)
     if rank:
-        yrs = next((re.search(r"(\d+) year", f).group(1) for f in facts if re.search(r"(\d+) year", f)), None)
+        yrs = next((re.search(r"(\d+) year satellite", f).group(1) for f in facts if re.search(r"(\d+) year satellite", f)), None)
         span = f" in {yrs} years" if yrs else " since measurements began"
         txt = (("Lowest" if rank.group(2) == "lowest" else "Highest") + f" for this date{span}") if rank.group(1) == "1st" \
             else f"{rank.group(1)} {rank.group(2)} for this date{span}"
