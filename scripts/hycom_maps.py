@@ -123,7 +123,7 @@ def draw_land(ax, x, y, c):
     ax.pcolormesh(x, y, np.where(np.isnan(c), 1, np.nan), cmap=mcolors.ListedColormap([LAND]), shading="auto", rasterized=True)
 
 
-def thickness_frame(d, x, y, day, size=(9, 8.4)):
+def thickness_frame(d, x, y, day, size=(9, 8.4), note=True):
     h, c = d["sih"].astype(float), d["sic"].astype(float)
     fig, ax = canvas(f"Sea ice thickness, US Navy HYCOM/CICE | {day:%d %b %Y}", size)
     draw_land(ax, x, y, c)
@@ -132,7 +132,8 @@ def thickness_frame(d, x, y, day, size=(9, 8.4)):
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, shrink=.8, ticks=BOUNDS[:-1:2] + [5.0], spacing="uniform")
     cb.set_label("Ice thickness (m)", color=INK)
     fig.text(0.98, 0.015, CREDIT, ha="right", fontsize=7, style="italic", color=INK)
-    fig.text(0.02, 0.015, "Dark blue: open water. Grey: land.", ha="left", fontsize=8, color=INK)
+    if note:
+        fig.text(0.02, 0.015, "Dark blue: open water. Grey: land.", ha="left", fontsize=8, color=INK)
     return fig
 
 
@@ -176,7 +177,7 @@ def animate(kind, files, x, y, a):
     for k, f in enumerate(files):
         d = np.load(f)
         day = pd.Timestamp(f.stem)
-        fig = thickness_frame(d, x, y, day, (7, 6.6))
+        fig = thickness_frame(d, x, y, day, (7, 6.6), note=False)
         fig.savefig(tmp / f"{k:03d}.png", dpi=110, facecolor="white")
         plt.close(fig)
     name = OUT / f"HYCOM {kind} 30 days"
