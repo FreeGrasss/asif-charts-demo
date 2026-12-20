@@ -1,26 +1,15 @@
 #!/bin/bash
 UA="Mozilla/5.0 (ASIF Charts test)"
 pip -q install xarray netCDF4 pandas >/dev/null 2>&1
-echo "=== GSMB year file"; curl -sL -A "$UA" https://download.dmi.dk/Research_Projects/polarportal/PP_GSMB/GSMB_2026.txt | head -14 | cut -c1-200; curl -sL -A "$UA" https://download.dmi.dk/Research_Projects/polarportal/PP_GSMB/GSMB.txt | sed -n '1,12p' | cut -c1-200
-curl -sL -A "$UA" https://download.dmi.dk/Research_Projects/polarportal/PP_GSMB/GSMB_2025.txt | sed -n '8,10p;$p'
-echo "=== CS2SMOS locations"
-for u in https://ftp.awi.de/sea_ice/product/cryosat2_smos/ https://ftp.awi.de/sea_ice/product/cryosat2_smos/v206/ https://ftp.awi.de/sea_ice/product/cryosat2_smos/v206/nh/ https://data.meereisportal.de/data/cs2smos/version1.4/; do echo "-- $u"; curl -sL --max-time 40 -A "$UA" "$u" | grep -oE 'href="[^"?/][^"]*"' | tail -8; done
-echo "=== HYCOM volume test"
-python3 - <<'P'
-import xarray as xr, numpy as np, pandas as pd, time
-t=time.time()
-ds=xr.open_dataset("https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice", decode_times=False)
-tt=ds["time"].values; print("first", pd.Timestamp("2000-01-01")+pd.Timedelta(hours=float(tt[0])), "last", pd.Timestamp("2000-01-01")+pd.Timedelta(hours=float(tt[-1])), "n", len(tt), "step h", float(tt[-1]-tt[-2]))
-lat=ds.lat.values; i0=int(np.searchsorted(lat,40))
-S=3
-la=lat[i0::S]; lo=ds.lon.values[::S]
-sl=dict(time=len(tt)-9, lat=slice(i0,None,S), lon=slice(None,None,S))
-h=ds["sih"].isel(**sl).values; c=ds["sic"].isel(**sl).values
-h=np.nan_to_num(h); c=np.nan_to_num(c)
-R=6371.0
-dlat=np.gradient(la); dlon=np.deg2rad(np.gradient(lo).mean())
-area=(R**2)*np.cos(np.deg2rad(la))[:,None]*np.deg2rad(dlat)[:,None]*dlon  # km2
-vol=(h*c*area/1000).sum()/1000  # 1000 km3
-ext=(area*(c>=0.15)).sum()/1e6; ar=(area*c).sum()/1e6
-print(f"volume {vol:.2f} thousand km3, extent {ext:.2f} Mkm2, area {ar:.2f} Mkm2, secs {time.time()-t:.0f}, shape {h.shape}")
-P
+L(){ curl -sL --max-time 60 -A "$UA" "$1" | grep -oE 'href="[^"?/][^"]*"' | sed 's/href=//' | tr '\n' ' ' | cut -c1-600; echo; }
+echo "=== GSMB all"; L https://download.dmi.dk/Research_Projects/polarportal/PP_GSMB/
+curl -sL -A "$UA" https://download.dmi.dk/Research_Projects/polarportal/PP_GSMB/GSMB_MELTA_2025.txt | grep -E '^20' | sed -n '1p;150,152p;$p'
+echo "=== CS2SMOS v1.4/n"; L https://data.meereisportal.de/data/cs2smos/version1.4/n/
+B=https://data.meereisportal.de/data/cs2smos/version1.4/n/
+Y=$(curl -sL -A "$UA" $B | grep -oE 'href="20[0-9]{2}/"' | tail -1 | grep -oE '20[0-9]{2}'); echo "latest year $Y"; L $B$Y/
+F=$(curl -sL -A "$UA" $B$Y/ | grep -oE 'href="[^"]+\.nc"' | sed 's/href="//;s/"//' | tail -1); echo "file $F"
+curl -sL -A "$UA" "$B$Y/$F" -o /tmp/c.nc; ls -la /tmp/c.nc
+python3 -c "
+import xarray as xr; ds=xr.open_dataset('/tmp/c.nc'); print(ds); print({v: ds[v].attrs.get('units') for v in ds.data_vars})" 2>&1 | head -45
+echo "=== CS2SMOS other versions"; L https://data.meereisportal.de/data/cs2smos/version1.3/n/
+L https://data.meereisportal.de/data/cs2smos/doc/
