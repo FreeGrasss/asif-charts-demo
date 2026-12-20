@@ -68,6 +68,13 @@ jobs:
           git config user.name "asif-charts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add charts data
-          git diff --cached --quiet || git commit -m "Daily chart update"
-          git pull --rebase
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Daily chart update"
+          # Generated files may also have been saved by another run in the meantime:
+          # keep this run's (newest) version of them. Retry a few times if needed.
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1
