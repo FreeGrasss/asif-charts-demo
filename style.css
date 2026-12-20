@@ -89,7 +89,7 @@ footer { text-align: center; color: var(--ink-soft); font-size: .88rem; padding:
 .btn:hover { background: var(--accent-dark); }
 .btn.ghost { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
 .forum { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
-.post { display: flex; flex-direction: column; gap: .3rem; text-decoration: none; color: var(--ink); padding: 1rem 1.1rem !important; transition: border-color .15s; }
+.post { display: flex; flex-direction: column; gap: .3rem; color: var(--ink); padding: 1rem 1.1rem !important; transition: border-color .15s; }
 .post:hover { border-color: var(--accent); }
 .post-meta { font-size: .82rem; color: var(--ink-soft); }
 .post-text { font-size: .9rem; color: var(--ink-soft); }
@@ -110,3 +110,10 @@ header .credit a { color: #fff; }
 .zoom.full .zoom-stage img { max-width: none; max-height: none; cursor: zoom-out; }
 .suggest { margin-top: 1rem; font-weight: 600; }
 .suggest a { color: var(--accent); }
+.post-title { color: var(--ink); text-decoration: none; }
+.post-title:hover { color: var(--accent); }
+.post-actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+.post-btn { font-size: .85rem; font-weight: 600; text-decoration: none; padding: .35rem .8rem; border-radius: 999px; border: 1px solid var(--line); color: var(--accent); }
+.post-btn:hover { border-color: var(--accent); }
+.post-btn.reply { background: var(--accent); color: #fff; border-color: var(--accent); }
+.post-btn.reply:hover { background: var(--accent-dark); }

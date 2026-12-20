@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Melting season | ASIF Charts</title>
 <meta name="description" content="The Arctic melting season: charts, maps and the latest discussion from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261220b">
+<link rel="stylesheet" href="style.css?v=20261220c">
 </head>
 <body>
 
@@ -104,17 +104,23 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 
+  const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
+    return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
     return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
   const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const posts = (d.arctic_sea_ice || []).slice(0, 6);
     document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
-      <a class="post card" href="${esc(p.url)}">
+      <div class="post card">
         <span class="post-meta">${ago(p.date)}</span>
-        <strong>${esc(p.topic)}</strong>
+        <a class="post-title" href="${esc(p.url)}"><strong>${esc(p.topic)}</strong></a>
         <span class="post-text">${esc(p.excerpt)}</span>
-      </a>`).join("") : '<p class="feed-src">No recent posts found.</p>';
+        <span class="post-actions">
+          <a class="post-btn" href="${esc(p.url)}">Read on the forum</a>
+          ${replyUrl(p.url) ? `<a class="post-btn reply" href="${esc(replyUrl(p.url))}" title="Opens the forum's reply form with this post quoted">↩ Reply</a>` : ""}
+        </span>
+      </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
 </script>
 <script src="lightbox.js?v=1"></script>

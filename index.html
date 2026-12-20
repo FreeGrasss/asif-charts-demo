@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIF Charts: Arctic sea ice news, research and charts</title>
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261220b">
+<link rel="stylesheet" href="style.css?v=20261220c">
 </head>
 <body>
 
@@ -41,16 +41,22 @@
   const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
   const li = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
       <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<br><em>${esc(it.note)}</em>` : ""}</li>`;
+  const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
+    return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
     return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
   fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const posts = (d.all || []).slice(0, 6);
     document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
-      <a class="post card" href="${esc(p.url)}">
+      <div class="post card">
         <span class="post-meta">${ago(p.date)}</span>
-        <strong>${esc(p.topic)}</strong>
+        <a class="post-title" href="${esc(p.url)}"><strong>${esc(p.topic)}</strong></a>
         <span class="post-text">${esc(p.excerpt)}</span>
-      </a>`).join("") : '<p class="feed-src">No recent posts found.</p>';
+        <span class="post-actions">
+          <a class="post-btn" href="${esc(p.url)}">Read on the forum</a>
+          ${replyUrl(p.url) ? `<a class="post-btn reply" href="${esc(replyUrl(p.url))}" title="Opens the forum's reply form with this post quoted">↩ Reply</a>` : ""}
+        </span>
+      </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
   fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     document.getElementById("picks").innerHTML = d.picks.map(sec => `
