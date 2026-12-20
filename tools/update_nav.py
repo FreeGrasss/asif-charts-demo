@@ -22,10 +22,14 @@ MENU = [
     ("Topics", [
         ("Tara Polar Station", "tara.html"),
     ]),
-    ("Live images", "live.html"),
-    ("Videos", "videos.html"),
-    ("Links &amp; sources", "links.html"),
-    ("Help out", "contribute.html"),
+    ("Images &amp; video", [
+        ("Live images", "live.html"),
+        ("Videos", "videos.html"),
+    ]),
+    ("About", [
+        ("Links &amp; sources", "links.html"),
+        ("Help out", "contribute.html"),
+    ]),
 ]
 
 
