@@ -9,7 +9,8 @@ Run it on the PC after making the GIFs (double-click, or from a scheduled task).
 
 One-time setup (no passwords in chats, please):
 1. Make a token: github.com > Settings > Developer settings > Fine-grained tokens >
-   Generate new token. Repository access: only FreeGrasss/asif-gifs.
+   Generate new token (https://github.com/settings/personal-access-tokens/new).
+   Repository access: only FreeGrasss/asif-gifs.
    Permissions: Contents = Read and write. Copy the token.
 2. Paste it into a file called  token.txt  next to this script. Nothing else in it.
 3. pip install requests pillow
@@ -24,7 +25,8 @@ from pathlib import Path
 import requests
 from PIL import Image
 
-GIF_FOLDER = Path(__file__).parent / "gifs"     # change this to the folder your GIF scripts write to
+GIF_FOLDER = Path(__file__).parent             # the WeatherGIFs folder: the GIF generator saves its GIFs here
+MAX_AGE_HOURS = 30                              # only upload GIFs made in the last 30 hours (older ones stay on your PC)
 REPO = "FreeGrasss/asif-gifs"
 BRANCH = "main"
 MAX_MB = 95                                     # GitHub refuses files over 100 MB
@@ -34,14 +36,17 @@ API = "https://api.github.com"
 def main():
     token_file = Path(__file__).parent / "token.txt"
     if not token_file.exists():
-        sys.exit("No token.txt next to this script. See the setup notes at the top of the file.")
+        print("No token.txt next to this script. See the setup notes at the top of the file.")
+        input("Press Enter to close...")
+        sys.exit(1)
     s = requests.Session()
     s.headers.update({"Authorization": f"Bearer {token_file.read_text().strip()}",
                       "Accept": "application/vnd.github+json"})
 
-    gifs = sorted(GIF_FOLDER.glob("*.gif"))
+    newest = dt.datetime.now().timestamp() - MAX_AGE_HOURS * 3600
+    gifs = sorted(g for g in GIF_FOLDER.glob("*.gif") if g.stat().st_mtime >= newest)
     if not gifs:
-        sys.exit(f"No .gif files in {GIF_FOLDER}")
+        sys.exit(f"No GIFs from the last {MAX_AGE_HOURS} hours in {GIF_FOLDER}")
     tree, index = [], []
 
     def blob(data):
@@ -87,6 +92,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
-    if sys.stdin.isatty():
-        input("Press Enter to close...")
+    try:
+        main()
+    except Exception as e:
+        print(f"Something went wrong: {e}")
+    input("Press Enter to close...")
