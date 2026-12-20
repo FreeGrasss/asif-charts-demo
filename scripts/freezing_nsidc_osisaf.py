@@ -423,8 +423,8 @@ def generate_charts(df, source_name, metric):
     
     curr_plot_year = 2023 if curr_date.month >= 7 else 2024
     curr_plot_date = datetime.date(curr_plot_year, curr_date.month, curr_date.day)
-    start_window = curr_plot_date - datetime.timedelta(days=75)
-    end_window = curr_plot_date + datetime.timedelta(days=75)
+    start_window = curr_plot_date - datetime.timedelta(days=60)
+    end_window = curr_plot_date + datetime.timedelta(days=60)
 
     base_dates = pd.date_range("2023-07-01", "2024-06-30")
 

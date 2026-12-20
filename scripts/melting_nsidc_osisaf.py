@@ -460,8 +460,8 @@ def generate_charts(df, source_name, metric):
 
     # --- DYNAMIC ROLLING WINDOW LOGIC ---
     curr_plot_date = datetime.date(2024, curr_date.month, curr_date.day)
-    start_window = curr_plot_date - datetime.timedelta(days=75)
-    end_window = curr_plot_date + datetime.timedelta(days=75)
+    start_window = curr_plot_date - datetime.timedelta(days=60)
+    end_window = curr_plot_date + datetime.timedelta(days=60)
 
     def decadal_mean(sub_df, value_col):
         avg_series = sub_df.groupby('day_of_year_dt')[value_col].mean()
