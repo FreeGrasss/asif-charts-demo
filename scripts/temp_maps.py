@@ -95,10 +95,14 @@ def week(land, lat, lon, status):
 
 
 def month(land, lat, lon, status):
-    raw = gzip.decompress(ice_maps.fetch(GISTEMP))
+    raw = ice_maps.fetch(GISTEMP)
+    if raw[:2] == b"\x1f\x8b":                       # the file is gzipped; some servers in between unpack it already
+        raw = gzip.decompress(raw)
+    if raw[:3] not in (b"CDF", b"\x89HD"):
+        raise RuntimeError(f"NASA did not send the data file (got {raw[:40]!r})")
     tmp = Path(tempfile.gettempdir()) / "gistemp.nc"
     tmp.write_bytes(raw)
-    ds = xr.open_dataset(tmp)
+    ds = xr.open_dataset(tmp, engine="netcdf4")
     t = ds["tempanomaly"]
     counts = t.sel(lat=slice(60, 90)).count(dim=("lat", "lon")).values
     k = int(np.where(counts > 0.5 * counts.max())[0][-1])           # the newest month that is (nearly) complete
