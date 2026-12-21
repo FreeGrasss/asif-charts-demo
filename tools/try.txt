@@ -1,8 +1,14 @@
 # Commands run from charts/ by the Try workflow (development only)
-curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/ | grep -oE 'href="[^"?]+"' | head -20
-curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/png/ | grep -oE 'href="[^"?]+"' | tail -5
-curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/png/2026/ | grep -oE 'href="[^"?]+"' | tail -6
-curl -s https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/netcdf/ | grep -oE 'href="[^"?]+"' | head -20
-curl -s https://data.seaice.uni-bremen.de/amsr2/today/ | grep -oE 'href="[^"?]+"' | head -30
-curl -s https://data.seaice.uni-bremen.de/amsr2/daybefore/ | grep -oE 'href="[^"?]+"' | head -10
-curl -s https://data.seaice.uni-bremen.de/grid_coordinates/ | grep -oE 'href="[^"?]+"' | head -10
+t(){ echo "$(curl -s -o /tmp/x -w '%{http_code} %{content_type}' -L --max-time 60 "$1") $(stat -c%s /tmp/x) $1"; }
+t https://noaadata.apps.nsidc.org/NOAA/G02135/south/daily/data/S_seaice_extent_daily_v4.0.csv; tail -2 /tmp/x
+t https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv; head -2 /tmp/x | cut -c1-300; tail -1 /tmp/x | cut -c1-200
+curl -s https://noaadata.apps.nsidc.org/NOAA/G02186/ | grep -oE 'href="[^"?]+"' | head
+curl -s https://noaadata.apps.nsidc.org/NOAA/G02156/ | grep -oE 'href="[^"?]+"' | head
+curl -s https://noaadata.apps.nsidc.org/NOAA/G02156/4km/2026/ | grep -oE 'href="[^"?]+"' | tail -3
+t https://iabp.apl.washington.edu/; grep -oiE 'href="[^"]*(data|buoy|map)[^"]*"' /tmp/x | head -8
+t https://iabp.apl.washington.edu/WebData/LastUpdate.csv; head -3 /tmp/x
+for s in NSIDC-0611 NSIDC-0749 NSIDC-0611 ; do curl -s "https://cmr.earthdata.nasa.gov/search/collections.json?short_name=$s" | python3 -c "import json,sys; e=json.load(sys.stdin)['feed']['entry']; [print(x['short_name'],x['version_id'],x['id'],x.get('time_end')) for x in e]"; done
+curl -s "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=sea%20ice%20age&page_size=8" | python3 -c "import json,sys; [print(x['short_name'],x['version_id'],x['id'],x.get('time_end')) for x in json.load(sys.stdin)['feed']['entry']]"
+t "https://climatereanalyzer.org/wx/fcst/"; grep -oE '(src|href)="[^"]*\.(png|jpg|gif)"' /tmp/x | head -5
+t https://psl.noaa.gov/map/wx/current.shtml; grep -oE 'src="[^"]*\.(png|gif|jpg)"' /tmp/x | head -8
+t https://weather.gc.ca/analysis/index_e.html; grep -oE 'src="[^"]*\.(png|gif|jpg)"' /tmp/x | head -5
