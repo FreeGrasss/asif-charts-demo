@@ -17,7 +17,7 @@ MENU = [
         ("Global sea ice", "global.html"),
         ("Ice maps", "maps.html"),
         ("Drifting buoys", "buoys.html"),
-        ("Weather", "videos.html"),
+        ("Weather", "weather.html"),
         ("Temperature", "temperature.html"),
         ("Climate history", "history.html"),
         ("Snow &amp; Greenland", "snow.html"),

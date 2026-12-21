@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The weather over the Arctic and Antarctica: animations of wind, temperature, the jet stream and the polar vortex, and the Arctic Oscillation with its forecast.">
+<link rel="stylesheet" href="style.css?v=20261221j">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Weather</h1>
+  <p>The weather that moves the ice: wind, temperature, the jet stream, the polar vortex and the Arctic Oscillation. Renewed automatically, three times a day.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><a href="weather.html" class="active">Weather</a><a href="temperature.html">Temperature</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section id="animations" hidden>
+    <div class="panel-head"><h2>The weather over the Arctic, animated</h2><span class="src" id="anim-updated"></span></div>
+    <p class="intro">The original animations, sharper than on YouTube. Click a picture to play it, click again to pause. Drag the slider to move through it, or step one frame at a time. Double-click for full screen. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
+    <div class="grid" id="anim-grid"></div>
+  </section>
+  <div class="panel-head" style="margin-top:2rem" id="ao"><h2>Arctic Oscillation</h2><span class="src">Source: NOAA Climate Prediction Center</span></div>
+  <p class="intro">One number for the state of the polar atmosphere. Positive: low pressure over the Pole and the cold stays locked in the Arctic. Negative: high pressure over the Pole, cold air spills south and warmer air moves in.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/other/AO.png" alt="Arctic Oscillation index" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily Arctic Oscillation index, the last 12 months</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/other/AO%20forecast.png" alt="Arctic Oscillation forecast" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The last 90 days and the two-week forecast: 31 runs of NOAA's GEFS model</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>On YouTube</h2><span class="src">Freegrass's channel</span></div>
+  <div id="featured"></div>
+  <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
+  <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
+</main>
+
+<footer>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const player = id => `<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+  function play(v) {
+    document.getElementById("featured").innerHTML = `<section class="card video-main">${player(v.id)}
+      <h2>${esc(v.title)}</h2><p class="feed-src">${esc(v.channel)} · ${esc(v.date)}</p>${v.description ? `<p class="video-desc">${esc(v.description)}</p>` : ""}</section>`;
+    window.scrollTo({ top: document.getElementById("featured").offsetTop - 20, behavior: "smooth" });
+  }
+  fetch("data/videos.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const vs = (d.videos || []).slice(0, 6);  // show the 6 newest; older ones are on the channel
+    if (!vs.length) throw 0;
+    document.getElementById("videos").innerHTML = vs.map((v, i) => `
+      <button class="card video-card" data-i="${i}">
+        <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span>
+        <strong>${esc(v.title)}</strong><span class="feed-src">${esc(v.channel)} · ${esc(v.date)}</span>
+      </button>`).join("");
+    document.querySelectorAll(".video-card").forEach(b => b.onclick = () => play(vs[+b.dataset.i]));
+    document.getElementById("videos").insertAdjacentHTML("afterend",
+      '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
+  }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
+</script>
+<script src="player.js?v=3"></script>
+<script>
+  // Full-quality GIFs live in a separate repository (FreeGrasss/asif-gifs) that keeps no history.
+  const GIFS = "https://freegrasss.github.io/asif-gifs/";
+  fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    if (!d.items || !d.items.length) return;
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const card = a => a.video ? `
+      <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
+        <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" controls loop muted playsinline preload="none"></video>
+        <figcaption><strong>${esc(a.name || a.title)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
+          <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + encodeURIComponent(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>` : `
+      <figure class="card" style="margin:0"><img src="${GIFS + encodeURIComponent(a.still)}" data-full="${GIFS + encodeURIComponent(a.file)}" alt="${esc(a.title)}" loading="lazy">
+        <figcaption>${esc(a.title)} · ${a.mb} MB · <a href="${GIFS + encodeURIComponent(a.file)}">open the GIF</a></figcaption></figure>`;
+    const groups = [...new Set(d.items.map(a => a.group || ""))];
+    const notes = { "The polar vortex": "The ring of wind high above the Pole that keeps the cold locked in. When it stretches, wobbles or splits, cold air spills south a few weeks later. Ten days, in 6-hour steps.",
+                    "Higher up": "The winds and temperatures that steer the weather at the surface.",
+                    "At the surface": "The last 2 days and the forecast for the next 5, in 2-hour steps.",
+                    "Antarctica": "The other pole, with the Atlantic at the top. The last 2 days and the forecast for the next 5." };
+    document.getElementById("anim-grid").outerHTML = `<div id="anim-grid">` + groups.map(g => `
+      ${g ? `<h3 class="anim-group">${esc(g)}</h3>${notes[g] ? `<p class="intro">${notes[g]}</p>` : ""}` : ""}
+      <div class="grid">${d.items.filter(a => (a.group || "") === g).map(card).join("")}</div>`).join("") + `</div>`;
+    document.querySelectorAll("#anim-grid figure.anim").forEach(animPlayer);
+    document.getElementById("anim-updated").textContent = "Updated " + d.updated.replace("T", " ");
+    document.getElementById("animations").hidden = false;
+  }).catch(() => {});
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

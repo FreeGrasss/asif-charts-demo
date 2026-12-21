@@ -147,25 +147,25 @@
      "name": "Jet stream map",
      "was": "SFSU (offline)",
      "note": "Back as an animation: the jet stream over the whole hemisphere, the last 2 days and the next 5, renewed three times a day.",
-     "now": "videos.html"
+     "now": "weather.html"
     },
     {
      "name": "Arctic weather and pressure maps",
      "was": "DMI, NOAA PSL, Environment Canada, UW",
      "note": "Back as animations: sea level pressure, wind, temperature and more, renewed three times a day.",
-     "now": "videos.html"
+     "now": "weather.html"
     },
     {
      "name": "Forecast maps",
      "was": "Climate Reanalyzer",
      "note": "Back as animations: every one runs five days into the forecast.",
-     "now": "videos.html"
+     "now": "weather.html"
     },
     {
      "name": "Arctic Oscillation forecast",
      "was": "NOAA CPC",
      "note": "Back: the last 90 days and the two-week forecast of all 31 runs of NOAA's GEFS model.",
-     "now": "videos.html#ao"
+     "now": "weather.html#ao"
     },
     {
      "name": "NSIDC sea ice age",

@@ -163,7 +163,7 @@ def other():
     ao = st.get("ao") or {}
     if isinstance(ao, dict) and ao.get("value") is not None and abs(ao["value"]) >= 3:
         out.append(hl(55, "Weather", f"Strongly {'positive' if ao['value'] > 0 else 'negative'} Arctic Oscillation",
-                      f"The AO index reached {ao['value']:+.1f} on {ao['date']} (NOAA CPC).", "videos.html#ao", ao["date"]))
+                      f"The AO index reached {ao['value']:+.1f} on {ao['date']} (NOAA CPC).", "weather.html#ao", ao["date"]))
     return out
 
 

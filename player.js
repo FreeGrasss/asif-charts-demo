@@ -1,4 +1,4 @@
-// Animation player, used on videos.html and maps.html.
+// Animation player, used on weather.html and maps.html.
 // Click the picture (or the button) to play or pause. At the end it waits a moment before starting again.
 // The slider moves through the animation; the frame buttons step one picture at a time.
 // Double-click the picture (or the button at the right) for full screen; again, or Esc, to go back.
