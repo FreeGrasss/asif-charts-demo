@@ -72,6 +72,7 @@ jobs:
           python ../scripts/temperature_more.py || echo "::warning::Extra temperature charts failed"
           python ../scripts/ice_maps.py || echo "::warning::Ice maps failed"
           python ../scripts/worldview.py || echo "::warning::Worldview picture failed"
+          timeout 15m python ../scripts/ice_age.py || echo "::warning::Ice age failed"
           python ../scripts/icesat2.py || echo "::warning::ICESat-2 failed"
           timeout 20m python ../scripts/hycom_maps.py || echo "::warning::HYCOM maps failed"
           timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"

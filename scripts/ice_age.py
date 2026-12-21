@@ -132,7 +132,7 @@ def history(df):
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h[::-1], l[::-1], loc="lower center", ncol=5, fontsize=9, frameon=False, bbox_to_anchor=(0.5, 0.045))
     fig.suptitle("The old ice is disappearing: sea ice by age, every year since 1984", fontsize=12.5, fontweight="bold", color=INK)
-    fig.text(0.985, 0.012, CREDIT + " · whole Northern Hemisphere", ha="right", fontsize=8, style="italic", color=INK)
+    fig.text(0.985, 0.012, CREDIT + " · Arctic Ocean and the seas around it", ha="right", fontsize=8, style="italic", color=INK)
     fig.tight_layout(rect=(0, 0.1, 1, 0.97))
     fig.savefig(OUT / "Ice age history.png", dpi=150, facecolor="white")
     plt.close(fig)

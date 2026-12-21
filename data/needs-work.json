@@ -166,19 +166,19 @@
      "was": "NOAA CPC",
      "note": "Back: the last 90 days and the two-week forecast of all 31 runs of NOAA's GEFS model.",
      "now": "videos.html#ao"
+    },
+    {
+     "name": "NSIDC sea ice age",
+     "was": "nsidc.org",
+     "note": "Back: the newest weekly ice age map, and how much ice of every age there was each year since 1984.",
+     "now": "maps.html#ice-age"
     }
    ]
   },
   {
    "key": "rebuild",
    "title": "We can rebuild these (on our list)",
-   "items": [
-    {
-     "name": "NSIDC sea ice age",
-     "was": "nsidc.org",
-     "note": "Weekly ice age maps and the multi-year ice history. Needs the Earthdata login, which we have now."
-    }
-   ]
+   "items": []
   },
   {
    "key": "help",
