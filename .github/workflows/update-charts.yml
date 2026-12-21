@@ -32,7 +32,7 @@ jobs:
 
       - name: Install packages
         run: |
-          pip install pandas numpy matplotlib openpyxl xarray netCDF4 pillow
+          pip install pandas numpy matplotlib openpyxl xarray netCDF4 pillow tifffile
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
 
       - name: Restore the HYCOM days (kept between runs, not in git)

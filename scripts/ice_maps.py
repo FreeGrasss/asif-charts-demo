@@ -57,7 +57,13 @@ def nsidc(day, hemi="north"):
     if raw is None:
         return None
     try:
-        a = np.array(Image.open(io.BytesIO(raw))).astype(float)
+        import tifffile          # reads the older files too (stored with a colour palette, which Pillow refuses)
+        a = tifffile.imread(io.BytesIO(raw)).astype(float)
+    except Exception:
+        a = None
+    try:
+        if a is None:
+            a = np.array(Image.open(io.BytesIO(raw))).astype(float)
     except Exception as e:
         print(f"[ice_maps] unreadable NSIDC file for {day} ({len(raw)} bytes, starts {raw[:12]!r}): {e}")
         return None

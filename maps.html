@@ -6,7 +6,7 @@
 <title>Ice maps | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness from HYCOM, SMOS and ICESat-2.">
-<link rel="stylesheet" href="style.css?v=20261221b">
+<link rel="stylesheet" href="style.css?v=20261221c">
 </head>
 <body>
 
@@ -41,7 +41,11 @@
   <p class="intro">The classic HYCOM thickness map is back, with the same colours as the old Navy maps. It's a model, so treat the details with care, but it updates every day.</p>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/hycom/HYCOM%20thickness.png" alt="HYCOM sea ice thickness" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest day</figcaption></figure>
-    <figure class="card" style="margin:0"><img src="charts/hycom/HYCOM%20thickness%2030%20days.gif" alt="HYCOM sea ice thickness, last 30 days (animation)" loading="lazy"><figcaption>The last 30 days (animation) · <a href="https://freegrasss.github.io/asif-charts-demo/charts/hycom/HYCOM%20thickness%2030%20days.gif">GIF link to post on the forum</a></figcaption></figure>
+    <figure class="card anim" style="margin:0" id="hycom-anim">
+      <video src="charts/hycom/HYCOM%20thickness%2030%20days.mp4" poster="charts/hycom/HYCOM%20thickness.png" controls loop muted playsinline preload="none"></video>
+      <figcaption>Animation: <span id="hycom-periods"><button class="linkbtn" disabled>30 days</button></span><br>
+        <button class="linkbtn" data-step="-1">◀ day</button> · <button class="linkbtn" data-step="1">day ▶</button> · <span id="hycom-gif"><a href="https://freegrasss.github.io/asif-charts-demo/charts/hycom/HYCOM%20thickness%2030%20days.gif">GIF link to post on the forum</a></span></figcaption>
+    </figure>
     <figure class="card" style="margin:0"><img src="charts/hycom/HYCOM%20concentration.png" alt="HYCOM sea ice concentration" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration in the model</figcaption></figure>
     <figure class="card" style="margin:0" data-watch="bremen_smos"><img src="https://data.seaice.uni-bremen.de/smos/curent_SIT.png" alt="SMOS thin ice thickness" loading="lazy" referrerpolicy="no-referrer"><figcaption>Thin ice thickness from the SMOS satellite (up to about 50 cm) · <a href="https://seaice.uni-bremen.de/thin-ice-thickness/">University of Bremen</a></figcaption></figure>
   </div>
@@ -85,6 +89,30 @@
   fetch("charts/ascat/ascat_date.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
     if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
   });
+</script>
+<script>
+  // HYCOM animation: choose the period, pause by clicking the picture, step a day at a time.
+  (function () {
+    const box = document.getElementById("hycom-anim"); if (!box) return;
+    const vid = box.querySelector("video"), enc = n => "charts/hycom/" + encodeURIComponent(n);
+    let fps = 4;
+    function pick(a, play) {
+      vid.src = enc(a.video); fps = a.frames <= 31 ? 4 : 8;
+      for (const b of document.querySelectorAll("#hycom-periods button")) b.disabled = b.dataset.name === a.name;
+      document.getElementById("hycom-gif").innerHTML = a.gif
+        ? `<a href="https://freegrasss.github.io/asif-charts-demo/${enc(a.gif)}">GIF link to post on the forum</a>` : `${a.from} to ${a.to}`;
+      if (play) vid.play();
+    }
+    fetch("charts/hycom/animations.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+      if (!list.length) return;
+      document.getElementById("hycom-periods").innerHTML = list.map(a => `<button class="linkbtn" data-name="${a.name}">${a.name}</button>`).join(" · ");
+      for (const b of document.querySelectorAll("#hycom-periods button")) b.onclick = () => pick(list.find(a => a.name === b.dataset.name), true);
+      pick(list.find(a => a.name === "30 days") || list[list.length - 1], false);
+    }).catch(() => {});
+    box.addEventListener("click", e => {
+      if (e.target.dataset.step) { vid.pause(); vid.currentTime = Math.max(0, Math.min(vid.duration || 0, vid.currentTime + e.target.dataset.step / fps)); }
+    });
+  })();
 </script>
 <script src="lightbox.js?v=4"></script>
 </body>

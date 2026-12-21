@@ -241,3 +241,4 @@ figcaption .report-actions { display: inline; }
 /* Animation player on the videos page */
 .anim video { width: 100%; display: block; border-radius: 10px; background: #0e2238; cursor: pointer; }
 .anim-group { margin: 1.6rem 0 .3rem; font-size: 1.15rem; color: #13293d; }
+.linkbtn:disabled { color: #13293d; font-weight: 700; text-decoration: none; cursor: default; }

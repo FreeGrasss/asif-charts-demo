@@ -1,6 +1,1 @@
 # Commands run from charts/ by the Try workflow (development only)
-pip install -q tifffile imagecodecs; curl -s -o /tmp/old.tif https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/geotiff/2012/12_Dec/N_20121219_concentration_v4.0.tif; curl -s -o /tmp/new.tif https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/geotiff/2026/12_Dec/N_20261219_concentration_v4.0.tif; python -c "import tifffile,numpy as np; [print(f, a.dtype, a.shape, a.min(), a.max(), np.unique(a)[-6:], [ (t.name,t.value) for t in tifffile.TiffFile(f).pages[0].tags if t.name in ('Compression','BitsPerSample','SampleFormat','Predictor','PhotometricInterpretation')]) for f in ('/tmp/old.tif','/tmp/new.tif') for a in [tifffile.imread(f)]]"
-curl -s https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.js | grep -iE "\.gif|\.png|region|NHe|ANT|value=" | head -30 | cut -c1-220
-curl -s https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html | grep -iE "<option|select" | head -30 | cut -c1-200
-curl -s https://www.scp.byu.edu/data/Ascat/SIR/Ascat_sir.html | grep -oiE 'href="[^"]*"' | sort -u | grep -viE "css|FAQ|pub.html|doc.html|downloads|movies|gallery|data.html|search|derived|links|contact" | head -25
-curl -s https://www.scp.byu.edu/data/Ascat/SIR/Ascat_sir.html | sed 's/<[^>]*>/ /g' | tr -s ' \n' | grep -iE "ftp|arctic|Arc|daily|browse" | head -10 | cut -c1-240

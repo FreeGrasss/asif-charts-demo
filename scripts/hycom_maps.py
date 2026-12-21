@@ -7,10 +7,11 @@ without cartopy: the lat/lon grid is projected to a north polar view here.
 Writes (run from inside charts/):
   hycom/HYCOM thickness.png       ice thickness, latest day
   hycom/HYCOM concentration.png   ice concentration, latest day
-  hycom/HYCOM thickness 30 days.gif / .mp4   the last 30 days
+  hycom/HYCOM thickness <7 days | 30 days | 90 days | 1 year>.mp4 (+ .gif for the short ones), listed in hycom/animations.json
 Daily fields are kept in hycom/days/ (cached between runs by the workflow, not in git).
 """
 import datetime as dt
+import json
 import os
 import shutil
 import subprocess
@@ -32,7 +33,7 @@ INK, OCEAN, LAND = "#13293d", "#1d3d5c", "#c9c2b4"
 CREDIT = "Model: US Navy ESPC-D V02 (HYCOM + CICE) via HYCOM.org · Map: ASIF Charts, after Freegrass"
 LAT0 = 45.0
 STRIDE = 3          # every 3rd point: 0.12 x 0.24 degrees, plenty for a map
-KEEP = 32           # days kept for the animations
+KEEP = 370          # days kept for the animations (a full year, filled in a few days per run)
 R = 6371.0
 LIM = 3700
 THICK = plt.get_cmap("nipy_spectral_r")
@@ -86,11 +87,12 @@ def fetch_days(ds, budget):
     i0 = int(np.searchsorted(lat, LAT0))
     np.save(DAYS / "lat.npy", lat[i0::STRIDE]); np.save(DAYS / "lon.npy", ds.lon.values[::STRIDE])
     want = noon_indices(ds, KEEP)
-    for day, i in list(want.items())[::-1]:          # newest first
+    started = time.time()
+    for day, i in list(want.items())[::-1]:          # newest first, then further back in time
         f = DAYS / f"{day}.npz"
         if f.exists():
             continue
-        if budget <= 0:
+        if budget <= 0 or time.time() - started > 8 * 60:    # leave time to draw
             break
         budget -= 1
         t0 = time.time()
@@ -171,30 +173,44 @@ def concentration_frame(d, x, y, day):
     return fig
 
 
-def animate(kind, files, x, y, a):
-    tmp = OUT / f"_frames_{kind}"
-    shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
-    for k, f in enumerate(files):
-        d = np.load(f)
-        day = pd.Timestamp(f.stem)
-        fig = thickness_frame(d, x, y, day, (7, 6.6), note=False)
-        fig.savefig(tmp / f"{k:03d}.png", dpi=110, facecolor="white")
-        plt.close(fig)
-    name = OUT / f"HYCOM {kind} 30 days"
-    # MP4 for the site (small), GIF for posting on the forum
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "%03d.png"),
-                    "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26",
-                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{name}.mp4"], check=True)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "%03d.png"),
-                    "-vf", "split[a][b];[a]palettegen=max_colors=128:reserve_transparent=0:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=none",
-                    "-gifflags", "-offsetting-transdiff", "-loop", "0", f"{name}.gif"], check=True)
-    shutil.rmtree(tmp, ignore_errors=True)
-    print(f"[hycom_maps] {name}: {len(files)} frames, gif {os.path.getsize(f'{name}.gif') / 1e6:.1f} MB")
+# name, days back, use every n-th day, also as GIF (for the forum)
+PERIODS = [("7 days", 7, 1, True), ("30 days", 30, 1, True), ("90 days", 90, 2, False), ("1 year", 365, 5, False)]
+
+
+def animate(files, x, y, a):
+    """One animation per period that has enough days. The list goes to hycom/animations.json for the page."""
+    made = []
+    last = pd.Timestamp(files[-1].stem)
+    for name, days, step, gif in PERIODS:
+        chosen = [f for f in files if (last - pd.Timestamp(f.stem)).days < days][::-1][::step][::-1]
+        span = (last - pd.Timestamp(chosen[0].stem)).days + 1
+        if len(chosen) < 5 or (days > 30 and span < days * 0.4):      # not enough history collected yet
+            continue
+        tmp = OUT / "_frames"
+        shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()
+        for k, f in enumerate(chosen):
+            fig = thickness_frame(np.load(f), x, y, pd.Timestamp(f.stem), (7, 6.6), note=False)
+            fig.savefig(tmp / f"{k:03d}.png", dpi=110, facecolor="white")
+            plt.close(fig)
+        base = OUT / f"HYCOM thickness {name}"
+        rate = "4" if len(chosen) <= 31 else "8"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", rate, "-i", str(tmp / "%03d.png"),
+                        "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{base}.mp4"], check=True)
+        if gif:   # complete frames, so forums show it right
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "%03d.png"),
+                            "-vf", "split[a][b];[a]palettegen=max_colors=128:reserve_transparent=0:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=none",
+                            "-gifflags", "-offsetting-transdiff", "-loop", "0", f"{base}.gif"], check=True)
+        shutil.rmtree(tmp, ignore_errors=True)
+        made.append({"name": name, "video": f"{base.name}.mp4", "gif": f"{base.name}.gif" if gif else "",
+                     "from": f"{pd.Timestamp(chosen[0].stem):%Y-%m-%d}", "to": f"{last:%Y-%m-%d}", "frames": len(chosen)})
+        print(f"[hycom_maps] {base.name}: {len(chosen)} frames, {made[-1]['from']} to {made[-1]['to']}")
+    (OUT / "animations.json").write_text(json.dumps(made, indent=1))
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    budget = int(os.environ.get("HYCOM_MAP_DAYS", "4"))   # new days to download per run
+    budget = int(os.environ.get("HYCOM_MAP_DAYS", "12"))   # new days to download per run
     try:
         ds = open_ds()
         fetch_days(ds, budget)
@@ -215,11 +231,10 @@ def main():
         except Exception as e:
             print(f"[hycom_maps] {name} failed: {e}")
     if len(files) >= 5 and shutil.which("ffmpeg"):
-        for kind in ("thickness",):   # the model's drift field has artefacts near the pole: drift comes from OSI SAF instead
-            try:
-                animate(kind, files[-30:], x, y, a)
-            except Exception as e:
-                print(f"[hycom_maps] {kind} animation failed: {e}")
+        try:
+            animate(files, x, y, a)
+        except Exception as e:
+            print(f"[hycom_maps] animations failed: {e}")
     print(f"[hycom_maps] latest {day:%Y-%m-%d}, {len(files)} days cached")
 
 
