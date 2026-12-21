@@ -246,6 +246,12 @@ figcaption .report-actions { display: inline; }
 .anim-play { width: 2.3rem; height: 2.3rem; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: .9rem; cursor: pointer; flex: none; }
 .anim-bar input[type=range] { flex: 1; accent-color: var(--accent); }
 .anim-full { border: 0; background: none; color: var(--accent); font-size: 1.35rem; line-height: 1; cursor: pointer; flex: none; padding: 0 .2rem; }
-.anim:fullscreen { background: #0b1622; display: flex; flex-direction: column; justify-content: center; padding: 1rem 2rem; border-radius: 0; }
-.anim:fullscreen video { height: calc(100vh - 9rem); object-fit: contain; background: none; }
+.anim:fullscreen { background: #000; padding: 0; border: 0; border-radius: 0; }
+.anim:fullscreen video { width: 100vw; height: 100vh; object-fit: contain; background: none; border-radius: 0; }
+.anim:fullscreen .anim-bar, .anim:fullscreen figcaption { position: absolute; left: 0; right: 0; margin: 0; background: rgba(8, 18, 30, .78); transition: transform .35s, opacity .35s; }
+.anim:fullscreen figcaption { bottom: 0; padding: .2rem 1.4rem .8rem; }
+.anim:fullscreen .anim-bar { bottom: 3.6rem; padding: .7rem 1.4rem .3rem; }
+.anim:fullscreen.idle .anim-bar, .anim:fullscreen.idle figcaption { transform: translateY(8rem); opacity: 0; pointer-events: none; }
+.anim:fullscreen.idle { cursor: none; }
+.anim:fullscreen.idle video { cursor: none; }
 .anim:fullscreen figcaption, .anim:fullscreen figcaption a, .anim:fullscreen .linkbtn, .anim:fullscreen .anim-full { color: #dbe8f1; }

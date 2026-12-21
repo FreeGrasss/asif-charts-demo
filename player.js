@@ -2,6 +2,7 @@
 // Click the picture (or the button) to play or pause. At the end it waits a moment before starting again.
 // The slider moves through the animation; the frame buttons step one picture at a time.
 // Double-click the picture (or the button at the right) for full screen; again, or Esc, to go back.
+// In full screen the picture fills the screen and the controls slide away until the mouse moves.
 window.animPlayer = function (fig) {
   const vid = fig.querySelector("video");
   if (!vid || fig.dataset.player) return;
@@ -34,6 +35,15 @@ window.animPlayer = function (fig) {
     if (fig.requestFullscreen) fig.requestFullscreen().catch(() => {});
     else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();      // iPhone: only the video itself can go full screen
   };
+  // full screen: hide the controls after a few seconds without the mouse moving
+  let idle = null;
+  const wake = () => {
+    fig.classList.remove("idle");
+    clearTimeout(idle);
+    if (document.fullscreenElement === fig) idle = setTimeout(() => fig.classList.add("idle"), 2500);
+  };
+  ["mousemove", "mousedown", "touchstart", "keydown"].forEach(ev => fig.addEventListener(ev, wake, { passive: true }));
+  document.addEventListener("fullscreenchange", wake);
   vid.addEventListener("dblclick", full);
   bar.querySelector(".anim-full").addEventListener("click", full);
   vid.addEventListener("click", toggle);
