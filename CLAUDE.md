@@ -29,6 +29,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `maps.html` | Ice maps drawn from gridded data: `scripts/ice_maps.py` (NSIDC, OSI SAF, IMS; also the live images from the institutes, each with a `data-watch` key), `scripts/hycom_maps.py` (US Navy model; daily fields cached by the workflow, not in git), `scripts/icesat2.py` (needs the Earthdata secrets) |
 | `global.html` | Global sea ice (Arctic + Antarctic): charts from `scripts/global_ice.py` |
 | `antarctica.html` | Antarctic sea ice: charts and maps from `scripts/antarctic.py` (which reuses `more_ice.py` and `ice_maps.py`), plus live images from the institutes |
+| `climate.html` | Menu name "Greenhouse gases" (the file name stays, so old links keep working): CO2, other gases, Arctic stations, then global air and ocean temperature |
 | `enso.html` | El Niño and La Niña topic page (requested by Uniquorn): charts from `scripts/ocean_enso.py`, which also makes the North Atlantic SST charts on `climate.html` |
 | `tara.html` | Topic page: charts + live images + forum links |
 | `links.html` | Curated link list |
