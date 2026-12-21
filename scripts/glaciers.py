@@ -10,6 +10,7 @@ Sources: World Glacier Monitoring Service (the series behind their "global glaci
 """
 import io
 import json
+import subprocess
 import tempfile
 import urllib.request
 from pathlib import Path
@@ -89,7 +90,9 @@ def ice_sheet(name):
     if not links:
         raise RuntimeError(f"no data file listed for {name}")
     dest = Path(tempfile.gettempdir()) / f"{name}_mass.txt"
-    icesat2.download(links[0], dest)
+    # not icesat2.download(): this server answers 401 first and only then accepts the login, which curl -f treats as a failure
+    jar = Path(tempfile.gettempdir()) / "earthdata_cookies"
+    subprocess.run(["curl", "-s", "-n", "-L", "-b", str(jar), "-c", str(jar), "--max-time", "300", "-o", str(dest), links[0]], check=True)
     rows = []
     for l in dest.read_text().splitlines():
         p = l.split()
