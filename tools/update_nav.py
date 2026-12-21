@@ -14,6 +14,7 @@ MENU = [
     ("Weather", "weather.html"),
     ("Charts", [
         ("Daily extent &amp; area", "charts.html"),
+        ("Lows &amp; highs", "records.html"),
         ("Regional seas", "regional.html"),
         ("Global sea ice", "global.html"),
         ("Ice maps", "maps.html"),

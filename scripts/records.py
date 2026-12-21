@@ -26,7 +26,6 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
 import more_ice
 
 OUT = "records"
@@ -282,8 +281,6 @@ def bars(info, title, name, year, date_text):
     ax.set_yticks([t for t in ax.get_yticks() if -bottom * 1.12 <= t <= top * 1.22])
     ax.set_yticklabels([f"{abs(int(t))}" for t in ax.get_yticks()])
     ax.set_ylabel("Days")
-    ax.text(0.995, 0.9, "lowest for the date ↑", transform=ax.transAxes, ha="right", va="top", fontsize=9, color="#b3261e")
-    ax.text(0.995, 0.02, "highest for the date ↓", transform=ax.transAxes, ha="right", va="bottom", fontsize=9, color="#2f6fa8")
     ax.set_xlim(SHOW_FROM - 0.7, year + 0.9)
     cur = rows[-1]
     ax.annotate(f"{cur['low_ytd']}", (year, cur["low_ytd"]), xytext=(0, 4), textcoords="offset points", ha="center", color=RED, fontweight="bold", fontsize=9)
