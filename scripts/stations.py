@@ -39,7 +39,7 @@ GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
-VERSION = 3                       # raise it to have the normals made again at the next run
+VERSION = 4                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -59,7 +59,7 @@ STATIONS = [
     ("Kotzebue", "Alaska, Chukchi Sea", "PAOT", "70133", 66.88, -162.60, "Arctic"),
     ("Salekhard", "Siberia, on the Ob", "USDD", "23330", 66.59, 66.61, "Arctic"),
     ("Akureyri", "North Iceland", "BIAR", "04063", 65.66, -18.07, "Arctic"),
-    ("Kulusuk", "East Greenland", "BGKK", "04361", 65.57, -37.12, "Arctic", ["KULUSUK", "TASIILAQ", "ANGMAGSSALIK"]),
+    ("Kulusuk / Tasiilaq", "East Greenland: reports from Kulusuk airport, long record from Tasiilaq, 20 km away", "BGKK", "04361", 65.57, -37.12, "Arctic", ["KULUSUK", "TASIILAQ", "ANGMAGSSALIK"]),
     ("Anadyr", "Chukotka, Bering Sea", "UHMA", "25563", 64.73, 177.74, "Arctic"),
     ("Nome", "Alaska, Bering Sea", "PAOM", "70200", 64.51, -165.44, "Arctic"),
     ("Nuuk", "South-west Greenland", "BGGH", "04250", 64.19, -51.68, "Arctic"),
@@ -211,7 +211,7 @@ def build_normals():
         elif s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
             recent += [(icao, d.strftime("%Y-%m-%d"), round(v, 1)) for d, v in last.items()]
         per_year = s.groupby(s.index.year).agg(["mean", "count"])
-        annual += [(icao, int(y), round(float(r["mean"]), 2)) for y, r in per_year.iterrows() if r["count"] >= 330]
+        annual += [(icao, int(y), round(float(r["mean"]), 2)) for y, r in per_year.iterrows() if r["count"] >= 350]
         info[icao] = {"ghcn": gid, "years": int(base.index.year.nunique()), "ghcn_last": s.index.max().strftime("%Y-%m-%d")}
         log(f"{name}: {gid}, {info[icao]['years']} years in 1991-2020, long record to {info[icao]['ghcn_last']}")
     if not normals:
@@ -312,7 +312,7 @@ def long_records(rows, annual):
     fig.legend(handles, labels, loc="upper right", ncol=2, fontsize=8, frameon=False, bbox_to_anchor=(0.995, 0.995))
     last = int(annual["year"].max())
     fig.suptitle(f"The long records: mean temperature of every year, °C, to {last}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
-    fig.text(0.99, 0.004, "Years with at least 330 days of data. Each panel has its own scale. Data: NOAA GHCN-Daily. North to south. ASIF Charts",
+    fig.text(0.99, 0.004, "Years with at least 350 days of data. Each panel has its own scale. Data: NOAA GHCN-Daily. North to south. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97 if lines > 2 else 0.93))
     fig.savefig(os.path.join(OUT, "Long records.png"), dpi=150, facecolor="white")
