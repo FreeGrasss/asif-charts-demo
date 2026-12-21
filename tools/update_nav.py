@@ -16,11 +16,11 @@ MENU = [
         ("Regional seas", "regional.html"),
         ("Global sea ice", "global.html"),
         ("Ice maps", "maps.html"),
+        ("Weather", "videos.html"),
         ("Temperature", "temperature.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Greenhouse gases", "climate.html"),
         ("Volume", "volume.html"),
-        ("Videos", "videos.html"),
     ]),
     ("Topics", [
         ("Antarctica", "antarctica.html"),

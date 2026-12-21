@@ -105,7 +105,7 @@
      "name": "MASIE extent graphs (NSIDC/NIC)",
      "was": "nsidc.org/data/masie",
      "note": "Rebuilt from the MASIE data: Arctic extent every year since 2006.",
-     "now": "charts.html"
+     "now": "charts.html#masie"
     },
     {
      "name": "Global sea ice (Arctic + Antarctic)",
@@ -135,7 +135,7 @@
      "name": "University of Bremen AMSR2 time series",
      "was": "seaice.uni-bremen.de (moved)",
      "note": "Back, from Bremen's own extent and area series: every year since 1978.",
-     "now": "charts.html"
+     "now": "charts.html#bremen"
     },
     {
      "name": "Satellite images of the Arctic",
@@ -165,7 +165,7 @@
      "name": "Arctic Oscillation forecast",
      "was": "NOAA CPC",
      "note": "Back: the last 90 days and the two-week forecast of all 31 runs of NOAA's GEFS model.",
-     "now": "snow.html"
+     "now": "videos.html#ao"
     }
    ]
   },
