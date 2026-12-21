@@ -36,8 +36,12 @@ FEEDS = {
         ("Google News", "https://news.google.com/rss/search?q=%22renewable+energy%22+OR+%22solar+power%22+OR+%22wind+power%22+OR+%22green+hydrogen%22+OR+%22battery+storage%22+OR+%22electric+vehicles%22+OR+%22heat+pump%22+when:7d&hl=en-US&gl=US&ceid=US:en"),
     ],
 }
+# A feed for a topic page (not a tab on the news page, not part of the top stories): shown on tara.html
+FEEDS["tara"] = [
+    ("Google News", "https://news.google.com/rss/search?q=%22Tara+Polar+Station%22+OR+%22Tara+Polaris%22+OR+%22station+polaire+Tara%22+when:90d&hl=en-US&gl=US&ceid=US:en"),
+]
 TOPIC_LABELS = {"news": "Ice & cryosphere", "climate": "Climate", "nature": "Nature", "energy": "Energy & green tech"}
-MAX_ITEMS = {"research": 15, "news": 20, "climate": 20, "nature": 20, "energy": 20}
+MAX_ITEMS = {"research": 15, "news": 20, "climate": 20, "nature": 20, "energy": 20, "tara": 12}
 
 
 def fetch(url):
@@ -330,7 +334,7 @@ def enrich_news(out, budget=45):
     except Exception:
         cache = {}
     stats = {"cached": 0, "fetched": 0, "unresolved": 0}
-    for k in list(TOPIC_LABELS) + ["top"]:
+    for k in list(TOPIC_LABELS) + ["tara", "top"]:
         for it in out.get(k, []):
             c = cache.get(it["url"])
             if c is None and budget > 0:

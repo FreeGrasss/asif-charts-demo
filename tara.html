@@ -38,6 +38,9 @@
     <figure class="card" style="margin:0" data-watch="tara_map"><img src="https://data.meereisportal.de/maps/buoys/X/exped_map_Tara_Polaris_1_2026.png" alt="Expedition map" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This image is not available right now.'}))"><figcaption>Expedition map · <a href="https://data.meereisportal.de/relaunch/buoy.php?buoytype=all&amp;region=n&amp;buoystate=all&amp;expedition=Tara_Polaris_1_2026&amp;lang=en">meereisportal.de (AWI)</a></figcaption></figure>
   </div>
 
+  <div class="panel-head" style="margin-top:1.75rem" id="tara-news-head" hidden><h2>In the news</h2><span class="src">The last three months</span></div>
+  <div class="shares news-cards" id="tara-news"></div>
+
   <div class="panel-head" style="margin-top:1.75rem"><h2>Snow, ice and air</h2></div>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/tara/Tara%20ice%20temp.png" alt="Temperature along the thermistor chain" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Temperature through air, snow, ice and water, measured by a chain of sensors</figcaption></figure>
@@ -65,6 +68,23 @@
         <span class="feed-src">Last report ${b.time} UTC · ${(90 - b.lat).toFixed(1) * 111 | 0} km from the North Pole</span></p>
       </section>`).join("");
   }).catch(() => document.getElementById("status").innerHTML = '<p class="feed-src">Buoy positions are being collected. Check back soon.</p>');
+</script>
+<script>
+  // News about the station (the "tara" feed of scripts/reading.py): cards with the publisher's own preview picture
+  fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const items = (d.tara || []).slice(0, 9);
+    if (!items.length) return;
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const day = s => s ? new Date(s).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+    document.getElementById("tara-news").innerHTML = items.map(it => { const url = esc(it.final || it.url); return `<article class="card share">
+        ${it.image ? `<a href="${url}" target="_blank" rel="noopener" class="share-img"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
+        <div class="share-body">
+          <span class="post-meta">${[esc(it.source), day(it.date)].filter(Boolean).join(" · ")}</span>
+          <a class="share-title" href="${url}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          ${it.summary ? `<span class="post-text">${esc(it.summary)}</span>` : ""}
+        </div></article>`; }).join("");
+    document.getElementById("tara-news-head").hidden = false;
+  }).catch(() => {});
 </script>
 <script src="lightbox.js?v=4"></script>
 </body>
