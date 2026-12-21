@@ -1,1 +1,0 @@
-curl -s -m 60 https://download.dmi.dk/pub/plus80N_temperatureindex/meanT2026_running.txt | tail -2
