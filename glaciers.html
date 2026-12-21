@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaciers and ice sheets | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Glaciers and ice sheets: the mass of Greenland and Antarctica weighed from space, and the yearly balance of mountain glaciers around the world.">
+<link rel="stylesheet" href="style.css?v=20261221h">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Glaciers &amp; ice sheets</h1>
+  <p>The ice on land: Greenland, Antarctica and the mountain glaciers. Updated automatically.</p>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="videos.html">Weather</a><a href="temperature.html">Temperature</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group active"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html" class="active">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section class="card enso-status warm" id="gl-status">
+    <div class="enso-big"><span class="hl-cat">Land ice right now</span><strong id="gl-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="gl-world">…</b><span id="gl-world-label">World's glaciers, last year (m of water)</span></div>
+      <div><b id="gl-green">…</b><span>Greenland, gigatonnes a year</span></div>
+      <div><b id="gl-ant">…</b><span>Antarctica, gigatonnes a year</span></div>
+      <div><b id="gl-sea">…</b><span>Sea level rise from both ice sheets since 2002 (mm)</span></div>
+    </div>
+  </section>
+  <p class="intro">Sea ice floats, so it does not raise the sea when it melts. The ice on land does: mountain glaciers and the two great ice sheets. This page follows how much of it is left. For the snow that falls on Greenland every day, see <a href="snow.html">Snow &amp; Greenland</a>; for the sea ice around Antarctica, see <a href="antarctica.html">Antarctica</a>.</p>
+
+  <section class="cta card">
+    <div>
+      <h2>Join the discussion</h2>
+      <p>The forum follows the big glaciers calving by calving, with satellite pictures posted by members.</p>
+    </div>
+    <div class="cta-buttons" id="gl-threads">
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1760.0.html">Thwaites Glacier</a>
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,429.0.html">Pine Island Glacier</a>
+      <a class="btn ghost" href="https://forum.arctic-sea-ice.net/">All forum boards</a>
+    </div>
+  </section>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>The two ice sheets</h2><span class="src">Source: NASA JPL, GRACE and GRACE-FO satellites</span></div>
+  <p class="intro">Greenland and Antarctica hold almost all the land ice on Earth. Since 2002 two pairs of satellites have weighed them every month. Both are losing ice, Greenland about twice as fast.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/glaciers/Ice%20sheets.png" alt="Mass of the Greenland and Antarctic ice sheets since 2002" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The mass of both ice sheets compared with 2002, and the sea level rise that goes with it</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Mountain glaciers around the world</h2><span class="src">Source: World Glacier Monitoring Service</span></div>
+  <p class="intro">The World Glacier Monitoring Service collects the yearly measurements of glaciers that have been followed for decades, from the Alps to the Andes. Blue bars are years in which they gained, red bars years in which they lost.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/glaciers/World%20glaciers.png" alt="Mass balance of the world's reference glaciers" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Every year since 1950, and all years added up</figcaption></figure>
+  </div>
+</main>
+
+<footer>
+  Data: <a href="https://grace.jpl.nasa.gov/">NASA JPL GRACE and GRACE-FO</a> · <a href="https://wgms.ch/">World Glacier Monitoring Service</a><br>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/glaciers/glaciers_status.json", { cache: "no-store" }).then(r => r.json()).then(s => {
+    const set = (id, v) => document.getElementById(id).textContent = v;
+    const num = v => (v > 0 ? "+" : "") + v.toLocaleString("en-US");
+    if (s.world) {
+      set("gl-phase", "The world's glaciers last gained ice in " + s.world.last_positive);
+      set("gl-world", num(s.world.balance));
+      set("gl-world-label", "World's glaciers in " + s.world.year + " (m of water)");
+    }
+    if (s.greenland) set("gl-green", num(s.greenland.rate_gt));
+    if (s.antarctica) set("gl-ant", num(s.antarctica.rate_gt));
+    if (s.both_sea_level_mm !== undefined) set("gl-sea", num(s.both_sea_level_mm));
+  }).catch(() => document.getElementById("gl-status").remove());
+  // Glacier threads that were active on the forum lately (data/threads.json is kept by scripts/reading.py)
+  fetch("data/threads.json", { cache: "no-store" }).then(r => r.json()).then(t => {
+    const box = document.getElementById("gl-threads"), known = ["1760", "429"];
+    const esc = x => String(x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    Object.entries(t).filter(([id, v]) => !known.includes(id) && /glacier|ice sheet|ice shelf|calving|jakobshavn|petermann|zachariae|79n/i.test(v.name || ""))
+      .slice(0, 4).forEach(([id, v]) => box.firstElementChild.insertAdjacentHTML("beforebegin",
+        `<a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,${id}.0.html">${esc(v.name)}</a>`));
+  }).catch(() => {});
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

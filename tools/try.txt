@@ -1,3 +1,1 @@
 # Commands run from charts/ by the Try workflow (development only)
-# again
-python ../scripts/glaciers.py

@@ -25,6 +25,7 @@ MENU = [
     ]),
     ("Topics", [
         ("Antarctica", "antarctica.html"),
+        ("Glaciers &amp; ice sheets", "glaciers.html"),
         ("El Niño &amp; La Niña", "enso.html"),
         ("Tara Polar Station", "tara.html"),
     ]),
