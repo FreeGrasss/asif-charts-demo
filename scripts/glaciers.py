@@ -101,10 +101,10 @@ def ice_sheet(name):
                 rows.append((float(p[0]), float(p[1])))
             except ValueError:
                 continue
-    df = pd.DataFrame(rows, columns=["t", "gt"])
+    df = pd.DataFrame(rows, columns=["t", "mass"])
     if len(df) < 50:
         raise RuntimeError(f"{name}: the file could not be read ({len(df)} rows)")
-    df["gt"] -= df.gt.iloc[0]
+    df["mass"] -= df["mass"].iloc[0]
     return df
 
 
@@ -115,13 +115,13 @@ def ice_sheets(status):
     style(ax)
     for (name, df), colour in zip(data.items(), (BLUE, ORANGE)):
         gap = df.t.diff() > 0.5                        # the year between the two satellite missions
-        y = df.gt.mask(gap)
-        rate = float(np.polyfit(df.t, df.gt, 1)[0])
+        y = df.mass.mask(gap)
+        rate = float(np.polyfit(df.t, df.mass, 1)[0])
         ax.plot(df.t, y, color=colour, lw=2.2, label=f"{name}: {rate:+.0f} gigatonnes a year on average")
-        ax.scatter(df.t.iloc[-1:], df.gt.iloc[-1:], color=colour, s=30, zorder=5)
+        ax.scatter(df.t.iloc[-1:], df.mass.iloc[-1:], color=colour, s=30, zorder=5)
         status[name.lower()] = {"since": round(float(df.t.iloc[0]), 1), "through": round(float(df.t.iloc[-1]), 2),
-                                "total_gt": round(float(df.gt.iloc[-1])), "rate_gt": round(rate),
-                                "sea_level_mm": round(-float(df.gt.iloc[-1]) / GT_PER_MM, 1)}
+                                "total_gt": round(float(df.mass.iloc[-1])), "rate_gt": round(rate),
+                                "sea_level_mm": round(-float(df.mass.iloc[-1]) / GT_PER_MM, 1)}
     ax.axhline(0, color=INK, lw=0.8)
     ax.set_ylabel("Gigatonnes of ice, compared with 2002", color=INK)
     sec = ax.secondary_yaxis("right", functions=(lambda g: -g / GT_PER_MM, lambda m: -m * GT_PER_MM))
