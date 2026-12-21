@@ -72,7 +72,7 @@
           : `<p class="feed-src">Nothing here yet. Suggestions welcome in the <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a>!</p>`}
       </section>`).join("");
     // Only what members share in the ice and science boards is shown: the other boards (AI, politics, money) are not this site's subject.
-    const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum" }, d.topics || { news: "Ice & cryosphere" });
+    const topics = Object.assign({ top: "Top stories" }, d.topics || { news: "Ice & cryosphere" });
     const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them.",
                     shared: "Articles that forum members posted in the ice and science threads, newest first." };
     const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere"];
