@@ -164,7 +164,10 @@ LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com"
              "earthdata.nasa.gov", "eosdis", "polarview", "sentinel-hub", "browser.dataspace.copernicus", "apps.sentinel",
              "tropicaltidbits.com", "weather.us", "meteociel", "wetterzentrale", "pivotalweather", "weathernerds",
              "ncep.noaa.gov", "psl.noaa.gov", "ocean.dmi.dk", "nsidc.org/sea-ice-today/sea-ice-tools", "arctic-roos",
-             "lance.modaps", "firms.modaps", "google.com/maps", "satellite-loop", "webcam")
+             "lance.modaps", "firms.modaps", "google.com/maps", "satellite-loop", "webcam",
+             # station and data pages a member linked to on 21 Dec 2026: data sources, not news
+             "mastheadata.com", "ogimet.com", "ncei.noaa.gov/access", "ncei.noaa.gov/data", "ncei.noaa.gov/pub", "metoffice.gov.uk/hadobs",
+             "bigquery", "kaggle.com")
 IMG_EXT = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".mp4", ".pdf")
 
 
@@ -254,6 +257,8 @@ def shared_news(feeds):
         store = {x["url"]: x for x in json.loads(path.read_text())}
     except Exception:
         store = {}
+    # links that were kept before a site was put on the skip list go out again
+    store = {u: x for u, x in store.items() if not any(skip in u.lower() for skip in LINK_SKIP)}
     seen_posts = {}
     for p in feeds.get("all", []) + feeds.get("arctic_sea_ice", []):
         for u in p.get("links", []):
