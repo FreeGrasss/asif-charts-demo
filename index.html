@@ -50,6 +50,10 @@
     <figure class="card" style="margin:0" data-watch="nsidc_arctic_maps"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration.png" data-full="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration_hires.png" alt="NSIDC Arctic sea ice concentration today" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
   </div>
   <p class="extras" style="margin-top:1rem"><a href="maps.html">More ice maps →</a> &nbsp; <a href="antarctica.html">Antarctica →</a> &nbsp; <a href="news.html">News and research →</a></p>
+
+  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over the Arctic</h2><a class="src" href="videos.html">All animations →</a></div>
+  <div class="grid" id="weather-anim"></div>
+
 </main>
 
 <footer>
@@ -173,6 +177,25 @@
         </span>
       </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
+</script>
+<script src="player.js?v=3"></script>
+<script>
+  // Two of today's weather animations (made three times a day in the FreeGrasss/asif-gifs repository); the rest are on the videos page.
+  (() => {
+    const GIFS = "https://freegrasss.github.io/asif-gifs/", WANT = ["Temperature", "Jet stream"];
+    fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+      const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+      const items = WANT.map(w => (d.items || []).find(a => a.video && a.name.startsWith(w))).filter(Boolean);
+      if (!items.length) return;
+      document.getElementById("weather-anim").innerHTML = items.map(a => `
+        <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}">
+          <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" muted playsinline preload="none"></video>
+          <figcaption><strong>${esc(a.name)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
+            <button class="linkbtn" data-speed>speed 1×</button> · <a href="videos.html">all ${d.items.length} animations →</a></figcaption></figure>`).join("");
+      document.querySelectorAll("#weather-anim figure.anim").forEach(animPlayer);
+      document.getElementById("weather-head").hidden = false;
+    }).catch(() => {});
+  })();
 </script>
 <script src="lightbox.js?v=4"></script>
 </body>
