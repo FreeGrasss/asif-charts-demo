@@ -112,10 +112,12 @@
         const others = rows.filter(o => o.id !== b.id && o.active).map(o => { const q = grid(o.lat, o.lon); return `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${u}" fill="#6b7f92"/>`; }).join("");
         map = `<figure class="buoy-map"><svg viewBox="${x0.toFixed(2)} ${y0.toFixed(2)} ${size.toFixed(2)} ${size.toFixed(2)}" role="img" aria-label="Track of the buoy">
           <image href="charts/buoys/${encodeURIComponent(base.file)}" x="${base.col0}" y="${base.row0}" width="${base.col1 - base.col0}" height="${base.row1 - base.row0}" preserveAspectRatio="none"/>
+          ${[85, 80, 75, 70].map(la => { const r = C * Math.tan((90 - la) * Math.PI / 360) / 25; return `<circle cx="154" cy="234" r="${r.toFixed(2)}" fill="none" stroke="#5d7389" stroke-width="${(u * .18).toFixed(3)}" opacity=".55"/>` + [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(q => `<text x="${(154 + q[0] * r * .7071).toFixed(2)}" y="${(234 + q[1] * r * .7071).toFixed(2)}" font-size="${(u * 3.2).toFixed(2)}" fill="#4a5b6a" text-anchor="middle">${la}°N</text>`).join(""); }).join("")}
+          ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(lo => { const q = grid(60, lo); return `<line x1="154" y1="234" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#5d7389" stroke-width="${(u * .18).toFixed(3)}" opacity=".45"/>`; }).join("")}
           ${others}<polyline fill="none" stroke="#e10600" stroke-width="${(u * 1.1).toFixed(3)}" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ")}"/>
           <circle cx="${xy[0][0].toFixed(2)}" cy="${xy[0][1].toFixed(2)}" r="${(u * 1.4).toFixed(3)}" fill="#fff" stroke="#e10600" stroke-width="${(u * .6).toFixed(3)}"/>
           <circle cx="${xy[xy.length - 1][0].toFixed(2)}" cy="${xy[xy.length - 1][1].toFixed(2)}" r="${(u * 2).toFixed(3)}" fill="#e10600" stroke="#13293d" stroke-width="${(u * .5).toFixed(3)}"/></svg>
-          <figcaption>Open circle: ${day(g[0].date)}. Red dot: ${day(g[g.length - 1].date)}. Grey dots: the other buoys. The picture is ${Math.round(size * 25)} km wide; Greenland is towards the bottom.</figcaption></figure>`;
+          <figcaption>Open circle: ${day(g[0].date)}. Red dot: ${day(g[g.length - 1].date)}. Grey dots: the other buoys. Thin circles: every five degrees of latitude. The picture is ${Math.round(size * 25)} km wide; Greenland is towards the bottom.</figcaption></figure>`;
       }
       const temp = g.map(p => [p.date, p.ta != null ? p.ta : p.ts]);
       return `<div class="buoy-detail">${map}<div>
