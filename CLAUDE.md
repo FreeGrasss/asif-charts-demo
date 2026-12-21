@@ -38,6 +38,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `enso.html` | El Niño and La Niña topic page (requested by Uniquorn): charts from `scripts/ocean_enso.py`, which also makes the North Atlantic SST charts on `climate.html` |
 | `glaciers.html` | Glaciers and ice sheets topic page: Greenland and Antarctic mass (NASA GRACE/GRACE-FO, needs the Earthdata secrets), the world's reference glaciers (WGMS), global sea level (NASA) and a daylight satellite picture of Pine Island Bay (NASA Worldview), all from `scripts/glaciers.py`. Forum buttons are filled in from `data/threads.json`. The forecast maps for the mountain glaciers (Alps, High Asia, Alaska, Iceland and Norway, Patagonia) come from `forecast.py` in the `asif-gifs` repository, like the weather maps: views with `group: glaciers` in `forecast.json` |
 | `tara.html` | Topic page: charts + live images + forum links |
+| `check.html`, `data/corrections.json` | "How it is checked" (About menu): `scripts/check.py` fetches the institutes' files again, reads them with its own code and lays the site's numbers beside them (`charts/check/check.json`); differences are shown as they are. **When you fix a mistake that was live on the site, add it to `data/corrections.json`** (date, where, what, how it was found) |
 | `links.html` | Curated link list |
 | `needs-work.html`, `data/needs-work.json` | The old ASIG charts: back, on our list, or help wanted. Edit the JSON when a chart comes back |
 | `contribute.html` | How to help, in plain language |

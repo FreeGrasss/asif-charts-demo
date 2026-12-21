@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the site is checked | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Every day the site lays its own numbers beside the numbers the institutes publish, and lists the mistakes that were found and fixed.">
+<link rel="stylesheet" href="style.css?v=20261221n">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>How the site is checked</h1>
+  <p>The charts are made by scripts, most of them written with the help of an AI. So who checks them? This page does, every day, in the open.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="stations.html">Station temperatures</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>About</summary><div class="nav-menu"><a href="check.html" class="active">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section class="card enso-status cold" id="ck-status">
+    <div class="enso-big"><span class="hl-cat">Today's check</span><strong id="ck-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="ck-n">…</b><span>numbers compared with their source</span></div>
+      <div><b id="ck-ok">…</b><span>agree</span></div>
+      <div><b id="ck-bad">…</b><span>differ</span></div>
+      <div><b id="ck-miss">…</b><span>could not be compared today</span></div>
+    </div>
+  </section>
+  <p class="intro">A fair question was asked on the forum: these charts look good, but who checks that they show what they should? Software written with an AI can run without a hitch and still be wrong. So twice a day a separate script fetches the institutes' own files again, reads them with its own few lines of code, not the code that draws the charts, and lays the numbers side by side. Whatever it finds is shown here as it is, also when it is red.</p>
+  <p class="intro"><b>What this does not prove.</b> It checks the main ice numbers, not every chart on the site. Maps, forecasts and the newer pages are checked by eye. If you see something that looks wrong, say so in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a>: a pair of eyes that knows the ice is the best check there is. Every script is public on <a href="https://github.com/FreeGrasss/asif-charts-demo/tree/main/scripts">GitHub</a>.</p>
+
+  <div class="panel-head" style="margin-top:1.5rem"><h2>The site's numbers beside the source</h2><span class="src" id="ck-updated"></span></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="ck-table">
+    <thead><tr><th>What</th><th class="num">On this site</th><th class="num">In the source</th><th class="num">Difference</th><th>Allowed</th></tr></thead>
+    <tbody><tr><td colspan="5">Loading…</td></tr></tbody></table>
+    <p class="note" id="ck-note"></p></div></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Mistakes found and fixed</h2><span class="src">Kept by hand</span></div>
+  <p class="intro">Every mistake that made it onto the site, with how it was found. The list will grow: that is what it is for.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="ck-fixed">
+    <thead><tr><th>Date</th><th>Where</th><th>What was wrong</th><th>How it was found</th></tr></thead><tbody></tbody></table></div></div>
+
+  <section class="card cta" style="margin-top:2rem">
+    <div><h2>Seen something that looks wrong?</h2><p>Tell us on the forum. It gets fixed, and it gets listed here.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">The ASIG thread →</a></div>
+  </section>
+</main>
+
+<footer>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  fetch("charts/check/check.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const bad = d.checks.filter(c => c.diff != null && !c.ok).length, miss = d.checks.filter(c => c.diff == null).length + (d.not_checked || []).length;
+    const set = (id, v) => document.getElementById(id).textContent = v;
+    set("ck-n", d.checked); set("ck-ok", d.agree); set("ck-bad", bad); set("ck-miss", miss);
+    set("ck-phase", bad ? `${bad} ${bad === 1 ? "number differs" : "numbers differ"} from the source` : "Every number compared agrees with its source");
+    document.getElementById("ck-status").className = "card enso-status " + (bad ? "warm" : "cold");
+    set("ck-updated", "Checked " + d.updated);
+    const f = v => v == null ? "–" : (Number.isInteger(v) ? v : v.toFixed(3));
+    let group = "";
+    document.querySelector("#ck-table tbody").innerHTML = d.checks.map(c => {
+      const head = c.group !== group ? `<tr><td colspan="5"><b>${esc(group = c.group)}</b></td></tr>` : "";
+      return head + `<tr><td><span class="dot ${c.diff == null ? "" : c.ok ? "on" : "off"}"${c.diff == null ? ' style="background:#b8c4cf"' : ""}></span>${esc(c.what)}${c.note ? `<span class="sub">${esc(c.note)}</span>` : ""}</td>
+        <td class="num">${f(c.ours)}</td><td class="num">${f(c.theirs)}</td><td class="num">${c.diff == null ? "–" : (c.diff > 0 ? "+" : "") + f(c.diff)}</td><td>${c.tolerance ? "±" + c.tolerance : "none"} <span class="sub">${esc(c.unit)}</span></td></tr>`; }).join("");
+    set("ck-note", "Green: within what is allowed. Red: not. Grey: could not be compared today. A small difference is allowed where the site rounds or where NSIDC works out its monthly value a little differently." + ((d.not_checked || []).length ? " Not reached today: " + d.not_checked.join("; ") + "." : ""));
+  }).catch(() => { document.getElementById("ck-status").remove(); document.querySelector("#ck-table tbody").innerHTML = '<tr><td colspan="5">The first check is being made. Check back soon.</td></tr>'; });
+  fetch("data/corrections.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    document.querySelector("#ck-fixed tbody").innerHTML = list.map(x => `<tr><td style="white-space:nowrap">${esc(x.date)}</td><td>${esc(x.where)}</td><td>${esc(x.what)}</td><td>${esc(x.found)}</td></tr>`).join("");
+  }).catch(() => {});
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

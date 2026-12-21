@@ -1,0 +1,8 @@
+[
+ {"date": "2026-12-21", "where": "Weather and glacier forecast maps", "what": "On the snow-and-rain maps nothing was shown over land: the grey land colour was drawn on top of the snow and rain. Wrong for about four hours.", "found": "By looking at the first map of the Himalaya, which came out empty."},
+ {"date": "2026-12-21", "where": "Station temperatures, long records", "what": "The running year 2026 was shown as a whole year for three stations, although its last weeks were missing.", "found": "By looking at the first picture."},
+ {"date": "2026-12-21", "where": "Station temperatures, Frei (Antarctic Peninsula)", "what": "NOAA's long record under this station's number now holds another, much warmer place. The page showed December 11.6 °C above normal.", "found": "The number was impossible. The script now refuses recent values that sit far from a station's own normal."},
+ {"date": "2026-12-21", "where": "Weather animations", "what": "Animations ended on one to three empty grey pictures when Nullschool did not have the last hours yet. A first rule to cut them looked for black pictures and never worked.", "found": "Reported by Freegrass."},
+ {"date": "2026-12-21", "where": "Climate history, since 1850", "what": "2025 was shown as the warmest year from two months of data: the Met Office had frozen the file the script read. The script now finds the newest version and counts only whole years.", "found": "The number contradicted what is known; checked against the Met Office's own page."},
+ {"date": "2026-12-21", "where": "Drifting buoys", "what": "Ships and buoys in open water were counted as buoys on the ice.", "found": "By reading the table."}
+]

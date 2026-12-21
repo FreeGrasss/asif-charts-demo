@@ -1,3 +1,1 @@
-python ../scripts/check.py
-curl -s -m 60 https://download.dmi.dk/pub/plus80N_temperatureindex/ | grep -o 'href="[^"]*"[^<]*</a>[^<]*' | tail -8
-curl -s -m 60 https://download.dmi.dk/pub/plus80N_temperatureindex/2026/ | grep -o 'href="[^"]*"[^<]*</a>[^<]*' | tail -6
+curl -s -m 60 https://download.dmi.dk/pub/plus80N_temperatureindex/meanT2026_running.txt | tail -2
