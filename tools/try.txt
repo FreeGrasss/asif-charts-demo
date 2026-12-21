@@ -1,3 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-# glacier extras 2
-bash ../tools/probe.sh
+python ../scripts/glaciers.py

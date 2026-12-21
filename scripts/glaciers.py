@@ -3,6 +3,8 @@
 Writes (run from inside charts/):
   glaciers/World glaciers.png     yearly and added-up mass balance of the world's reference glaciers (WGMS)
   glaciers/Ice sheets.png         mass of the Greenland and Antarctic ice sheets since 2002 (GRACE and GRACE-FO)
+  glaciers/Sea level.png          global mean sea level since 1993 (NASA satellite altimeters)
+  glaciers/Amundsen Sea.jpg       the newest daylight picture of Pine Island Bay (NASA Worldview)
   glaciers/glaciers_status.json   numbers for the page
 
 Sources: World Glacier Monitoring Service (the series behind their "global glacier state" page) and NASA JPL
@@ -30,6 +32,9 @@ WGMS = "https://wgms.ch/data/faq/mb_ref.csv"
 CMR = "https://cmr.earthdata.nasa.gov/search/granules.json?short_name={name}&page_size=5&sort_key=-start_date"
 SHEETS = {"Greenland": "GREENLAND_MASS_TELLUS_MASCON_CRI_TIME_SERIES_RL06.3_V4",
           "Antarctica": "ANTARCTICA_MASS_TELLUS_MASCON_CRI_TIME_SERIES_RL06.3_V4"}
+SEA_LEVEL = "https://archive.podaac.earthdata.nasa.gov/podaac-ops-cumulus-protected/NASA_SSH_GMSL_INDICATOR/NASA_SSH_GMSL_INDICATOR.txt"
+WORLDVIEW = ("https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME={day}&CRS=EPSG:3031&FORMAT=image/jpeg"
+             "&LAYERS={layer},Coastlines&BBOX=-1750000,-650000,-1400000,-150000&WIDTH=1050&HEIGHT=1500")
 GT_PER_MM = 362.0          # gigatonnes of ice that raise the world's oceans by one millimetre
 
 
@@ -83,6 +88,13 @@ def world_glaciers(status):
                        "last_positive": int(df[df.mb > 0].year.max())}
 
 
+def podaac(url, dest):
+    """Download from NASA's PO.DAAC with the Earthdata login. Not icesat2.download(): this server answers 401 first
+    and only then accepts the login, which curl -f treats as a failure."""
+    jar = Path(tempfile.gettempdir()) / "earthdata_cookies"
+    subprocess.run(["curl", "-s", "-n", "-L", "-b", str(jar), "-c", str(jar), "--max-time", "300", "-o", str(dest), url], check=True)
+
+
 def ice_sheet(name):
     with urllib.request.urlopen(CMR.format(name=SHEETS[name]), timeout=60) as r:
         entries = json.load(r)["feed"]["entry"]
@@ -90,9 +102,7 @@ def ice_sheet(name):
     if not links:
         raise RuntimeError(f"no data file listed for {name}")
     dest = Path(tempfile.gettempdir()) / f"{name}_mass.txt"
-    # not icesat2.download(): this server answers 401 first and only then accepts the login, which curl -f treats as a failure
-    jar = Path(tempfile.gettempdir()) / "earthdata_cookies"
-    subprocess.run(["curl", "-s", "-n", "-L", "-b", str(jar), "-c", str(jar), "--max-time", "300", "-o", str(dest), links[0]], check=True)
+    podaac(links[0], dest)
     rows = []
     for l in dest.read_text().splitlines():
         p = l.split()
@@ -139,11 +149,82 @@ def ice_sheets(status):
     status["both_sea_level_mm"] = round(-both / GT_PER_MM, 1)
 
 
+def sea_level(status):
+    """Where the meltwater goes: NASA's weekly global mean sea level from the satellite altimeters."""
+    icesat2.netrc()
+    dest = Path(tempfile.gettempdir()) / "gmsl.txt"
+    podaac(SEA_LEVEL, dest)
+    rows = []
+    for l in dest.read_text().splitlines():
+        p = l.split()
+        if len(p) >= 3 and not l.startswith("HDR"):
+            try:
+                v = [float(x) for x in p[:3]]
+            except ValueError:
+                continue
+            if abs(v[1]) < 1e6 and abs(v[2]) < 1e6:
+                rows.append(v)
+    df = pd.DataFrame(rows, columns=["t", "cm", "smooth"])
+    if len(df) < 500:
+        raise RuntimeError(f"sea level file could not be read ({len(df)} rows)")
+    rate = float(np.polyfit(df.t, df.cm, 1)[0]) * 10
+    recent = df[df.t >= df.t.iloc[-1] - 10]
+    rate10 = float(np.polyfit(recent.t, recent.cm, 1)[0]) * 10
+    t = df.t.iloc[-1]
+    month = pd.Timestamp(year=int(t), month=min(12, int((t % 1) * 12) + 1), day=1)
+    fig, ax = plt.subplots(figsize=(12, 6))
+    style(ax)
+    ax.plot(df.t, df.cm, color="#8aa3b5", lw=0.8, label="Every week")
+    ax.plot(df.t, df.smooth, color=INK, lw=2.4, label="Smoothed over 60 days")
+    ax.scatter(df.t.iloc[-1:], df.smooth.iloc[-1:], color=RED, s=40, zorder=5)
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.set_ylabel("Centimetres, compared with 1993", color=INK)
+    ax.set_title(f"Global sea level, measured from space | {month:%b %Y}: {df.smooth.iloc[-1]:+.1f} cm since 1993",
+                 fontsize=12, fontweight="bold", color=INK, pad=12)
+    ax.legend(loc="upper left", fontsize=9.5, frameon=False)
+    finish(fig, ax, "Sea level.png", "Data: NASA-SSH Global Mean Sea Level indicator, via PO.DAAC · Chart: ASIF Charts",
+           f"Rising {rate:.1f} mm a year on average since 1993, and {rate10:.1f} mm a year over the last ten years. About a third comes from the oceans\n"
+           "warming and expanding; most of the rest is meltwater from glaciers and the two ice sheets.")
+    status["sea_level"] = {"through": round(float(t), 2), "cm": round(float(df.smooth.iloc[-1]), 1), "rate_mm": round(rate, 1), "rate10_mm": round(rate10, 1)}
+
+
+def satellite(status):
+    """Yesterday's picture of the Amundsen Sea coast, where the Pine Island and Thwaites glaciers reach the sea.
+    Daylight only (October to March); in the dark months the previous picture simply stays."""
+    import datetime as dt
+    from PIL import Image
+    today = dt.datetime.now(dt.timezone.utc).date()
+    for back in range(1, 6):
+        day = today - dt.timedelta(days=back)
+        for layer, sat in (("VIIRS_NOAA20_CorrectedReflectance_TrueColor", "VIIRS on NOAA-20"), ("MODIS_Aqua_CorrectedReflectance_TrueColor", "MODIS on Aqua")):
+            try:
+                req = urllib.request.Request(WORLDVIEW.format(day=day, layer=layer), headers={"User-Agent": "ASIF-Charts (forum.arctic-sea-ice.net companion site)"})
+                with urllib.request.urlopen(req, timeout=180) as r:
+                    im = Image.open(io.BytesIO(r.read())).convert("RGB")
+            except Exception as e:
+                print(f"[glaciers] {day} {layer}: {e}")
+                continue
+            if (np.asarray(im).sum(axis=2) > 60).mean() < 0.9:          # black gaps: the day is not complete yet
+                continue
+            fig = plt.figure(figsize=(7.2, 10.9))
+            ax = fig.add_axes([0.02, 0.06, 0.96, 0.89])
+            ax.imshow(im)
+            ax.axis("off")
+            fig.text(0.5, 0.968, f"Pine Island Bay, West Antarctica, from space | {day:%d %b %Y}", ha="center", fontsize=12, fontweight="bold", color=INK)
+            fig.text(0.02, 0.04, "About 350 by 500 km. Black is open water, the thin line is the coast as mapped. Clouds often hide the view.", fontsize=8.5, color=INK, va="top")
+            fig.text(0.98, 0.012, f"Image: NASA Worldview Snapshots, {sat} · ASIF Charts", ha="right", fontsize=8, style="italic", color=INK)
+            fig.savefig(OUT / "Amundsen Sea.jpg", dpi=150, facecolor="white", pil_kwargs={"quality": 88})
+            plt.close(fig)
+            status["satellite"] = {"date": day.isoformat(), "sensor": sat}
+            return
+    print("[glaciers] no complete satellite picture in the last five days, keeping the previous one")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     f = OUT / "glaciers_status.json"
     status = json.loads(f.read_text()) if f.exists() else {}
-    for name, job in (("world glaciers", world_glaciers), ("ice sheets", ice_sheets)):
+    for name, job in (("world glaciers", world_glaciers), ("ice sheets", ice_sheets), ("sea level", sea_level), ("satellite picture", satellite)):
         try:
             job(status)
         except Exception as e:
