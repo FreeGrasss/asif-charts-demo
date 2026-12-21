@@ -197,11 +197,11 @@ def osi_type_maps(status):
     t, lat = got
     ar = type_areas(t)
     # The satellites can't see the last bit around the Pole: colour that gap like the ice around it.
-    hole = ~np.isin(t, [1, 2, 3, 4]) & (lat > 86)
-    ring = t[(lat > 85) & (lat < 86.5) & np.isin(t, [2, 3])]
-    if hole.any() and ring.size:
+    # (the product also draws a thin border around that gap, which goes too)
+    ring = t[(lat > 87) & (lat < 88.2) & np.isin(t, [2, 3])]
+    if ring.size:
         t = t.copy()
-        t[hole] = 3 if (ring == 3).mean() >= 0.5 else 2
+        t[lat > 88.2] = 3 if (ring == 3).mean() >= 0.5 else 2
     land = ~np.isin(t, [1, 2, 3, 4])
     # Zoom in on the Arctic Ocean, where the old ice is (10 km cells, the Pole in the middle).
     r0, c0 = np.unravel_index(np.nanargmax(lat), lat.shape)
@@ -280,11 +280,83 @@ def osi_drift_map(status):
                            "max_speed_km_day": round(float(np.nanmax(speed)), 1)}
 
 
+# ---------- this date in other years ----------
+def past_years(status):
+    """The ice on this date in earlier years, side by side (the old ASIG 'concentration maps' pages)."""
+    day, (conc, land) = latest_nsidc()
+    years = [1980, 1990, 2000, 2007, 2012, 2016, 2020, day.year - 1, day.year]
+    fig, axes = plt.subplots(3, 3, figsize=(11, 14.6))
+    fig.subplots_adjust(left=.01, right=.99, top=.93, bottom=.035, wspace=.03, hspace=.09)
+    shown = 0
+    for ax, y in zip(axes.ravel(), years):
+        frame(ax)
+        ax.set_facecolor(OCEAN)
+        got, d = (conc, land), day
+        if y != day.year:
+            got = None
+            for off in (0, 1, -1, 2, -2):            # before 1987 the satellite measured every other day
+                d = day.replace(year=y) + dt.timedelta(days=off)
+                got = nsidc(d)
+                if got:
+                    break
+        if not got:
+            ax.set_title(f"{y}: no data", fontsize=11, color=INK)
+            continue
+        c, l = got
+        ax.imshow(np.where(l, 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest")
+        ax.imshow(np.where(c >= 15, c, np.nan), cmap=ICE, vmin=15, vmax=100, interpolation="nearest")
+        ax.contour(conc >= 15, levels=[0.5], colors=[RED], linewidths=0.7)      # this year's ice edge, for comparison
+        ext = np.nansum(c >= 15) * 625 / 1e6
+        ax.set_title(f"{d:%d %b %Y} · {ext:.1f} million km²", fontsize=11, fontweight="bold" if y == day.year else "normal", color=INK)
+        ax.set_ylim(430, 20)
+        shown += 1
+    fig.suptitle(f"The ice on {day:%d %B} through the years (red line: the ice edge in {day.year})", fontsize=13.5, fontweight="bold", color=INK)
+    fig.text(0.99, 0.008, "Data: NSIDC Sea Ice Index v4 (25 km), daily concentration · Extent counted on the grid, 15% and more · Map: ASIF Charts",
+             ha="right", fontsize=7.5, style="italic", color=INK)
+    fig.savefig(OUT / "NSIDC past years.png", dpi=140, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    status["past_years"] = {"date": f"{day}", "maps": shown}
+
+
+# ---------- IMS snow and ice ----------
+def ims_map(status):
+    """Today's snow and ice over the whole Northern Hemisphere, from the US National Ice Center's analysts (IMS, 24 km)."""
+    import gzip
+    import matplotlib.patches as mpatches
+    day = dt.date.today()
+    grid = None
+    for _ in range(6):
+        url = f"https://noaadata.apps.nsidc.org/NOAA/G02156/24km/{day:%Y}/ims{day:%Y%j}_00UTC_24km_v1.3.asc.gz"
+        raw = fetch(url, tries=2)
+        if raw:
+            rows = [l.strip() for l in gzip.decompress(raw).decode("ascii", "ignore").splitlines()]
+            rows = [l for l in rows if len(l) == 1024 and l.isdigit()]
+            if len(rows) == 1024:
+                grid = np.array([np.frombuffer(r.encode(), dtype=np.uint8) - 48 for r in rows])
+                break
+        day -= dt.timedelta(days=1)
+    if grid is None:
+        raise RuntimeError("no IMS file in the last 6 days")
+    g = grid[150:874, 150:874]
+    colors = ["#0e2238", OCEAN, "#8a917c", "#ffffff", "#cfe6f5"]       # outside, water, land, sea ice, snow
+    fig, ax = plt.subplots(figsize=(8.6, 8.9))
+    fig.subplots_adjust(top=0.95, bottom=0.07, left=0.02, right=0.98)
+    ax.imshow(g, cmap=mcolors.ListedColormap(colors), vmin=-0.5, vmax=4.5, origin="lower", interpolation="nearest")
+    frame(ax)
+    ax.set_title(f"Snow and ice on the Northern Hemisphere | {day:%d %b %Y}", fontsize=12.5, fontweight="bold", color=INK, pad=10)
+    ax.legend(handles=[mpatches.Patch(fc="#ffffff", ec="#999", label="Sea and lake ice"), mpatches.Patch(color="#cfe6f5", label="Snow on land"),
+                       mpatches.Patch(color="#8a917c", label="Land without snow")], loc="lower left", fontsize=9, framealpha=.92)
+    save(fig, "IMS snow and ice.png", "Data: US National Ice Center / NSIDC, IMS daily snow and ice analysis (24 km) · Map: ASIF Charts",
+         "Drawn every day by ice analysts from many satellites.")
+    status["ims"] = {"date": f"{day}"}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     CACHE.mkdir(exist_ok=True)
     status = {}
-    for name, fn in [("NSIDC maps", nsidc_maps), ("OSI SAF ice type", osi_type_maps), ("OSI SAF ice drift", osi_drift_map)]:
+    for name, fn in [("NSIDC maps", nsidc_maps), ("OSI SAF ice type", osi_type_maps), ("OSI SAF ice drift", osi_drift_map),
+                     ("This date in other years", past_years), ("IMS snow and ice", ims_map)]:
         try:
             fn(status)
         except Exception as e:
