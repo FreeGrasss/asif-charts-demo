@@ -110,8 +110,8 @@
     {
      "name": "Global sea ice (Arctic + Antarctic)",
      "was": "Wipneus",
-     "note": "Rebuilt from NSIDC: global and Antarctic extent, every year since 1979.",
-     "now": "charts.html"
+     "note": "Back with its own page: global extent and area, the difference from normal, and which pole it comes from.",
+     "now": "global.html"
     },
     {
      "name": "NIC IMS sea ice and snow map",

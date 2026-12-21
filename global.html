@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Global sea ice | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Global sea ice right now: Arctic and Antarctic added up, how far below normal, and which pole the difference comes from.">
+<link rel="stylesheet" href="style.css?v=20261221c">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Global sea ice</h1>
+  <p>Arctic and Antarctic added up, updated automatically.</p>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html" class="active">Global sea ice</a><a href="maps.html">Ice maps</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section class="card enso-status cold" id="glob-status">
+    <div class="enso-big"><span class="hl-cat">Global sea ice right now</span><strong id="glob-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="glob-extent">…</b><span>Extent, both poles (million km²)</span></div>
+      <div><b id="glob-anom">…</b><span>Compared with 1991-2020 (million km²)</span></div>
+      <div><b id="glob-arc">…</b><span>of that: the Arctic</span></div>
+      <div><b id="glob-ant">…</b><span>of that: the Antarctic</span></div>
+    </div>
+  </section>
+  <p class="intro">All the sea ice on Earth, Arctic and Antarctic added up. It peaks around early November and is smallest in February. For decades a small gain in the Antarctic hid part of the Arctic's loss; since 2016 both poles are below normal. Discuss it on the forum: <a href="https://forum.arctic-sea-ice.net/index.php/topic,2136.0.html">Global sea ice area and extent data</a>. See also <a href="charts.html">the Arctic</a> and <a href="antarctica.html">Antarctica</a>.</p>
+
+  <div class="grid" style="margin-top:1.2rem">
+    <figure class="card" style="margin:0"><img src="charts/global/Global%20extent.png" alt="Global sea ice extent, every year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Extent: this year against every year since 1979</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/global/Global%20anomaly.png" alt="Global sea ice extent compared with normal" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Compared with normal since 1979, and which pole it comes from</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/global/Global%20min%20and%20max.png" alt="Global yearly minimum and maximum" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The smallest and the largest extent of every year</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/global/Global%20area.png" alt="Global sea ice area, every year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Area (OSI SAF): this year against every year since 1979</figcaption></figure>
+  </div>
+</main>
+
+<footer>
+  Data: <a href="https://nsidc.org/data/seaice_index">NSIDC Sea Ice Index</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a><br>
+  Made by members of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/global/global_status.json", { cache: "no-store" }).then(r => r.json()).then(s => {
+    const sign = v => (v > 0 ? "+" : "") + v.toFixed(2);
+    const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    document.getElementById("glob-phase").textContent = (s.rank_low === 1 ? "Lowest" : ord(s.rank_low) + " lowest") + " for the date in " + s.years + " years";
+    document.getElementById("glob-extent").textContent = s.value.toFixed(2);
+    document.getElementById("glob-anom").textContent = sign(s.anomaly);
+    document.getElementById("glob-arc").textContent = sign(s.arctic_anomaly);
+    document.getElementById("glob-ant").textContent = sign(s.antarctic_anomaly);
+    document.getElementById("glob-status").classList.toggle("warm", s.rank_low <= 3);
+    document.getElementById("glob-status").classList.toggle("cold", s.rank_low > 3);
+  }).catch(() => document.getElementById("glob-status").remove());
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

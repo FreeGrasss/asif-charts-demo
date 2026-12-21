@@ -53,6 +53,7 @@ jobs:
           python ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/more_ice.py || echo "::warning::Global/Antarctic/MASIE failed"
           python ../scripts/antarctic.py || echo "::warning::Antarctic failed"
+          python ../scripts/global_ice.py || echo "::warning::Global sea ice failed"
           python ../scripts/piomas.py || echo "::warning::PIOMAS script failed"
           python ../scripts/temperature.py || echo "::warning::Temperature script failed"
           python ../scripts/reading.py || echo "::warning::Reading script failed"

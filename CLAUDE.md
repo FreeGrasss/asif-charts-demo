@@ -27,6 +27,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `temperature.html`, `volume.html`, `regional.html`, `snow.html`, `climate.html` | Chart pages (`longterm.html`, `reading.html`, `season.html`, `melting.html` and `live.html` only redirect) |
 | `highlights.html` | Records and striking numbers, found by `scripts/highlights.py` (runs last). Top 4 also on the front page |
 | `maps.html` | Ice maps drawn from gridded data: `scripts/ice_maps.py` (NSIDC, OSI SAF, IMS; also the live images from the institutes, each with a `data-watch` key), `scripts/hycom_maps.py` (US Navy model; daily fields cached by the workflow, not in git), `scripts/icesat2.py` (needs the Earthdata secrets) |
+| `global.html` | Global sea ice (Arctic + Antarctic): charts from `scripts/global_ice.py` |
 | `antarctica.html` | Antarctic sea ice: charts and maps from `scripts/antarctic.py` (which reuses `more_ice.py` and `ice_maps.py`), plus live images from the institutes |
 | `enso.html` | El Niño and La Niña topic page (requested by Uniquorn): charts from `scripts/ocean_enso.py`, which also makes the North Atlantic SST charts on `climate.html` |
 | `tara.html` | Topic page: charts + live images + forum links |

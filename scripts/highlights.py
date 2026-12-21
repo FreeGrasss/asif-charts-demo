@@ -176,12 +176,13 @@ def south_and_global():
                       f"Antarctic sea ice extent: {rank_words(a['rank_low'], 'lowest')} for this date{SINCE}",
                       f"{a['value']:.2f} million km² on {a['date']}, {a.get('anomaly', 0):+.2f} million km² compared with 1991-2020 (NSIDC).",
                       "antarctica.html", a["date"], "charts/antarctic/Antarctic%20extent.png"))
-    g = (load_json(CHARTS / "more" / "more_ice_status.json") or {}).get("global") or {}
+    g = load_json(CHARTS / "global" / "global_status.json") or (load_json(CHARTS / "more" / "more_ice_status.json") or {}).get("global") or {}
     if g.get("rank_low") and g["rank_low"] <= 3:
         out.append(hl(92 if g["rank_low"] == 1 else 70, "Sea ice",
                       f"Global sea ice extent: {rank_words(g['rank_low'], 'lowest')} for this date{SINCE}",
-                      f"Arctic and Antarctic together: {g['value']:.2f} million km² on {g['date']}, out of {g['years']} years (NSIDC).",
-                      "charts.html", g["date"], "charts/more/Global%20extent.png"))
+                      f"Arctic and Antarctic together: {g['value']:.2f} million km² on {g['date']}, out of {g['years']} years (NSIDC)."
+                      + (f" That is {g['anomaly']:+.2f} million km² compared with 1991-2020." if g.get("anomaly") is not None else ""),
+                      "global.html", g["date"], "charts/global/Global%20extent.png"))
     return out
 
 

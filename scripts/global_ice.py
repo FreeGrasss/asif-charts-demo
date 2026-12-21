@@ -82,7 +82,7 @@ def anomaly_chart(n, s, status):
     ax.set_title(f"Global sea ice extent compared with normal, since 1979 | {g.index[-1]:%d %b %Y}: {g.iloc[-1]:+.2f} million km²",
                  fontsize=12, fontweight="bold", color=INK, pad=12)
     ax.legend(loc="lower left", fontsize=9, frameon=False)
-    ax.text(0.01, 0.96, "Shaded: the global difference from normal, day by day. For decades the Arctic's loss was partly hidden by a small gain in the Antarctic. Since 2016 both are below normal.",
+    ax.text(0.01, 0.96, "Shaded: the global difference from normal, day by day.\nFor decades the Arctic's loss was partly hidden by a small gain in the Antarctic. Since 2016 both are below normal.",
             transform=ax.transAxes, fontsize=8.5, color=INK, va="top", bbox=dict(facecolor="white", edgecolor="none", alpha=.8, pad=2))
     credit(ax, CREDIT)
     fig.savefig(OUT / "Global anomaly.png", dpi=150, bbox_inches="tight", facecolor="white")
