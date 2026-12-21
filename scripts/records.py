@@ -2,7 +2,7 @@
 """
 Lows and highs tracker (asked for on the forum, December 2026; gerontocrat used to keep these counts by hand).
 
-For sea ice extent and area in the Arctic, the Antarctic and the two together, from JAXA and NSIDC:
+For sea ice extent and area in the Arctic, the Antarctic and the two together, from JAXA, NSIDC and OSI SAF:
 - how many days of this year were the lowest (or highest) for the date since measurements began,
 - the same count for every earlier year, for the whole year and up to today's date,
 - which year holds the lowest for each date now,
@@ -26,6 +26,7 @@ from matplotlib.colors import ListedColormap
 from matplotlib.patches import Patch
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import global_ice
 import more_ice
 
 OUT = "records"
@@ -107,6 +108,9 @@ def daily(s):
     return s[s.index.year >= FIRST]
 
 
+ORDER = ["JAXA extent", "NSIDC extent", "OSI SAF extent", "NSIDC area", "OSI SAF area"]
+
+
 def load():
     out = {"arctic": {}, "antarctic": {}, "global": {}}
     offline = os.environ.get("RECORDS_OFFLINE")
@@ -123,13 +127,17 @@ def load():
 
     add("arctic", "JAXA extent", lambda: saved("JAXA_Extent.csv", "extent"))
     add("arctic", "NSIDC extent", lambda: saved("NSIDC_Extent.csv", "extent"))
+    add("arctic", "OSI SAF extent", lambda: saved("OSI_SAF_Extent.csv", "extent"))
     add("arctic", "NSIDC area", lambda: saved("NSIDC_Area.csv", "area"))
+    add("arctic", "OSI SAF area", lambda: saved("OSI_SAF_Area.csv", "area"))
     if offline:
         return out
     add("antarctic", "JAXA extent", jaxa_south)
     add("antarctic", "NSIDC extent", lambda: more_ice.nsidc("south") * 1e6)
+    add("antarctic", "OSI SAF extent", lambda: global_ice.osi("sh", "extent") * 1e6)
     add("antarctic", "NSIDC area", nsidc_south_area)
-    for key in ("JAXA extent", "NSIDC extent", "NSIDC area"):
+    add("antarctic", "OSI SAF area", lambda: global_ice.osi("sh", "area") * 1e6)
+    for key in ORDER:
         if key in out["arctic"] and key in out["antarctic"]:
             g = (out["arctic"][key] + out["antarctic"][key]).dropna()
             out["global"][key] = g.resample("D").mean()
@@ -288,7 +296,7 @@ def bars(info, title, name, year, date_text):
         ax.annotate(f"{cur['high_ytd']}", (year, -cur["high_ytd"]), xytext=(0, -11), textcoords="offset points", ha="center", color="#2f6fa8", fontweight="bold", fontsize=9)
     ax.set_title(title, fontweight="bold", color=NAVY, fontsize=13, loc="left")
     ax.legend(loc="upper left", ncol=2, fontsize=8.5, frameon=True, framealpha=0.9)
-    fig.text(0.99, 0.01, f"A day counts when it was lower (higher) than the same date in every earlier year since {info['first_year']}. Data: {name.split()[0]}. ASIF Charts",
+    fig.text(0.99, 0.01, f"A day counts when it was lower (higher) than the same date in every earlier year since {info['first_year']}. Data: {name.rsplit(' ', 1)[0]}. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     return fig
@@ -331,7 +339,7 @@ def strip(ranks, region, year, date_text):
                  fontweight="bold", color=NAVY, fontsize=12, loc="left")
     fig.legend(handles=[Patch(color=c, label=l) for c, l in zip(STRIP_COLOURS, STRIP_LABELS)], loc="lower left",
                bbox_to_anchor=(0.01, 0.16 / height), ncol=9, fontsize=7.5, frameon=False, handlelength=1.2, columnspacing=1.0)
-    fig.text(0.99, 0.03 / height, "Data: JAXA, NSIDC. ASIF Charts", ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
+    fig.text(0.99, 0.03 / height, "Data: JAXA, NSIDC, EUMETSAT OSI SAF. ASIF Charts", ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     return fig
 
 
@@ -347,13 +355,14 @@ def main():
         block = {"key": region, "name": names[region], "series": []}
         ranks = {}
         last_dates = []
-        for key, s in series.items():
+        for key in [k for k in ORDER if k in series]:
+            s = series[key]
             try:
                 res = analyse(s, year)
                 if res is None:
                     continue
                 info, low, high, n = res
-                source, metric = key.split()
+                source, metric = key.rsplit(" ", 1)
                 date_text = pd.Timestamp(info["last_date"]).strftime("%-d %B")
                 info.update({"key": key, "source": source, "metric": metric, "chart": f"{names[region]} {key} days.png"})
                 fig = bars(info, f"{names[region]} sea ice {metric}, {source}: days that were the lowest or highest for the date", key, year, date_text)

@@ -263,7 +263,7 @@ def picture(region, rows, daily, normals, last_day):
     n = len(rows)
     cols = 4 if n > 4 else n
     lines = int(np.ceil(n / cols))
-    fig, axes = plt.subplots(lines, cols, figsize=(3.3 * cols, 2.35 * lines + 0.9), squeeze=False)
+    fig, axes = plt.subplots(lines, cols, figsize=(13.2, 2.35 * lines + (0.9 if lines > 1 else 1.3)), squeeze=False)   # always the full width: title and legend share the top line
     show_from = last_day - pd.Timedelta(days=90)
     for ax, r in zip(axes.ravel(), rows):
         panel(ax, r["name"], daily.get(r["icao"], pd.Series(dtype=float)), normals.get(r["icao"]), last_day, show_from)
@@ -274,7 +274,7 @@ def picture(region, rows, daily, normals, last_day):
     fig.suptitle(f"{region} stations: temperature day by day, °C, to {last_day:%-d %B %Y}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
     fig.text(0.99, 0.004, "Daily means of the hourly reports (NOAA NWS) and the long station records (NOAA GHCN-Daily). North to south. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
-    fig.tight_layout(rect=(0, 0.015, 1, 0.97 if lines > 2 else 0.9))
+    fig.tight_layout(rect=(0, 0.02, 1, 0.97 if lines > 2 else 0.93 if lines == 2 else 0.9))
     fig.savefig(os.path.join(OUT, f"{region} stations.png"), dpi=150, facecolor="white")
     plt.close(fig)
 

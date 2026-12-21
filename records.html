@@ -19,8 +19,9 @@
 </header>
 
 <main>
-  <p class="intro">Every day the forum asks the same question: where does today stand among all the years? This page keeps the count. A day counts as <b>lowest for the date</b> when the ice was lower than on the same date in every earlier year since the satellite measurements began in 1979, and the same for highest. The counts are kept for extent and area, for the Arctic, the Antarctic and the two together, from JAXA and NSIDC. gerontocrat kept these counts by hand on the forum for years; this page was asked for on the forum in December 2026.</p>
+  <p class="intro">Every day the forum asks the same question: where does today stand among all the years? This page keeps the count. A day counts as <b>lowest for the date</b> when the ice was lower than on the same date in every earlier year since the satellite measurements began in 1979, and the same for highest. The counts are kept for extent and area, for the Arctic, the Antarctic and the two together, from JAXA, NSIDC and OSI SAF: pick the region first, then the source. gerontocrat kept these counts by hand on the forum for years; this page was asked for on the forum in December 2026.</p>
   <div class="tabs" id="rc-tabs" role="tablist" aria-label="Region"></div>
+  <div class="tabs" id="rc-series" role="tablist" aria-label="Source and measure"></div>
   <div id="rc-body"><p class="intro">Loading the counts…</p></div>
 
   <section class="card cta" style="margin-top:2rem">
@@ -33,7 +34,7 @@
 </main>
 
 <footer>
-  Data: <a href="https://ads.nipr.ac.jp/vishop/">JAXA / NIPR (VISHOP)</a> · <a href="https://nsidc.org/data/seaice_index">NSIDC Sea Ice Index</a><br>
+  Data: <a href="https://ads.nipr.ac.jp/vishop/">JAXA / NIPR (VISHOP)</a> · <a href="https://nsidc.org/data/seaice_index">NSIDC Sea Ice Index</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a><br>
   Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
@@ -53,7 +54,7 @@
     const mlow = s.monthly_lows.find(m => m[0] === y);
     const when = new Date(s.last_date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
     return `
-    <div class="panel-head" style="margin-top:2rem"><h2>${region} ${s.metric}, ${s.source}</h2><span class="src">Up to ${when} ${y}</span></div>
+    <div class="panel-head" style="margin-top:.5rem"><h2>${region} ${s.metric}, ${s.source}</h2><span class="src">Up to ${when} ${y}</span></div>
     <section class="card enso-status ${s.low[0] >= s.high[0] ? "warm" : "cold"}">
       <div class="enso-big"><span class="hl-cat">${y} so far</span><strong>${s.low[0]} ${s.low[0] === 1 ? "day" : "days"} lowest for the date</strong></div>
       <div class="enso-nums">
@@ -86,18 +87,24 @@
     </div>`;
   }
   fetch("charts/records/records.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const tabs = document.getElementById("rc-tabs"), body = document.getElementById("rc-body");
-    const show = key => {
-      const r = d.regions.find(x => x.key === key) || d.regions[0];
+    const tabs = document.getElementById("rc-tabs"), pick = document.getElementById("rc-series"), body = document.getElementById("rc-body");
+    const slug = k => k.toLowerCase().replace(/ /g, "-");
+    let region = null, chosen = null;
+    const show = (key, want) => {
+      const r = d.regions.find(x => x.key === key) || region || d.regions[0];
+      const s = r.series.find(x => slug(x.key) === slug(want || chosen || "")) || r.series[0];
+      region = r; chosen = s.key;
       tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === r.key));
-      body.innerHTML = (r.strip ? `<div class="grid">${img(r.strip, r.name + " sea ice this year, day by day: its place among all years")}</div>` : "")
-        + r.series.map(s => series(s, d, r.name)).join("");
-      if (window.lightboxScan) window.lightboxScan();
-      history.replaceState(null, "", "#" + r.key);
+      pick.innerHTML = r.series.map(x => `<button class="tab" role="tab" data-k="${x.key}" aria-selected="${x.key === s.key}">${x.key.replace(/ (extent|area)$/, ": $1")}</button>`).join("");
+      pick.querySelectorAll("button").forEach(b => b.addEventListener("click", () => show(r.key, b.dataset.k)));
+      body.innerHTML = series(s, d, r.name)
+        + (r.strip ? `<div class="panel-head" style="margin-top:2rem"><h2>All sources side by side</h2><span class="src">${r.name}, ${d.year}</span></div><div class="grid">${img(r.strip, r.name + " sea ice this year, day by day: its place among all years")}</div>` : "");
+      history.replaceState(null, "", "#" + r.key + "/" + slug(s.key));
     };
     tabs.innerHTML = d.regions.map(r => `<button class="tab" role="tab" data-k="${r.key}">${r.name}</button>`).join("");
     tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => show(b.dataset.k)));
-    show(location.hash.slice(1));
+    const [h1, h2] = location.hash.slice(1).split("/");
+    show(h1, h2);
   }).catch(() => { document.getElementById("rc-body").innerHTML = '<p class="intro">The counts are being made. Check back soon.</p>'; });
   // this year's data thread on the forum (data/threads.json is kept by scripts/reading.py)
   fetch("data/threads.json", { cache: "no-store" }).then(r => r.json()).then(t => {
