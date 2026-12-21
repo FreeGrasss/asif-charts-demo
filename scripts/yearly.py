@@ -54,7 +54,8 @@ def chart(data_name, out_name, label, credit):
     # the oldest satellite only measured every other day: widen over a week so the edge is smooth
     band["min"] = band["min"].rolling(7, center=True, min_periods=1).min()
     band["max"] = band["max"].rolling(7, center=True, min_periods=1).max()
-    ax.fill_between(band.index, band["min"], band["max"], color=TITLE, alpha=0.09, lw=0, zorder=0)
+    ax.fill_between(band.index, band["min"], band["max"], color="#c7e3ef", lw=0, zorder=0,
+                    label=f"Range {int(df['year'].min())}-{prev}")
 
     for name, (a, b, color) in DECADES.items():
         d = df[(df["year"] >= a) & (df["year"] <= b)]
@@ -92,13 +93,10 @@ def chart(data_name, out_name, label, credit):
     ax.set_ylabel("Million km²", color=TITLE)
     ax.set_title(f"{label}, whole year | As at {last:%d %b %Y}", fontsize=13,
                  fontweight="bold", color=TITLE, pad=12)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=8, fontsize=9, frameon=False)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.17), ncol=9, fontsize=8.5, frameon=False, columnspacing=1.2)
     ax.annotate(f"{credit} · Decade averages smoothed over 5 days · Chart: ASIF Charts",
                 xy=(1, 0), xycoords="axes fraction", xytext=(0, -104), textcoords="offset points",
                 ha="right", fontsize=8, style="italic", color=TITLE)
-    ax.annotate(f"Shaded: lowest to highest of every earlier year ({int(df['year'].min())}-{prev})",
-                xy=(0, 0), xycoords="axes fraction", xytext=(0, -104), textcoords="offset points",
-                ha="left", fontsize=8, color=TITLE)
     fig.savefig(f"{out_name} 5.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"[yearly] {out_name} 5.png, latest {last:%Y-%m-%d}")
