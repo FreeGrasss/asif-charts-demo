@@ -1,3 +1,4 @@
 # Commands run from charts/ by the Try workflow (development only)
+# range shadow, light blue
 python ../scripts/yearly.py
 python ../scripts/more_ice.py
