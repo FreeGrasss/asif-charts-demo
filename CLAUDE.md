@@ -24,9 +24,11 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `index.html` | Front page, "This season": highlights, then the current season (freezing Oct-Feb, melting Mar-Sep): forum posts, shared news, charts, maps |
 | `news.html` | News & research: news, research, latest forum posts, picks |
 | `charts.html` | Daily extent and area charts, one tab per series (JAXA, NSIDC, OSI SAF with six charts each; Bremen and MASIE with a whole-year chart, see `images` in the page's `datasets`) |
-| `temperature.html`, `volume.html`, `regional.html`, `snow.html`, `climate.html` | Chart pages (`longterm.html`, `reading.html`, `season.html`, `melting.html` and `live.html` only redirect) |
+| `temperature.html` | Arctic temperature charts, and maps of where it is warmer or colder than normal from `scripts/temp_maps.py` (weekly: NOAA CPC, land only; monthly: NASA GISTEMP). The free daily reanalyses at NOAA PSL (NCEP R1 and R2) stopped in early 2026 |
+| `volume.html`, `regional.html`, `snow.html`, `climate.html` | Chart pages (`longterm.html`, `reading.html`, `season.html`, `melting.html` and `live.html` only redirect) |
 | `highlights.html` | Records and striking numbers, found by `scripts/highlights.py` (runs last). Top 4 also on the front page |
 | `maps.html` | Ice maps drawn from gridded data: `scripts/ice_maps.py` (NSIDC, OSI SAF, IMS; also the live images from the institutes, each with a `data-watch` key), `scripts/hycom_maps.py` (US Navy model; daily fields cached by the workflow, not in git), `scripts/icesat2.py` (needs the Earthdata secrets), `scripts/worldview.py` (daily infrared picture from NASA Worldview Snapshots), `scripts/ice_age.py` (NSIDC weekly ice age; needs the Earthdata secrets; keeps its own summary in `charts/iceage/ice_age_weekly.csv` so finished years are downloaded only once) |
+| `buoys.html` | Drifting buoys (IABP): track maps and a sortable table from `scripts/buoys.py`, which keeps one position a day per buoy in `charts/buoys/tracks.csv` (100 days) so a day is downloaded only once |
 | `global.html` | Global sea ice (Arctic + Antarctic): charts from `scripts/global_ice.py` |
 | `antarctica.html` | Antarctic sea ice: charts and maps from `scripts/antarctic.py` (which reuses `more_ice.py` and `ice_maps.py`), plus live images from the institutes |
 | `climate.html` | Menu name "Greenhouse gases" (the file name stays, so old links keep working): CO2, other gases, Arctic stations, then global air and ocean temperature |

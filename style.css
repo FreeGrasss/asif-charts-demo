@@ -258,3 +258,10 @@ figcaption .report-actions { display: inline; }
 .grid.spirals { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .grid.spirals { grid-template-columns: 1fr; } }
 .news-box.plain { padding: 0 !important; }
+.table-wrap { overflow-x: auto; padding: .5rem .75rem; }
+table.data { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.data th { text-align: left; padding: .5rem .6rem; border-bottom: 2px solid var(--line); cursor: pointer; white-space: nowrap; color: var(--ink, #13293d); }
+table.data td { padding: .4rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.data .sub { display: block; font-size: .78rem; opacity: .65; }
+table.data tbody tr:hover { background: #f1f7fa; }

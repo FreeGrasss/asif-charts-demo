@@ -16,6 +16,7 @@ MENU = [
         ("Regional seas", "regional.html"),
         ("Global sea ice", "global.html"),
         ("Ice maps", "maps.html"),
+        ("Drifting buoys", "buoys.html"),
         ("Weather", "videos.html"),
         ("Temperature", "temperature.html"),
         ("Climate history", "history.html"),
