@@ -35,7 +35,7 @@
 <script>
   fetch("data/needs-work.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    document.getElementById("nw-intro").textContent = d.intro;
+    document.getElementById("nw-intro").innerHTML = d.intro;   // our own file: may hold links
     document.getElementById("nw").innerHTML = d.groups.map(g => `
       <div class="panel-head" style="margin-top:1.75rem"><h2>${esc(g.title)}</h2><span class="src">${g.items.length} items</span></div>
       <div class="nw-list">${g.items.map(it => `
