@@ -6,7 +6,7 @@
 <title>Videos | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic weather and sea ice videos made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261221a">
+<link rel="stylesheet" href="style.css?v=20261221b">
 </head>
 <body>
 
@@ -20,7 +20,7 @@
 
 <main>
   <section id="animations" hidden>
-    <div class="panel-head"><h2>Today's animations in full quality</h2><span class="src" id="anim-updated"></span></div>
+    <div class="panel-head"><h2>The weather over the Arctic, animated</h2><span class="src" id="anim-updated"></span></div>
     <p class="intro">The original animations, sharper than on YouTube. Press play, then click the picture to pause it any time. The frame buttons step through it one frame at a time. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
     <div class="grid" id="anim-grid"></div>
   </section>
@@ -60,13 +60,20 @@
   fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     if (!d.items || !d.items.length) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    document.getElementById("anim-grid").innerHTML = d.items.map(a => a.video ? `
+    const card = a => a.video ? `
       <figure class="card anim" style="margin:0">
         <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" controls loop muted playsinline preload="none"></video>
-        <figcaption>${esc(a.title)} · <button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
+        <figcaption><strong>${esc(a.name || a.title)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
           <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + encodeURIComponent(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>` : `
       <figure class="card" style="margin:0"><img src="${GIFS + encodeURIComponent(a.still)}" data-full="${GIFS + encodeURIComponent(a.file)}" alt="${esc(a.title)}" loading="lazy">
-        <figcaption>${esc(a.title)} · ${a.mb} MB · <a href="${GIFS + encodeURIComponent(a.file)}">open the GIF</a></figcaption></figure>`).join("");
+        <figcaption>${esc(a.title)} · ${a.mb} MB · <a href="${GIFS + encodeURIComponent(a.file)}">open the GIF</a></figcaption></figure>`;
+    const groups = [...new Set(d.items.map(a => a.group || ""))];
+    const notes = { "The polar vortex": "The ring of wind high above the Pole that keeps the cold locked in. When it stretches, wobbles or splits, cold air spills south a few weeks later. Ten days, in 6-hour steps.",
+                    "Higher up": "The winds and temperatures that steer the weather at the surface.",
+                    "At the surface": "The last 2 days and the forecast for the next 5, in 2-hour steps." };
+    document.getElementById("anim-grid").outerHTML = `<div id="anim-grid">` + groups.map(g => `
+      ${g ? `<h3 class="anim-group">${esc(g)}</h3>${notes[g] ? `<p class="intro">${notes[g]}</p>` : ""}` : ""}
+      <div class="grid">${d.items.filter(a => (a.group || "") === g).map(card).join("")}</div>`).join("") + `</div>`;
     // Click the picture to play or pause; the frame buttons step one frame (0.1 s) at a time.
     document.getElementById("anim-grid").addEventListener("click", e => {
       const f = e.target.closest("figure.anim"); if (!f) return;
