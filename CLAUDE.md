@@ -21,7 +21,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 
 | Path | What it is |
 |---|---|
-| `index.html` | Front page, "This season": "Today at a glance" (eight fixed numbers, read in the page from the status files of the scripts), shared news, highlights, then the current season (freezing Oct-Feb, melting Mar-Sep): forum posts, shared news, charts, maps |
+| `index.html` | Front page, "This season": "Today at a glance" (eight fixed numbers, read in the page from the status files of the scripts), then the season charts (freezing Oct-Feb, melting Mar-Sep), two weather animations, shared news, highlights, forum posts, ice maps |
 | `news.html` | News & research: news, research, latest forum posts, picks |
 | `charts.html` | Daily extent and area charts, one tab per series (JAXA, NSIDC, OSI SAF with six charts each; Bremen and MASIE with a whole-year chart, see `images` in the page's `datasets`) |
 | `temperature.html` | Arctic temperature charts, and maps of where it is warmer or colder than normal from `scripts/temp_maps.py` (weekly: NOAA CPC, land only; monthly: NASA GISTEMP). The free daily reanalyses at NOAA PSL (NCEP R1 and R2) stopped in early 2026 |

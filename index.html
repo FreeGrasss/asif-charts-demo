@@ -23,7 +23,14 @@
   <div class="panel-head"><h2>Today at a glance</h2><span class="src">Click a number for its charts</span></div>
   <div class="glance" id="glance"></div>
 
-  <div class="panel-head"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
+  <div class="panel-head" style="margin-top:2rem"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+  <section id="panel" role="tabpanel"></section>
+
+  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over the Arctic</h2><a class="src" href="weather.html">All weather →</a></div>
+  <div class="grid" id="weather-anim"></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
   <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
 
   <div class="panel-head" style="margin-top:1.75rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
@@ -42,13 +49,6 @@
 
   <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><span class="src">Arctic sea ice board</span></div>
   <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
-
-  <div class="panel-head" style="margin-top:2rem"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-  <section id="panel" role="tabpanel"></section>
-
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over the Arctic</h2><a class="src" href="weather.html">All weather →</a></div>
-  <div class="grid" id="weather-anim"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>The ice right now</h2></div>
   <div class="grid" id="live">
