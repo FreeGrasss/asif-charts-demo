@@ -1,1 +1,18 @@
 # Commands run from charts/ by the Try workflow (development only)
+mkdir -p probe
+p() { echo "== $1"; curl -sL -m 60 -A "ASIF-Charts (Arctic Sea Ice Forum members)" -o probe/x -w "%{http_code} %{size_download} %{content_type}\n" "$1"; grep -v "^#" probe/x | head -n ${2:-6} | cut -c1-220 | tr -c '[:print:]\n' '.'; echo ...; tail -n 3 probe/x | cut -c1-220 | tr -c '[:print:]\n' '.'; }
+p "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/epica_domec/edc3deuttemp2007.txt" 4
+grep -n "Age\|Temperature" probe/x | head -8 | cut -c1-160
+p "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2composite.txt" 6
+p "https://www.ncei.noaa.gov/pub/data/paleo/reconstructions/kaufman2020/temp12k_allmethods_percentiles.csv" 5
+p "https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/recons/Full_ensemble_median_and_95pct_range.txt" 8
+p "https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/analysis/diagnostics/HadCRUT.5.0.2.0.analysis.summary_series.global.annual.csv" 4
+p "https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_monthly_totals.txt" 8
+p "https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_annual_totals.txt" 8
+p "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv" 4
+p "https://berkeley-earth-temperature.s3.us-west-1.amazonaws.com/Global/Land_and_Ocean_summary.txt" 4
+p "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.csv" 4
+echo "== walsh listing"; curl -sL -m 40 "https://noaadata.apps.nsidc.org/NOAA/G10010_V2/" | grep -o 'href="[^"]*"' | head -20
+curl -sIL -m 40 "https://noaadata.apps.nsidc.org/NOAA/G10010_V2/G10010_sibt1850_v2.0.nc" | grep -i "HTTP\|content-length" | head -4
+p "https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/kinnard2011/kinnard2011sea-ice.txt" 6
+rm -f probe/x
