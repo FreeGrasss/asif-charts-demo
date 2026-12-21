@@ -6,7 +6,7 @@
 <title>Glaciers and ice sheets | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Glaciers and ice sheets: the mass of Greenland and Antarctica weighed from space, and the yearly balance of mountain glaciers around the world.">
-<link rel="stylesheet" href="style.css?v=20261221q">
+<link rel="stylesheet" href="style.css?v=20261221s">
 </head>
 <body>
 
@@ -108,7 +108,7 @@
         `<a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,${id}.0.html">${esc(v.name)}</a>`));
   }).catch(() => {});
 </script>
-<script src="player.js?v=3"></script>
+<script src="player.js?v=4"></script>
 <script>
   // Forecast maps for the mountain glaciers: made by forecast.py in the asif-gifs repository, with the weather maps.
   const FC = "https://freegrasss.github.io/asif-gifs/";
@@ -125,12 +125,13 @@
         <figcaption><strong>${esc(a.title)}</strong><br>${about[a.kind] || ""}<br>
           <button class="linkbtn" data-step="-1">◀ six hours</button> · <button class="linkbtn" data-step="1">six hours ▶</button> · <button class="linkbtn" data-speed>speed 1×</button></figcaption></figure>`;
     const still = f => `<figure class="card" style="margin:0"><img src="${FC + f.file}" alt="${esc(f.title)}" loading="lazy"><figcaption>${esc(f.title)}: blue where most of it is snow, green where most is rain.</figcaption></figure>`;
+    const words = w => !w ? "" : `<section class="card fc-words"><h3>The forecast in words</h3><p class="feed-src">For ${esc(w.area)}. Run of ${esc(d.runs.ECMWF)}.</p><dl>${w.lines.map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl><p class="feed-src">Written by a script straight from the numbers of the models, with the maps. Nobody edits it, and it is no official forecast: don't use it for travel or safety.</p></section>`;
     const tabs = document.getElementById("gf-tabs"), body = document.getElementById("gf-body");
     const show = k => {
       if (!views.some(v => v.key === k)) k = views[0].key;
       tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
       const items = d.items.filter(a => a.view === k), stills = d.stills.filter(f => f.view === k);
-      body.innerHTML = `<div class="grid">${stills.map(still).join("")}${items.filter(a => a.kind === "precip").map(card).join("")}${items.filter(a => a.kind !== "precip").map(card).join("")}</div>`;
+      body.innerHTML = `<div class="grid">${stills.map(still).join("")}${items.filter(a => a.kind === "precip").map(card).join("")}${items.filter(a => a.kind !== "precip").map(card).join("")}</div>${words((d.words || {})[k])}`;
       body.querySelectorAll("figure.anim").forEach(animPlayer);
     };
     tabs.innerHTML = views.map(v => `<button class="tab" role="tab" data-k="${v.key}">${short[v.key] || esc(v.name)}</button>`).join("");

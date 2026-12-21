@@ -319,3 +319,33 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .glance .gl-date { margin-top: auto; padding-top: .3rem; font-size: .76rem; color: var(--ink-soft); }
 @media (max-width: 900px) { .glance { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 420px) { .glance strong { font-size: 1.4rem; } .glance small { display: block; } }
+
+/* Weather page: one large forecast map with the choices beside it */
+.fc-big { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 1.1rem; align-items: start; }
+.fc-map.anim { display: flex; flex-direction: column; }
+.fc-map .anim-when { order: 1; font-size: 1.15rem; margin: 0 .1rem; }
+.fc-map .anim-when span { color: var(--ink-soft); font-size: .92rem; margin-left: .4rem; }
+.fc-map .anim-bar { order: 2; margin: .35rem .1rem .6rem; }
+.fc-map video { order: 3; aspect-ratio: 800 / 940; background: #fff; }
+.fc-map figcaption { order: 4; }
+.fc-side h3 { margin: 0 0 .4rem; font-size: .95rem; }
+.fc-side p { font-size: .88rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
+.fc-kinds { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1rem; }
+.fc-kinds button { font: inherit; font-size: .93rem; text-align: left; padding: .5rem .8rem; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); cursor: pointer; }
+.fc-kinds button:hover { border-color: var(--accent); }
+.fc-kinds button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.anim:fullscreen .anim-when { position: absolute; top: 0; left: 0; right: 0; z-index: 2; margin: 0; padding: .5rem 1.4rem; background: rgba(8, 18, 30, .78); color: #dbe8f1; text-align: center; }
+.anim:fullscreen .anim-when span { color: #a9c0d0; }
+@media (max-width: 860px) { .fc-big { grid-template-columns: minmax(0, 1fr); } .fc-kinds { flex-direction: row; flex-wrap: wrap; } .fc-side { order: -1; } .fc-map .anim-when { font-size: 1rem; } }
+/* Front page: nine numbers and what changed */
+.glance { grid-template-columns: repeat(3, 1fr); margin-bottom: .8rem; }
+.glance-new { margin: 0 0 2rem; padding: .9rem 1.1rem; }
+.glance-new p { margin: 0; }
+@media (max-width: 900px) { .glance { grid-template-columns: 1fr 1fr; } }
+
+.fc-words { margin-top: 1.1rem; }
+.fc-words h3 { margin: 0; }
+.fc-words dl { margin: .7rem 0; display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .6rem 1rem; }
+.fc-words dt { font-weight: 700; }
+.fc-words dd { margin: 0; max-width: 72ch; }
+@media (max-width: 700px) { .fc-words dl { grid-template-columns: 1fr; gap: .15rem; } .fc-words dd { margin-bottom: .7rem; } }
