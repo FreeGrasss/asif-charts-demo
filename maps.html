@@ -6,7 +6,7 @@
 <title>Ice maps | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness from HYCOM, SMOS and ICESat-2.">
-<link rel="stylesheet" href="style.css?v=20261220t">
+<link rel="stylesheet" href="style.css?v=20261221a">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
   <h1>Ice maps</h1>
   <p>Daily maps drawn straight from the data: change, drift, ice age and thickness.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html" class="active">Ice maps</a><a href="live.html">Live images</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html" class="active">Ice maps</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a><a href="videos.html">Videos</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -28,6 +28,7 @@
     <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20vs%20last%20year.png" alt="Sea ice compared with the same date last year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Today compared with the same date last year</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20concentration.png" alt="Sea ice concentration today" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration today</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/maps/OSI%20SAF%20ice%20drift.png" alt="Sea ice drift over two days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice drift over the last two days, measured from space (OSI SAF)</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20past%20years.png" alt="The ice on this date in earlier years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>This date in earlier years, from 1980 to now</figcaption></figure>
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Old ice and young ice</h2><span class="src">Source: EUMETSAT OSI SAF</span></div>
@@ -51,6 +52,21 @@
     <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20mean%20thickness.png" alt="ICESat-2 average thickness every winter" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Average thickness for every winter month since 2018</figcaption></figure>
   </div>
+  <div class="panel-head" style="margin-top:2rem"><h2>From the institutes</h2><span class="src">Shown straight from the source</span></div>
+  <p class="intro">These come directly from the websites that make them. If a source stops updating, its image is hidden here until it's back. The AMSR2 leads animation at <a href="https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif">seaice.de</a> (about 13 MB) is a forum favourite: we're asking its maker if we may show it here.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 concentration at 6 km · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_visual.png" alt="AMSR2 high-resolution view" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 high-resolution view · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="nsidc_arctic_maps"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration.png" data-full="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration_hires.png" alt="NSIDC sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="nsidc_graphs"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_stddev_timeseries.png" alt="NSIDC Arctic extent graph" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent compared with the 1981-2010 average · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Radar (ASCAT)</h2><span class="src">Source: NOAA OSPO</span></div>
+  <p class="intro">Satellite radar sees through clouds and polar night. Brighter areas are usually older, rougher multi-year ice; darker areas are usually younger first-year ice.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/NHe.gif" alt="ASCAT radar, Arctic" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Arctic <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/ALA.gif" alt="ASCAT radar, Alaska" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Alaska <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>
+  </div>
 </main>
 
 <footer>
@@ -64,6 +80,11 @@
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+</script>
+<script>
+  fetch("charts/ascat/ascat_date.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
+    if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
+  });
 </script>
 <script src="lightbox.js?v=4"></script>
 </body>

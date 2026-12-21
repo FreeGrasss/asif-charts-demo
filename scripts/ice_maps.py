@@ -56,7 +56,11 @@ def nsidc(day, hemi="north"):
     raw = fetch(NSIDC.format(hemi=hemi, H=hemi[0].upper(), y=day.year, m=day.month, mon=day.strftime("%b"), d=day.strftime("%Y%m%d")))
     if raw is None:
         return None
-    a = np.array(Image.open(io.BytesIO(raw))).astype(float)
+    try:
+        a = np.array(Image.open(io.BytesIO(raw))).astype(float)
+    except Exception as e:
+        print(f"[ice_maps] unreadable NSIDC file for {day} ({len(raw)} bytes, starts {raw[:12]!r}): {e}")
+        return None
     land = a >= 2530                         # 2530 coast, 2540 land, 2550 missing
     hole = (a > 1000) & (a < 2530)           # pole hole
     conc = np.where(a <= 1000, a / 10, np.nan)
@@ -64,11 +68,17 @@ def nsidc(day, hemi="north"):
     return conc, land
 
 
+_LATEST = {}
+
+
 def latest_nsidc(hemi="north"):
+    if hemi in _LATEST:
+        return _LATEST[hemi]
     day = dt.date.today()
     for _ in range(8):
         got = nsidc(day, hemi)
         if got:
+            _LATEST[hemi] = (day, got)
             return day, got
         day -= dt.timedelta(days=1)
     raise RuntimeError("no NSIDC concentration file in the last 8 days")
@@ -318,6 +328,43 @@ def past_years(status):
     status["past_years"] = {"date": f"{day}", "maps": shown}
 
 
+# ---------- buoys ----------
+def buoy_map(status):
+    """Where the drifting buoys of the International Arctic Buoy Programme are right now, and the air temperature they report."""
+    day, (conc, land) = latest_nsidc()
+    rows = []
+    for line in fetch("https://iabp.apl.uw.edu/TABLES/ArcticTable_Current.txt").decode("utf-8", "replace").splitlines():
+        p = line.split(";")
+        if len(p) < 11:
+            continue
+        try:
+            when = dt.datetime.strptime(p[6], "%m/%d/%Y %H:%M:%S")
+            lat, lon = float(p[7]), float(p[8])
+            temp = float(p[10]) if p[10] not in ("NA", "") else np.nan
+        except ValueError:
+            continue
+        if lat >= 60 and (dt.datetime.utcnow() - when).days <= 3:
+            rows.append((lat, lon, temp))
+    if not rows:
+        raise RuntimeError("no recent buoys in the IABP table")
+    lat, lon, temp = map(np.array, zip(*rows))
+    # position on the NSIDC 25 km polar stereographic grid (true at 70°N, 45°W straight down)
+    r = 6371.0 * (1 + np.sin(np.deg2rad(70))) * np.tan(np.deg2rad(90 - lat) / 2)
+    a = np.deg2rad(lon + 45)
+    col, row = (r * np.sin(a) + 3850) / 25, (5850 + r * np.cos(a)) / 25
+    fig, ax = base_map(land, f"Drifting buoys in the Arctic | {day:%d %b %Y}")
+    ax.imshow(np.where(conc >= 15, 1, np.nan), cmap=mcolors.ListedColormap(["#e8eef2"]), interpolation="nearest")
+    cold = np.isfinite(temp) & (temp < 5) & (temp > -60)
+    ax.scatter(col[~cold], row[~cold], s=26, color="#8a8f98", edgecolor=INK, linewidth=.5, zorder=4)
+    sc = ax.scatter(col[cold], row[cold], c=temp[cold], cmap="RdYlBu_r", vmin=-40, vmax=0, s=42, edgecolor=INK, linewidth=.6, zorder=5)
+    ax.set_xlim(0, land.shape[1]); ax.set_ylim(land.shape[0], 0)
+    fig.colorbar(sc, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="both").set_label("Temperature the buoy reports (°C)", color=INK)
+    save(fig, "IABP buoys.png", "Data: International Arctic Buoy Programme (IABP), University of Washington · Ice: NSIDC · Map: ASIF Charts",
+         f"{len(lat)} buoys north of 60°N reporting in the last 3 days. Grey dots: no temperature. Pale: ice cover.")
+    status["buoys"] = {"date": f"{day}", "count": int(len(lat)),
+                       "coldest": round(float(np.nanmin(temp[cold])), 1) if cold.any() else None}
+
+
 # ---------- IMS snow and ice ----------
 def ims_map(status):
     """Today's snow and ice over the whole Northern Hemisphere, from the US National Ice Center's analysts (IMS, 24 km)."""
@@ -356,7 +403,7 @@ def main():
     CACHE.mkdir(exist_ok=True)
     status = {}
     for name, fn in [("NSIDC maps", nsidc_maps), ("OSI SAF ice type", osi_type_maps), ("OSI SAF ice drift", osi_drift_map),
-                     ("This date in other years", past_years), ("IMS snow and ice", ims_map)]:
+                     ("This date in other years", past_years), ("IMS snow and ice", ims_map), ("Buoys", buoy_map)]:
         try:
             fn(status)
         except Exception as e:

@@ -1,13 +1,8 @@
 # Commands run from charts/ by the Try workflow (development only)
 python ../scripts/ice_maps.py
-t(){ echo "$(curl -s -o /tmp/x -w '%{http_code} %{content_type}' -L --max-time 40 "$1") $(stat -c%s /tmp/x) $1"; }
-curl -s https://noaadata.apps.nsidc.org/NOAA/G02156/24km/2026/ | grep -oE 'href="[^"?]+"' | tail -2
-t https://iabp.apl.uw.edu/; grep -oiE 'href="[^"]+"' /tmp/x | sort -u | head -30
-t https://iabp.apl.uw.edu/TABLES/ArcticTable.txt; head -3 /tmp/x | cut -c1-200
-t https://iabp.apl.uw.edu/TABLES/ArcticTable_Current.txt; head -3 /tmp/x | cut -c1-200
-t https://iabp.apl.uw.edu/WebData/; grep -oE 'href="[^"?]+"' /tmp/x | head -5
-t https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html; grep -oiE '(src|href|value)="[^"]*(gif|png|jpg|ice)[^"]*"' /tmp/x | sort -u | head -30
-t https://www.scp.byu.edu/data/Ascat/SIR/Ascat_sir.html; grep -oiE 'href="[^"]+"' /tmp/x | head -15
-t https://www.scp.byu.edu/data/Ascat/; grep -oiE 'href="[^"?]+"' /tmp/x | head -15
-t https://ftp.scp.byu.edu/data/ascat/2026/sir/msfa/Arc/; grep -oE 'href="[^"?]+"' /tmp/x | tail -5
-t https://ftp.scp.byu.edu/data/ascat/; grep -oE 'href="[^"?]+"' /tmp/x | tail -6
+curl -s https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.js | head -60
+curl -s https://www.scp.byu.edu/data/Ascat/SIR/Ascat_sir.html | grep -oiE 'href="[^"]*(ftp|Arc|msf|image|gif|png|browse)[^"]*"' | sort -u | head -20
+curl -s https://www.scp.byu.edu/data/Ascat/SIR/Ascat_sir.html | sed 's/<[^>]*>/ /g' | grep -iE "arctic|daily|image|browse|sigma" | head -12 | cut -c1-200
+curl -s -o /dev/null -w "%{http_code}\n" https://ftp.scp.byu.edu/pub/
+curl -s https://ftp.scp.byu.edu/pub/ | grep -oE 'href="[^"?]+"' | head -20
+curl -s https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/geotiff/1980/12_Dec/ | grep -oE 'href="[^"?]+"' | head -6

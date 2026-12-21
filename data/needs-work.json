@@ -68,7 +68,7 @@
     {
      "name": "NSIDC concentration map",
      "was": "nsidc.org",
-     "now": "live.html",
+     "now": "maps.html",
      "note": "Live image, plus our own maps of where the ice grew and retreated."
     },
     {
@@ -112,6 +112,18 @@
      "was": "Wipneus",
      "note": "Rebuilt from NSIDC: global and Antarctic extent, every year since 1979.",
      "now": "charts.html"
+    },
+    {
+     "name": "NIC IMS sea ice and snow map",
+     "was": "natice.noaa.gov (moved)",
+     "note": "Drawn daily from the IMS data: snow and ice over the whole Northern Hemisphere.",
+     "now": "snow.html"
+    },
+    {
+     "name": "Concentration maps for this date in past years",
+     "was": "ASIG concentration-maps pages",
+     "note": "Back as one picture: this date in nine years from 1980 to now, with this year's ice edge drawn in.",
+     "now": "maps.html"
     }
    ]
   },
@@ -119,11 +131,6 @@
    "key": "rebuild",
    "title": "We can rebuild these (on our list)",
    "items": [
-    {
-     "name": "NIC IMS sea ice and snow map",
-     "was": "natice.noaa.gov (moved)",
-     "note": "The IMS data is public at NSIDC. We can draw the daily map ourselves."
-    },
     {
      "name": "University of Bremen AMSR2 time series",
      "was": "seaice.uni-bremen.de (moved)",
@@ -138,11 +145,6 @@
      "name": "IABP buoy map",
      "was": "iabp.apl.washington.edu (moved)",
      "note": "The buoy positions are still published. We can map them daily."
-    },
-    {
-     "name": "Concentration maps for this date in past years",
-     "was": "ASIG concentration-maps pages",
-     "note": "We can draw these straight from the NSIDC data."
     },
     {
      "name": "Satellite images of the Arctic",

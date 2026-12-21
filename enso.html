@@ -6,7 +6,7 @@
 <title>El Niño and La Niña | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="El Niño and La Niña right now: the Oceanic Niño Index, the four Niño regions, ocean heat content, the Southern Oscillation, and how this event compares with the strongest since 1950.">
-<link rel="stylesheet" href="style.css?v=20261220t">
+<link rel="stylesheet" href="style.css?v=20261221a">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>El Niño &amp; La Niña</h1>
   <p>The Pacific's heartbeat, updated automatically. Requested by Uniquorn.</p>
-    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html">Ice maps</a><a href="live.html">Live images</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a><a href="videos.html">Videos</a></div></details><details class="nav-group active"><summary>Topics</summary><div class="nav-menu"><a href="enso.html" class="active">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html">Ice maps</a><a href="temperature.html">Temperature</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Climate</a><a href="volume.html">Volume</a><a href="videos.html">Videos</a></div></details><details class="nav-group active"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="enso.html" class="active">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -48,6 +48,13 @@
   <div class="grid">
     <figure class="card" style="margin:0" data-watch="cpc_sstanim"><img src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/sstanim.gif" alt="Tropical Pacific sea surface temperature anomaly animation" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea surface temperature anomalies across the tropical Pacific, last weeks (animation)</figcaption></figure>
     <figure class="card" style="margin:0" data-watch="cpc_heat"><img src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/heat-last-year.gif" alt="Equatorial Pacific upper-ocean heat content, last year" loading="lazy" referrerpolicy="no-referrer"><figcaption>Heat under the equatorial Pacific over the last year: watch it travel east</figcaption></figure>
+  </div>
+  <div class="panel-head" style="margin-top:2rem"><h2>How the numbers are made</h2></div>
+  <div class="links">
+    <div class="card"><h3>Oceanic Niño Index (ONI)</h3><p>NOAA's official measure. The sea surface temperature anomaly in the Niño 3.4 region (5°N-5°S, 170°W-120°W), averaged over three months. El Niño: +0.5 °C or more for five overlapping seasons in a row. La Niña: -0.5 °C or less.</p></div>
+    <div class="card"><h3>Southern Oscillation Index (SOI)</h3><p>The air's side of the story: the difference in sea level pressure between Tahiti and Darwin, standardised. Negative during El Niño, when the trade winds weaken.</p></div>
+    <div class="card"><h3>Multivariate ENSO Index (MEI.v2)</h3><p>Not a simple formula but a pattern. NOAA takes five fields over the tropical Pacific (30°S-30°N, 100°E-70°W): sea level pressure, sea surface temperature, east-west and north-south surface wind, and outgoing longwave radiation (a measure of cloudiness). Each is turned into standardised anomalies, and one combined statistical analysis (an EOF, or principal component analysis) finds the single pattern that explains most of how they vary together. The MEI is how strongly that pattern is present, for 12 overlapping two-month seasons, relative to 1980-2018. <a href="https://psl.noaa.gov/enso/mei/">NOAA's description</a>.</p></div>
+    <div class="card"><h3>Ocean heat content</h3><p>The temperature anomaly of the upper 300 m of the equatorial Pacific (130°E-80°W). Warm water builds up below the surface months before an El Niño shows at the top, which makes this the early warning.</p></div>
   </div>
 </main>
 

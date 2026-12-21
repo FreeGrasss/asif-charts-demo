@@ -167,6 +167,24 @@ def other():
     return out
 
 
+# ---------- Antarctic and global sea ice ----------
+def south_and_global():
+    out = []
+    a = load_json(CHARTS / "antarctic" / "antarctic_status.json") or {}
+    if a.get("rank_low") and a["rank_low"] <= 3:
+        out.append(hl(88 if a["rank_low"] == 1 else 68, "Sea ice",
+                      f"Antarctic sea ice extent: {rank_words(a['rank_low'], 'lowest')} for this date{SINCE}",
+                      f"{a['value']:.2f} million km² on {a['date']}, {a.get('anomaly', 0):+.2f} million km² compared with 1991-2020 (NSIDC).",
+                      "antarctica.html", a["date"], "charts/antarctic/Antarctic%20extent.png"))
+    g = (load_json(CHARTS / "more" / "more_ice_status.json") or {}).get("global") or {}
+    if g.get("rank_low") and g["rank_low"] <= 3:
+        out.append(hl(92 if g["rank_low"] == 1 else 70, "Sea ice",
+                      f"Global sea ice extent: {rank_words(g['rank_low'], 'lowest')} for this date{SINCE}",
+                      f"Arctic and Antarctic together: {g['value']:.2f} million km² on {g['date']}, out of {g['years']} years (NSIDC).",
+                      "charts.html", g["date"], "charts/more/Global%20extent.png"))
+    return out
+
+
 # ---------- El Niño and the North Atlantic ----------
 def ocean_enso():
     st = load_json(CHARTS / "climate" / "ocean_enso_status.json") or {}
@@ -248,7 +266,7 @@ def sources():
             for s in st.values() if s.get("resumed")]
 
 
-FINDERS = [sources, climate, ocean_enso, arctic_extent, regional, temperature, greenland, other, tara, news]
+FINDERS = [sources, climate, ocean_enso, south_and_global, arctic_extent, regional, temperature, greenland, other, tara, news]
 
 
 def main():

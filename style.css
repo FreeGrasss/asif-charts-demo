@@ -237,3 +237,6 @@ figcaption .report-actions { display: inline; }
 .enso-nums b { display: block; font-size: 1.45rem; color: #13293d; }
 .enso-nums span { font-size: .8rem; color: #5b7083; }
 @media (max-width: 760px) { .enso-status { grid-template-columns: 1fr; } .enso-nums { grid-template-columns: 1fr 1fr; } }
+
+/* Animation player on the videos page */
+.anim video { width: 100%; display: block; border-radius: 10px; background: #0e2238; cursor: pointer; }

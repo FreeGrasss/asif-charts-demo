@@ -292,7 +292,7 @@ def enso_heat_soi_mei(status):
     for ax, s, name, note in [
         (axes[0], heat, "Heat content anomaly (°C)", "Upper-ocean heat content, equatorial Pacific 130°E-80°W: the fuel for El Niño, it shows up months before the surface warms"),
         (axes[1], soi, "Southern Oscillation Index", "Air pressure Tahiti minus Darwin. Negative (red): El Niño-like, weak trade winds. Positive (blue): La Niña-like"),
-        (axes[2], mei, "Multivariate ENSO Index", "Combines pressure, winds, sea and air temperature and cloudiness into one number")]:
+        (axes[2], mei, "Multivariate ENSO Index", "Combines sea level pressure, surface winds, sea surface temperature and cloudiness (outgoing longwave radiation) into one number")]:
         style(ax)
         warm = s.values >= 0 if name != "Southern Oscillation Index" else s.values < 0
         ax.bar(s.index, s.values, width=25, color=np.where(warm, RED, BLUE))

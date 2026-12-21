@@ -15,7 +15,6 @@ MENU = [
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
         ("Ice maps", "maps.html"),
-        ("Live images", "live.html"),
         ("Temperature", "temperature.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Climate", "climate.html"),
@@ -23,6 +22,7 @@ MENU = [
         ("Videos", "videos.html"),
     ]),
     ("Topics", [
+        ("Antarctica", "antarctica.html"),
         ("El Niño &amp; La Niña", "enso.html"),
         ("Tara Polar Station", "tara.html"),
     ]),
