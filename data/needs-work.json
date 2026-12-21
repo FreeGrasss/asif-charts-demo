@@ -100,6 +100,18 @@
      "was": "NSIDC ice age",
      "now": "maps.html",
      "note": "Daily first-year and multi-year ice map from OSI SAF. NSIDC ice age charts are next."
+    },
+    {
+     "name": "MASIE extent graphs (NSIDC/NIC)",
+     "was": "nsidc.org/data/masie",
+     "note": "Rebuilt from the MASIE data: Arctic extent every year since 2006.",
+     "now": "charts.html"
+    },
+    {
+     "name": "Global sea ice (Arctic + Antarctic)",
+     "was": "Wipneus",
+     "note": "Rebuilt from NSIDC: global and Antarctic extent, every year since 1979.",
+     "now": "charts.html"
     }
    ]
   },
@@ -107,11 +119,6 @@
    "key": "rebuild",
    "title": "We can rebuild these (on our list)",
    "items": [
-    {
-     "name": "MASIE extent graphs (NSIDC/NIC)",
-     "was": "nsidc.org/data/masie",
-     "note": "The MASIE data is public. Daily extent per region, at 4 km."
-    },
     {
      "name": "NIC IMS sea ice and snow map",
      "was": "natice.noaa.gov (moved)",
@@ -121,11 +128,6 @@
      "name": "University of Bremen AMSR2 time series",
      "was": "seaice.uni-bremen.de (moved)",
      "note": "We can compute extent and area from Bremen's 6.25 km daily maps."
-    },
-    {
-     "name": "Global sea ice (Arctic + Antarctic)",
-     "was": "Wipneus",
-     "note": "NSIDC publishes both hemispheres. Easy to add."
     },
     {
      "name": "NSIDC sea ice age",
