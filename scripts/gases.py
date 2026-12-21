@@ -47,6 +47,7 @@ def chart(key, name, unit):
     mm.columns = [c.strip().lower() for c in mm.columns]
     mm = mm[mm["average"] > 0]
     mm["date"] = pd.to_datetime(dict(year=mm["year"], month=mm["month"], day=15))
+    mm[["date", "average"]].to_csv(OUT / f"{key}_monthly.csv", index=False)        # for the charts with a choice of period (timechart.js)
     gr = table(fetch(BASE.format(g=key, kind="gr")))
     gr.columns = [c.strip().lower() for c in gr.columns]
     inc = [c for c in gr.columns if "inc" in c][0]

@@ -6,7 +6,7 @@
 <title>Glaciers and ice sheets | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Glaciers and ice sheets: the mass of Greenland and Antarctica weighed from space, and the yearly balance of mountain glaciers around the world.">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222a">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
   <section class="card enso-status warm" id="gl-status">
     <div class="enso-big"><span class="hl-cat">Land ice right now</span><strong id="gl-phase">…</strong></div>
     <div class="enso-nums">
-      <div><b id="gl-world">…</b><span id="gl-world-label">World's glaciers, last year (m of water)</span></div>
+      <div><b id="gl-world">…</b><span id="gl-world-label">World's glaciers, last year (in metres of water)</span></div>
       <div><b id="gl-green">…</b><span>Greenland, gigatonnes a year</span></div>
       <div><b id="gl-ant">…</b><span>Antarctica, gigatonnes a year</span></div>
       <div><b id="gl-sea">…</b><span>Sea level rise from both ice sheets since 2002 (mm)</span></div>
@@ -49,7 +49,7 @@
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Mountain glaciers around the world</h2><span class="src">Source: World Glacier Monitoring Service</span></div>
-  <p class="intro">The World Glacier Monitoring Service collects the yearly measurements of glaciers that have been followed for decades, from the Alps to the Andes. Blue bars are years in which they gained, red bars years in which they lost.</p>
+  <p class="intro">The World Glacier Monitoring Service collects the yearly measurements of glaciers that have been followed for decades, from the Alps to the Andes. Blue bars are years in which they gained, red bars years in which they lost. It is counted in metres of water: minus 1 means as if a layer of water one metre deep was taken off the whole glacier, which is about 1.1 metres of ice.</p>
   <div class="grid">
     <figure class="card wide" style="margin:0"><img src="charts/glaciers/World%20glaciers.png" alt="Mass balance of the world's reference glaciers" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Every year since 1950, and all years added up</figcaption></figure>
   </div>
@@ -93,7 +93,7 @@
     if (s.world) {
       set("gl-phase", "The world's glaciers last gained ice in " + s.world.last_positive);
       set("gl-world", num(s.world.balance));
-      set("gl-world-label", "World's glaciers in " + s.world.year + " (m of water)");
+      set("gl-world-label", "World's glaciers in " + s.world.year + " (in metres of water, averaged over their surface)");
     }
     if (s.greenland) set("gl-green", num(s.greenland.rate_gt));
     if (s.antarctica) set("gl-ant", num(s.antarctica.rate_gt));

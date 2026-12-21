@@ -6,7 +6,7 @@
 <title>Snow and Greenland | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Northern Hemisphere snow cover, Greenland surface mass balance and the snow and ice map of the Northern Hemisphere, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222a">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
     <figure class="card" style="margin:0"><img src="charts/maps/IMS%20snow%20and%20ice.png" alt="Snow and ice on the Northern Hemisphere today" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Snow and ice today, mapped by the US National Ice Center's analysts (IMS)</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/other/Snow%20cover%202.png" alt="Snow cover for the latest month, every year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The latest complete month, every year since 1967</figcaption></figure>
   </div>
+  <div class="timechart" data-chart="snow"></div>
   <div class="panel-head" style="margin-top:2rem"><h2>Greenland Ice Sheet</h2><span class="src">Source: Danish Meteorological Institute, Polar Portal</span></div>
   <p class="intro">How much the Greenland Ice Sheet gains from snowfall and loses to melt at its surface, every day, from the Danish Meteorological Institute's weather model. A season runs from 1 September to 31 August. This does not include ice lost by calving glaciers.</p>
   <div class="grid">
@@ -56,6 +57,7 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
+<script src="timechart.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

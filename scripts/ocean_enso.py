@@ -73,6 +73,8 @@ def north_atlantic(status):
     cur = years[-1]
     x = [BASE + dt.timedelta(days=i) for i in range(366)]
     arr = {y: series[str(y)][:366] for y in years}
+    # this file, nino34_weekly.csv and oni.csv are for the charts with a choice of period (timechart.js)
+    pd.DataFrame({str(y): pd.Series(arr[y]) for y in years}).reindex(range(366)).set_axis(range(1, 367)).to_csv(OUT / "north_atlantic_sst.csv", index_label="day")
     clim = np.nanmean([arr[y] for y in years if 1991 <= y <= 2020], axis=0)
     last_i = int(np.where(~np.isnan(arr[cur]))[0].max())
     last_day = dt.date(cur, 1, 1) + dt.timedelta(days=last_i)
@@ -139,6 +141,8 @@ def enso(status):
             except ValueError:
                 pass
     weekly = pd.Series(dict(wk)).sort_index()
+    oni.rename("oni").rename_axis("date").to_csv(OUT / "oni.csv")
+    weekly.rename("nino34").rename_axis("date").to_csv(OUT / "nino34_weekly.csv")
 
     fig, (a1, a2) = plt.subplots(2, 1, figsize=(12, 9), height_ratios=[1.3, 1])
     for ax in (a1, a2):

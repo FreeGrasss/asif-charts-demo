@@ -58,6 +58,8 @@ def snow():
     wk = pd.read_csv(io.BytesIO(fetch("https://climate.rutgers.edu/snowcover/files/wkcov.nhland.txt")),
                      sep=r"\s+", header=None, names=["year", "week", "km2"])
     wk["mkm2"] = wk["km2"] / 1e6
+    # the files *_weekly, sst_* and ao.csv are for the charts with a choice of period (timechart.js)
+    wk.assign(date=[(datetime.date(int(y), 1, 1) + datetime.timedelta(days=7 * int(w) - 4)).isoformat() for y, w in zip(wk["year"], wk["week"])])[["date", "mkm2"]].to_csv(OUT / "snow_weekly.csv", index=False)
     cur = int(wk["year"].max())
     tbl = wk.pivot_table(index="week", columns="year", values="mkm2")
     x = [BASE + datetime.timedelta(weeks=int(w) - 1, days=3) for w in tbl.index]
@@ -116,6 +118,7 @@ def sst(region, label, fname):
         pre = series["Preliminary"][: len(c)]
         series[str(cur)] = np.where(np.isnan(c), pre, c)
     days = np.arange(1, 367)
+    pd.DataFrame({str(y): pd.Series(series[str(y)][:366]) for y in years}).reindex(range(366)).set_axis(days).to_csv(OUT / "sst_world.csv", index_label="day")
     x = [BASE + datetime.timedelta(days=int(d) - 1) for d in days]
     past = np.array([series[str(y)][:366] for y in years if y < cur])
     fig, ax = plt.subplots(figsize=(12, 6.5))
@@ -150,6 +153,7 @@ def ao():
     obs = pd.read_csv(io.BytesIO(fetch("https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv")))
     obs["date"] = pd.to_datetime(dict(year=obs.year, month=obs.month, day=obs.day))
     df = obs.set_index("date")["ao_index_cdas"].dropna()
+    df.rename("ao").rename_axis("date").to_csv(OUT / "ao.csv")
     last = df[df.index > df.index[-1] - pd.Timedelta(days=365)]
     fig, ax = plt.subplots(figsize=(12, 5.5))
     ax.bar(last.index, last.values, width=1.0, color=np.where(last.values >= 0, "#d9534f", "#2f7ca3"))

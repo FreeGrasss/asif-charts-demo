@@ -6,7 +6,7 @@
 <title>Sea ice volume | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice volume and thickness: daily model volume, thickness maps and PIOMAS, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222a">
 </head>
 <body>
 
@@ -27,6 +27,8 @@
     <figure class="card" style="margin:0"><img src="charts/volume/HYCOM%20thickness%20map.png" alt="Arctic sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness on the latest day</figcaption></figure>
   </div>
 
+  <div class="timechart" data-chart="volume"></div>
+
   <div class="panel-head" style="margin-top:2rem"><h2>PIOMAS</h2><span class="src">Source: PIOMAS, University of Washington Polar Science Center</span></div>
   <p class="intro">PIOMAS combines a model with observations and goes back to 1979, so it shows the long-term decline best. The PIOMAS team usually publishes new data about once a month. The date of the latest available data is shown in the chart title.</p>
   <div class="grid" id="panel" data-watch="piomas" data-watch-mode="note">
@@ -37,7 +39,7 @@
   <div class="panel-head" style="margin-top:2rem"><h2>Measured from space</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
   <p class="intro">Satellites measure ice thickness directly, from October to April (in summer, melt ponds make the measurements unreliable). NASA's ICESat-2 does it with a laser. More maps on the <a href="maps.html">Ice maps</a> page.</p>
   <div class="grid">
-    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20mean%20thickness.png" alt="ICESat-2 average thickness every winter" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Average thickness for every winter month since 2018</figcaption></figure>
+    <div class="timechart" data-chart="icesat2"></div>
     <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
   </div>
 </main>
@@ -54,6 +56,7 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
+<script src="timechart.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

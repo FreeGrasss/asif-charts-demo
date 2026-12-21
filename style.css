@@ -349,3 +349,20 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .fc-words dt { font-weight: 700; }
 .fc-words dd { margin: 0; max-width: 72ch; }
 @media (max-width: 700px) { .fc-words dl { grid-template-columns: 1fr; gap: .15rem; } .fc-words dd { margin-bottom: .7rem; } }
+
+/* Charts with a choice of period (timechart.js) */
+.timechart { margin-top: 1.1rem; }
+.grid > .timechart { margin-top: 0; }
+.timechart h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.tc-choice { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .55rem; }
+.tc-choice button { font: inherit; font-size: .86rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.tc-choice button:hover { border-color: var(--accent); }
+.tc-choice button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.tc-box svg { display: block; width: 100%; touch-action: pan-y; }
+.tc-box text { font-size: 12px; fill: #4a5b6a; }
+.tc-box .grid-line { stroke: #b8c7d2; stroke-width: .7; stroke-dasharray: 3 3; }
+.tc-read { margin: .5rem 0 .2rem; }
+.tc-note { margin: 0; font-size: .85rem; color: var(--ink-soft); }
+.tc-note i { display: inline-block; width: 1rem; height: .2rem; margin: 0 .35rem 0 .7rem; vertical-align: middle; }
+.tc-note i:first-child { margin-left: 0; }
+.tc-note i.band { height: .7rem; }

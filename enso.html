@@ -6,7 +6,7 @@
 <title>El Niño and La Niña | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="El Niño and La Niña right now: the Oceanic Niño Index, the four Niño regions, ocean heat content, the Southern Oscillation, and how this event compares with the strongest since 1950.">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222a">
 </head>
 <body>
 
@@ -37,6 +37,8 @@
     <figure class="card" style="margin:0"><img src="charts/climate/ENSO.png" alt="El Niño and La Niña since 1950" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Every El Niño and La Niña since 1950, and Niño 3.4 week by week</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/climate/ENSO%20ocean%20and%20air.png" alt="Heat content, Southern Oscillation and MEI" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Under the surface and in the air: ocean heat, the Southern Oscillation and the Multivariate ENSO Index</figcaption></figure>
   </div>
+
+  <div class="timechart" data-chart="enso"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>What it does to the planet</h2><span class="src">Source: NOAA CPC, ERA5</span></div>
   <div class="grid">
@@ -79,6 +81,7 @@
     document.getElementById("enso-status").classList.toggle("cold", (e.oni || 0) <= -0.5);
   }).catch(() => document.getElementById("enso-status").remove());
 </script>
+<script src="timechart.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

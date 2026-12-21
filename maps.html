@@ -6,7 +6,7 @@
 <title>Ice maps | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness from HYCOM, SMOS and ICESat-2.">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222a">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
   <p class="intro">NASA's ICESat-2 measures the height of the ice with a laser. Monthly maps, October to April only: over melting ice the method doesn't work. New months appear a few months after the fact.</p>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
-    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20mean%20thickness.png" alt="ICESat-2 average thickness every winter" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Average thickness for every winter month since 2018</figcaption></figure>
+    <div class="timechart" data-chart="icesat2"></div>
   </div>
   <div class="panel-head" style="margin-top:2rem"><h2>From space</h2><span class="src">Source: NASA Worldview (MODIS on the Aqua satellite)</span></div>
   <p class="intro">In the polar night there is no daylight to photograph, but the satellite still sees the heat coming off the surface. Click the picture to enlarge it and look for leads: thin light lines where the pack ice has cracked open. Explore any day yourself on <a href="https://worldview.earthdata.nasa.gov/?p=arctic">NASA Worldview</a>.</p>
@@ -127,6 +127,7 @@
     animPlayer(box);
   })();
 </script>
+<script src="timechart.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

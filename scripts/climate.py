@@ -58,6 +58,7 @@ def co2():
     mm["date"] = pd.to_datetime(dict(year=mm.year, month=mm.month, day=15))
     mm = mm[mm["average"] > 0]
     last_m = mm.iloc[-1]
+    mm[["date", "average"]].to_csv(OUT / "co2_monthly.csv", index=False)          # for the charts with a choice of period (timechart.js)
 
     # 1. Keeling curve
     fig, ax = plt.subplots(figsize=(12, 6))
@@ -77,6 +78,7 @@ def co2():
     d = pd.DataFrame([(int(r[0]), int(r[1]), int(r[2]), float(r[4])) for r in rows if len(r) >= 5], columns=["y", "m", "d", "co2"])
     d = d[d.co2 > 0]
     d["date"] = pd.to_datetime(dict(year=d.y, month=d.m, day=d.d))
+    d[["date", "co2"]].to_csv(OUT / "co2_daily.csv", index=False)
     cur = int(d.y.max())
     fig, ax = plt.subplots(figsize=(12, 6))
     for i, y in enumerate((cur - 3, cur - 2, cur - 1)):

@@ -1,0 +1,136 @@
+// Charts with a choice of period, drawn in the page from the data files the scripts save.
+// Put <div class="timechart" data-chart="extent"></div> on a page; what it shows is in CHARTS below.
+// To add one: a file in charts/ with a date (or month) and a value on every line, and an entry here.
+//   file: under charts/ · y: column with the value (default: the last one) · wide: a line per day of the year, a column per year
+//   div: divide by this · gap: days without data after which the line breaks · normal: also the 1991-2020 normal · zero: a line at 0
+(() => {
+  const D = 864e5, CHARTS = {
+    extent: { title: "Arctic sea ice, any period", start: "1y", series: [
+      { name: "JAXA extent", file: "JAXA_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
+      { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "NSIDC area", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "OSI SAF extent", file: "OSI_SAF_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
+      { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] },
+    volume: { title: "Arctic sea ice volume, any period", start: "1y", series: [
+      { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
+    icesat2: { title: "Average ice thickness from space, month by month", start: "all", ranges: ["1y", "3y", "5y", "all"], picture: ["Winters compared", "volume/ICESat-2 mean thickness.png"], series: [
+      { name: "ICESat-2", file: "volume/icesat2_monthly.csv", y: "mean_thickness_m", unit: "m", n: 2, gap: 45, dots: 1, source: "NASA ICESat-2, via NSIDC. No summer months: over melting ice the method does not work" }] },
+    arctic_temperature: { title: "Arctic air temperature, any period", start: "1y", series: [
+      { name: "Arctic (66.5-90°N)", file: "ERA5_Arctic_T2.csv", wide: 1, unit: "°C", n: 1, normal: 1, zero: 1, source: "ERA5 via Climate Reanalyzer" }] },
+    world_temperature: { title: "Global air temperature, any period", start: "1y", series: [
+      { name: "World", file: "climate/ERA5_World_T2.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "ERA5 via Climate Reanalyzer" }] },
+    sst: { title: "Sea surface temperature, any period", start: "3y", series: [
+      { name: "World (60°S-60°N)", file: "other/sst_world.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "NOAA OISST v2.1 via Climate Reanalyzer" },
+      { name: "North Atlantic (0-60°N)", file: "climate/north_atlantic_sst.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "NOAA OISST v2.1 via Climate Reanalyzer" }] },
+    gases: { title: "Greenhouse gases, any period", start: "10y", series: [
+      { name: "CO₂, daily", file: "climate/co2_daily.csv", unit: "ppm", n: 1, source: "NOAA GML, Mauna Loa", gap: 20 },
+      { name: "CO₂, monthly since 1958", file: "climate/co2_monthly.csv", unit: "ppm", n: 1, gap: 70, source: "NOAA GML, Mauna Loa" },
+      { name: "Methane", file: "climate/ch4_monthly.csv", unit: "ppb", n: 0, gap: 45, source: "NOAA GML, global average" },
+      { name: "Nitrous oxide", file: "climate/n2o_monthly.csv", unit: "ppb", n: 1, gap: 45, source: "NOAA GML, global average" },
+      { name: "SF₆", file: "climate/sf6_monthly.csv", unit: "ppt", n: 2, gap: 45, source: "NOAA GML, global average" }] },
+    ao: { title: "Arctic Oscillation, any period", start: "1y", series: [
+      { name: "Daily index", file: "other/ao.csv", unit: "", n: 1, zero: 1, source: "NOAA Climate Prediction Center" }] },
+    enso: { title: "El Niño and La Niña, any period", start: "10y", series: [
+      { name: "Niño 3.4, weekly", file: "climate/nino34_weekly.csv", unit: "°C", n: 1, gap: 20, zero: 1, source: "NOAA Climate Prediction Center" },
+      { name: "Oceanic Niño Index since 1950", file: "climate/oni.csv", unit: "°C", n: 1, gap: 45, zero: 1, source: "NOAA Climate Prediction Center" }] },
+    snow: { title: "Snow cover of the Northern Hemisphere, any period", start: "3y", series: [
+      { name: "Weekly, on land", file: "other/snow_weekly.csv", unit: "million km²", n: 1, gap: 20, source: "Rutgers University Global Snow Lab" }] } };
+  const LABEL = { "3m": "3 months", "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years", "30y": "30 years", all: "All" };
+  const back = (t, r) => { const d = new Date(t), k = parseInt(r); r.endsWith("m") ? d.setUTCMonth(d.getUTCMonth() - k) : d.setUTCFullYear(d.getUTCFullYear() - k); return d.getTime(); };
+  const day = (t, o) => new Date(t).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }, o));
+  const doy = t => { const d = new Date(t), m = d.getUTCMonth(), n = d.getUTCDate(); return m === 1 && n === 29 ? 58 : Math.round((Date.UTC(2001, m, n) - Date.UTC(2001, 0, 1)) / D); };
+  const enc = f => "charts/" + f.split("/").map(encodeURIComponent).join("/"), files = {};
+
+  const read = s => files[s.file + (s.y || "")] = files[s.file + (s.y || "")] || fetch(enc(s.file), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(s.file); return r.text(); }).then(text => {
+    const rows = text.trim().split("\n").map(l => l.trim().split(",")), head = rows.shift(), pts = [];
+    const put = (t, v) => { if (v !== "" && v != null && isFinite(t) && isFinite(+v)) pts.push([t, +v / (s.div || 1)]); };
+    if (s.wide) head.slice(1).forEach((y, c) => { const leap = new Date(Date.UTC(+y, 1, 29)).getUTCMonth() === 1; rows.forEach(r => { if (+r[0] < 366 || leap) put(Date.UTC(+y, 0, +r[0]), r[c + 1]); }); });
+    else {
+      const dc = Math.max(head.indexOf("date"), head.indexOf("month")), vc = s.y ? head.indexOf(s.y) : head.length - 1;
+      rows.forEach(r => put(Date.parse(r[dc].length === 7 ? r[dc] + "-15T00:00:00Z" : r[dc].slice(0, 10) + "T00:00:00Z"), r[vc]));
+    }
+    pts.sort((a, b) => a[0] - b[0]);
+    let normal = null;                                      // for every day of the year: the mean and where four days in five fall, smoothed over 15 days
+    if (s.normal) {
+      const by = Array.from({ length: 365 }, () => []);
+      pts.forEach(p => { const y = new Date(p[0]).getUTCFullYear(); if (y >= 1991 && y <= 2020) by[doy(p[0])].push(p[1]); });
+      if (by.every(b => b.length >= 25)) {
+        const raw = by.map(b => { b.sort((x, y) => x - y); return [b.reduce((x, y) => x + y, 0) / b.length, b[Math.round((b.length - 1) * .1)], b[Math.round((b.length - 1) * .9)]]; });
+        normal = raw.map((_, i) => [0, 1, 2].map(k => { let a = 0; for (let j = -7; j <= 7; j++) a += raw[(i + j + 365) % 365][k]; return a / 15; }));
+      }
+    }
+    return { pts, normal };
+  });
+
+  const draw = (box, s, data, range) => {
+    const { pts, normal } = data, end = pts[pts.length - 1][0], from = range === "all" ? pts[0][0] : Math.max(pts[0][0], back(end, range));
+    const see = pts.filter(p => p[0] >= from), years = (end - from) / D / 365.25;
+    const small = box.clientWidth < 560, W = small ? 420 : 1000, H = small ? 270 : 380, L = 46, R = W - 10, T = 10, B = H - 24;
+    const showNormal = normal && years <= 5.1;
+    const vs = see.map(p => p[1]); let lo = Math.min(...[1e99]), hi = -1e99; vs.forEach(v => { if (v < lo) lo = v; if (v > hi) hi = v; });
+    const band = []; if (showNormal) for (let t = from; t <= end; t += D) { const q = normal[doy(t)]; band.push([t, ...q]); lo = Math.min(lo, q[1]); hi = Math.max(hi, q[2]); }
+    const pad = (hi - lo) * .05 || 1; lo -= pad; hi += pad;
+    const p10 = 10 ** Math.floor(Math.log10((hi - lo) / 5)), step = [1, 2, 5, 10].map(k => k * p10).find(q => (hi - lo) / q <= 7), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    const X = t => L + (t - from) / Math.max(D, end - from) * (R - L), Y = v => B - (v - lo) / (hi - lo) * (B - T), f = x => x.toFixed(1);
+    const num = (v, n) => (v < 0 && +v.toFixed(n) !== 0 ? "−" : "") + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: n, maximumFractionDigits: n });
+    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
+    if (band.length) g += `<polygon fill="#b9dbea" points="${band.map(b => f(X(b[0])) + "," + f(Y(b[3]))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(Y(b[2])))).join(" ")}"/>`;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid-line" x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L - 5}" y="${f(Y(v) + 3.5)}" text-anchor="end">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text>`;
+    if (s.zero && lo < 0 && hi > 0) g += `<line x1="${L}" x2="${R}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#5b1a8c" stroke-dasharray="4 3"/>`;
+    // dates along the bottom: months for short periods, years for long ones
+    const months = years < 1.6 ? (small ? 2 : 1) : years < 3.6 ? (small ? 6 : 3) : 0, every = months ? 0 : [1, 2, 5, 10, 20].find(k => years / k <= (small ? 7 : 13)) || 25;
+    const a = new Date(from); let t = months ? Date.UTC(a.getUTCFullYear(), Math.ceil((a.getUTCMonth() + 1) / months) * months, 1) : Date.UTC(Math.ceil((a.getUTCFullYear() + .001) / every) * every, 0, 1);
+    while (t <= end) {
+      const d = new Date(t), label = months ? (d.getUTCMonth() === 0 || years >= 1.6 ? day(t, { day: undefined, year: d.getUTCMonth() === 0 ? "numeric" : undefined }) : day(t, { day: undefined, year: undefined })) : d.getUTCFullYear();
+      g += `<line class="grid-line" x1="${f(X(t))}" x2="${f(X(t))}" y1="${T}" y2="${B}"/>` + (X(t) < R - 14 && X(t) > L + 8 ? `<text x="${f(X(t))}" y="${H - 7}" text-anchor="middle">${label}</text>` : "");
+      t = months ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + months, 1) : Date.UTC(d.getUTCFullYear() + every, 0, 1);
+    }
+    if (band.length) g += `<polyline fill="none" stroke="#13293d" stroke-width="1.3" points="${band.map(b => f(X(b[0])) + "," + f(Y(b[1]))).join(" ")}"/>`;
+    // the line: broken where data is missing; more points than pixels: only the lowest and highest of each pixel
+    const parts = [[]]; see.forEach((p, i) => { if (i && p[0] - see[i - 1][0] > (s.gap || 10) * D) parts.push([]); parts[parts.length - 1].push(p); });
+    parts.forEach(q => {
+      let show = q;
+      if (see.length > 2200) { show = []; for (let i = 0; i < q.length;) { const x = Math.floor(X(q[i][0])); let mn = q[i], mx = q[i]; while (i < q.length && Math.floor(X(q[i][0])) === x) { if (q[i][1] < mn[1]) mn = q[i]; if (q[i][1] > mx[1]) mx = q[i]; i++; } show.push(...(mn === mx ? [mn] : mn[0] < mx[0] ? [mn, mx] : [mx, mn])); } }
+      if (show.length > 1) g += `<polyline fill="none" stroke="#e10600" stroke-width="${years > 12 ? 1.1 : 1.8}" stroke-linejoin="round" points="${show.map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`;
+      if (s.dots || show.length === 1) g += show.map(p => `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="2.6" fill="#e10600"/>`).join("");
+    });
+    const mn = see.reduce((x, p) => p[1] < x[1] ? p : x, see[0]), mx = see.reduce((x, p) => p[1] > x[1] ? p : x, see[0]), last = pts[pts.length - 1];
+    const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + s.unit : ""}`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#e10600" stroke-width="2"/></g></svg>
+      <p class="tc-read"><b>${when(last)}: ${say(last)}</b></p>
+      <p class="tc-note"><i style="background:#e10600"></i>${s.name}${band.length ? '<i style="background:#13293d"></i>normal 1991-2020<i class="band" style="background:#b9dbea"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+    const svg = box.querySelector("svg"), mark = box.querySelector(".tc-point"), out = box.querySelector(".tc-read");
+    const at = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, t = from + (x - L) / (R - L) * (end - from);
+      let i = 0, j = see.length - 1; while (j - i > 1) { const m = (i + j) >> 1; see[m][0] < t ? i = m : j = m; }
+      const p = Math.abs(see[i][0] - t) < Math.abs(see[j][0] - t) ? see[i] : see[j];
+      mark.setAttribute("visibility", "visible"); mark.firstChild.setAttribute("x1", X(p[0])); mark.firstChild.setAttribute("x2", X(p[0])); mark.lastChild.setAttribute("cx", X(p[0])); mark.lastChild.setAttribute("cy", Y(p[1]));
+      const n = showNormal ? p[1] - normal[doy(p[0])][0] : null;
+      out.innerHTML = `<b>${when(p)}: ${say(p)}</b>${n == null ? "" : ` · ${n < 0 ? "−" : "+"}${Math.abs(n).toFixed(s.n)} against normal`}`; };
+    svg.addEventListener("pointermove", at); svg.addEventListener("pointerdown", at);
+    svg.addEventListener("pointerleave", () => { mark.setAttribute("visibility", "hidden"); out.innerHTML = `<b>${when(last)}: ${say(last)}</b>`; });
+  };
+
+  document.querySelectorAll(".timechart[data-chart]").forEach(el => {
+    const c = CHARTS[el.dataset.chart]; if (!c) return;
+    let now = 0, range = c.start, good = [];
+    el.classList.add("card");
+    el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-box"></div>`;
+    const [names, periods] = el.querySelectorAll(".tc-choice"), box = el.querySelector(".tc-box");
+    const show = () => {
+      const s = good[now]; if (!s) return;
+      names.hidden = good.length < 2;
+      names.innerHTML = good.map((x, i) => `<button data-i="${i}" aria-pressed="${i === now}">${x.name}</button>`).join("");
+      const p = s.data.pts, long = (p[p.length - 1][0] - p[0][0]) / D / 365.25, dense = p.length / long > 40;
+      const have = (c.ranges || Object.keys(LABEL)).filter(r => r === "all" || (r === "3m" ? dense : parseInt(r) < long));
+      if (range !== "picture" && !have.includes(range)) range = have.includes(c.start) ? c.start : "all";
+      periods.innerHTML = have.map(r => `<button data-r="${r}" aria-pressed="${r === range}">${LABEL[r]}</button>`).join("") + (c.picture ? `<button data-r="picture" aria-pressed="${range === "picture"}">${c.picture[0]}</button>` : "");
+      if (range === "picture") box.innerHTML = `<img src="${enc(c.picture[1])}" alt="${c.picture[0]}" loading="lazy">`; else draw(box, s, s.data, range);
+    };
+    el.addEventListener("click", e => { const b = e.target.closest("button[data-i], button[data-r]"); if (!b) return; if (b.dataset.i) { now = +b.dataset.i; if (range === "picture") range = c.start; } else range = b.dataset.r; show(); });
+    // only what has its file; nothing at all: the chart is left out, the pictures around it stay
+    const load = () => Promise.all(c.series.map(s => read(s).then(data => data.pts.length > 1 ? Object.assign(s, { data }) : null).catch(() => null))).then(all => { good = all.filter(Boolean); good.length ? show() : el.remove(); });
+    if ("IntersectionObserver" in window) { const o = new IntersectionObserver(x => { if (x.some(q => q.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "400px" }); o.observe(el); } else load();
+    let w = window.innerWidth; window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - w) > 60) { w = window.innerWidth; show(); } });
+  });
+})();

@@ -6,7 +6,7 @@
 <title>Greenhouse gases | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The bigger picture: CO2 at Mauna Loa, global air temperature and ocean temperature, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261221s">
+<link rel="stylesheet" href="style.css?v=20261222a">
 </head>
 <body>
 
@@ -36,6 +36,8 @@
     <figure class="card" style="margin:0"><img src="charts/climate/SF6%201.png" alt="SF6 in the atmosphere" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Sulfur hexafluoride: global average and yearly rise</figcaption></figure>
   </div>
 
+  <div class="timechart" data-chart="gases"></div>
+
   <div class="panel-head" style="margin-top:2rem"><h2>Greenhouse gases in the Arctic</h2><span class="src">Source: NOAA Global Monitoring Laboratory</span></div>
   <p class="intro">NOAA samples the air at stations around the Arctic. Arctic air has more methane than Mauna Loa, and a much bigger yearly swing in CO2 as the northern forests breathe in and out.</p>
   <div class="grid">
@@ -57,12 +59,14 @@
     <figure class="card" style="margin:0"><img src="charts/climate/Global%20temp.png" alt="Global air temperature" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily global average air temperature: this year against every year since 1979</figcaption></figure>
   </div>
 
+  <div class="timechart" data-chart="world_temperature"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Ocean temperature</h2><span class="src">Source: NOAA OISST via Climate Reanalyzer</span></div>
   <p class="intro">Warmer oceans carry more heat into the Arctic and delay the freeze. The shaded band shows the lowest and highest values for each day since 1981.</p>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/other/SST%20World.png" alt="World sea surface temperature" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>World sea surface temperature (60°S-60°N)</figcaption></figure>
   </div>
+  <div class="timechart" data-chart="sst"></div>
   <div class="grid" style="margin-top:1rem">
     <figure class="card" style="margin:0" data-watch="psl_sst"><img src="https://psl.noaa.gov/map/images/sst/sst.anom.month.gif" alt="Sea surface temperature anomaly map" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea surface temperature compared with normal, last month · <a href="https://psl.noaa.gov/map/clim/sst.shtml">NOAA PSL</a></figcaption></figure>
   </div>
@@ -80,6 +84,7 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
+<script src="timechart.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>
