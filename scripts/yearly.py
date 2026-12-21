@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 TITLE, BG, GRID, RED = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600"
-DECADES = {"1980s": (1980, 1989, "#c9d6df"), "1990s": (1990, 1999, "#9fb3c2"),
+DECADES = {"1980s": (1980, 1989, "#b0c1ce"), "1990s": (1990, 1999, "#8fa6b8"),
            "2000s": (2000, 2009, "#6f8ba0"), "2010s": (2010, 2019, "#3f5e78")}
 SERIES = [  # data file, chart file, label, credit
     ("NSIDC_Extent", "NSIDC Extent", "NSIDC Arctic sea ice extent", "Data: NSIDC Sea Ice Index v4"),

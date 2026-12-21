@@ -26,7 +26,7 @@ INK, BG, GRID, RED = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600"
 NSIDC = "https://noaadata.apps.nsidc.org/NOAA/G02135/{h}/daily/data/{H}_seaice_extent_daily_v4.0.csv"
 BREMEN = "https://data.seaice.uni-bremen.de/amsr2/today/{q}_Arctic_combined_19781025-now.txt"
 MASIE = "https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv"
-DECADES = {"1980s": (1980, 1989, "#c9d6df"), "1990s": (1990, 1999, "#9fb3c2"), "2000s": (2000, 2009, "#6f8ba0"),
+DECADES = {"1980s": (1980, 1989, "#b0c1ce"), "1990s": (1990, 1999, "#8fa6b8"), "2000s": (2000, 2009, "#6f8ba0"),
            "2010s": (2010, 2019, "#3f5e78")}
 
 
