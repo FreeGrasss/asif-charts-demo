@@ -31,8 +31,9 @@ CO2_ICE = PALEO + "icecore/antarctica/antarctica2015co2composite.txt"
 TEMP12K = PALEO + "reconstructions/kaufman2020/temp12k_allmethods_percentiles.csv"
 PAGES2K = PALEO + "pages2k/neukom2019temp/recons/Full_ensemble_median_and_95pct_range.txt"
 MLO = "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.csv"
-HADCRUT = ("https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.0.2.0/analysis/diagnostics/"
-           "HadCRUT.5.0.2.0.analysis.summary_series.global.annual.csv")
+HADCRUT_HOME = "https://www.metoffice.gov.uk/hadobs/hadcrut5/"
+HADCRUT = HADCRUT_HOME + "data/{v}/analysis/diagnostics/{v}.analysis.summary_series.global.monthly.csv"
+HADCRUT_KNOWN = ["HadCRUT.5.2.0.0", "HadCRUT.5.1.0.0"]       # tried if the home page can't be read
 HADCET = "https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_monthly_totals.txt"
 
 
@@ -72,13 +73,41 @@ def finish(fig, ax, name, credit, note=""):
 
 # ---------- the data ----------
 def hadcrut():
-    """Yearly global temperature since 1850, compared with 1850-1900 (the usual 'pre-industrial' yardstick)."""
-    df = pd.read_csv(io.StringIO(fetch(HADCRUT)))
-    df.columns = ["year", "t", "lo", "hi"]
-    base = df[(df.year >= 1850) & (df.year <= 1900)].t.mean()
-    df["pre"] = df.t - base                       # compared with 1850-1900
-    df["pre_lo"], df["pre_hi"] = df.lo - base, df.hi - base
-    return df, base                               # df.t stays compared with 1961-1990, as published
+    """Yearly global temperature since 1850, from the monthly file of the newest HadCRUT5 version.
+
+    The Met Office starts a new folder for every version and the old ones stop updating (5.0.2.0 froze in
+    February 2025), so the version is read from their home page. Only complete years count as a year;
+    the months of the running year come back separately."""
+    import re
+    versions = []
+    try:
+        versions = re.findall(r"data/(HadCRUT\.[0-9.]+[0-9])/download\.html", fetch(HADCRUT_HOME))
+    except Exception as e:
+        print(f"[history] HadCRUT home page: {e}")
+    df = None
+    for v in list(dict.fromkeys(versions + HADCRUT_KNOWN)):
+        try:
+            df = pd.read_csv(io.StringIO(fetch(HADCRUT.format(v=v))))
+            print(f"[history] using {v}")
+            break
+        except Exception as e:
+            print(f"[history] {v}: {e}")
+    if df is None:
+        raise RuntimeError("no HadCRUT5 version could be downloaded")
+    df = df.iloc[:, :2]
+    df.columns = ["month", "t"]
+    df["year"] = df.month.str[:4].astype(int)
+    n = df.groupby("year").t.count()
+    yearly = df.groupby("year").t.mean()
+    had = yearly[n == 12].reset_index()            # t: compared with 1961-1990, as published
+    base = had[(had.year >= 1850) & (had.year <= 1900)].t.mean()
+    had["pre"] = had.t - base                      # compared with 1850-1900, the usual 'pre-industrial' yardstick
+    running = None
+    last = int(n.index[-1])
+    if n.iloc[-1] < 12:
+        running = {"year": last, "months": int(n.iloc[-1]), "through": str(df.month.iloc[-1]),
+                   "t": float(yearly.iloc[-1]), "pre": float(yearly.iloc[-1] - base)}
+    return had, running
 
 
 def mauna_loa():
@@ -191,12 +220,16 @@ def last_2000(status, had):
     status["pages2k_warmest_before_1850"] = round(float(df[df.year < 1850].med.rolling(11, center=True, min_periods=1).mean().max()), 2)
 
 
-def since_1850(status, had):
+def since_1850(status, had, running):
     fig, ax = plt.subplots(figsize=(12, 6))
     style(ax)
     ax.bar(had.year, had.pre, width=0.9, color=np.where(had.pre >= 0, "#d9534f", "#2f7ca3"))
     ax.bar(had.year.iloc[-1:], had.pre.iloc[-1:], width=0.9, color=RED)
     ax.plot(had.year, had.pre.rolling(10, min_periods=5).mean(), color=INK, lw=2.2, label="Average of the 10 years before")
+    if running:
+        ax.bar([running["year"]], [running["pre"]], width=0.9, facecolor="none", edgecolor=RED, hatch="////", lw=1,
+               label=f"{running['year']} so far ({running['months']} months): {running['pre']:+.2f} °C")
+        status["running"] = {k: (round(v, 2) if isinstance(v, float) else v) for k, v in running.items()}
     for level in (1.5, 2.0):
         ax.axhline(level, color=ORANGE, lw=1, ls="--")
         ax.annotate(f"{level:.1f} °C: Paris Agreement", xy=(1851, level), xytext=(0, 4), textcoords="offset points", fontsize=8.5, color=INK)
@@ -205,7 +238,7 @@ def since_1850(status, had):
     warmest = had.loc[had.pre.idxmax()]
     ax.set_title(f"Global temperature since 1850, measured | {int(had.year.iloc[-1])}: {had.pre.iloc[-1]:+.2f} °C (warmest year: {int(warmest.year)})",
                  fontsize=12, fontweight="bold", color=INK, pad=12)
-    ax.legend(loc="upper center", fontsize=9, frameon=False)
+    ax.legend(loc="upper center", ncol=2, fontsize=9, frameon=False)
     finish(fig, ax, "Since 1850.png", "Data: HadCRUT5, Met Office Hadley Centre and University of East Anglia · Chart: ASIF Charts",
            "Every bar is one year. Land and sea together, compared with the second half of the 19th century.")
     status.update(latest_year=int(had.year.iloc[-1]), latest=round(float(had.pre.iloc[-1]), 2), warmest_year=int(warmest.year),
@@ -240,15 +273,15 @@ def central_england(status):
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
-    had = None
+    had = running = None
     try:
-        had, _ = hadcrut()
+        had, running = hadcrut()
     except Exception as e:
         print(f"[history] HadCRUT5 failed: {e}")
     jobs = [("ice cores", lambda: ice_cores(status)), ("Central England", lambda: central_england(status))]
     if had is not None:
         jobs += [("12,000 years", lambda: last_12000(status, had)), ("2,000 years", lambda: last_2000(status, had)),
-                 ("since 1850", lambda: since_1850(status, had))]
+                 ("since 1850", lambda: since_1850(status, had, running))]
     for name, job in jobs:
         try:
             job()
