@@ -67,6 +67,9 @@ def year_chart(s, title, credit, name, status_key, status):
     ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=.6)
     # the shadow: lowest and highest value of every earlier year, day by day
     band = df[df.year < this].groupby("x")["v"].agg(["min", "max"]).sort_index()
+    # the oldest satellite only measured every other day: widen over a week so the edge is smooth
+    band["min"] = band["min"].rolling(7, center=True, min_periods=1).min()
+    band["max"] = band["max"].rolling(7, center=True, min_periods=1).max()
     ax.fill_between(band.index, band["min"], band["max"], color=INK, alpha=0.09, lw=0, zorder=0)
     for nm, (a, b, c) in DECADES.items():
         d = df[(df.year >= a) & (df.year <= b)]

@@ -51,6 +51,9 @@ def chart(data_name, out_name, label, credit):
 
     # the shadow: lowest and highest value of every earlier year, day by day
     band = df[df["year"] < this].groupby("x")["val"].agg(["min", "max"]).sort_index()
+    # the oldest satellite only measured every other day: widen over a week so the edge is smooth
+    band["min"] = band["min"].rolling(7, center=True, min_periods=1).min()
+    band["max"] = band["max"].rolling(7, center=True, min_periods=1).max()
     ax.fill_between(band.index, band["min"], band["max"], color=TITLE, alpha=0.09, lw=0, zorder=0)
 
     for name, (a, b, color) in DECADES.items():
