@@ -1,1 +1,1 @@
-python ../tools/wip/probe_st.py
+python ../tools/wip/stations.py
