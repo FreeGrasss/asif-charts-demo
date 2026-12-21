@@ -45,7 +45,7 @@
     <figure class="card anim" style="margin:0" id="hycom-anim">
       <video src="charts/hycom/HYCOM%20thickness%2030%20days.mp4" poster="charts/hycom/HYCOM%20thickness.png" controls loop muted playsinline preload="none"></video>
       <figcaption>Animation: <span id="hycom-periods"><button class="linkbtn" disabled>30 days</button></span><br>
-        <button class="linkbtn" data-step="-1">◀ day</button> · <button class="linkbtn" data-step="1">day ▶</button> · <span id="hycom-gif"><a href="https://freegrasss.github.io/asif-charts-demo/charts/hycom/HYCOM%20thickness%2030%20days.gif">GIF link to post on the forum</a></span></figcaption>
+        <button class="linkbtn" data-step="-1">◀ day</button> · <button class="linkbtn" data-step="1">day ▶</button> · <span id="hycom-gif"><a class="post-btn" href="https://freegrasss.github.io/asif-charts-demo/charts/hycom/HYCOM%20thickness%2030%20days.gif">GIF for the forum</a></span></figcaption>
     </figure>
     <figure class="card" style="margin:0"><img src="charts/hycom/HYCOM%20concentration.png" alt="HYCOM sea ice concentration" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration in the model</figcaption></figure>
     <figure class="card" style="margin:0" data-watch="bremen_smos"><img src="https://data.seaice.uni-bremen.de/smos/curent_SIT.png" alt="SMOS thin ice thickness" loading="lazy" referrerpolicy="no-referrer"><figcaption>Thin ice thickness from the SMOS satellite (up to about 50 cm) · <a href="https://seaice.uni-bremen.de/thin-ice-thickness/">University of Bremen</a></figcaption></figure>
@@ -101,7 +101,7 @@
       vid.src = enc(a.video); fps = a.frames <= 31 ? 4 : 8;
       for (const b of document.querySelectorAll("#hycom-periods button")) b.disabled = b.dataset.name === a.name;
       document.getElementById("hycom-gif").innerHTML = a.gif
-        ? `<a href="https://freegrasss.github.io/asif-charts-demo/${enc(a.gif)}">GIF link to post on the forum</a>` : `${a.from} to ${a.to}`;
+        ? `<a class="post-btn" href="https://freegrasss.github.io/asif-charts-demo/${enc(a.gif)}">GIF for the forum (${a.name})</a>` : `${a.from} to ${a.to}`;
       if (play) vid.play();
     }
     fetch("charts/hycom/animations.json", { cache: "no-store" }).then(r => r.json()).then(list => {

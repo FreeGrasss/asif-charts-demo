@@ -174,7 +174,7 @@ def concentration_frame(d, x, y, day):
 
 
 # name, days back, use every n-th day, also as GIF (for the forum)
-PERIODS = [("7 days", 7, 1, True), ("30 days", 30, 1, True), ("90 days", 90, 2, False), ("1 year", 365, 5, False)]
+PERIODS = [("7 days", 7, 1, True), ("30 days", 30, 1, True), ("90 days", 90, 2, True), ("1 year", 365, 5, True)]
 
 
 def animate(files, x, y, a):
@@ -198,7 +198,7 @@ def animate(files, x, y, a):
                         "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", "-c:v", "libx264", "-preset", "veryfast", "-crf", "24",
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{base}.mp4"], check=True)
         if gif:   # complete frames, so forums show it right
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", "4", "-i", str(tmp / "%03d.png"),
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", rate, "-i", str(tmp / "%03d.png"),
                             "-vf", "split[a][b];[a]palettegen=max_colors=128:reserve_transparent=0:stats_mode=full[p];[b][p]paletteuse=dither=none:diff_mode=none",
                             "-gifflags", "-offsetting-transdiff", "-loop", "0", f"{base}.gif"], check=True)
         shutil.rmtree(tmp, ignore_errors=True)
