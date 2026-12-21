@@ -296,3 +296,12 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .spark svg { display: block; width: 100%; }
 .spark text { font-size: 9px; fill: #4a5b6a; }
 @media (max-width: 760px) { .buoy-detail { grid-template-columns: 1fr; } }
+
+/* Station temperatures: the panel that opens under a station */
+.st-detail { position: sticky; left: 0; padding: .4rem 0 .6rem; }
+.st-detail .sparks { grid-template-columns: 1fr 1fr; }
+@media (max-width: 760px) { .st-detail .sparks { grid-template-columns: 1fr; } }
+.st-detail .spark figcaption { flex-wrap: wrap; }
+.st-detail .spark.wide { grid-column: 1 / -1; }
+.st-detail .key { display: inline-block; width: .9rem; height: .2rem; margin: 0 .3rem 0 .6rem; vertical-align: middle; }
+.st-detail .key.band { height: .7rem; }
