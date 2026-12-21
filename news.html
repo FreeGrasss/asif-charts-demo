@@ -6,7 +6,7 @@
 <title>News and research | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261221h">
+<link rel="stylesheet" href="style.css?v=20261221i">
 </head>
 <body>
 
@@ -20,11 +20,11 @@
 
 <main>
   <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
-  <section class="card news-box">
+  <section class="news-box plain">
     <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, several times a day</span></div>
     <nav class="tabs" id="news-tabs" style="margin-bottom:.5rem"></nav>
     <p class="feed-src" id="news-note"></p>
-    <ul id="news" class="feed news-list"><li>Loading…</li></ul>
+    <div id="news" class="shares news-cards"><p class="feed-src">Loading…</p></div>
   </section>
   <div class="links" style="margin-top:1rem">
     <section class="card"><h2>Latest research</h2><p class="feed-src">New papers in The Cryosphere (EGU)</p><ul id="research" class="feed"><li>Loading…</li></ul></section>
@@ -75,21 +75,28 @@
     const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them.",
                     shared: "Articles that forum members posted in their threads, newest first." };
     d.shared = (window.__shared || []).map(a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10),
-                                                   via: a.post, topic: a.topic }));
+                                                   via: a.post, topic: a.topic, image: a.image, summary: a.summary }));
     const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
     window.__newsItems = [];
-    const story = it => { const n = window.__newsItems.push(it) - 1;
-      return `<li><a href="${esc(it.final || it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-      <span>${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : "",
-               it.via ? `shared in <a href="${esc(it.via)}">${esc(it.topic)}</a>` : "",
-               it.via ? "" : `<button class="linkbtn" onclick="forumPost(window.__newsItems[${n}])">Post on the forum</button>`].filter(Boolean).join(" · ")}</span></li>`; };
+    // every story is a card with the picture the publisher provides for sharing (always linked to the article)
+    const story = it => { const n = window.__newsItems.push(it) - 1, url = esc(it.final || it.url);
+      return `<article class="card share">
+        ${it.image ? `<a href="${url}" target="_blank" rel="noopener" class="share-img"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
+        <div class="share-body">
+          <span class="post-meta">${[esc(it.source), fmt(it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span>
+          <a class="share-title" href="${url}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          ${it.summary ? `<span class="post-text">${esc(it.summary)}</span>` : ""}
+          <span class="share-from">${it.via ? `Shared in <a href="${esc(it.via)}">${esc(it.topic)}</a> · <a href="${esc(it.via)}">Discuss on the forum →</a>`
+            : `<button class="linkbtn" onclick="forumPost(window.__newsItems[${n}])">Post on the forum</button>`}</span>
+        </div>
+      </article>`; };
     function showNews(k) {
       for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
       document.getElementById("news-note").textContent = notes[k] || "";
       const all = (d[k] || []);
-      nlist.innerHTML = all.slice(0, 10).map(story).join("") || "<li>Nothing new right now.</li>";
+      nlist.innerHTML = all.slice(0, 9).map(story).join("") || '<p class="feed-src">Nothing new right now.</p>';
       const more = nlist.nextElementSibling; if (more && more.classList.contains("more")) more.remove();
-      if (all.length > 10) { const b = document.createElement("button"); b.className = "tab more"; b.style.marginTop = ".75rem"; b.textContent = "Show more";
+      if (all.length > 9) { const b = document.createElement("button"); b.className = "tab more"; b.style.marginTop = ".75rem"; b.textContent = "Show more";
         b.onclick = () => { nlist.innerHTML = all.map(story).join(""); b.remove(); }; nlist.after(b); }
     }
     for (const [k, label] of Object.entries(topics)) {

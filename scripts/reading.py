@@ -336,18 +336,27 @@ def enrich_news(out, budget=45):
                     if "news.google.com" in pv["final"]:
                         stats["unresolved"] += 1
                     else:
-                        c.update(final=pv["final"], summary=pv["summary"])
+                        c.update(final=pv["final"], summary=pv["summary"], image=pv.get("image", ""))
                     stats["fetched"] += 1
                 except Exception as e:
                     print(f"[reading] no preview for {it['title'][:50]}: {str(e)[:60]}")
                 cache[it["url"]] = c
             elif c is not None:
                 stats["cached"] += 1
+                if "image" not in c and c.get("final") and budget > 0:      # previews saved before pictures were kept
+                    budget -= 1
+                    time.sleep(1)
+                    try:
+                        c["image"] = preview(c["final"]).get("image", "")
+                    except Exception:
+                        c["image"] = ""
             if c:
                 if c.get("final"):
                     it["final"] = c["final"]
                 if c.get("summary"):
                     it["summary"] = c["summary"]
+                if c.get("image"):
+                    it["image"] = c["image"]
     cutoff = (pd_date(max([v.get("date", "") for v in cache.values()] or [""]) or "2000-01-01") if cache else None)
     if cutoff is not None:
         cache = {u: v for u, v in cache.items() if not v.get("date") or (cutoff - pd_date(v["date"])).days <= 14}
