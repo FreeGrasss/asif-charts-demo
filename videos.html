@@ -71,7 +71,8 @@
     const groups = [...new Set(d.items.map(a => a.group || ""))];
     const notes = { "The polar vortex": "The ring of wind high above the Pole that keeps the cold locked in. When it stretches, wobbles or splits, cold air spills south a few weeks later. Ten days, in 6-hour steps.",
                     "Higher up": "The winds and temperatures that steer the weather at the surface.",
-                    "At the surface": "The last 2 days and the forecast for the next 5, in 2-hour steps." };
+                    "At the surface": "The last 2 days and the forecast for the next 5, in 2-hour steps.",
+                    "Antarctica": "The other pole, with the Atlantic at the top. The last 2 days and the forecast for the next 5." };
     document.getElementById("anim-grid").outerHTML = `<div id="anim-grid">` + groups.map(g => `
       ${g ? `<h3 class="anim-group">${esc(g)}</h3>${notes[g] ? `<p class="intro">${notes[g]}</p>` : ""}` : ""}
       <div class="grid">${d.items.filter(a => (a.group || "") === g).map(card).join("")}</div>`).join("") + `</div>`;
