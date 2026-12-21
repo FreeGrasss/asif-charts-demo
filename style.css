@@ -275,3 +275,4 @@ table.data tr.now td { font-weight: 700; color: #e10600; }
 ul.holders { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: .3rem .9rem; }
 ul.holders li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: .25rem 0; font-size: .92rem; }
 ul.holders li span { color: var(--ink-soft); }
+.grid > * { min-width: 0; }   /* a wide table inside a card scrolls inside it instead of stretching the page */
