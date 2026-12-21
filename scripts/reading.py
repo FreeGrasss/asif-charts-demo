@@ -151,6 +151,7 @@ FORUM = "https://forum.arctic-sea-ice.net/index.php?action=.xml;type=rss2;sa=rec
 FORUM_BOARDS = {"all": "", "arctic_sea_ice": ";board=3"}
 
 
+ICE_BOARDS = ("Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere")
 LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com", "postimg", "ibb.co", "tinypic",
              "facebook.com", "instagram.com", "tiktok.com", "x.com/", "twitter.com", "bsky.app", "threads.net",
              "youtube.com", "youtu.be", "nullschool.net", "worldview.earthdata", "google.com/maps", "drive.google",
@@ -259,10 +260,13 @@ def shared_news(feeds):
         store = {}
     # links that were kept before a site was put on the skip list go out again
     store = {u: x for u, x in store.items() if not any(skip in u.lower() for skip in LINK_SKIP)}
+    # only the ice and science boards: what is posted in the other boards (AI, politics, money) is not this site's subject
+    ice = lambda board: any(b in (board or "") for b in ICE_BOARDS)
+    store = {u: x for u, x in store.items() if ice(x.get("board"))}
     seen_posts = {}
     for p in feeds.get("all", []) + feeds.get("arctic_sea_ice", []):
         for u in p.get("links", []):
-            if u not in seen_posts:
+            if u not in seen_posts and ice(p.get("board")):
                 seen_posts[u] = p
     fetched = 0
     for url, p in seen_posts.items():
