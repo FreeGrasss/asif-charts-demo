@@ -76,6 +76,7 @@ jobs:
           timeout 15m python ../scripts/ice_age.py || echo "::warning::Ice age failed"
           timeout 15m python ../scripts/buoys.py || echo "::warning::Buoys failed"
           timeout 15m python ../scripts/temp_maps.py || echo "::warning::Temperature maps failed"
+          timeout 15m python ../scripts/stations.py || echo "::warning::Station temperatures failed"
           python ../scripts/icesat2.py || echo "::warning::ICESat-2 failed"
           timeout 20m python ../scripts/hycom_maps.py || echo "::warning::HYCOM maps failed"
           timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"

@@ -45,17 +45,17 @@ STATIONS = [
     ("Pituffik (Thule)", "North-west Greenland", "BGTL", "04202", 76.53, -68.70, "Arctic"),
     ("Resolute", "Canadian Archipelago", "CYRB", "71924", 74.72, -94.97, "Arctic"),
     ("Utqiagvik (Barrow)", "Alaska, Beaufort and Chukchi Sea", "PABR", "70026", 71.29, -156.77, "Arctic"),
-    ("Deadhorse", "Alaska, Beaufort Sea", "PASC", "70637", 70.19, -148.48, "Arctic"),
+    ("Deadhorse", "Alaska, Beaufort Sea", "PASC", "70637", 70.19, -148.48, "Arctic", ["DEADHORSE"]),
     ("Tromso", "Northern Norway", "ENTC", "01025", 69.68, 18.92, "Arctic"),
-    ("Norilsk", "Siberia, near the Kara Sea", "UOOO", "23078", 69.31, 87.33, "Arctic"),
-    ("Ilulissat", "West Greenland, Disko Bay", "BGJN", "04221", 69.24, -51.06, "Arctic"),
+    ("Norilsk", "Siberia, near the Kara Sea", "UOOO", "23078", 69.31, 87.33, "Arctic", ["NORIL"]),
+    ("Ilulissat", "West Greenland, Disko Bay", "BGJN", "04221", 69.24, -51.06, "Arctic", ["ILULISSAT", "JAKOBSHAVN"]),
     ("Cambridge Bay", "Canadian Archipelago", "CYCB", "71925", 69.11, -105.14, "Arctic"),
     ("Murmansk", "Russia, Barents Sea", "ULMM", "22113", 68.78, 32.75, "Arctic"),
-    ("Kangerlussuaq", "West Greenland", "BGSF", "04231", 67.01, -50.71, "Arctic"),
+    ("Kangerlussuaq", "West Greenland", "BGSF", "04231", 67.01, -50.71, "Arctic", ["KANGERLUSSUAQ", "STROMFJORD"]),
     ("Kotzebue", "Alaska, Chukchi Sea", "PAOT", "70133", 66.88, -162.60, "Arctic"),
     ("Salekhard", "Siberia, on the Ob", "USDD", "23330", 66.59, 66.61, "Arctic"),
     ("Akureyri", "North Iceland", "BIAR", "04063", 65.66, -18.07, "Arctic"),
-    ("Kulusuk", "East Greenland", "BGKK", "04361", 65.57, -37.12, "Arctic"),
+    ("Kulusuk", "East Greenland", "BGKK", "04361", 65.57, -37.12, "Arctic", ["KULUSUK", "TASIILAQ", "ANGMAGSSALIK"]),
     ("Anadyr", "Chukotka, Bering Sea", "UHMA", "25563", 64.73, 177.74, "Arctic"),
     ("Nome", "Alaska, Bering Sea", "PAOM", "70200", 64.51, -165.44, "Arctic"),
     ("Nuuk", "South-west Greenland", "BGGH", "04250", 64.19, -51.68, "Arctic"),
@@ -162,17 +162,23 @@ def build_normals():
         if wmo:
             by_wmo.setdefault(wmo, []).append(line[:11])
     normals, recent, info = [], [], {}
-    for name, place, icao, wmo, lat, lon, region in STATIONS:
+    for name, place, icao, wmo, lat, lon, region, *hints in STATIONS:
         best = None
-        for gid in by_wmo.get(wmo, []):
+        ids = list(by_wmo.get(wmo, []))
+        for hint in (hints[0] if hints else []):
+            ids += [l[:11] for l in listing if hint in l[41:71].upper() and abs(float(l[12:20]) - lat) < 1.5 and l[:11] not in ids][:4]
+        for gid in ids:
             try:
-                df = pd.read_csv(io.BytesIO(get(GHCN.format(gid), t=300)), usecols=lambda c: c in ("DATE", "TMAX", "TMIN", "TAVG"), low_memory=False)
+                df = pd.read_csv(io.BytesIO(get(GHCN.format(gid), t=300)), usecols=lambda c: c in ("DATE", "TMAX", "TMIN", "TAVG", "TMAX_ATTRIBUTES", "TMIN_ATTRIBUTES", "TAVG_ATTRIBUTES"), low_memory=False)
             except Exception as e:
                 log(f"{name}: {gid} not read ({e})")
                 continue
             df["DATE"] = pd.to_datetime(df["DATE"], errors="coerce")
             for c in ("TMAX", "TMIN", "TAVG"):
                 df[c] = pd.to_numeric(df[c], errors="coerce") / 10 if c in df else np.nan
+                if c + "_ATTRIBUTES" in df:                 # second field: NOAA's quality flag; anything there means the value failed a check
+                    flag = df[c + "_ATTRIBUTES"].astype(str).str.split(",").str[1].fillna("")
+                    df.loc[flag.str.strip() != "", c] = np.nan
             df["mean"] = df["TAVG"].where(df["TAVG"].notna(), (df["TMAX"] + df["TMIN"]) / 2)
             s = df.dropna(subset=["DATE", "mean"]).set_index("DATE")["mean"]
             s = s[(s > -90) & (s < 50)]
@@ -222,10 +228,10 @@ def doy_of(d):
 
 
 # ---------------------------------------------------------------- pictures
-def panel(ax, name, days, norm, now_temp, show_from):
+def panel(ax, name, days, norm, last_day, show_from):
     ax.set_facecolor(BG)
     ax.grid(True, linestyle="--", alpha=0.5)
-    dates = pd.date_range(show_from, days.index.max() if len(days) else show_from + pd.Timedelta(days=1))
+    dates = pd.date_range(show_from, last_day)
     if norm is not None:
         n = norm.reindex([doy_of(d) for d in dates])
         ax.fill_between(dates, n["low"].values, n["high"].values, color="#c7e3ef", label="Usual range (1991-2020)")
@@ -244,13 +250,16 @@ def panel(ax, name, days, norm, now_temp, show_from):
 
 
 def picture(region, rows, daily, normals, last_day):
+    rows = [r for r in rows if len(daily.get(r["icao"], [])) and (daily[r["icao"]].index >= last_day - pd.Timedelta(days=90)).sum() >= 5]
+    if not rows:
+        return
     n = len(rows)
     cols = 4 if n > 4 else n
     lines = int(np.ceil(n / cols))
     fig, axes = plt.subplots(lines, cols, figsize=(3.3 * cols, 2.35 * lines + 0.9), squeeze=False)
     show_from = last_day - pd.Timedelta(days=90)
     for ax, r in zip(axes.ravel(), rows):
-        panel(ax, r["name"], daily.get(r["icao"], pd.Series(dtype=float)), normals.get(r["icao"]), r.get("now"), show_from)
+        panel(ax, r["name"], daily.get(r["icao"], pd.Series(dtype=float)), normals.get(r["icao"]), last_day, show_from)
     for ax in axes.ravel()[n:]:
         ax.set_axis_off()
     handles, labels = axes.ravel()[0].get_legend_handles_labels()
@@ -258,7 +267,7 @@ def picture(region, rows, daily, normals, last_day):
     fig.suptitle(f"{region} stations: temperature day by day, °C, to {last_day:%-d %B %Y}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
     fig.text(0.99, 0.004, "Daily means of the hourly reports (NOAA NWS) and the long station records (NOAA GHCN-Daily). North to south. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
-    fig.tight_layout(rect=(0, 0.015, 1, 0.955))
+    fig.tight_layout(rect=(0, 0.015, 1, 0.97 if lines > 2 else 0.9))
     fig.savefig(os.path.join(OUT, f"{region} stations.png"), dpi=150, facecolor="white")
     plt.close(fig)
 
@@ -287,7 +296,7 @@ def main():
     newest = obs["time"].max()
     today = newest.normalize()
     rows, daily = [], {}
-    for name, place, icao, wmo, lat, lon, region in STATIONS:
+    for name, place, icao, wmo, lat, lon, region, *_ in STATIONS:
         o = obs[obs["icao"] == icao].set_index("time")["temp"]
         # daily means of our own hourly reports: whole days with reports in at least 12 different hours
         hourly = o.groupby(o.index.floor("h")).mean()
@@ -296,6 +305,9 @@ def main():
         long = rec[rec["icao"] == icao].set_index("date")["mean"]
         days = pd.concat([long[~long.index.isin(own.index)], own]).sort_index()
         days = days[days.index >= today - pd.Timedelta(days=KEEP_DAYS)]
+        if normals.get(icao) is not None and len(days):      # a daily value 25 degrees from normal is a fault, not weather
+            usual = np.array([normals[icao].loc[doy_of(d), "mean"] for d in days.index])
+            days = days[np.abs(days.values - usual) < 25]
         daily[icao] = days
         norm = normals.get(icao)
         row = {"name": name, "place": place, "icao": icao, "lat": lat, "lon": lon, "region": region,

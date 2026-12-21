@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Station temperatures | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The temperature right now at weather stations around the Arctic Ocean and on Antarctica, against what is normal for the date, and the month so far.">
+<link rel="stylesheet" href="style.css?v=20261221k">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Station temperatures</h1>
+  <p>What the thermometers say right now around the Arctic Ocean and on Antarctica, against what is normal for the date. Updated automatically.</p>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html" class="active">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <section class="card enso-status cold" id="st-status">
+    <div class="enso-big"><span class="hl-cat">Right now</span><strong id="st-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="st-count">…</b><span>stations reporting</span></div>
+      <div><b id="st-cold">…</b><span id="st-cold-name">coldest</span></div>
+      <div><b id="st-warm">…</b><span id="st-warm-name">furthest above normal</span></div>
+      <div><b id="st-below">…</b><span id="st-below-name">furthest below normal</span></div>
+    </div>
+  </section>
+  <p class="intro">Models and satellites cover the whole Arctic, but these are real thermometers. Every hour the stations report to the world's weather services; this page reads those reports twice a day and lays them beside the station's own normal for the date (1991-2020). "Last 24 hours" is the average of the hourly reports of the last day. Click a column to sort. Asked for on the forum in December 2026.</p>
+
+  <div class="panel-head" style="margin-top:1.5rem"><h2>The stations</h2><span class="src" id="st-updated">Source: NOAA</span></div>
+  <div class="card"><div class="table-wrap"><table class="data" id="st-table">
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
+      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
+      <th data-k="month_anomaly" class="num" id="st-month">This month<span class="sub">against normal</span></th></tr></thead>
+    <tbody></tbody></table></div></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>The last three months, day by day</h2><span class="src">Source: NOAA NWS, NOAA NCEI</span></div>
+  <p class="intro">Red: the daily mean. Dark line: the normal for the date. Blue band: where four days in five fall. The stations are in order from north to south.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/stations/Arctic%20stations.png" alt="Temperature at Arctic stations, day by day" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/stations/Antarctic%20stations.png" alt="Temperature at Antarctic stations, day by day" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+  </div>
+  <p class="intro" style="margin-top:1.25rem"><b>What is missing, and why.</b> The stations on the Russian Arctic coast and islands (Tiksi, Dikson, Vize, Kotelny, Wrangel) do not report in the open hourly feed, and the daily feed that used to carry them (NOAA's Global Summary of the Day) stopped in August 2025. For the first weeks the red lines lean on NOAA's long station records, which run a few weeks behind; from now on the page builds up its own daily means. Want a station added, or know a source for the Russian coast? Say so on the forum. For the forecast at these places, see the <a href="weather.html#fc-places">weather page</a>.</p>
+
+  <section class="card cta" style="margin-top:2rem">
+    <div><h2>Talk about it on the forum</h2><p>The weather of the season is discussed in the season threads.</p></div>
+    <div class="cta-buttons">
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">Arctic sea ice board →</a>
+      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">The ASIG thread →</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Data: hourly station reports (METAR) from the <a href="https://www.weather.gov/">US National Weather Service</a> · long station records from <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA GHCN-Daily</a><br>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/stations/stations.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const all = d.stations, live = all.filter(s => s.now != null);
+    const sign = v => v == null ? "…" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+    const t = v => v == null ? "…" : (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
+    const withAn = live.filter(s => s.anomaly24 != null);
+    const cold = live.slice().sort((a, b) => a.now - b.now)[0];
+    const warm = withAn.slice().sort((a, b) => b.anomaly24 - a.anomaly24)[0], below = withAn.slice().sort((a, b) => a.anomaly24 - b.anomaly24)[0];
+    const arctic = withAn.filter(s => s.region === "Arctic");
+    const up = arctic.filter(s => s.anomaly24 > 0).length;
+    document.getElementById("st-phase").textContent = arctic.length ? `${up} of ${arctic.length} Arctic stations warmer than normal` : "The stations are reporting";
+    document.getElementById("st-status").className = "card enso-status " + (arctic.length && up * 2 >= arctic.length ? "warm" : "cold");
+    document.getElementById("st-count").textContent = live.length;
+    if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " °C"; document.getElementById("st-cold-name").textContent = "coldest: " + cold.name; }
+    if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " °C"; document.getElementById("st-warm-name").textContent = "furthest above normal: " + warm.name; }
+    if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").textContent = "furthest below normal: " + below.name; }
+    document.getElementById("st-updated").textContent = "Latest report " + d.newest_report + " UTC · NOAA";
+    document.getElementById("st-month").innerHTML = `${d.month} so far<span class="sub">against normal</span>`;
+    let key = "lat", dir = -1;
+    const body = document.querySelector("#st-table tbody");
+    const colour = v => v == null ? "" : v >= 5 ? ' style="color:#b3261e;font-weight:700"' : v > 0 ? ' style="color:#b3261e"' : v <= -5 ? ' style="color:#1d4f91;font-weight:700"' : v < 0 ? ' style="color:#1d4f91"' : "";
+    const show = () => {
+      const rows = all.slice().sort((a, b) => {
+        const x = a[key], y = b[key];
+        if (x == null) return 1; if (y == null) return -1;
+        return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
+      body.innerHTML = rows.map(s => `<tr><td><b>${s.name}</b><span class="sub">${s.place}</span></td>
+        <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td>
+        <td class="num"><b>${t(s.now)}</b>${s.now_time ? `<span class="sub">${s.now_time.slice(11)} UTC</span>` : '<span class="sub">no report</span>'}</td>
+        <td class="num">${s.low24 == null ? "…" : t(s.low24) + " to " + t(s.high24)}</td>
+        <td class="num">${t(s.normal)}${s.normal != null && s.record_years && s.record_years < 25 ? `<span class="sub">from ${s.record_years} years</span>` : ""}</td>
+        <td class="num"${colour(s.anomaly24)}>${sign(s.anomaly24)}</td>
+        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join("");
+    };
+    document.querySelectorAll("#st-table th").forEach(th => th.addEventListener("click", () => {
+      dir = key === th.dataset.k ? -dir : (th.dataset.k === "name" ? 1 : -1); key = th.dataset.k; show(); }));
+    show();
+  }).catch(() => document.getElementById("st-status").remove());
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

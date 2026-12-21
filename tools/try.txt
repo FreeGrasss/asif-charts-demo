@@ -1,1 +1,1 @@
-python ../tools/wip/stations.py
+python ../scripts/stations.py
