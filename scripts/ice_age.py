@@ -163,6 +163,7 @@ def main():
             latest = last
         print(f"[ice_age] {year}: {len(rows)} weeks")
     df = df.sort_values("date").reset_index(drop=True)
+    df[CLASSES] = df[CLASSES].astype(float)
     df.to_csv(table, index=False)
     status = {}
     if latest:
