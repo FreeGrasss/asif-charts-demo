@@ -92,6 +92,21 @@ def track_map(tracks, days, conc, land, ice_day):
     return shown, (round(float(np.median(far))) if far else None)
 
 
+def base_picture(conc, land):
+    """A bare map without title or margins, for the page to draw one buoy's track on. Returns where it sits on the grid."""
+    c0, c1, r0, r1 = 40, land.shape[1] - 30, 60, land.shape[0] - 110
+    rgb = np.empty(land.shape + (3,), np.uint8)
+    rgb[:] = (203, 222, 235)                                   # open water
+    rgb[np.nan_to_num(conc) >= 15] = (244, 247, 249)           # ice
+    yy, xx = np.ogrid[:land.shape[0], :land.shape[1]]
+    rgb[np.isnan(conc) & (np.hypot(xx - 154, yy - 234) < 10)] = (244, 247, 249)     # the small circle at the Pole the satellite cannot see
+    rgb[np.asarray(land, bool)] = (176, 170, 158)              # land
+    part = rgb[r0:r1, c0:c1]
+    from PIL import Image
+    Image.fromarray(part).resize((part.shape[1] * 4, part.shape[0] * 4), Image.BILINEAR).save(OUT / "Buoy base map.png")
+    return {"file": "Buoy base map.png", "col0": c0, "col1": c1, "row0": r0, "row1": r1}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     f = OUT / "tracks.csv"
@@ -136,8 +151,11 @@ def main():
     for bid, g in tracks[tracks.date >= month].groupby("id"):
         g = g.sort_values("date")
         last = g.iloc[-1]
-        if last.date < (pd.Timestamp(end) - pd.Timedelta(days=2)).date().isoformat() or last.lat < 66:
+        if last.lat < 66:
             continue
+        # green light: heard from in the last two days. Red: silent since, but it reported in the last 30 days
+        active = last.date >= (pd.Timestamp(end) - pd.Timedelta(days=2)).date().isoformat()
+        whole = tracks[tracks.id == bid]
         step = km(g.lat.values[:-1], g.lon.values[:-1], g.lat.values[1:], g.lon.values[1:]) if len(g) > 1 else np.array([0.0])
         if len(g) > 1 and (step > 180).any():
             continue
@@ -146,12 +164,13 @@ def main():
         col, row = grid(last.lat, last.lon)                     # is there ice under it? (ships and open-water drifters report here too)
         r_, c_ = int(round(float(row))), int(round(float(col)))
         on_ice = bool(0 <= r_ < conc.shape[0] and 0 <= c_ < conc.shape[1] and np.nan_to_num(conc[r_, c_]) >= 15)
-        rows.append({"id": bid, "ice": on_ice, "name": n.get("name", ""), "owner": n.get("owner", ""), "type": n.get("type", ""),
+        rows.append({"id": bid, "active": bool(active), "last": last.date, "first": whole.date.min(), "days_known": int(whole.date.nunique()),
+                     "ice": on_ice, "name": n.get("name", ""), "owner": n.get("owner", ""), "type": n.get("type", ""),
                      "lat": round(float(last.lat), 2), "lon": round(float(last.lon), 2), "days": int(len(g)),
                      "path_km": round(float(step.sum())), "net_km": round(float(km(g.lat.iloc[0], g.lon.iloc[0], last.lat, last.lon))),
                      "temp": num(last.ta) if not pd.isna(last.ta) else num(last.ts), "pressure": num(last.bp)})
     # the same buoy is sometimes listed under two numbers: keep the one with a name
-    rows.sort(key=lambda r: (not r["name"], -r["lat"]))
+    rows.sort(key=lambda r: (not r["active"], not r["name"], -r["lat"]))
     seen, unique = set(), []
     for r in rows:
         spot = (round(r["lat"], 2), round(r["lon"], 2))
@@ -159,9 +178,15 @@ def main():
             seen.add(spot)
             unique.append(r)
     rows = sorted(unique, key=lambda r: -r["lat"])
-    status["buoys"] = len(rows)
-    status["on_ice"] = sum(1 for r in rows if r["ice"])
-    drift = [r["path_km"] for r in rows if r["ice"] and r["days"] >= 25]
+    live = [r for r in rows if r["active"]]
+    status["buoys"] = len(live)
+    status["silent"] = len(rows) - len(live)
+    status["on_ice"] = sum(1 for r in live if r["ice"])
+    drift = [r["path_km"] for r in live if r["ice"] and r["days"] >= 25]
+    try:
+        status["base"] = base_picture(conc, land)
+    except Exception as e:
+        print(f"[buoys] base map: {e}")
     status["median_km_30_ice"] = round(float(np.median(drift))) if drift else None
     (OUT / "buoys.json").write_text(json.dumps({"status": status, "buoys": rows}, indent=1))
     print(f"[buoys] {status}")
