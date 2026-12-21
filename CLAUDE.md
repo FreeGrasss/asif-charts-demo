@@ -58,7 +58,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 
 ### Credit and copyright
 - Every chart names its data source in the image itself and on the page.
-- Contributors who join are named on the page that shows their work. The season charts carry no names in the image or on the page (Freegrass's decision, 21 Dec 2026); the season scripts keep their history in the code header. Scripts by forum members (for example `freezing_*.py`, `melting_*.py` by Freegrass) are **not changed without the author's OK**. Wrap them; don't rewrite them.
+- Contributors who join are named on the page that shows their work. In the season charts only the two data sheets (the ranking table and the projection table) carry a name in the image: "Developed by Gerontocrat", whose data sheets they follow. The graphs carry no names (Freegrass's decision, 21 Dec 2026). Scripts by forum members (for example `freezing_*.py`, `melting_*.py` by Freegrass) are **not changed without the author's OK**. Wrap them; don't rewrite them.
 - No photos or images from the forum or the web unless the owner has given permission. NASA, NOAA and other US government images are public domain and fine with credit.
 - Link previews of shared articles may show the preview image the publisher provides for sharing (`og:image`), always linked to the article. Nothing else from the article is copied beyond its title and its own short summary.
 - Never show outdated images as if they were current: every live image gets a `data-watch` key (see `scripts/source_watch.py`).

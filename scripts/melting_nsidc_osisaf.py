@@ -711,6 +711,7 @@ def generate_ranking_table(df, source_name, metric):
     
     
     out_img = f"{source_name} {metric} 3.png"
+    fig.text(0.98, 0.985, "Developed by Gerontocrat", ha='right', va='top', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.savefig(out_img, dpi=200, bbox_inches='tight', pad_inches=0.15, facecolor='white')
     plt.close()
     print(f"[{source_name} {metric}] ✅ Saved: {out_img}")
@@ -902,6 +903,7 @@ def generate_projection_table(df, source_name, metric):
     
 
     out_img = f"{source_name} {metric} 4.png"
+    fig.text(0.98, 0.985, "Developed by Gerontocrat", ha='right', va='top', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.savefig(out_img, dpi=200, bbox_inches='tight', pad_inches=0.15, facecolor='white')
     plt.close()
     print(f"[{source_name} {metric}] ✅ Saved: {out_img}")

@@ -1,1 +1,4 @@
-# Commands run from charts/ by the Try workflow (development only)
+pip install -q eccodes ecmwf-opendata 2>&1 | tail -1
+python ../tools/wip/probe_fc.py
+python ../scripts/freezing_jaxa.py > /dev/null 2>&1; echo jaxa done
+python ../scripts/freezing_nsidc_osisaf.py > /dev/null 2>&1; echo nsidc done

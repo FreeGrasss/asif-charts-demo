@@ -11,13 +11,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MENU = [
     ("This season", "index.html"),
     ("Highlights", "highlights.html"),
+    ("Weather", "weather.html"),
     ("Charts", [
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
         ("Global sea ice", "global.html"),
         ("Ice maps", "maps.html"),
         ("Drifting buoys", "buoys.html"),
-        ("Weather", "weather.html"),
         ("Temperature", "temperature.html"),
         ("Climate history", "history.html"),
         ("Snow &amp; Greenland", "snow.html"),
