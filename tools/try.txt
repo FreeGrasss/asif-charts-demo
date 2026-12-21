@@ -1,1 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
+bash ../tools/probe.sh
