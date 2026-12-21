@@ -58,7 +58,8 @@ def year_chart(s, title, credit, name, status_key, status):
     """Every year on one January-December axis, decade averages, last 10 years, this year in red."""
     s = s.resample("D").mean().interpolate(limit=3)
     df = pd.DataFrame({"v": s.values}, index=s.index)
-    df["year"], df["x"] = df.index.year, pd.to_datetime({"year": 2000, "month": df.index.month, "day": df.index.day})
+    df["year"] = df.index.year
+    df["x"] = pd.to_datetime({"year": [2000] * len(df), "month": df.index.month, "day": df.index.day}).values
     last = s.index.max(); this = last.year
     fig, ax = plt.subplots(figsize=(12, 7.5))
     ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=.6)
