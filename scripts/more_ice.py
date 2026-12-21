@@ -4,6 +4,7 @@ Writes (run from inside charts/):
   more/Global extent.png      Arctic + Antarctic, every year since 1979
   more/Antarctic extent.png   Antarctic, every year since 1979
   more/MASIE extent.png       MASIE Northern Hemisphere extent (4 km), every year since 2006
+  more/Bremen extent.png, more/Bremen area.png   University of Bremen's own series (ASI algorithm, 6.25 km since 2012)
   more/more_ice_status.json   for the highlights
 """
 import datetime as dt
@@ -23,6 +24,7 @@ import pandas as pd
 OUT = Path("more")
 INK, BG, GRID, RED = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600"
 NSIDC = "https://noaadata.apps.nsidc.org/NOAA/G02135/{h}/daily/data/{H}_seaice_extent_daily_v4.0.csv"
+BREMEN = "https://data.seaice.uni-bremen.de/amsr2/today/{q}_Arctic_combined_19781025-now.txt"
 MASIE = "https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv"
 DECADES = {"1980s": (1980, 1989, "#c9d6df"), "1990s": (1990, 1999, "#9fb3c2"), "2000s": (2000, 2009, "#6f8ba0"),
            "2010s": (2010, 2019, "#3f5e78")}
@@ -119,6 +121,22 @@ def main():
                    "MASIE extent.png", "masie", status)
     except Exception as e:
         print(f"[more_ice] MASIE failed, keeping the previous chart: {e}")
+    for q in ("extent", "area"):
+        try:
+            rows = []
+            for l in fetch(BREMEN.format(q=q)).splitlines():
+                p = l.split()
+                if len(p) >= 4 and p[0].isdigit():
+                    try:
+                        if float(p[3]) > 0:
+                            rows.append((dt.datetime(int(p[0]), int(p[1]), int(p[2])), float(p[3]) / 1e6))
+                    except ValueError:
+                        continue
+            b = pd.Series(dict(rows)).sort_index()
+            year_chart(b, f"University of Bremen Arctic sea ice {q}", "Data: University of Bremen (ASI algorithm; AMSR2/AMSR3 at 6.25 km since 2012, older sensors before) · Chart: ASIF Charts",
+                       f"Bremen {q}.png", f"bremen_{q}", status)
+        except Exception as e:
+            print(f"[more_ice] Bremen {q} failed, keeping the previous chart: {e}")
     (OUT / "more_ice_status.json").write_text(json.dumps(status, indent=1))
     print(f"[more_ice] {status}")
 

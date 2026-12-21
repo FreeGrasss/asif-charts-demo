@@ -7,6 +7,7 @@ Writes to other/ (run from the charts folder):
   SST World.png        - daily global sea surface temperature (60S-60N)
   SST North Atlantic.png - daily North Atlantic sea surface temperature
   AO.png               - daily Arctic Oscillation index, last 12 months
+  AO forecast.png      - the last 90 days and the two-week forecast of NOAA's GEFS ensemble
 """
 import datetime
 import io
@@ -165,12 +166,44 @@ def ao():
     return {"date": f"{last.index[-1]:%Y-%m-%d}", "value": round(float(last.iloc[-1]), 2)}
 
 
+def ao_forecast():
+    """The last 90 days of the AO and where the 31 runs of NOAA's GEFS ensemble take it in the next two weeks."""
+    credit = "Data: NOAA Climate Prediction Center (observed: CDAS, forecast: GEFS ensemble)"
+    base = "https://ftp.cpc.ncep.noaa.gov/cwlinks/"
+    obs = pd.read_csv(io.BytesIO(fetch(base + "norm.daily.ao.cdas.z1000.19500101_current.csv")))
+    obs["date"] = pd.to_datetime(dict(year=obs.year, month=obs.month, day=obs.day))
+    o = obs.set_index("date")["ao_index_cdas"].dropna().iloc[-90:]
+    f = pd.read_csv(io.BytesIO(fetch(base + "norm.daily.ao.gefs.z1000.120days.csv")), parse_dates=["time", "valid_time"])
+    run = f.time.max()
+    members = f[f.time == run].pivot_table(index="valid_time", columns="member", values="ao_index").sort_index()
+    members = members[members.index >= o.index[-1]]
+    mean = members.mean(axis=1)
+    fig, ax = plt.subplots(figsize=(12, 5.5))
+    ax.bar(o.index, o.values, width=1.0, color=np.where(o.values >= 0, "#d9534f", "#2f7ca3"), label="Observed")
+    ax.plot(members.index, members.values, color="#7d8f9c", lw=0.7, alpha=0.6)
+    ax.plot([], [], color="#7d8f9c", lw=0.9, label=f"The {members.shape[1]} forecast runs")
+    ax.fill_between(members.index, members.quantile(0.1, axis=1), members.quantile(0.9, axis=1), color=INK, alpha=0.13, lw=0, label="Where 8 in 10 runs fall")
+    ax.plot(mean.index, mean.values, color=INK, lw=2.6, label="Average of the runs")
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.axvline(o.index[-1] + pd.Timedelta(hours=12), color=INK, lw=0.8, ls=":")
+    style(ax, f"Arctic Oscillation: the last 90 days and the forecast | Forecast of {run:%d-%b-%Y}: {mean.iloc[-1]:+.1f} by {mean.index[-1]:%d %b}", credit)
+    ax.set_ylabel("AO index", color=INK)
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
+    ax.annotate("Each thin line is one run of the same weather model with a slightly different start. Close together: a confident forecast. Fanning out: anyone's guess.",
+                xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
+    ax.legend(frameon=False, loc="upper left", ncol=4, fontsize=9)
+    save(fig, "AO forecast.png")
+    week = mean[mean.index <= mean.index[0] + pd.Timedelta(days=7)]
+    return {"run": f"{run:%Y-%m-%d}", "in_a_week": round(float(week.iloc[-1]), 2), "end": round(float(mean.iloc[-1]), 2), "end_date": f"{mean.index[-1]:%Y-%m-%d}",
+            "low": round(float(members.iloc[-1].min()), 2), "high": round(float(members.iloc[-1].max()), 2)}
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
     for key, job in [("snow", snow),
                      ("sst_world", lambda: sst("world2", "World (60°S-60°N)", "SST World.png")),
-                     ("ao", ao)]:
+                     ("ao", ao), ("ao_forecast", ao_forecast)]:
         try:
             status[key] = job()
             print(f"[other] {key}: ok ({status[key]})")

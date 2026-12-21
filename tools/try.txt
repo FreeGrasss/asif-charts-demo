@@ -1,9 +1,4 @@
 # Commands run from charts/ by the Try workflow (development only)
-mkdir -p probe
-echo "== bremen combined"; curl -sL -m 40 "https://data.seaice.uni-bremen.de/amsr2/today/" | grep -o 'href="[^"]*"' | grep -i "combined\|now\|smooth.txt" | head -40
-for f in extent_Arctic_combined_19781025-now.txt area_Arctic_combined_19781025-now.txt extent_n_2020_amsr2_smooth.txt; do echo "== $f"; curl -sL -m 60 -o probe/x -w "%{http_code} %{size_download}\n" "https://data.seaice.uni-bremen.de/amsr2/today/$f"; head -n 12 probe/x | cut -c1-200; echo ...; tail -n 4 probe/x | cut -c1-200; done
-echo "== bremen readme"; curl -sL -m 40 "https://data.seaice.uni-bremen.de/amsr2/readme.md" | head -c 1500
-D=$(date -u -d "yesterday" +%F)
-W="https://wvs.earthdata.nasa.gov/api/v1/snapshot?REQUEST=GetSnapshot&TIME=$D&BBOX=-2600000,-2600000,2600000,2600000&CRS=EPSG:3413&FORMAT=image/jpeg&WIDTH=1300&HEIGHT=1300"
-n=0; for L in "MODIS_Terra_Brightness_Temp_Band31_Night" "MODIS_Terra_Brightness_Temp_Band31_Night,Coastlines_15m" "MODIS_Terra_CorrectedReflectance_TrueColor" "VIIRS_NOAA20_Brightness_Temp_BandI5_Night" "MODIS_Aqua_Brightness_Temp_Band31_Night,Coastlines" "VIIRS_SNPP_DayNightBand_At_Sensor_Radiance" "MODIS_Terra_Brightness_Temp_Band31_Day"; do n=$((n+1)); echo "== worldview $L"; curl -sL -m 120 -o "probe/wv$n.jpg" -w "%{http_code} %{size_download} %{content_type}\n" "$W&LAYERS=$L"; file -b "probe/wv$n.jpg" | cut -c1-60; if ! file -b "probe/wv$n.jpg" | grep -q JPEG; then head -c 400 "probe/wv$n.jpg" | sed 's/<[^>]*>/ /g' | tr -s ' \n' ' '; echo; rm -f "probe/wv$n.jpg"; fi; done
-rm -f probe/x
+python ../scripts/worldview.py
+python ../scripts/more_ice.py
+python ../scripts/snow_ocean.py
