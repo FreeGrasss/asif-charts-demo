@@ -53,6 +53,13 @@
   <div class="grid">
     <figure class="card wide" style="margin:0"><img src="charts/glaciers/World%20glaciers.png" alt="Mass balance of the world's reference glaciers" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Every year since 1950, and all years added up</figcaption></figure>
   </div>
+  <section id="forecast" hidden>
+    <div class="panel-head" style="margin-top:2rem"><h2>Snow and thaw on the glaciers: the next ten days</h2><span class="src" id="gf-run"></span></div>
+    <p class="intro">A glacier lives on what falls on it and dies by what melts off it. These maps show both for the next ten days, from the European weather model (ECMWF): snow and rain for every six hours, the temperature with the freezing line (dashed purple), and all the snow and rain of the ten days together. Pick a mountain range, click a map to play it. The model sees mountains in squares of about 25 km, so it shows the storms that feed a range, not a single valley or glacier.</p>
+    <div class="tabs" id="gf-tabs" role="tablist" aria-label="Mountain range"></div>
+    <div id="gf-body"></div>
+  </section>
+
   <div class="panel-head" style="margin-top:2rem"><h2>Where the meltwater goes</h2><span class="src">Source: NASA satellite altimeters</span></div>
   <p class="intro">Since 1993 satellites have measured the height of the sea everywhere, every ten days. The yearly wiggle is water moving between the land and the sea with the seasons; the trend is the ice melting and the oceans warming.</p>
   <div class="grid">
@@ -99,6 +106,38 @@
     Object.entries(t).filter(([id, v]) => !known.includes(id) && /glacier|ice sheet|ice shelf|calving|jakobshavn|petermann|zachariae|79n/i.test(v.name || ""))
       .slice(0, 4).forEach(([id, v]) => box.firstElementChild.insertAdjacentHTML("beforebegin",
         `<a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,${id}.0.html">${esc(v.name)}</a>`));
+  }).catch(() => {});
+</script>
+<script src="player.js?v=3"></script>
+<script>
+  // Forecast maps for the mountain glaciers: made by forecast.py in the asif-gifs repository, with the weather maps.
+  const FC = "https://freegrasss.github.io/asif-gifs/";
+  fetch(FC + "forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    const views = (d.views || []).filter(v => v.group === "glaciers");
+    if (!views.length) return;
+    if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;   // an old forecast is worse than none
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const short = { alps: "Alps", highasia: "High Asia", alaska: "Alaska", atlantic_ice: "Iceland and Norway", patagonia: "Patagonia" };
+    const about = { temp: "Colours: temperature at 2 m. Dashed purple line: 0 °C.", precip: "Blue: snow. Green: rain. What falls in each six hours." };
+    const card = a => `
+      <figure class="card anim" style="margin:0" data-frames="${a.frames}" data-fps="${a.fps}">
+        <video src="${FC + a.video}" poster="${FC + a.still}" controls loop muted playsinline preload="none"></video>
+        <figcaption><strong>${esc(a.title)}</strong><br>${about[a.kind] || ""}<br>
+          <button class="linkbtn" data-step="-1">◀ six hours</button> · <button class="linkbtn" data-step="1">six hours ▶</button> · <button class="linkbtn" data-speed>speed 1×</button></figcaption></figure>`;
+    const still = f => `<figure class="card" style="margin:0"><img src="${FC + f.file}" alt="${esc(f.title)}" loading="lazy"><figcaption>${esc(f.title)}: blue where most of it is snow, green where most is rain.</figcaption></figure>`;
+    const tabs = document.getElementById("gf-tabs"), body = document.getElementById("gf-body");
+    const show = k => {
+      if (!views.some(v => v.key === k)) k = views[0].key;
+      tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+      const items = d.items.filter(a => a.view === k), stills = d.stills.filter(f => f.view === k);
+      body.innerHTML = `<div class="grid">${stills.map(still).join("")}${items.filter(a => a.kind === "precip").map(card).join("")}${items.filter(a => a.kind !== "precip").map(card).join("")}</div>`;
+      body.querySelectorAll("figure.anim").forEach(animPlayer);
+    };
+    tabs.innerHTML = views.map(v => `<button class="tab" role="tab" data-k="${v.key}">${short[v.key] || esc(v.name)}</button>`).join("");
+    tabs.querySelectorAll("button").forEach(b => b.addEventListener("click", () => show(b.dataset.k)));
+    show();
+    document.getElementById("gf-run").textContent = "ECMWF run of " + d.runs.ECMWF;
+    document.getElementById("forecast").hidden = false;
   }).catch(() => {});
 </script>
 <script src="lightbox.js?v=4"></script>

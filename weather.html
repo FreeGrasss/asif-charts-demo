@@ -23,6 +23,7 @@
     <div class="panel-head"><h2>The next ten days</h2><span class="src" id="fc-runs"></span></div>
     <p class="intro">Forecast maps drawn for this site, three times a day, from the newest run of the European model (ECMWF) and the American one (GFS): one picture for every six hours, ten days ahead. Pick a region, click a map to play it, step through it one picture at a time, double-click for full screen. The thin black lines are lines of equal air pressure: wind blows along them, and the closer together they lie, the harder it blows. L and H mark the lows and the highs. The first days of a forecast are solid; treat everything after day five or six as one possibility among several.</p>
     <div class="tabs" id="fc-tabs" role="tablist" aria-label="Region"></div>
+    <p class="intro" style="margin-top:-.4rem">The same maps for the Alps, High Asia, Alaska, Iceland and Norway, and Patagonia are on the <a href="glaciers.html#forecast">glaciers page</a>.</p>
     <div id="fc-body"></div>
   </section>
 
@@ -114,7 +115,7 @@
         <figcaption><strong>${esc(a.title)}</strong> · ${esc(model[a.model] || a.model)}<br>${about[a.kind] || ""}<br>
           <button class="linkbtn" data-step="-1">◀ six hours</button> · <button class="linkbtn" data-step="1">six hours ▶</button> · <button class="linkbtn" data-speed>speed 1×</button></figcaption></figure>`;
     const still = f => `<figure class="card${f.view === "places" ? " wide" : ""}" style="margin:0"><img src="${GIFS + f.file}" alt="${esc(f.title)}" loading="lazy"><figcaption>${esc(f.title)}${f.view === "places" ? ". Model values for the nearest grid cell, not measurements: red is the European model, blue the American one. Where the two lines part, the forecast is less sure." : ". ECMWF."}</figcaption></figure>`;
-    const keys = [...d.views.map(v => v.key), ...(d.stills.some(f => f.view === "places") ? ["places"] : [])];
+    const keys = [...d.views.filter(v => v.group !== "glaciers").map(v => v.key), ...(d.stills.some(f => f.view === "places") ? ["places"] : [])];
     const tabs = document.getElementById("fc-tabs"), body = document.getElementById("fc-body");
     const show = k => {
       if (!keys.includes(k)) k = keys[0];

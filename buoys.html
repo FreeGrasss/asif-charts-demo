@@ -42,7 +42,8 @@
   <p class="intro"><b>Click a buoy</b> to see where it has been and what it measured in the last 100 days. Click a column to sort. "Travelled" is the whole path of the last 30 days, "moved" the straight line from start to end: a buoy that went round in circles travelled far and moved little.
     <span class="dot on"></span>heard from in the last two days · <span class="dot off"></span>silent since then (it reported in the last 30 days).<br>
     <label style="white-space:nowrap"><input type="checkbox" id="by-ice" checked> only buoys with ice under them</label> (the others float in open water or sit on a ship) ·
-    <label style="white-space:nowrap"><input type="checkbox" id="by-silent" checked> also the silent ones</label></p>
+    <label style="white-space:nowrap"><input type="checkbox" id="by-silent" checked> also the silent ones</label> ·
+    <button class="linkbtn" id="by-download">Download all the data (CSV)</button></p>
   <div class="card table-wrap"><table class="data" id="by-table"><thead><tr>
     <th data-k="name">Buoy</th><th data-k="owner">Owner</th><th data-k="lat" class="num">Latitude</th><th data-k="lon" class="num">Longitude</th>
     <th data-k="path_km" class="num">Travelled (km)</th><th data-k="net_km" class="num">Moved (km)</th><th data-k="temp" class="num">Temp. (°C)</th><th data-k="pressure" class="num">Pressure (hPa)</th>
@@ -150,6 +151,16 @@
     body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
     body.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const row = e.target.closest("tr.pick"); if (row) { e.preventDefault(); toggle(row); } } });
     document.getElementById("by-silent").addEventListener("change", show);
+    // one file with everything the site keeps: a position a day for every buoy, 100 days, with names where IABP lists them
+    document.getElementById("by-download").addEventListener("click", () => fetch("charts/buoys/tracks.csv", { cache: "no-store" }).then(r => r.text()).then(t => {
+      const info = Object.fromEntries(rows.map(b => [b.id, b])), q = x => '"' + String(x || "").replace(/"/g, '""') + '"';
+      const lines = t.trim().split("\n").slice(1).map(l => { const p = l.split(","), b = info[p[1]] || {};
+        return [p[0], p[1], q(b.name), q(b.owner), q(b.type), p[2], p[3], p[4], p[5], p[6]].join(","); });
+      const csv = "date,buoy_id,name,owner,type,latitude,longitude,air_pressure_hPa,surface_temperature_C,air_temperature_C\n" + lines.join("\n") + "\n";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "arctic_buoys_" + s.through + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+    }));
     document.getElementById("by-ice").addEventListener("change", show);
     document.querySelectorAll("#by-table th").forEach(th => th.addEventListener("click", () => {
       dir = key === th.dataset.k ? -dir : (["name", "owner"].includes(th.dataset.k) ? 1 : -1); key = th.dataset.k; show(); }));
