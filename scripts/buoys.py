@@ -143,12 +143,26 @@ def main():
             continue
         n = names.get(bid, {})
         num = lambda v: None if pd.isna(v) else float(v)
-        rows.append({"id": bid, "name": n.get("name", ""), "owner": n.get("owner", ""), "type": n.get("type", ""),
+        col, row = grid(last.lat, last.lon)                     # is there ice under it? (ships and open-water drifters report here too)
+        r_, c_ = int(round(float(row))), int(round(float(col)))
+        on_ice = bool(0 <= r_ < conc.shape[0] and 0 <= c_ < conc.shape[1] and np.nan_to_num(conc[r_, c_]) >= 15)
+        rows.append({"id": bid, "ice": on_ice, "name": n.get("name", ""), "owner": n.get("owner", ""), "type": n.get("type", ""),
                      "lat": round(float(last.lat), 2), "lon": round(float(last.lon), 2), "days": int(len(g)),
                      "path_km": round(float(step.sum())), "net_km": round(float(km(g.lat.iloc[0], g.lon.iloc[0], last.lat, last.lon))),
                      "temp": num(last.ta) if not pd.isna(last.ta) else num(last.ts), "pressure": num(last.bp)})
-    rows.sort(key=lambda r: -r["lat"])
+    # the same buoy is sometimes listed under two numbers: keep the one with a name
+    rows.sort(key=lambda r: (not r["name"], -r["lat"]))
+    seen, unique = set(), []
+    for r in rows:
+        spot = (round(r["lat"], 2), round(r["lon"], 2))
+        if spot not in seen:
+            seen.add(spot)
+            unique.append(r)
+    rows = sorted(unique, key=lambda r: -r["lat"])
     status["buoys"] = len(rows)
+    status["on_ice"] = sum(1 for r in rows if r["ice"])
+    drift = [r["path_km"] for r in rows if r["ice"] and r["days"] >= 25]
+    status["median_km_30_ice"] = round(float(np.median(drift))) if drift else None
     (OUT / "buoys.json").write_text(json.dumps({"status": status, "buoys": rows}, indent=1))
     print(f"[buoys] {status}")
 

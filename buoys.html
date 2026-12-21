@@ -22,7 +22,7 @@
   <section class="card enso-status cold" id="by-status">
     <div class="enso-big"><span class="hl-cat">Buoys on the ice right now</span><strong id="by-phase">…</strong></div>
     <div class="enso-nums">
-      <div><b id="by-count">…</b><span>buoys reporting north of 66°N</span></div>
+      <div><b id="by-count">…</b><span>buoys reporting from the ice</span></div>
       <div><b id="by-drift">…</b><span>km a typical buoy travelled in 30 days</span></div>
       <div><b id="by-fast">…</b><span>km: the longest 30-day journey</span></div>
       <div><b id="by-cold">…</b><span>°C: the coldest report</span></div>
@@ -38,8 +38,9 @@
     <figure class="card" style="margin:0"><img src="charts/maps/OSI%20SAF%20ice%20drift.png" alt="Sea ice drift from satellites" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>For comparison: the drift of the ice as the satellites see it (OSI SAF, two days)</figcaption></figure>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Every buoy on the ice</h2><span class="src" id="by-date">Source: IABP</span></div>
-  <p class="intro">Click a column to sort. "Travelled" is the whole path of the last 30 days, "moved" the straight line from start to end: a buoy that went round in circles travelled far and moved little.</p>
+  <div class="panel-head" style="margin-top:2rem"><h2>Every buoy, one by one</h2><span class="src" id="by-date">Source: IABP</span></div>
+  <p class="intro">Click a column to sort. "Travelled" is the whole path of the last 30 days, "moved" the straight line from start to end: a buoy that went round in circles travelled far and moved little.
+    <label style="white-space:nowrap"><input type="checkbox" id="by-ice" checked> only buoys with ice under them</label> (the others float in open water or sit on a ship).</p>
   <div class="card table-wrap"><table class="data" id="by-table"><thead><tr>
     <th data-k="name">Buoy</th><th data-k="owner">Owner</th><th data-k="lat" class="num">Latitude</th><th data-k="lon" class="num">Longitude</th>
     <th data-k="path_km" class="num">Travelled (km)</th><th data-k="net_km" class="num">Moved (km)</th><th data-k="temp" class="num">Temp. (°C)</th><th data-k="pressure" class="num">Pressure (hPa)</th>
@@ -56,24 +57,26 @@
   fetch("charts/buoys/buoys.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys;
     const esc = x => String(x == null ? "" : x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const far = rows.reduce((a, b) => b.path_km > a.path_km ? b : a, rows[0]);
-    const temps = rows.filter(b => b.temp != null).map(b => b.temp);
+    const onIce = rows.filter(b => b.ice !== false);
+    const far = onIce.reduce((a, b) => b.path_km > a.path_km ? b : a, onIce[0]);
+    const temps = onIce.filter(b => b.temp != null).map(b => b.temp);
     set("by-phase", "Positions to " + new Date(s.through + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
-    set("by-count", rows.length);
-    set("by-drift", s.median_km_30 == null ? "–" : s.median_km_30);
+    set("by-count", onIce.length);
+    set("by-drift", s.median_km_30_ice != null ? s.median_km_30_ice : (s.median_km_30 == null ? "–" : s.median_km_30));
     set("by-fast", far ? far.path_km : "–");
     set("by-cold", temps.length ? Math.min(...temps).toFixed(1) : "–");
     document.getElementById("by-date").textContent = "Source: IABP · positions of " + s.through;
     const body = document.querySelector("#by-table tbody"), num = (v, n) => v == null ? "" : v.toFixed(n);
     let key = "lat", dir = -1;
     const show = () => {
-      const sorted = [...rows].sort((a, b) => { const x = a[key], y = b[key];
+      const sorted = (document.getElementById("by-ice").checked ? onIce : rows).slice().sort((a, b) => { const x = a[key], y = b[key];
         if (x == null || x === "") return 1; if (y == null || y === "") return -1;
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
       body.innerHTML = sorted.map(b => `<tr><td>${esc(b.name || b.id)}<span class="sub">${esc(b.type)}</span></td><td>${esc(b.owner)}</td>
         <td class="num">${num(b.lat, 2)}</td><td class="num">${num(b.lon, 2)}</td><td class="num">${b.path_km}</td><td class="num">${b.net_km}</td>
         <td class="num">${num(b.temp, 1)}</td><td class="num">${num(b.pressure, 1)}</td></tr>`).join("");
     };
+    document.getElementById("by-ice").addEventListener("change", show);
     document.querySelectorAll("#by-table th").forEach(th => th.addEventListener("click", () => {
       dir = key === th.dataset.k ? -dir : (["name", "owner"].includes(th.dataset.k) ? 1 : -1); key = th.dataset.k; show(); }));
     show();
