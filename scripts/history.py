@@ -234,11 +234,12 @@ def since_1850(status, had, running):
         ax.axhline(level, color=ORANGE, lw=1, ls="--")
         ax.annotate(f"{level:.1f} °C: Paris Agreement", xy=(1851, level), xytext=(0, 4), textcoords="offset points", fontsize=8.5, color=INK)
     ax.axhline(0, color=INK, lw=0.7)
+    ax.set_ylim(top=2.3)
     ax.set_ylabel("°C compared with 1850-1900", color=INK)
     warmest = had.loc[had.pre.idxmax()]
     ax.set_title(f"Global temperature since 1850, measured | {int(had.year.iloc[-1])}: {had.pre.iloc[-1]:+.2f} °C (warmest year: {int(warmest.year)})",
                  fontsize=12, fontweight="bold", color=INK, pad=12)
-    ax.legend(loc="upper center", ncol=2, fontsize=9, frameon=False)
+    ax.legend(loc="upper center", ncol=2, fontsize=9, frameon=False, bbox_to_anchor=(0.5, 1.0))
     finish(fig, ax, "Since 1850.png", "Data: HadCRUT5, Met Office Hadley Centre and University of East Anglia · Chart: ASIF Charts",
            "Every bar is one year. Land and sea together, compared with the second half of the 19th century.")
     status.update(latest_year=int(had.year.iloc[-1]), latest=round(float(had.pre.iloc[-1]), 2), warmest_year=int(warmest.year),

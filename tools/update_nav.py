@@ -18,6 +18,7 @@ MENU = [
         ("Ice maps", "maps.html"),
         ("Weather", "videos.html"),
         ("Temperature", "temperature.html"),
+        ("Climate history", "history.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Greenhouse gases", "climate.html"),
         ("Volume", "volume.html"),

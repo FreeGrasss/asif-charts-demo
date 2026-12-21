@@ -30,6 +30,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `global.html` | Global sea ice (Arctic + Antarctic): charts from `scripts/global_ice.py` |
 | `antarctica.html` | Antarctic sea ice: charts and maps from `scripts/antarctic.py` (which reuses `more_ice.py` and `ice_maps.py`), plus live images from the institutes |
 | `climate.html` | Menu name "Greenhouse gases" (the file name stays, so old links keep working): CO2, other gases, Arctic stations, then global air and ocean temperature |
+| `history.html` | The climate through history: ice cores, 12,000 and 2,000 years, thermometers since 1850, Central England since 1659. Charts from `scripts/history.py`, which reads the newest HadCRUT5 version from the Met Office home page (old version folders stop updating) |
 | `enso.html` | El Niño and La Niña topic page (requested by Uniquorn): charts from `scripts/ocean_enso.py`, which also makes the North Atlantic SST charts on `climate.html` |
 | `tara.html` | Topic page: charts + live images + forum links |
 | `links.html` | Curated link list |
