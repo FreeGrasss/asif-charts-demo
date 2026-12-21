@@ -1,1 +1,15 @@
 # Commands run from charts/ by the Try workflow (development only)
+python ../scripts/spirals.py
+echo "== forum boards"; curl -sL -m 60 -A "ASIF-Charts (Arctic Sea Ice Forum members)" "https://forum.arctic-sea-ice.net/index.php" | grep -o 'index.php/board,[0-9]*\.0\.html"[^>]*>[^<]*' | sed 's/"[^>]*>/ | /' | sort -u | head -40
+echo "== wgms pages"; for u in "https://wgms.ch/global-glacier-state/" "https://wgms.ch/latest-glacier-mass-balance-data/" "https://wgms.ch/data_exploration/"; do echo "-- $u"; curl -sL -m 60 -A "Mozilla/5.0 ASIF-Charts" -w "%{http_code}\n" -o /tmp/w "$u"; grep -o -i 'href="[^"]*\.\(csv\|zip\|txt\|xlsx\)[^"]*"' /tmp/w | sort -u | head -12; done
+for u in "https://wgms.ch/data/faq/mb_ref.csv" "https://wgms.ch/data/min-data-series/mb_ref.csv"; do echo "-- $u"; curl -sL -m 60 -A "Mozilla/5.0 ASIF-Charts" -w "%{http_code} %{size_download}\n" -o /tmp/w "$u"; head -n 5 /tmp/w | cut -c1-200; tail -n 2 /tmp/w | cut -c1-200; done
+echo "== cmr grace"; for c in GREENLAND_MASS_TELLUS_MASCON_CRI_TIME_SERIES_RL06.3_V4 ANTARCTICA_MASS_TELLUS_MASCON_CRI_TIME_SERIES_RL06.3_V4; do curl -sL -m 60 "https://cmr.earthdata.nasa.gov/search/granules.json?short_name=$c&page_size=3&sort_key=-start_date" | python3 -c "
+import sys,json
+d=json.load(sys.stdin)['feed']['entry']
+for e in d[:2]:
+    print(e.get('title'), e.get('time_end'), [l['href'] for l in e.get('links',[]) if l['href'].endswith(('.txt','.csv'))][:3])
+print(len(d))"; done
+echo "== cmr collections"; curl -sL -m 60 "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=TELLUS%20MASCON%20TIME%20SERIES&page_size=20" | python3 -c "
+import sys,json
+for e in json.load(sys.stdin)['feed']['entry']: print(e.get('short_name'), '|', e.get('data_center'))"
+echo "== sea level"; curl -sL -m 60 -w "%{http_code} %{size_download}\n" -o /tmp/w "https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_sla_gbl_free_ref_90.csv"; grep -v "^#" /tmp/w | head -n 3 | cut -c1-160; tail -n 2 /tmp/w | cut -c1-160

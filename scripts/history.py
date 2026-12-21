@@ -72,31 +72,33 @@ def finish(fig, ax, name, credit, note=""):
 
 
 # ---------- the data ----------
-def hadcrut():
-    """Yearly global temperature since 1850, from the monthly file of the newest HadCRUT5 version.
+def hadcrut_monthly():
+    """Monthly global temperature since 1850 (compared with 1961-1990), from the newest HadCRUT5 version.
 
     The Met Office starts a new folder for every version and the old ones stop updating (5.0.2.0 froze in
-    February 2025), so the version is read from their home page. Only complete years count as a year;
-    the months of the running year come back separately."""
+    February 2025), so the version is read from their home page."""
     import re
     versions = []
     try:
         versions = re.findall(r"data/(HadCRUT\.[0-9.]+[0-9])/download\.html", fetch(HADCRUT_HOME))
     except Exception as e:
         print(f"[history] HadCRUT home page: {e}")
-    df = None
     for v in list(dict.fromkeys(versions + HADCRUT_KNOWN)):
         try:
-            df = pd.read_csv(io.StringIO(fetch(HADCRUT.format(v=v))))
+            df = pd.read_csv(io.StringIO(fetch(HADCRUT.format(v=v)))).iloc[:, :2]
             print(f"[history] using {v}")
-            break
+            df.columns = ["month", "t"]
+            df["year"] = df.month.str[:4].astype(int)
+            return df
         except Exception as e:
             print(f"[history] {v}: {e}")
-    if df is None:
-        raise RuntimeError("no HadCRUT5 version could be downloaded")
-    df = df.iloc[:, :2]
-    df.columns = ["month", "t"]
-    df["year"] = df.month.str[:4].astype(int)
+    raise RuntimeError("no HadCRUT5 version could be downloaded")
+
+
+def hadcrut():
+    """Yearly global temperature since 1850. Only complete years count as a year; the months of the running
+    year come back separately."""
+    df = hadcrut_monthly()
     n = df.groupby("year").t.count()
     yearly = df.groupby("year").t.mean()
     had = yearly[n == 12].reset_index()            # t: compared with 1961-1990, as published
