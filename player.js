@@ -1,0 +1,49 @@
+// Animation player, used on videos.html and maps.html.
+// Click the picture (or the button) to play or pause. At the end it waits a moment before starting again.
+// The slider moves through the animation; the frame buttons step one picture at a time.
+window.animPlayer = function (fig) {
+  const vid = fig.querySelector("video");
+  if (!vid || fig.dataset.player) return;
+  fig.dataset.player = "1";
+  vid.removeAttribute("controls");
+  vid.loop = false;
+  const bar = document.createElement("div");
+  bar.className = "anim-bar";
+  bar.innerHTML = '<button class="anim-play" aria-label="Play or pause">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the animation">';
+  vid.after(bar);
+  const btn = bar.firstChild, slider = bar.lastChild;
+  let timer = null;
+  // length of one frame: from the page (data-fps) or worked out from the number of frames
+  const frame = () => {
+    const n = +fig.dataset.frames, d = vid.duration;
+    return fig.dataset.fps ? 1 / fig.dataset.fps : (n > 1 && d ? Math.max(d - 1.1, 0.1) / (n - 1) : 0.1);
+  };
+  const whenReady = fn => {
+    if (vid.duration) return fn();
+    vid.addEventListener("loadedmetadata", fn, { once: true });
+    vid.preload = "auto"; vid.load();
+  };
+  const toggle = () => {
+    clearTimeout(timer);
+    if (vid.ended) vid.currentTime = 0;
+    if (vid.paused) vid.play(); else vid.pause();
+  };
+  vid.addEventListener("click", toggle);
+  btn.addEventListener("click", toggle);
+  vid.addEventListener("play", () => { btn.textContent = "❚❚"; });
+  vid.addEventListener("pause", () => { btn.textContent = "▶"; });
+  vid.addEventListener("timeupdate", () => { if (vid.duration) slider.value = 1000 * vid.currentTime / vid.duration; });
+  vid.addEventListener("ended", () => { timer = setTimeout(() => { vid.currentTime = 0; vid.play(); }, 1800); });
+  slider.addEventListener("input", () => { clearTimeout(timer); vid.pause(); whenReady(() => { vid.currentTime = slider.value / 1000 * vid.duration; }); });
+  fig.addEventListener("click", e => {
+    const t = e.target;
+    if (t.dataset.step) {
+      clearTimeout(timer); vid.pause();
+      whenReady(() => { vid.currentTime = Math.max(0, Math.min(vid.duration - 0.01, vid.currentTime + frame() * t.dataset.step)); });
+    } else if (t.hasAttribute("data-speed")) {
+      const s = [1, 0.5, 0.25, 2];
+      vid.playbackRate = s[(s.indexOf(vid.playbackRate) + 1) % s.length];
+      t.textContent = "speed " + vid.playbackRate + "×";
+    }
+  });
+};

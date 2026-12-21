@@ -6,7 +6,7 @@
 <title>Videos | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic weather and sea ice videos made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261221c">
+<link rel="stylesheet" href="style.css?v=20261221d">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
 <main>
   <section id="animations" hidden>
     <div class="panel-head"><h2>The weather over the Arctic, animated</h2><span class="src" id="anim-updated"></span></div>
-    <p class="intro">The original animations, sharper than on YouTube. Press play, then click the picture to pause it any time. The frame buttons step through it one frame at a time. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
+    <p class="intro">The original animations, sharper than on YouTube. Click a picture to play it, click again to pause. Drag the slider to move through it, or step one frame at a time. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
     <div class="grid" id="anim-grid"></div>
   </section>
   <div id="featured"></div>
@@ -54,6 +54,7 @@
       '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
   }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
 </script>
+<script src="player.js?v=1"></script>
 <script>
   // Full-quality GIFs live in a separate repository (FreeGrasss/asif-gifs) that keeps no history.
   const GIFS = "https://freegrasss.github.io/asif-gifs/";
@@ -61,7 +62,7 @@
     if (!d.items || !d.items.length) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const card = a => a.video ? `
-      <figure class="card anim" style="margin:0">
+      <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}">
         <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" controls loop muted playsinline preload="none"></video>
         <figcaption><strong>${esc(a.name || a.title)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
           <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + encodeURIComponent(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>` : `
@@ -74,13 +75,7 @@
     document.getElementById("anim-grid").outerHTML = `<div id="anim-grid">` + groups.map(g => `
       ${g ? `<h3 class="anim-group">${esc(g)}</h3>${notes[g] ? `<p class="intro">${notes[g]}</p>` : ""}` : ""}
       <div class="grid">${d.items.filter(a => (a.group || "") === g).map(card).join("")}</div>`).join("") + `</div>`;
-    // Click the picture to play or pause; the frame buttons step one frame (0.1 s) at a time.
-    document.getElementById("anim-grid").addEventListener("click", e => {
-      const f = e.target.closest("figure.anim"); if (!f) return;
-      const vid = f.querySelector("video");
-      if (e.target.dataset.step) { vid.pause(); vid.currentTime = Math.max(0, Math.min(vid.duration || 0, vid.currentTime + 0.1 * e.target.dataset.step)); }
-      else if (e.target.hasAttribute("data-speed")) { const s = [1, 0.5, 0.25, 2]; vid.playbackRate = s[(s.indexOf(vid.playbackRate) + 1) % s.length]; e.target.textContent = "speed " + vid.playbackRate + "×"; }
-    });
+    document.querySelectorAll("#anim-grid figure.anim").forEach(animPlayer);
     document.getElementById("anim-updated").textContent = "Updated " + d.updated.replace("T", " ");
     document.getElementById("animations").hidden = false;
   }).catch(() => {});

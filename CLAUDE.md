@@ -35,6 +35,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `needs-work.html`, `data/needs-work.json` | The old ASIG charts: back, on our list, or help wanted. Edit the JSON when a chart comes back |
 | `contribute.html` | How to help, in plain language |
 | `style.css` | All styling. Shared by every page |
+| `player.js` | Animation player (click to play or pause, pause at the end, slider, frame steps), used on `videos.html` and `maps.html` |
 | `lightbox.js` | Image viewer (click to enlarge, click to zoom, drag to pan) and the drop-down menus |
 | `scripts/` | Python scripts that make charts and data. `yearly.py` (whole-year charts) and `temperature_more.py` read the CSVs other scripts save |
 | `charts/` | Generated images and data. **Never edit by hand**, the workflow overwrites them |
