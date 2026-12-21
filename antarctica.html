@@ -91,7 +91,7 @@
       const items = (d.items || []).filter(a => a.video && a.group === "Antarctica");
       if (!items.length) return;
       document.getElementById("weather-anim").innerHTML = items.map(a => `
-        <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}">
+        <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
           <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" muted playsinline preload="none"></video>
           <figcaption><strong>${esc(a.name.replace(/^Antarctica: /, "").replace(/^./, c => c.toUpperCase()))}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
             <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + encodeURIComponent(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>`).join("");
