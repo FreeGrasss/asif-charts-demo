@@ -329,7 +329,7 @@ def sea_ice_1850(status):
     finish(fig, ax, "Sea ice since 1850.png",
            "Data: Walsh et al., NSIDC G10010 v2 (1850-2017); NSIDC Sea Ice Index v4 after that · Chart: ASIF Charts",
            "Before the satellites: ship logs, whaling records, coastal reports and national ice charts, pieced together month by month. The early\n"
-           "decades are uncertain, the summer ice edge least of all. From 2018 the Sea Ice Index is used, shifted to line up with the years they share.")
+           "decades are the least certain. From 2018 the Sea Ice Index is used, shifted to line up with the years they share.")
 
 
 def main():
