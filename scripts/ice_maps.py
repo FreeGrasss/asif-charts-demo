@@ -29,7 +29,7 @@ from PIL import Image
 OUT = Path("maps")
 CACHE = OUT / "cache"
 INK, OCEAN, LAND, RED, BLUE = "#13293d", "#1d3d5c", "#c9c2b4", "#e10600", "#2b6cb0"
-NSIDC = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/geotiff/{y}/{m:02d}_{mon}/N_{d}_concentration_v4.0.tif"
+NSIDC = "https://noaadata.apps.nsidc.org/NOAA/G02135/{hemi}/daily/geotiff/{y}/{m:02d}_{mon}/{H}_{d}_concentration_v4.0.tif"
 OSI = "https://thredds.met.no/thredds/fileServer/osisaf/met.no/ice/{kind}/{y}/{m:02d}/"
 OSI_CAT = "https://thredds.met.no/thredds/catalog/osisaf/met.no/ice/{kind}/{y}/{m:02d}/catalog.html"
 ICE = mcolors.LinearSegmentedColormap.from_list("ice", ["#3a78a8", "#8fbfdc", "#dcecf5", "#ffffff"])
@@ -52,8 +52,8 @@ def fetch(url, tries=3):
 
 
 # ---------- NSIDC ----------
-def nsidc(day):
-    raw = fetch(NSIDC.format(y=day.year, m=day.month, mon=day.strftime("%b"), d=day.strftime("%Y%m%d")))
+def nsidc(day, hemi="north"):
+    raw = fetch(NSIDC.format(hemi=hemi, H=hemi[0].upper(), y=day.year, m=day.month, mon=day.strftime("%b"), d=day.strftime("%Y%m%d")))
     if raw is None:
         return None
     a = np.array(Image.open(io.BytesIO(raw))).astype(float)
@@ -64,10 +64,10 @@ def nsidc(day):
     return conc, land
 
 
-def latest_nsidc():
+def latest_nsidc(hemi="north"):
     day = dt.date.today()
     for _ in range(8):
-        got = nsidc(day)
+        got = nsidc(day, hemi)
         if got:
             return day, got
         day -= dt.timedelta(days=1)
@@ -80,8 +80,10 @@ def frame(ax):
         s.set_visible(False)
 
 
-def base_map(land, title, size=(8.6, 10.6)):
-    fig, ax = plt.subplots(figsize=size)
+def base_map(land, title, size=None):
+    rows, cols = land.shape
+    fig, ax = plt.subplots(figsize=size or (8.6, 6.3 * rows / cols / 0.89))   # fits the grid, no empty bands
+    fig.subplots_adjust(top=0.95, bottom=0.07)
     ax.imshow(np.where(land, 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest")
     ax.set_facecolor(OCEAN)
     frame(ax)
@@ -97,17 +99,20 @@ def save(fig, name, credit, note=""):
     plt.close(fig)
 
 
-def nsidc_maps(status):
-    day, (conc, land) = latest_nsidc()
-    credit = "Data: NSIDC Sea Ice Index v4 (25 km), daily concentration · Map: ASIF Charts"
+def nsidc_maps(status, hemi="north"):
+    """Concentration today, 7-day change and the same date last year. hemi "south" makes the Antarctic set."""
+    north = hemi == "north"
+    place, prefix, key = ("Arctic", "NSIDC", "nsidc") if north else ("Antarctic", "Antarctic", "nsidc_south")
+    day, (conc, land) = latest_nsidc(hemi)
+    credit = f"Data: NSIDC Sea Ice Index v4 (25 km), {'Northern' if north else 'Southern'} Hemisphere · Map: ASIF Charts"
     ext = np.nansum(conc >= 15) * 625 / 1e6
-    fig, ax = base_map(land, f"Arctic sea ice concentration | {day:%d %b %Y}")
+    fig, ax = base_map(land, f"{place} sea ice concentration | {day:%d %b %Y}")
     im = ax.imshow(np.where(conc >= 15, conc, np.nan), cmap=ICE, vmin=15, vmax=100, interpolation="nearest")
     fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7).set_label("Ice concentration (%)", color=INK)
-    save(fig, "NSIDC concentration.png", credit, "Dark blue: open water. Grey: land.")
+    save(fig, f"{prefix} concentration.png", credit, "Dark blue: open water. Grey: land.")
 
     def diff_map(other, name, title, note):
-        got = nsidc(other)
+        got = nsidc(other, hemi)
         if not got:
             print(f"[ice_maps] no NSIDC file for {other}")
             return None
@@ -126,15 +131,15 @@ def nsidc_maps(status):
         save(fig, name, credit, note.format(g=gained, l=lost))
         return round(gained), round(lost)
 
-    wk = diff_map(day - dt.timedelta(days=7), "NSIDC change 7 days.png",
-                  f"Where the ice grew and retreated: {day - dt.timedelta(days=7):%d %b} to {day:%d %b %Y}",
-                  "Blue: more ice. Red: less ice. Light grey: little change.  New ice edge: +{g:,.0f}k km², lost: -{l:,.0f}k km²")
-    ly = diff_map(day.replace(year=day.year - 1), "NSIDC vs last year.png",
-                  f"Sea ice on {day:%d %b %Y} compared with {day:%d %b} {day.year - 1}",
+    wk = diff_map(day - dt.timedelta(days=7), f"{prefix} change 7 days.png",
+                  f"{'Where the ice' if north else 'Antarctica: where the ice'} grew and retreated: {day - dt.timedelta(days=7):%d %b} to {day:%d %b %Y}",
+                  "Blue: more ice. Red: less ice. Light grey: little change.  New ice: +{g:,.0f}k km², lost: -{l:,.0f}k km²")
+    ly = diff_map(day.replace(year=day.year - 1), f"{prefix} vs last year.png",
+                  f"{place} sea ice on {day:%d %b %Y} compared with {day:%d %b} {day.year - 1}",
                   "Blue: more ice than a year ago. Red: less.  Ice now where there was none: {g:,.0f}k km², missing: {l:,.0f}k km²")
-    status["nsidc"] = {"date": f"{day}", "extent_mkm2": round(ext, 2),
-                       "week_gained_kkm2": wk[0] if wk else None, "week_lost_kkm2": wk[1] if wk else None,
-                       "vs_last_year_more_kkm2": ly[0] if ly else None, "vs_last_year_less_kkm2": ly[1] if ly else None}
+    status[key] = {"date": f"{day}", "extent_mkm2": round(float(ext), 2),
+                   "week_gained_kkm2": wk[0] if wk else None, "week_lost_kkm2": wk[1] if wk else None,
+                   "vs_last_year_more_kkm2": ly[0] if ly else None, "vs_last_year_less_kkm2": ly[1] if ly else None}
 
 
 # ---------- OSI SAF ice type ----------
@@ -154,14 +159,16 @@ def osi_file(kind, day):
 
 
 def ice_type(day):
+    """Ice type grid (1 open water, 2 first-year, 3 multi-year, 4 uncertain) and the latitude of every cell."""
     import xarray as xr
     raw = osi_file("type", day)
     if raw is None:
         return None
     ds = xr.open_dataset(_tmp(raw))
     t = ds["ice_type"].values.squeeze().astype(float)
+    lat = ds["lat"].values.astype(float)
     ds.close()
-    return t
+    return t, lat
 
 
 def _tmp(raw):
@@ -177,29 +184,39 @@ def type_areas(t):
 
 
 def osi_type_maps(status):
+    import matplotlib.patches as mpatches
     day = dt.date.today()
-    t = None
+    got = None
     for _ in range(6):
-        t = ice_type(day)
-        if t is not None:
+        got = ice_type(day)
+        if got is not None:
             break
         day -= dt.timedelta(days=1)
-    if t is None:
+    if got is None:
         raise RuntimeError("no OSI SAF ice type file in the last 6 days")
+    t, lat = got
     ar = type_areas(t)
+    # The satellites can't see the last bit around the Pole: colour that gap like the ice around it.
+    hole = ~np.isin(t, [1, 2, 3, 4]) & (lat > 86)
+    ring = t[(lat > 85) & (lat < 86.5) & np.isin(t, [2, 3])]
+    if hole.any() and ring.size:
+        t = t.copy()
+        t[hole] = 3 if (ring == 3).mean() >= 0.5 else 2
     land = ~np.isin(t, [1, 2, 3, 4])
+    # Zoom in on the Arctic Ocean, where the old ice is (10 km cells, the Pole in the middle).
+    r0, c0 = np.unravel_index(np.nanargmax(lat), lat.shape)
+    win = (slice(max(r0 - 300, 0), r0 + 330), slice(max(c0 - 280, 0), c0 + 280))
+    t, land = t[win], land[win]
     fig, ax = base_map(land, f"First-year and multi-year sea ice | {day:%d %b %Y}")
-    cmap = mcolors.ListedColormap(["#8fb8de", "#ffffff", "#f0b45a"])
+    cmap = mcolors.ListedColormap(["#7fb0dd", "#ffffff", "#cfdfee"])
     shown = np.where(t == 2, 0, np.where(t == 3, 1, np.where(t == 4, 2, np.nan)))
     ax.imshow(shown, cmap=cmap, vmin=-0.5, vmax=2.5, interpolation="nearest")
-    import matplotlib.patches as mpatches
-    ax.legend(handles=[mpatches.Patch(color="#ffffff", ec="#999", label=f"Multi-year ice: {ar['myi']:.2f} million km²"),
-                       mpatches.Patch(color="#8fb8de", label=f"First-year ice: {ar['fyi']:.2f} million km²"),
-                       mpatches.Patch(color="#f0b45a", label="Uncertain")],
-              loc="lower left", fontsize=9, framealpha=.9)
+    ax.legend(handles=[mpatches.Patch(fc="#ffffff", ec="#999", label=f"Multi-year ice: {ar['myi']:.2f} million km²"),
+                       mpatches.Patch(color="#7fb0dd", label=f"First-year ice: {ar['fyi']:.2f} million km²"),
+                       mpatches.Patch(color="#cfdfee", label="In between: the satellites can't tell")],
+              loc="lower left", fontsize=9, framealpha=.92)
     save(fig, "OSI SAF ice type.png", "Data: EUMETSAT OSI SAF ice type (OSI-403), 10 km · Map: ASIF Charts",
-         "Multi-year ice survived at least one summer melt.")
-
+         "Multi-year ice survived at least one summer melt. The small gap at the Pole is coloured like the ice around it.")
     # Year-to-year comparison left out on purpose: the ice type record changed algorithms over the
     # years, so a bar per year would compare different products. NSIDC ice age (Earthdata) does that job.
     status["osi_type"] = {"date": f"{day}", "myi_mkm2": round(ar["myi"], 3), "fyi_mkm2": round(ar["fyi"], 3)}
