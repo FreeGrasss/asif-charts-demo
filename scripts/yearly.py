@@ -49,6 +49,10 @@ def chart(data_name, out_name, label, credit):
     fig, ax = plt.subplots(figsize=(12, 7.5))
     ax.set_facecolor(BG)
 
+    # the shadow: lowest and highest value of every earlier year, day by day
+    band = df[df["year"] < this].groupby("x")["val"].agg(["min", "max"]).sort_index()
+    ax.fill_between(band.index, band["min"], band["max"], color=TITLE, alpha=0.09, lw=0, zorder=0)
+
     for name, (a, b, color) in DECADES.items():
         d = df[(df["year"] >= a) & (df["year"] <= b)]
         if d["year"].nunique() < 5:
@@ -89,6 +93,9 @@ def chart(data_name, out_name, label, credit):
     ax.annotate(f"{credit} · Decade averages smoothed over 5 days · Chart: ASIF Charts",
                 xy=(1, 0), xycoords="axes fraction", xytext=(0, -104), textcoords="offset points",
                 ha="right", fontsize=8, style="italic", color=TITLE)
+    ax.annotate(f"Shaded: lowest to highest of every earlier year ({int(df['year'].min())}-{prev})",
+                xy=(0, 0), xycoords="axes fraction", xytext=(0, -104), textcoords="offset points",
+                ha="left", fontsize=8, color=TITLE)
     fig.savefig(f"{out_name} 5.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print(f"[yearly] {out_name} 5.png, latest {last:%Y-%m-%d}")

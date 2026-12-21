@@ -22,8 +22,8 @@
   <section class="card enso-status warm" id="hist-status">
     <div class="enso-big"><span class="hl-cat">Where we are now</span><strong id="hist-phase">…</strong></div>
     <div class="enso-nums">
-      <div><b id="hist-co2">…</b><span>CO2 in the air (ppm)</span></div>
-      <div><b id="hist-icemax">…</b><span>Highest CO2 in 800,000 years of ice (ppm)</span></div>
+      <div><b id="hist-co2">…</b><span>CO2 in the air now (ppm)</span></div>
+      <div><b id="hist-icemax">…</b><span>The most it ever was before, in 800,000 years of ice cores (ppm)</span></div>
       <div><b id="hist-temp">…</b><span id="hist-temp-label">Global temperature, compared with 1850-1900 (°C)</span></div>
       <div><b id="hist-ten">…</b><span>Average of the last 10 years (°C)</span></div>
     </div>
@@ -71,7 +71,7 @@
   fetch("charts/history/history_status.json", { cache: "no-store" }).then(r => r.json()).then(s => {
     const sign = v => (v > 0 ? "+" : "") + v.toFixed(2);
     const set = (id, v) => document.getElementById(id).textContent = v;
-    set("hist-phase", "CO2 is " + Math.round(100 * (s.co2_now / s.co2_ice_max - 1)) + "% above anything in 800,000 years of ice");
+    set("hist-phase", "There is " + Math.round(100 * (s.co2_now / s.co2_ice_max - 1)) + "% more CO2 in the air than at any time in the last 800,000 years");
     set("hist-co2", Math.round(s.co2_now));
     set("hist-icemax", Math.round(s.co2_ice_max));
     set("hist-temp", sign(s.latest));

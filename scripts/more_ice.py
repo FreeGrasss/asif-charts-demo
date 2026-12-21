@@ -65,6 +65,9 @@ def year_chart(s, title, credit, name, status_key, status):
     last = s.index.max(); this = last.year
     fig, ax = plt.subplots(figsize=(12, 7.5))
     ax.set_facecolor(BG); ax.grid(True, ls="--", color=GRID, alpha=.6)
+    # the shadow: lowest and highest value of every earlier year, day by day
+    band = df[df.year < this].groupby("x")["v"].agg(["min", "max"]).sort_index()
+    ax.fill_between(band.index, band["min"], band["max"], color=INK, alpha=0.09, lw=0, zorder=0)
     for nm, (a, b, c) in DECADES.items():
         d = df[(df.year >= a) & (df.year <= b)]
         if d.year.nunique() >= 5:
@@ -88,6 +91,8 @@ def year_chart(s, title, credit, name, status_key, status):
     ax.legend(loc="lower center", bbox_to_anchor=(0.5, -0.2), ncol=8, fontsize=9, frameon=False)
     ax.annotate(credit, xy=(1, 0), xycoords="axes fraction", xytext=(0, -98), textcoords="offset points",
                 ha="right", fontsize=8, style="italic", color=INK)
+    ax.annotate(f"Shaded: lowest to highest of every earlier year ({int(df.year.min())}-{this - 1})", xy=(0, 0), xycoords="axes fraction",
+                xytext=(0, -98), textcoords="offset points", ha="left", fontsize=8, color=INK)
     fig.savefig(OUT / name, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     status[status_key] = {"date": f"{last:%Y-%m-%d}", "value": round(float(today), 3), "rank_low": rank, "years": int(len(same))}
