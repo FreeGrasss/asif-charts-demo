@@ -21,7 +21,7 @@
 <main>
   <section id="forecast" hidden>
     <div class="panel-head"><h2>The next ten days</h2><span class="src" id="fc-runs"></span></div>
-    <p class="intro">Forecast maps drawn for this site, twice a day, from the European model (ECMWF) and the American one (GFS): one picture for every six hours, ten days ahead. Pick a region, click a map to play it, step through it one picture at a time, double-click for full screen. The thin black lines are lines of equal air pressure: wind blows along them, and the closer together they lie, the harder it blows. L and H mark the lows and the highs. The first days of a forecast are solid; treat everything after day five or six as one possibility among several.</p>
+    <p class="intro">Forecast maps drawn for this site, three times a day, from the newest run of the European model (ECMWF) and the American one (GFS): one picture for every six hours, ten days ahead. Pick a region, click a map to play it, step through it one picture at a time, double-click for full screen. The thin black lines are lines of equal air pressure: wind blows along them, and the closer together they lie, the harder it blows. L and H mark the lows and the highs. The first days of a forecast are solid; treat everything after day five or six as one possibility among several.</p>
     <div class="tabs" id="fc-tabs" role="tablist" aria-label="Region"></div>
     <div id="fc-body"></div>
   </section>
@@ -100,6 +100,8 @@
   // Forecast maps: made in the same repository as the animations (forecast.py), three times a day.
   fetch(GIFS + "forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     if (!d.items || !d.items.length) return;
+    // an old forecast is worse than none: after a day and a half without a new one the section stays hidden
+    if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const short = { arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", antarctic: "Antarctic", places: "Twelve places" };
     const about = { temp: "Colours: temperature at 2 m. Dashed purple line: 0 °C.", wind: "Colours: wind speed at 10 m. Arrows: where it blows to.",
