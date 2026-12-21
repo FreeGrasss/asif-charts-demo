@@ -110,6 +110,8 @@ def xdates(days):
 def region_chart(name, label, measure, tbl, src="nsidc"):
     cur, day, val = latest(tbl)
     fig, ax = plt.subplots(figsize=(12, 6.5))
+    earlier = tbl[[y for y in tbl.columns if y < cur]]
+    ax.fill_between(xdates(tbl.index), earlier.min(axis=1), earlier.max(axis=1), color="#c7e3ef", lw=0, zorder=0, label=f"Range {min(earlier.columns)}-{cur - 1}")
     for dec, col in DECADES.items():
         cols = [y for y in tbl.columns if dec <= y < dec + 10]
         if cols:

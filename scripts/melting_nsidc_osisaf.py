@@ -572,6 +572,11 @@ def generate_charts(df, source_name, metric):
         if not year_data.empty:
             plt.plot(year_data['day_of_year_dt'], year_data['val_daily'], label=str(y), color=color, linestyle=style, linewidth=2)
 
+    # Range shadow: lowest and highest of every earlier year, day by day (added at Freegrass's request, 21 Dec 2026)
+    _past = df[df['year'] < current_year].groupby('day_of_year_dt')['val_daily'].agg(['min', 'max']).sort_index()
+    _past['min'] = _past['min'].rolling(7, center=True, min_periods=1).min()
+    _past['max'] = _past['max'].rolling(7, center=True, min_periods=1).max()
+    plt.fill_between(_past.index, _past['min'], _past['max'], color="#c7e3ef", linewidth=0, zorder=0, label="Range of all earlier years")
     plt.plot(curr_data['day_of_year_dt'], curr_data['val_daily'], label=f"{current_year}", color=NEGATIVE_COLOR, linewidth=3.5, zorder=10)
 
     plt.title(f"{source_name} Arctic Sea Ice {metric}{title_suffix} in km² | As at {date_formatted}", fontsize=12, fontweight='bold', pad=15, color=TEXT_COLOR)

@@ -86,6 +86,10 @@ def fdd_chart(s):
 
     fig, ax = plt.subplots(figsize=(12, 7))
     style(ax, f"Arctic freezing degree days since 1 September | As at {last:%d %b %Y}")
+    first = s.index.min().year + (1 if s.index.min().month > 9 else 0)
+    every = pd.concat([season(y) for y in range(first, this)], axis=1)
+    every = every[every.index < 365]
+    ax.fill_between(every.index, every.min(axis=1), every.max(axis=1), color="#c7e3ef", lw=0, zorder=0, label=f"Range {first}/{str(first + 1)[-2:]}-{this - 1}/{str(this)[-2:]}")
     base = pd.concat([season(y) for y in range(1991, 2020)], axis=1)
     ax.plot(base.index, base.mean(axis=1), color="#3f5e78", lw=2.5, label="1991-2020 average")
     early = pd.concat([season(y) for y in range(1950, 1980)], axis=1).mean(axis=1)

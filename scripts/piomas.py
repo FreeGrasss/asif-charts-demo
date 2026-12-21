@@ -74,6 +74,9 @@ def chart_daily(df):
     base = datetime.datetime(2001, 1, 1)
     to_x = lambda d: [base + datetime.timedelta(days=int(v) - 1) for v in d]
 
+    past = df[(df.year < cur) & (df.day <= 365)].groupby("day")["volume"].agg(["min", "max"])
+    ax.fill_between(to_x(past.index), past["min"], past["max"], color="#c7e3ef", lw=0, zorder=0, label=f"Range {int(df.year.min())}-{cur - 1}")
+
     for dec, col in DECADE_COLORS.items():
         sub = df[(df.year >= dec) & (df.year < dec + 10) & (df.year < cur)]
         if sub.empty:

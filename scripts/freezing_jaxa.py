@@ -409,6 +409,11 @@ def generate_charts(df, metric):
             label_yr = f"{y-1}-{str(y)[-2:]}"
             plt.plot(year_data['day_of_season_dt'], year_data['val_daily'], label=label_yr, color=color, linestyle=style, linewidth=2)
 
+    # Range shadow: lowest and highest of every earlier season, day by day (added at Freegrass's request, 21 Dec 2026)
+    _past = df[df['season'] < current_season].groupby('day_of_season_dt')['val_daily'].agg(['min', 'max']).sort_index()
+    _past['min'] = _past['min'].rolling(7, center=True, min_periods=1).min()
+    _past['max'] = _past['max'].rolling(7, center=True, min_periods=1).max()
+    plt.fill_between(_past.index, _past['min'], _past['max'], color="#c7e3ef", linewidth=0, zorder=0, label="Range of all earlier seasons")
     plt.plot(curr_data['day_of_season_dt'], curr_data['val_daily'], label=curr_label_yr, color=CURRENT_SEASON_COLOR, linewidth=3.5, zorder=10)
 
     plt.title(f"{SOURCE_NAME} Arctic Sea Ice {metric} in km² | As at {date_formatted}", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)

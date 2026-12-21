@@ -1,1 +1,6 @@
 # Commands run from charts/ by the Try workflow (development only)
+python ../scripts/freezing_nsidc_osisaf.py
+python ../scripts/freezing_jaxa.py
+python ../scripts/piomas.py
+python ../scripts/temperature_more.py
+python ../scripts/regional.py
