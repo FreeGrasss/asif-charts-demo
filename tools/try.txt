@@ -1,3 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-bash ../tools/probe.sh
-python ../scripts/spirals.py
+python ../scripts/glaciers.py
