@@ -498,7 +498,6 @@ def generate_charts(df, source_name, metric):
     for spine in ax.spines.values():
         spine.set_color(GRID_COLOR)
 
-    ax.text(0.98, 0.98, "Developed by Gerontocrat\nFreegrass Edition", transform=ax.transAxes, ha='right', va='top', multialignment='center', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=4, fontsize=9, frameon=False, labelcolor=TEXT_COLOR)
     plt.tight_layout()
     fig = plt.gcf()
@@ -543,7 +542,6 @@ def generate_charts(df, source_name, metric):
     for spine in ax.spines.values():
         spine.set_color(GRID_COLOR)
 
-    ax.text(0.98, 0.98, "Developed by Gerontocrat\nFreegrass Edition", transform=ax.transAxes, ha='right', va='top', multialignment='center', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=5, fontsize=9, frameon=False, labelcolor=TEXT_COLOR)
     plt.tight_layout()
 
@@ -660,7 +658,6 @@ def generate_ranking_table(df, source_name, metric):
                 cell.get_text().set_color(POSITIVE_COLOR)
 
     fig.suptitle(title_text, fontsize=13, fontweight='bold', y=0.985, backgroundcolor=HIGHLIGHT, color=TEXT_COLOR)
-    fig.text(0.98, 0.985, "Developed by Gerontocrat\nFreegrass Edition", ha='right', va='top', multialignment='center', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     
     out_img = f"{source_name} {metric} 3.png"
     plt.savefig(out_img, dpi=200, bbox_inches='tight', pad_inches=0.15, facecolor='white')
@@ -841,7 +838,6 @@ def generate_projection_table(df, source_name, metric):
     fig.add_artist(Rectangle((0.01, _y_frac(bar2_bottom_in)), 0.98, _y_frac(banner_bar2_h_in), transform=fig.transFigure, facecolor=HIGHLIGHT, edgecolor='none', zorder=1))
     fig.text(0.5, _y_frac(bar2_bottom_in + banner_bar2_h_in / 2), sub_title, ha='center', va='center', fontsize=12, fontweight='bold', color=TEXT_COLOR, zorder=2)
     
-    fig.text(0.98, 0.985, "Developed by Gerontocrat\nFreegrass Edition", ha='right', va='top', multialignment='center', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
 
     out_img = f"{source_name} {metric} 4.png"
     plt.savefig(out_img, dpi=200, bbox_inches='tight', pad_inches=0.15, facecolor='white')

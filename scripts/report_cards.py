@@ -120,7 +120,7 @@ def card(src, out):
                      ha="left" if w < bar_w - 110 else "right",
                      color=c if w < bar_w - 110 else "white", fontweight="bold")
         fig.text(x0 / W, 1 - (H - 125) / H, "Red: less ice than then. Blue: more.", fontsize=9.5, color=MUTED, va="top")
-    fig.text((W - 50) / W, 30 / H, "Developed by Gerontocrat, Freegrass edition · ASIF Charts", fontsize=9,
+    fig.text((W - 50) / W, 30 / H, "ASIF Charts", fontsize=9,
              style="italic", color=MUTED, ha="right")
     fig.savefig(out, dpi=DPI, facecolor="white")
     plt.close(fig)
