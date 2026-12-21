@@ -13,18 +13,21 @@ MENU = [
     ("Highlights", "highlights.html"),
     ("Weather", "weather.html"),
     ("Charts", [
+        ("Sea ice", None),                                  # None: a small heading in the menu
         ("Daily extent &amp; area", "charts.html"),
-        ("Lows &amp; highs", "records.html"),
         ("Regional seas", "regional.html"),
         ("Global sea ice", "global.html"),
+        ("Lows &amp; highs", "records.html"),
+        ("Volume &amp; thickness", "volume.html"),
         ("Ice maps", "maps.html"),
         ("Drifting buoys", "buoys.html"),
-        ("Temperature", "temperature.html"),
+        ("Temperature &amp; snow", None),
+        ("Arctic temperature", "temperature.html"),
         ("Station temperatures", "stations.html"),
-        ("Climate history", "history.html"),
         ("Snow &amp; Greenland", "snow.html"),
+        ("Climate", None),
         ("Greenhouse gases", "climate.html"),
-        ("Volume", "volume.html"),
+        ("Climate history", "history.html"),
     ]),
     ("Topics", [
         ("Antarctica", "antarctica.html"),
@@ -55,7 +58,7 @@ def nav_for(current):
             parts.append(f'<a href="{href(target)}"{active}>{label}</a>')
         else:
             inside = any(p == current for _, p in target)
-            items = "".join(f'<a href="{href(p)}"{" class=\"active\"" if p == current else ""}>{l}</a>' for l, p in target)
+            items = "".join(f'<span class="nav-head">{l}</span>' if p is None else f'<a href="{href(p)}"{" class=\"active\"" if p == current else ""}>{l}</a>' for l, p in target)
             parts.append(f'<details class="nav-group{" active" if inside else ""}"><summary>{label}</summary><div class="nav-menu">{items}</div></details>')
     return '<div><nav class="site-nav" aria-label="Site menu">' + "".join(parts) + "</nav></div>"
 
@@ -65,7 +68,7 @@ def pages():
         if isinstance(target, str):
             yield target
         else:
-            yield from (p for _, p in target)
+            yield from (p for _, p in target if p)
 
 
 def main():

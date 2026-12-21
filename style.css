@@ -64,7 +64,7 @@ footer { text-align: center; color: var(--ink-soft); font-size: .88rem; padding:
 .lightbox.open { display: flex; }
 .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; background: #fff; }
 
-.site-nav { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-top: 1.4rem; padding: .35rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); position: relative; z-index: 1; }
+.site-nav { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: .35rem; margin-top: 1.4rem; padding: .35rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); position: relative; z-index: 5; }
 .site-nav a { color: #fff; text-decoration: none; font-weight: 600; padding: .5rem 1.1rem; border-radius: 999px; }
 .site-nav a:hover { background: rgba(255,255,255,.18); }
 .site-nav a.active { background: #fff; color: var(--accent-dark); }
@@ -366,3 +366,6 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .tc-note i { display: inline-block; width: 1rem; height: .2rem; margin: 0 .35rem 0 .7rem; vertical-align: middle; }
 .tc-note i:first-child { margin-left: 0; }
 .tc-note i.band { height: .7rem; }
+
+.nav-menu .nav-head { display: block; padding: .55rem .9rem .15rem; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.glance-new a { display: inline-block; margin-top: .3rem; font-size: .92rem; }
