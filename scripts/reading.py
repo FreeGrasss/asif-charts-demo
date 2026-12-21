@@ -96,10 +96,17 @@ BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "base
                "glacier national park hotel", "wolfpack", "varsity", "playoff"}
 
 
+# readers' letters and the like: local newspaper chains print the same page in many editions, which made one
+# rank as a "top story" (seen 21 Dec 2026)
+BLOCK_STARTS = ("letters:", "letter:", "letters to the editor", "letter to the editor", "your letters", "readers' letters",
+                "reader letters", "opinion roundup", "crossword", "quiz:", "puzzle")
+
+
 def is_noise(it):
     src = it.get("source", "").lower()
-    title = it.get("title", "").lower()
-    return any(b in src for b in BLOCK_SOURCES) or any(w in title for w in BLOCK_WORDS)
+    title = it.get("title", "").lower().strip()
+    return (any(b in src for b in BLOCK_SOURCES) or any(w in title for w in BLOCK_WORDS)
+            or title.startswith(BLOCK_STARTS) or "letters to the editor" in title)
 
 
 def cluster(items):
