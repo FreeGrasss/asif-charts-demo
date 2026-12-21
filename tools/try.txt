@@ -1,3 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-# walsh 3
-bash ../tools/probe.sh
+python ../scripts/history.py

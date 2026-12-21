@@ -6,6 +6,7 @@ Writes (run from inside charts/):
   history/Last 2000 years.png          global temperature (PAGES 2k) + thermometers
   history/Since 1850.png               the thermometer record (HadCRUT5)
   history/Central England.png          the longest thermometer series in the world, since 1659
+  history/Sea ice since 1850.png       Arctic sea ice extent in March and September since 1850 (Walsh et al. + Sea Ice Index)
   history/history_status.json          numbers for the page
 
 Sources: NOAA World Data Service for Paleoclimatology (EPICA Dome C, Antarctic CO2 composite, Temp12k, PAGES 2k),
@@ -34,6 +35,7 @@ MLO = "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.csv"
 HADCRUT_HOME = "https://www.metoffice.gov.uk/hadobs/hadcrut5/"
 HADCRUT = HADCRUT_HOME + "data/{v}/analysis/diagnostics/{v}.analysis.summary_series.global.monthly.csv"
 HADCRUT_KNOWN = ["HadCRUT.5.2.0.0", "HadCRUT.5.1.0.0"]       # tried if the home page can't be read
+WALSH = "https://noaadata.apps.nsidc.org/NOAA/G10010_V2/G10010_SIBT1850_V2.zip"
 HADCET = "https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_monthly_totals.txt"
 
 
@@ -273,6 +275,63 @@ def central_england(status):
     status["cet"] = {"year": int(df.year.iloc[-1]), "value": round(float(df.t.iloc[-1]), 2), "rank_warm": rank, "years": int(len(df))}
 
 
+def sea_ice_1850(status):
+    """Arctic sea ice since 1850: the Walsh et al. reconstruction (ship logs, whaling records, ice charts, then satellites;
+    ends 2017), continued with the NSIDC Sea Ice Index. The reconstruction never changes, so its table is taken out of
+    NSIDC's 73 MB archive once and kept as history/sea_ice_since_1850.csv."""
+    import zipfile
+    kept = OUT / "sea_ice_since_1850.csv"
+    if not kept.exists():
+        req = urllib.request.Request(WALSH, headers={"User-Agent": "ASIF-Charts (forum.arctic-sea-ice.net companion site)"})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            archive = zipfile.ZipFile(io.BytesIO(r.read()))
+        rows = []
+        for l in archive.read("sibt_extents_v2.csv").decode("utf-8", "replace").splitlines():
+            p = l.split(",")
+            if len(p) > 2 and p[0].isdigit() and len(p[0]) == 7:
+                day = pd.Timestamp(year=int(p[0][:4]), month=1, day=1) + pd.Timedelta(days=int(p[0][4:]) - 1)
+                rows.append((day.year, day.month, round(float(p[1]) / 1e6, 4)))
+        pd.DataFrame(rows, columns=["year", "month", "extent"]).to_csv(kept, index=False)
+    old = pd.read_csv(kept)
+    now = pd.read_csv("NSIDC_Extent.csv", parse_dates=["date"]).dropna()
+    daily = pd.Series(now.iloc[:, 1].values / 1e6, index=now["date"])
+    daily = daily[daily > 0]
+    n = daily.resample("MS").count()
+    monthly = daily.resample("MS").mean()[n >= 10]
+    if daily.index[-1].day < daily.index[-1].days_in_month - 2:
+        monthly = monthly[monthly.index < daily.index[-1].replace(day=1)]
+    fig, ax = plt.subplots(figsize=(12, 6.2))
+    style(ax)
+    for month, name, colour in ((3, "March, the yearly maximum", BLUE), (9, "September, the yearly minimum", RED)):
+        a = old[old.month == month].set_index("year").extent
+        b = monthly[monthly.index.month == month]
+        b = pd.Series(b.values, index=b.index.year)
+        both = a.index.intersection(b.index)
+        both = both[both >= 2008]
+        b = b + (a[both] - b[both]).mean()              # the two series measure slightly differently: line them up over 2008-2017
+        full = pd.concat([a, b[b.index > a.index.max()]])
+        ax.plot(full.index, full.values, color=colour, lw=1.1, alpha=.55)
+        ax.plot(full.index, full.rolling(10, min_periods=5).mean(), color=colour, lw=2.6, label=name)
+        ax.scatter(full.index[-1:], full.values[-1:], color=colour, s=36, zorder=5)
+        ax.annotate(f"{int(full.index[-1])}: {full.iloc[-1]:.1f}", xy=(full.index[-1], full.iloc[-1]), xytext=(6, 0), textcoords="offset points",
+                    va="center", fontsize=9, color=colour, fontweight="bold")
+        status["sea_ice_" + ("march" if month == 3 else "september")] = {
+            "year": int(full.index[-1]), "extent": round(float(full.iloc[-1]), 2),
+            "before_1950": round(float(full[full.index < 1950].mean()), 2), "lowest_before_1979": round(float(full[full.index < 1979].min()), 2)}
+    ax.axvline(1979, color=INK, lw=0.8, ls=":")
+    ax.annotate("satellites", xy=(1979, 1), xycoords=("data", "axes fraction"), xytext=(4, -12), textcoords="offset points", fontsize=8.5, color=INK)
+    ax.set_xlim(1848, full.index[-1] + 9)
+    ax.set_ylabel("Million km²", color=INK)
+    sep = status["sea_ice_september"]
+    ax.set_title(f"Arctic sea ice since 1850 | September {sep['year']}: {sep['extent']:.1f} million km² (before 1950 on average {sep['before_1950']:.1f})",
+                 fontsize=12, fontweight="bold", color=INK, pad=12)
+    ax.legend(loc="lower left", fontsize=9.5, frameon=False, title="Thick lines: average of the 10 years before", title_fontsize=8.5)
+    finish(fig, ax, "Sea ice since 1850.png",
+           "Data: Walsh et al., NSIDC G10010 v2 (1850-2017); NSIDC Sea Ice Index v4 after that · Chart: ASIF Charts",
+           "Before the satellites: ship logs, whaling records, coastal reports and national ice charts, pieced together month by month. The early\n"
+           "decades are uncertain, the summer ice edge least of all. From 2018 the Sea Ice Index is used, shifted to line up with the years they share.")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
@@ -281,7 +340,8 @@ def main():
         had, running = hadcrut()
     except Exception as e:
         print(f"[history] HadCRUT5 failed: {e}")
-    jobs = [("ice cores", lambda: ice_cores(status)), ("Central England", lambda: central_england(status))]
+    jobs = [("ice cores", lambda: ice_cores(status)), ("Central England", lambda: central_england(status)),
+            ("sea ice since 1850", lambda: sea_ice_1850(status))]
     if had is not None:
         jobs += [("12,000 years", lambda: last_12000(status, had)), ("2,000 years", lambda: last_2000(status, had)),
                  ("since 1850", lambda: since_1850(status, had, running))]
