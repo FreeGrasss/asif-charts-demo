@@ -101,7 +101,7 @@
   fetch(GIFS + "forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     if (!d.items || !d.items.length) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const short = { arctic: "Arctic", atlantic: "Greenland to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Baffin Bay", antarctic: "Antarctic", places: "Twelve places" };
+    const short = { arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", antarctic: "Antarctic", places: "Twelve places" };
     const about = { temp: "Colours: temperature at 2 m. Dashed purple line: 0 °C.", wind: "Colours: wind speed at 10 m. Arrows: where it blows to.",
                     precip: "Blue: snow. Green: rain. What falls in each six hours.", upper: "The air mass, clear of the surface, and the waves of the jet stream above it." };
     const model = { ECMWF: "ECMWF, the European model", GFS: "GFS, the American model" };
