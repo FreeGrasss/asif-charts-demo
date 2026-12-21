@@ -20,6 +20,7 @@ MENU = [
         ("Ice maps", "maps.html"),
         ("Drifting buoys", "buoys.html"),
         ("Temperature", "temperature.html"),
+        ("Station temperatures", "stations.html"),
         ("Climate history", "history.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Greenhouse gases", "climate.html"),
