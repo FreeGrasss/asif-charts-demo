@@ -36,6 +36,7 @@ METAR = "https://tgftp.nws.noaa.gov/data/observations/metar/cycles/{:02d}Z.TXT"
 GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 120
+VERSION = 2                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -199,7 +200,12 @@ def build_normals():
         for d, r in smooth.iterrows():
             normals.append((icao, int(d), round(r["mean"], 2), round(r["low"], 2), round(r["high"], 2)))
         last = s[s.index >= s.index.max() - pd.Timedelta(days=KEEP_DAYS)]
-        if s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
+        # A station number is sometimes reused for another place: if the latest values sit far from this station's
+        # own normal on average, they are not this station (seen for Frei in December 2026) and are left out.
+        off = float(np.mean([v - smooth.loc[doy_of(d), "mean"] for d, v in last.items()])) if len(last) else 0.0
+        if abs(off) > 8:
+            log(f"{name}: latest values of the long record are {off:+.1f} degrees from normal on average: not used")
+        elif s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
             recent += [(icao, d.strftime("%Y-%m-%d"), round(v, 1)) for d, v in last.items()]
         info[icao] = {"ghcn": gid, "years": int(base.index.year.nunique()), "ghcn_last": s.index.max().strftime("%Y-%m-%d")}
         log(f"{name}: {gid}, {info[icao]['years']} years in 1991-2020, long record to {info[icao]['ghcn_last']}")
@@ -208,13 +214,14 @@ def build_normals():
     pd.DataFrame(normals, columns=["icao", "doy", "mean", "low", "high"]).to_csv(os.path.join(OUT, "normals.csv"), index=False)
     pd.DataFrame(recent, columns=["icao", "date", "mean"]).to_csv(os.path.join(OUT, "ghcn_recent.csv"), index=False)
     with open(os.path.join(OUT, "normals_info.json"), "w") as f:
-        json.dump({"made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "stations": info}, f, indent=1)
+        json.dump({"made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "version": VERSION, "stations": info}, f, indent=1)
 
 
 def normals_fresh():
     try:
-        made = json.load(open(os.path.join(OUT, "normals_info.json")))["made"]
-        return (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.datetime.strptime(made, "%Y-%m-%d")).days < 30 \
+        saved = json.load(open(os.path.join(OUT, "normals_info.json")))
+        made = saved["made"]
+        return saved.get("version") == VERSION and (dt.datetime.now(dt.timezone.utc).replace(tzinfo=None) - dt.datetime.strptime(made, "%Y-%m-%d")).days < 30 \
             and os.path.exists(os.path.join(OUT, "normals.csv"))
     except Exception:
         return False
