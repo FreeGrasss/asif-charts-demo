@@ -6,7 +6,7 @@
 <title>Videos | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic weather and sea ice videos made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261221d">
+<link rel="stylesheet" href="style.css?v=20261221e">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
 <main>
   <section id="animations" hidden>
     <div class="panel-head"><h2>The weather over the Arctic, animated</h2><span class="src" id="anim-updated"></span></div>
-    <p class="intro">The original animations, sharper than on YouTube. Click a picture to play it, click again to pause. Drag the slider to move through it, or step one frame at a time. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
+    <p class="intro">The original animations, sharper than on YouTube. Click a picture to play it, click again to pause. Drag the slider to move through it, or step one frame at a time. Double-click for full screen. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
     <div class="grid" id="anim-grid"></div>
   </section>
   <div id="featured"></div>
@@ -54,7 +54,7 @@
       '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
   }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
 </script>
-<script src="player.js?v=1"></script>
+<script src="player.js?v=2"></script>
 <script>
   // Full-quality GIFs live in a separate repository (FreeGrasss/asif-gifs) that keeps no history.
   const GIFS = "https://freegrasss.github.io/asif-gifs/";

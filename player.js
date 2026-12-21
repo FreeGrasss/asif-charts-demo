@@ -1,6 +1,7 @@
 // Animation player, used on videos.html and maps.html.
 // Click the picture (or the button) to play or pause. At the end it waits a moment before starting again.
 // The slider moves through the animation; the frame buttons step one picture at a time.
+// Double-click the picture (or the button at the right) for full screen; again, or Esc, to go back.
 window.animPlayer = function (fig) {
   const vid = fig.querySelector("video");
   if (!vid || fig.dataset.player) return;
@@ -9,9 +10,9 @@ window.animPlayer = function (fig) {
   vid.loop = false;
   const bar = document.createElement("div");
   bar.className = "anim-bar";
-  bar.innerHTML = '<button class="anim-play" aria-label="Play or pause">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the animation">';
+  bar.innerHTML = '<button class="anim-play" aria-label="Play or pause">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the animation"><button class="anim-full" aria-label="Full screen" title="Full screen (or double-click the picture)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>';
   vid.after(bar);
-  const btn = bar.firstChild, slider = bar.lastChild;
+  const btn = bar.firstChild, slider = bar.querySelector("input");
   let timer = null;
   // length of one frame: from the page (data-fps) or worked out from the number of frames
   const frame = () => {
@@ -26,14 +27,21 @@ window.animPlayer = function (fig) {
   const toggle = () => {
     clearTimeout(timer);
     if (vid.ended) vid.currentTime = 0;
-    if (vid.paused) vid.play(); else vid.pause();
+    if (vid.paused) vid.play().catch(() => {}); else vid.pause();
   };
+  const full = () => {
+    if (document.fullscreenElement) return document.exitFullscreen();
+    if (fig.requestFullscreen) fig.requestFullscreen().catch(() => {});
+    else if (vid.webkitEnterFullscreen) vid.webkitEnterFullscreen();      // iPhone: only the video itself can go full screen
+  };
+  vid.addEventListener("dblclick", full);
+  bar.querySelector(".anim-full").addEventListener("click", full);
   vid.addEventListener("click", toggle);
   btn.addEventListener("click", toggle);
   vid.addEventListener("play", () => { btn.textContent = "❚❚"; });
   vid.addEventListener("pause", () => { btn.textContent = "▶"; });
   vid.addEventListener("timeupdate", () => { if (vid.duration) slider.value = 1000 * vid.currentTime / vid.duration; });
-  vid.addEventListener("ended", () => { timer = setTimeout(() => { vid.currentTime = 0; vid.play(); }, 1800); });
+  vid.addEventListener("ended", () => { timer = setTimeout(() => { vid.currentTime = 0; vid.play().catch(() => {}); }, 1800); });
   slider.addEventListener("input", () => { clearTimeout(timer); vid.pause(); whenReady(() => { vid.currentTime = slider.value / 1000 * vid.duration; }); });
   fig.addEventListener("click", e => {
     const t = e.target;
