@@ -4,9 +4,11 @@ Temperature at weather stations around the Arctic and on Antarctica (asked for o
 
 Two sources, both from NOAA and both free to download:
 - What the stations report every hour (METAR), from the US National Weather Service. Each run reads the last 24 hours
-  and adds them to charts/stations/obs.csv, which keeps 120 days. That is the 'now' and the last months.
+  and adds them to charts/stations/obs.csv (kept five days); the daily means made from them go into
+  charts/stations/daily.csv, which keeps 400 days. That is the 'now' and the last year.
 - The long record of each station (GHCN-Daily, NOAA NCEI): the normal for every day of the year (1991-2020) and the
-  daily values up to a few weeks ago. Read once a month and kept in charts/stations/normals.csv and ghcn_recent.csv.
+  daily values up to a few weeks ago, and the mean of every year of the record. Read once a month and kept in
+  charts/stations/normals.csv, ghcn_recent.csv and annual.csv.
 
 The daily feed many station pages were built on (NOAA's Global Summary of the Day) stopped in August 2025.
 Stations on the Russian Arctic coast and islands do not report in the hourly feed, so they are not here.
@@ -35,8 +37,9 @@ AGENT = "ASIF Charts (forum.arctic-sea-ice.net companion site)"
 METAR = "https://tgftp.nws.noaa.gov/data/observations/metar/cycles/{:02d}Z.TXT"
 GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
-KEEP_DAYS = 120
-VERSION = 2                       # raise it to have the normals made again at the next run
+KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
+KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
+VERSION = 3                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -146,7 +149,7 @@ def update_obs():
     newest = obs["time"].max()
     if pd.isna(newest):
         raise RuntimeError("no hourly reports at all")
-    obs = obs[obs["time"] >= newest - pd.Timedelta(days=KEEP_DAYS)].sort_values(["icao", "time"])
+    obs = obs[obs["time"] >= newest - pd.Timedelta(days=KEEP_HOURLY)].sort_values(["icao", "time"])
     out = obs.copy()
     out["time"] = out["time"].dt.strftime("%Y-%m-%d %H:%M")
     out.to_csv(path, index=False)
@@ -162,7 +165,7 @@ def build_normals():
         wmo = line[80:85].strip()
         if wmo:
             by_wmo.setdefault(wmo, []).append(line[:11])
-    normals, recent, info = [], [], {}
+    normals, recent, annual, info = [], [], [], {}
     for name, place, icao, wmo, lat, lon, region, *hints in STATIONS:
         best = None
         ids = list(by_wmo.get(wmo, []))
@@ -207,12 +210,15 @@ def build_normals():
             log(f"{name}: latest values of the long record are {off:+.1f} degrees from normal on average: not used")
         elif s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
             recent += [(icao, d.strftime("%Y-%m-%d"), round(v, 1)) for d, v in last.items()]
+        per_year = s.groupby(s.index.year).agg(["mean", "count"])
+        annual += [(icao, int(y), round(float(r["mean"]), 2)) for y, r in per_year.iterrows() if r["count"] >= 330]
         info[icao] = {"ghcn": gid, "years": int(base.index.year.nunique()), "ghcn_last": s.index.max().strftime("%Y-%m-%d")}
         log(f"{name}: {gid}, {info[icao]['years']} years in 1991-2020, long record to {info[icao]['ghcn_last']}")
     if not normals:
         raise RuntimeError("no long record could be read")
     pd.DataFrame(normals, columns=["icao", "doy", "mean", "low", "high"]).to_csv(os.path.join(OUT, "normals.csv"), index=False)
     pd.DataFrame(recent, columns=["icao", "date", "mean"]).to_csv(os.path.join(OUT, "ghcn_recent.csv"), index=False)
+    pd.DataFrame(annual, columns=["icao", "year", "mean"]).to_csv(os.path.join(OUT, "annual.csv"), index=False)
     with open(os.path.join(OUT, "normals_info.json"), "w") as f:
         json.dump({"made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "version": VERSION, "stations": info}, f, indent=1)
 
@@ -244,39 +250,74 @@ def panel(ax, name, days, norm, last_day, show_from):
         ax.fill_between(dates, n["low"].values, n["high"].values, color="#c7e3ef", label="Usual range (1991-2020)")
         ax.plot(dates, n["mean"].values, color=NAVY, lw=1, label="Normal")
     part = days[days.index >= show_from]
-    ax.plot(part.index, part.values, color=RED, lw=1.6, label="Daily mean")
+    line = part.reindex(pd.date_range(part.index.min(), part.index.max())) if len(part) else part     # gaps stay gaps
+    ax.plot(line.index, line.values, color=RED, lw=1.1, label="Daily mean")
     if len(part):
         ax.plot(part.index[-1], part.values[-1], "o", color=RED, ms=3.5)
     ax.axhline(0, color="#5b1a8c", lw=0.7, linestyle="dashed")
     ax.set_title(name, fontsize=9.5, fontweight="bold", color=NAVY, loc="left", pad=3)
     ax.tick_params(labelsize=7.5)
-    ax.xaxis.set_major_locator(mdates.MonthLocator())
-    ax.xaxis.set_major_formatter(mdates.DateFormatter("%-d %b"))
+    ax.xaxis.set_major_locator(mdates.MonthLocator(interval=2))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
+    ax.set_xlim(show_from, last_day + pd.Timedelta(days=3))
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
 
 
 def picture(region, rows, daily, normals, last_day):
-    rows = [r for r in rows if len(daily.get(r["icao"], [])) and (daily[r["icao"]].index >= last_day - pd.Timedelta(days=90)).sum() >= 5]
+    rows = [r for r in rows if len(daily.get(r["icao"], [])) and (daily[r["icao"]].index >= last_day - pd.Timedelta(days=365)).sum() >= 5]
     if not rows:
         return
     n = len(rows)
     cols = 4 if n > 4 else n
     lines = int(np.ceil(n / cols))
     fig, axes = plt.subplots(lines, cols, figsize=(13.2, 2.35 * lines + (0.9 if lines > 1 else 1.3)), squeeze=False)   # always the full width: title and legend share the top line
-    show_from = last_day - pd.Timedelta(days=90)
+    show_from = last_day - pd.Timedelta(days=365)
     for ax, r in zip(axes.ravel(), rows):
         panel(ax, r["name"], daily.get(r["icao"], pd.Series(dtype=float)), normals.get(r["icao"]), last_day, show_from)
     for ax in axes.ravel()[n:]:
         ax.set_axis_off()
     handles, labels = axes.ravel()[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper right", ncol=3, fontsize=8, frameon=False, bbox_to_anchor=(0.995, 0.995))
-    fig.suptitle(f"{region} stations: temperature day by day, °C, to {last_day:%-d %B %Y}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
+    fig.suptitle(f"{region} stations: the last twelve months day by day, °C, to {last_day:%-d %B %Y}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
     fig.text(0.99, 0.004, "Daily means of the hourly reports (NOAA NWS) and the long station records (NOAA GHCN-Daily). North to south. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97 if lines > 2 else 0.93 if lines == 2 else 0.9))
     fig.savefig(os.path.join(OUT, f"{region} stations.png"), dpi=150, facecolor="white")
     plt.close(fig)
+
+
+def long_records(rows, annual):
+    """The mean of every year of each station's record, with a ten-year running mean."""
+    rows = [r for r in rows if (annual["icao"] == r["icao"]).sum() >= 30]
+    if not rows:
+        return None
+    cols = 4
+    lines = int(np.ceil(len(rows) / cols))
+    fig, axes = plt.subplots(lines, cols, figsize=(13.2, 2.3 * lines + 0.9), squeeze=False)
+    for ax, r in zip(axes.ravel(), rows):
+        a = annual[annual["icao"] == r["icao"]].set_index("year")["mean"].sort_index()
+        full = a.reindex(range(int(a.index.min()), int(a.index.max()) + 1))
+        ax.set_facecolor(BG)
+        ax.grid(True, linestyle="--", alpha=0.5)
+        ax.plot(full.index, full.values, color="#7f9bb3", lw=0.9, marker="o", ms=1.8, label="Year")
+        ax.plot(full.index, full.rolling(10, min_periods=7).mean().values, color=RED, lw=1.8, label="Ten-year mean")
+        ax.set_title(f"{r['name']}, since {int(a.index.min())}", fontsize=9.5, fontweight="bold", color=NAVY, loc="left", pad=3)
+        ax.tick_params(labelsize=7.5)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    for ax in axes.ravel()[len(rows):]:
+        ax.set_axis_off()
+    handles, labels = axes.ravel()[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper right", ncol=2, fontsize=8, frameon=False, bbox_to_anchor=(0.995, 0.995))
+    last = int(annual["year"].max())
+    fig.suptitle(f"The long records: mean temperature of every year, °C, to {last}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
+    fig.text(0.99, 0.004, "Years with at least 330 days of data. Each panel has its own scale. Data: NOAA GHCN-Daily. North to south. ASIF Charts",
+             ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
+    fig.tight_layout(rect=(0, 0.02, 1, 0.97 if lines > 2 else 0.93))
+    fig.savefig(os.path.join(OUT, "Long records.png"), dpi=150, facecolor="white")
+    plt.close(fig)
+    return len(rows)
 
 
 def main():
@@ -302,13 +343,29 @@ def main():
         info = {}
     newest = obs["time"].max()
     today = newest.normalize()
+    # our own daily means, built up run by run: whole days with reports in at least 12 different hours
+    dpath = os.path.join(OUT, "daily.csv")
+    try:
+        kept = pd.read_csv(dpath, parse_dates=["date"])
+    except Exception:
+        kept = pd.DataFrame(columns=["icao", "date", "mean"])
+    fresh = []
+    for icao, g in obs.groupby("icao"):
+        hourly = g.set_index("time")["temp"]
+        hourly = hourly.groupby(hourly.index.floor("h")).mean()
+        per_day = hourly.groupby(hourly.index.normalize()).agg(["mean", "count"])
+        for d, r in per_day[(per_day["count"] >= 12) & (per_day.index < today)].iterrows():
+            fresh.append((icao, d, round(float(r["mean"]), 1)))
+    kept = pd.concat([kept, pd.DataFrame(fresh, columns=["icao", "date", "mean"])]).drop_duplicates(["icao", "date"], keep="last")
+    kept["date"] = pd.to_datetime(kept["date"])
+    kept = kept[kept["date"] >= today - pd.Timedelta(days=KEEP_DAYS)].sort_values(["icao", "date"])
+    kept.to_csv(dpath, index=False)
     rows, daily = [], {}
     for name, place, icao, wmo, lat, lon, region, *_ in STATIONS:
         o = obs[obs["icao"] == icao].set_index("time")["temp"]
         # daily means of our own hourly reports: whole days with reports in at least 12 different hours
         hourly = o.groupby(o.index.floor("h")).mean()
-        per_day = hourly.groupby(hourly.index.normalize()).agg(["mean", "count"])
-        own = per_day[(per_day["count"] >= 12) & (per_day.index < today)]["mean"]
+        own = kept[kept["icao"] == icao].set_index("date")["mean"]
         long = rec[rec["icao"] == icao].set_index("date")["mean"]
         days = pd.concat([long[~long.index.isin(own.index)], own]).sort_index()
         days = days[days.index >= today - pd.Timedelta(days=KEEP_DAYS)]
@@ -346,6 +403,11 @@ def main():
                 picture(region, part, daily, normals, today - pd.Timedelta(days=1))
             except Exception as e:
                 log(f"picture for {region}: {e!r}")
+    try:
+        n_long = long_records(rows, pd.read_csv(os.path.join(OUT, "annual.csv")))
+        log(f"long records drawn for {n_long} stations")
+    except Exception as e:
+        log(f"long records: {e!r}")
     reporting = [r for r in rows if "now" in r]
     with open(os.path.join(OUT, "stations.json"), "w") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "newest_report": newest.strftime("%Y-%m-%d %H:%M"),
