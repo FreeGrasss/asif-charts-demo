@@ -71,11 +71,17 @@
         ${sec.items.filter(i => i.title).length ? `<ul class="feed">${sec.items.filter(i => i.title).map(li).join("")}</ul>`
           : `<p class="feed-src">Nothing here yet. Suggestions welcome in the <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a>!</p>`}
       </section>`).join("");
-    const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum" }, d.topics || { news: "Ice & cryosphere" });
+    // What members share on the forum is kept in two tabs: the ice and science boards, and everything else
+    // (energy, politics, technology). The same split as the front page, which shows only the first.
+    const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum: ice" }, d.topics || { news: "Ice & cryosphere" }, { shared_rest: "Shared on the forum: the rest" });
     const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them.",
-                    shared: "Articles that forum members posted in their threads, newest first." };
-    d.shared = (window.__shared || []).map(a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10),
-                                                   via: a.post, topic: a.topic, image: a.image, summary: a.summary }));
+                    shared: "Articles that forum members posted in the ice and science threads, newest first.",
+                    shared_rest: "Articles that forum members posted in the other boards: energy and green tech, policy, consequences and the rest. Newest first." };
+    const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere"];
+    const asItem = a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10), via: a.post, topic: a.topic, image: a.image, summary: a.summary });
+    const isIce = a => ICE_BOARDS.some(b => (a.board || "").includes(b));
+    d.shared = (window.__shared || []).filter(isIce).map(asItem);
+    d.shared_rest = (window.__shared || []).filter(a => !isIce(a)).map(asItem);
     const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
     window.__newsItems = [];
     // every story is a card with the picture the publisher provides for sharing (always linked to the article)

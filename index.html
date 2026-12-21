@@ -22,6 +22,7 @@
 <main>
   <div class="panel-head"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
   <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
+  <p class="extras" style="margin-top:.6rem">Only what was shared in the ice and science boards is shown here. <a href="news.html">Everything else members share (energy, green tech, politics) is on News &amp; research →</a></p>
 
   <div class="panel-head" style="margin-top:1.75rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
   <div class="highlights compact" id="front-highlights"></div>
@@ -149,7 +150,7 @@
   fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(all => {
     const list = all.filter(a => a.article !== false && a.title && a.title !== a.site);
     const ice = list.filter(a => ICE_BOARDS.some(b => (a.board || "").includes(b)));
-    document.getElementById("shared").innerHTML = (ice.length ? ice : list).slice(0, 9).map(shareCard).join("") || '<p class="feed-src">No articles shared yet.</p>';
+    document.getElementById("shared").innerHTML = ice.slice(0, 9).map(shareCard).join("") || '<p class="feed-src">No articles shared yet.</p>';
   }).catch(() => document.getElementById("shared").innerHTML = '<p class="feed-src">The shared articles are being collected. Check back soon.</p>');
   const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
     return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
