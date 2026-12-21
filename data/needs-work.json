@@ -130,6 +130,42 @@
      "was": "iabp.apl.washington.edu (moved)",
      "note": "Back as a daily map: every buoy north of 60°N and the temperature it reports.",
      "now": "maps.html"
+    },
+    {
+     "name": "University of Bremen AMSR2 time series",
+     "was": "seaice.uni-bremen.de (moved)",
+     "note": "Back, from Bremen's own extent and area series: every year since 1978.",
+     "now": "charts.html"
+    },
+    {
+     "name": "Satellite images of the Arctic",
+     "was": "DMI MODIS mosaics (offline)",
+     "note": "Back as a daily infrared picture of the whole Arctic from NASA's Aqua satellite. A true-colour picture can join it when the sun returns in March.",
+     "now": "maps.html"
+    },
+    {
+     "name": "Jet stream map",
+     "was": "SFSU (offline)",
+     "note": "Back as an animation: the jet stream over the whole hemisphere, the last 2 days and the next 5, renewed three times a day.",
+     "now": "videos.html"
+    },
+    {
+     "name": "Arctic weather and pressure maps",
+     "was": "DMI, NOAA PSL, Environment Canada, UW",
+     "note": "Back as animations: sea level pressure, wind, temperature and more, renewed three times a day.",
+     "now": "videos.html"
+    },
+    {
+     "name": "Forecast maps",
+     "was": "Climate Reanalyzer",
+     "note": "Back as animations: every one runs five days into the forecast.",
+     "now": "videos.html"
+    },
+    {
+     "name": "Arctic Oscillation forecast",
+     "was": "NOAA CPC",
+     "note": "Back: the last 90 days and the two-week forecast of all 31 runs of NOAA's GEFS model.",
+     "now": "snow.html"
     }
    ]
   },
@@ -138,39 +174,9 @@
    "title": "We can rebuild these (on our list)",
    "items": [
     {
-     "name": "University of Bremen AMSR2 time series",
-     "was": "seaice.uni-bremen.de (moved)",
-     "note": "We can compute extent and area from Bremen's 6.25 km daily maps."
-    },
-    {
      "name": "NSIDC sea ice age",
      "was": "nsidc.org",
      "note": "Weekly ice age maps and the multi-year ice history. Needs the Earthdata login, which we have now."
-    },
-    {
-     "name": "Satellite images of the Arctic",
-     "was": "DMI MODIS mosaics (offline)",
-     "note": "NASA Worldview snapshots are public domain. We can add a daily true-colour view."
-    },
-    {
-     "name": "Jet stream map",
-     "was": "SFSU (offline)",
-     "note": "Freegrass has a jet stream script we can build on."
-    },
-    {
-     "name": "Arctic weather and pressure maps",
-     "was": "DMI, NOAA PSL, Environment Canada, UW",
-     "note": "NOAA PSL and Environment Canada still publish their maps. We can add them as live images."
-    },
-    {
-     "name": "Forecast maps",
-     "was": "Climate Reanalyzer",
-     "note": "Climate Reanalyzer's forecast maps are still online."
-    },
-    {
-     "name": "Arctic Oscillation forecast",
-     "was": "NOAA CPC",
-     "note": "CPC's AO graphs stopped updating in 2022. We can chart the AO index data ourselves."
     }
    ]
   },

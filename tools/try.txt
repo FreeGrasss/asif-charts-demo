@@ -1,4 +1,2 @@
 # Commands run from charts/ by the Try workflow (development only)
-python ../scripts/worldview.py
-python ../scripts/more_ice.py
 python ../scripts/snow_ocean.py

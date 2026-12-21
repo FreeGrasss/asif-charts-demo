@@ -146,12 +146,10 @@ def sst(region, label, fname):
 # ---------- Arctic Oscillation (NOAA CPC) ----------
 def ao():
     credit = "Data: NOAA Climate Prediction Center"
-    rows = re.findall(r"(\d{4})\s+(\d{1,2})\s+(\d{1,2})\s*(-?\d+\.\d+)",
-                      fetch("https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.index.b500101.current.ascii").decode())
-    df = pd.DataFrame(rows, columns=["y", "m", "d", "ao"]).astype({"y": int, "m": int, "d": int, "ao": float})
-    df = df[df["ao"] > -90]
-    df["date"] = pd.to_datetime(dict(year=df.y, month=df.m, day=df.d))
-    df = df.dropna().set_index("date")["ao"]
+    # the daily CSV is a few days behind; the older text file CPC also publishes is only refreshed once a month
+    obs = pd.read_csv(io.BytesIO(fetch("https://ftp.cpc.ncep.noaa.gov/cwlinks/norm.daily.ao.cdas.z1000.19500101_current.csv")))
+    obs["date"] = pd.to_datetime(dict(year=obs.year, month=obs.month, day=obs.day))
+    df = obs.set_index("date")["ao_index_cdas"].dropna()
     last = df[df.index > df.index[-1] - pd.Timedelta(days=365)]
     fig, ax = plt.subplots(figsize=(12, 5.5))
     ax.bar(last.index, last.values, width=1.0, color=np.where(last.values >= 0, "#d9534f", "#2f7ca3"))
@@ -168,7 +166,7 @@ def ao():
 
 def ao_forecast():
     """The last 90 days of the AO and where the 31 runs of NOAA's GEFS ensemble take it in the next two weeks."""
-    credit = "Data: NOAA Climate Prediction Center (observed: CDAS, forecast: GEFS ensemble)"
+    credit = "Data: NOAA Climate Prediction Center (CDAS, GEFS)"
     base = "https://ftp.cpc.ncep.noaa.gov/cwlinks/"
     obs = pd.read_csv(io.BytesIO(fetch(base + "norm.daily.ao.cdas.z1000.19500101_current.csv")))
     obs["date"] = pd.to_datetime(dict(year=obs.year, month=obs.month, day=obs.day))
@@ -189,7 +187,7 @@ def ao_forecast():
     style(ax, f"Arctic Oscillation: the last 90 days and the forecast | Forecast of {run:%d-%b-%Y}: {mean.iloc[-1]:+.1f} by {mean.index[-1]:%d %b}", credit)
     ax.set_ylabel("AO index", color=INK)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%d %b"))
-    ax.annotate("Each thin line is one run of the same weather model with a slightly different start. Close together: a confident forecast. Fanning out: anyone's guess.",
+    ax.annotate("Each thin line is one run of the same weather model with a slightly different start.\nClose together: a confident forecast. Fanning out: anyone's guess.",
                 xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
     ax.legend(frameon=False, loc="upper left", ncol=4, fontsize=9)
     save(fig, "AO forecast.png")
