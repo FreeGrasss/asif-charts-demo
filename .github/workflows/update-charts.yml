@@ -65,6 +65,7 @@ jobs:
           python ../scripts/greenland.py || echo "::warning::Greenland script failed"
           python ../scripts/climate.py || echo "::warning::Climate script failed"
           python ../scripts/history.py || echo "::warning::Climate history failed"
+          python ../scripts/spirals.py || echo "::warning::Climate spirals failed"
           python ../scripts/gases.py || echo "::warning::Greenhouse gas script failed"
           python ../scripts/ocean_enso.py || echo "::warning::North Atlantic / ENSO failed"
           python ../scripts/temperature_more.py || echo "::warning::Extra temperature charts failed"

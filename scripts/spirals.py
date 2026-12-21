@@ -98,8 +98,8 @@ def draw(sp, status):
     circle = np.linspace(0, 2 * np.pi, 200)
     for level, text in sp["marks"]:
         ax.plot(circle, np.full(200, level), color=ORANGE, lw=1.2, ls="--")
-        ax.text(np.pi, level, text, color=ORANGE, fontsize=9, ha="center", va="center",
-                bbox=dict(facecolor=BG, edgecolor="none", pad=1))
+        ax.text(np.pi, level, text, color="#a35f00", fontsize=9, fontweight="bold", ha="center", va="center", zorder=20,
+                bbox=dict(facecolor="white", edgecolor="none", pad=1.5, alpha=.85))
     fig.text(0.5, 0.955, sp["title"], ha="center", fontsize=13, fontweight="bold", color=INK)
     head = fig.text(0.5, 0.915, "", ha="center", fontsize=11, color=INK)
     year_text = fig.text(0.5, 0.497, "", ha="center", va="center", fontsize=20, fontweight="bold", color=INK, alpha=.85)
@@ -130,8 +130,9 @@ def draw(sp, status):
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", rate, "-i", str(tmp / "%04d.png"), "-movflags", "+faststart",
                         "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-crf", "20",
                         str(OUT / f"{name}.mp4")], check=True)
+        slim = "fps=%g,scale=480" % (sp["fps"] / 2) if frames > 150 else "scale=560"     # keep a long GIF light enough for the forum
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", rate, "-i", str(tmp / "%04d.png"),
-                        "-vf", "scale=560:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:reserve_transparent=0[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=none",
+                        "-vf", slim + ":-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:reserve_transparent=0[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=none",
                         "-gifflags", "-offsetting-transdiff", "-loop", "0", str(OUT / f"{name}.gif")], check=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
