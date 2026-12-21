@@ -7,8 +7,12 @@ Two sources, both from NOAA and both free to download:
   and adds them to charts/stations/obs.csv (kept five days); the daily means made from them go into
   charts/stations/daily.csv, which keeps 400 days. That is the 'now' and the last year.
 - The long record of each station (GHCN-Daily, NOAA NCEI): the normal for every day of the year (1991-2020) and the
-  daily values up to a few weeks ago, and the mean of every year of the record. Read once a month and kept in
-  charts/stations/normals.csv, ghcn_recent.csv and annual.csv.
+  daily values up to a few weeks ago, and the mean of every year and every month of the record. Read once a month and
+  kept in charts/stations/normals.csv, ghcn_recent.csv, annual.csv and monthly.csv (one line a year, twelve months).
+
+- The days of the past year that neither of these has: NOAA's archive of hourly reports (GHCN-Hourly, about five days
+  behind). Asked once for each station, and again after a week while days of the last month are missing
+  (charts/stations/filled.json); the daily means go into daily.csv.
 
 The daily feed many station pages were built on (NOAA's Global Summary of the Day) stopped in August 2025.
 Stations on the Russian Arctic coast and islands do not report in the hourly feed, so they are not here.
@@ -35,11 +39,12 @@ OUT = "stations"
 NAVY, BG, RED, BLUE = "#13293d", "#eaf3f8", "#e10600", "#1d4f91"
 AGENT = "ASIF Charts (forum.arctic-sea-ice.net companion site)"
 METAR = "https://tgftp.nws.noaa.gov/data/observations/metar/cycles/{:02d}Z.TXT"
+GHCNH = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/"
 GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
-VERSION = 4                       # raise it to have the normals made again at the next run
+VERSION = 5                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -156,6 +161,97 @@ def update_obs():
     return obs, len(new)
 
 
+def day_means(times, temps, icao):
+    """Whole days with reports in at least 12 different hours; the South Pole reports a few times a day, and has no day and night."""
+    hourly = pd.Series(np.asarray(temps, dtype=float), index=pd.DatetimeIndex(times))
+    hourly = hourly.groupby(hourly.index.floor("h")).mean()
+    per_day = hourly.groupby(hourly.index.normalize()).agg(["mean", "count"])
+    return per_day[per_day["count"] >= (4 if icao == "NZSP" else 12)]["mean"]
+
+
+def quarter_means(times, temps):
+    """For the archive, where some stations report every three or six hours: every quarter of the day must be there, and counts the same."""
+    t = pd.Series(np.asarray(temps, dtype=float), index=pd.DatetimeIndex(times))
+    q = t.groupby(t.index.floor("6h")).mean()
+    day = q.groupby(q.index.normalize()).agg(["mean", "count"])
+    return day[day["count"] == 4]["mean"]
+
+
+def hourly_ids(listing, icao, wmo, lat, lon):
+    """Numbers a station may have in GHCN-Hourly: by its codes first, then whatever stands within some 15 km."""
+    near = listing[(listing["LATITUDE"] - lat).abs().lt(0.14) & (((listing["LONGITUDE"] - lon + 180) % 360 - 180).abs() * np.cos(np.radians(lat))).lt(0.14)]
+    first = listing[(listing["ICAO"] == icao) | (listing["WMO_ID"].str.zfill(5) == wmo)]
+    ids = pd.concat([first[first["ICAO"] == icao], first, near])["GHCN_ID"]
+    guess = [c + "I0000" + icao for c in {str(i)[:2] for i in ids}]      # how the archive numbers stations it knows by their airport code
+    return list(dict.fromkeys(list(ids)[:1] + guess + list(ids)))[:16]
+
+
+def fill_year(kept, rec, today, normals):
+    """The days of the past year that are missing, from NOAA's archive of hourly reports."""
+    path = os.path.join(OUT, "filled.json")
+    try:
+        asked = json.load(open(path))
+    except Exception:
+        asked = {}
+    year = pd.date_range(today - pd.Timedelta(days=366), today - pd.Timedelta(days=1))
+    new, listing, start = [], None, time.time()
+    for name, _, icao, wmo, lat, lon, *_ in STATIONS:
+        have = set(kept.loc[kept["icao"] == icao, "date"]) | set(rec.loc[rec["icao"] == icao, "date"])
+        missing = {d for d in year if d not in have}
+        if icao in asked:
+            lately = [d for d in missing if d >= today - pd.Timedelta(days=30)]
+            if not lately or (today - pd.Timestamp(asked[icao]["asked"])).days < 7:
+                continue
+            missing = set(lately)
+        if not missing:
+            continue
+        if time.time() - start > 420:                          # the rest at the next run
+            log("missing days: the other stations at the next run")
+            break
+        try:
+            if listing is None:
+                listing = pd.read_csv(io.BytesIO(get(GHCNH + "doc/ghcnh-station-list.csv")), dtype=str)
+                listing.columns = [c.strip().lstrip("\ufeff") for c in listing.columns]
+                for c in ("LATITUDE", "LONGITUDE"):
+                    listing[c] = pd.to_numeric(listing[c], errors="coerce")
+                listing[["ICAO", "WMO_ID"]] = listing[["ICAO", "WMO_ID"]].fillna("").apply(lambda c: c.str.strip())
+            best, best_id = {}, ""
+            for gid in hourly_ids(listing, icao, wmo, lat, lon):
+                got = {}
+                for y in sorted({d.year for d in missing}):
+                    q = subprocess.run(["curl", "-s", "-L", "-f", "-m", "120", "-A", AGENT, f"{GHCNH}access/by-year/{y}/psv/GHCNh_{gid}_{y}.psv"], capture_output=True)
+                    if q.returncode or not q.stdout:           # most numbers have no file for this year
+                        continue
+                    df = pd.read_csv(io.BytesIO(q.stdout), sep="|", usecols=["DATE", "temperature"], low_memory=False)
+                    df["temperature"] = pd.to_numeric(df["temperature"], errors="coerce")
+                    df["DATE"] = pd.to_datetime(df["DATE"], errors="coerce")
+                    df = df.dropna()
+                    df = df[df["temperature"].between(-90, 45)]
+                    if len(df):
+                        got.update({d: round(float(v), 1) for d, v in (day_means(df["DATE"], df["temperature"], icao) if icao == "NZSP" else quarter_means(df["DATE"], df["temperature"])).items() if d in missing})
+                # A number can hold another place (Frei: 13 degrees in April) or a neighbour on other ground: compare with the normal.
+                if got and normals.get(icao) is not None:
+                    off = float(np.mean([v - normals[icao].loc[doy_of(d), "mean"] for d, v in got.items()]))
+                    if abs(off) > (3 if len(got) > 200 else 10):
+                        log(f"{name}: {gid} is {off:+.1f} degrees from normal over {len(got)} days: not used")
+                        continue
+                if len(got) > len(best):
+                    best, best_id = got, gid
+                if len(best) >= 0.9 * len(missing) - 6:
+                    break
+            new += [(icao, d, v) for d, v in best.items()]
+            named = listing.loc[listing["GHCN_ID"] == best_id, "NAME"]
+            old = asked.get(icao, {})
+            asked[icao] = {"asked": today.strftime("%Y-%m-%d"), "days": old.get("days", 0) + len(best), "id": best_id or old.get("id", ""),
+                           "name": str(named.iloc[0]).strip().title() if len(named) else old.get("name", "")}
+            log(f"{name}: {len(missing)} days missing, {len(best)} filled from GHCN-Hourly {best_id}")
+        except Exception as e:
+            log(f"{name}: the archive of hourly reports was not read ({e!r})")
+    with open(path, "w") as f:
+        json.dump(asked, f, indent=1)
+    return pd.DataFrame(new, columns=["icao", "date", "mean"])
+
+
 # ---------------------------------------------------------------- the long records
 def build_normals():
     """Once a month: the normal for each day of the year and the latest daily values, from GHCN-Daily."""
@@ -165,7 +261,7 @@ def build_normals():
         wmo = line[80:85].strip()
         if wmo:
             by_wmo.setdefault(wmo, []).append(line[:11])
-    normals, recent, annual, info = [], [], [], {}
+    normals, recent, annual, monthly, info = [], [], [], [], {}
     for name, place, icao, wmo, lat, lon, region, *hints in STATIONS:
         best = None
         ids = list(by_wmo.get(wmo, []))
@@ -208,10 +304,14 @@ def build_normals():
         off = float(np.mean([v - smooth.loc[doy_of(d), "mean"] for d, v in last.items()])) if len(last) else 0.0
         if abs(off) > 8:
             log(f"{name}: latest values of the long record are {off:+.1f} degrees from normal on average: not used")
+            s = s[s.index < last.index.min()]                 # nor in the means of the months and years
         elif s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
             recent += [(icao, d.strftime("%Y-%m-%d"), round(v, 1)) for d, v in last.items()]
         per_year = s.groupby(s.index.year).agg(["mean", "count"])
         annual += [(icao, int(y), round(float(r["mean"]), 2)) for y, r in per_year.iterrows() if r["count"] >= 350]
+        per_month = s.groupby([s.index.year, s.index.month]).agg(["mean", "count"])
+        per_month = per_month[per_month["count"] >= 25]["mean"].unstack().reindex(columns=range(1, 13))
+        monthly += [[icao, int(y)] + ["" if pd.isna(v) else round(float(v), 1) for v in r] for y, r in per_month.iterrows()]
         info[icao] = {"ghcn": gid, "years": int(base.index.year.nunique()), "ghcn_last": s.index.max().strftime("%Y-%m-%d")}
         log(f"{name}: {gid}, {info[icao]['years']} years in 1991-2020, long record to {info[icao]['ghcn_last']}")
     if not normals:
@@ -219,6 +319,7 @@ def build_normals():
     pd.DataFrame(normals, columns=["icao", "doy", "mean", "low", "high"]).to_csv(os.path.join(OUT, "normals.csv"), index=False)
     pd.DataFrame(recent, columns=["icao", "date", "mean"]).to_csv(os.path.join(OUT, "ghcn_recent.csv"), index=False)
     pd.DataFrame(annual, columns=["icao", "year", "mean"]).to_csv(os.path.join(OUT, "annual.csv"), index=False)
+    pd.DataFrame(monthly, columns=["icao", "year"] + [f"m{m}" for m in range(1, 13)]).to_csv(os.path.join(OUT, "monthly.csv"), index=False)
     with open(os.path.join(OUT, "normals_info.json"), "w") as f:
         json.dump({"made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"), "version": VERSION, "stations": info}, f, indent=1)
 
@@ -280,7 +381,7 @@ def picture(region, rows, daily, normals, last_day):
     handles, labels = axes.ravel()[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper right", ncol=3, fontsize=8, frameon=False, bbox_to_anchor=(0.995, 0.995))
     fig.suptitle(f"{region} stations: the last twelve months day by day, °C, to {last_day:%-d %B %Y}", fontweight="bold", color=NAVY, fontsize=13, x=0.01, ha="left")
-    fig.text(0.99, 0.004, "Daily means of the hourly reports (NOAA NWS) and the long station records (NOAA GHCN-Daily). North to south. ASIF Charts",
+    fig.text(0.99, 0.004, "Daily means of the hourly reports (NOAA NWS, GHCN-Hourly) and the long station records (GHCN-Daily). North to south. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97 if lines > 2 else 0.93 if lines == 2 else 0.9))
     fig.savefig(os.path.join(OUT, f"{region} stations.png"), dpi=150, facecolor="white")
@@ -351,15 +452,26 @@ def main():
         kept = pd.DataFrame(columns=["icao", "date", "mean"])
     fresh = []
     for icao, g in obs.groupby("icao"):
-        hourly = g.set_index("time")["temp"]
-        hourly = hourly.groupby(hourly.index.floor("h")).mean()
-        per_day = hourly.groupby(hourly.index.normalize()).agg(["mean", "count"])
-        for d, r in per_day[(per_day["count"] >= 12) & (per_day.index < today)].iterrows():
-            fresh.append((icao, d, round(float(r["mean"]), 1)))
+        for d, v in day_means(g["time"], g["temp"], icao).items():
+            if d < today:
+                fresh.append((icao, d, round(float(v), 1)))
     kept = pd.concat([kept, pd.DataFrame(fresh, columns=["icao", "date", "mean"])]).drop_duplicates(["icao", "date"], keep="last")
     kept["date"] = pd.to_datetime(kept["date"])
+    try:
+        kept = pd.concat([kept, fill_year(kept, rec, today, normals)]).drop_duplicates(["icao", "date"], keep="first")
+        kept["date"] = pd.to_datetime(kept["date"])
+    except Exception as e:
+        log(f"the missing days were not filled: {e!r}")
     kept = kept[kept["date"] >= today - pd.Timedelta(days=KEEP_DAYS)].sort_values(["icao", "date"])
     kept.to_csv(dpath, index=False)
+    try:                                                     # when each station was last heard from, also when that is long ago
+        heard = {x["icao"]: x.get("last_report") for x in json.load(open(os.path.join(OUT, "stations.json")))["stations"]}
+    except Exception:
+        heard = {}
+    try:
+        filled = json.load(open(os.path.join(OUT, "filled.json")))
+    except Exception:
+        filled = {}
     rows, daily = [], {}
     for name, place, icao, wmo, lat, lon, region, *_ in STATIONS:
         o = obs[obs["icao"] == icao].set_index("time")["temp"]
@@ -376,6 +488,9 @@ def main():
         norm = normals.get(icao)
         row = {"name": name, "place": place, "icao": icao, "lat": lat, "lon": lon, "region": region,
                "record_years": info.get(icao, {}).get("years")}
+        row["last_report"] = o.index[-1].strftime("%Y-%m-%d %H:%M") if len(o) else heard.get(icao)
+        if filled.get(icao, {}).get("days"):
+            row["filled"] = {k: filled[icao][k] for k in ("days", "id", "name")}
         last = o[o.index >= newest - pd.Timedelta(hours=6)]
         if len(last):
             row.update({"now": round(float(last.iloc[-1]), 1), "now_time": last.index[-1].strftime("%Y-%m-%d %H:%M")})
@@ -391,11 +506,7 @@ def main():
             if len(month) >= 3:
                 mn = float(np.mean([norm.loc[doy_of(d), "mean"] for d in month.index]))
                 row.update({"month_mean": round(float(month.mean()), 1), "month_days": int(len(month)), "month_anomaly": round(float(month.mean()) - mn, 1)})
-        if "now" in row or len(days):
-            rows.append(row)
-    if not rows:
-        log("nothing to show; keeping the previous output")
-        return
+        rows.append(row)                                     # a silent station stays in the table, with a red light
     for region in ("Arctic", "Antarctic"):
         part = [r for r in rows if r["region"] == region]
         if part:

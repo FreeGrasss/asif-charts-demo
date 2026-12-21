@@ -6,7 +6,7 @@
 <title>Station temperatures | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The temperature right now at weather stations around the Arctic Ocean and on Antarctica, against what is normal for the date, and the month so far.">
-<link rel="stylesheet" href="style.css?v=20261221o">
+<link rel="stylesheet" href="style.css?v=20261221q">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Station temperatures</h1>
   <p>What the thermometers say right now around the Arctic Ocean and on Antarctica, against what is normal for the date. Updated automatically.</p>
-    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="stations.html" class="active">Station temperatures</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="stations.html" class="active">Station temperatures</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="requests.html">Requests</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -28,14 +28,22 @@
       <div><b id="st-below">…</b><span id="st-below-name">furthest below normal</span></div>
     </div>
   </section>
-  <p class="intro">Models and satellites cover the whole Arctic, but these are real thermometers. Every hour the stations report to the world's weather services; this page reads those reports twice a day and lays them beside the station's own normal for the date (1991-2020). "Last 24 hours" is the average of the hourly reports of the last day. <b>Click a station</b> to see its last days hour by hour, its last twelve months and its whole record. Click a column to sort. Asked for on the forum in December 2026.</p>
+  <p class="intro">Models and satellites cover the whole Arctic, but these are real thermometers. Every hour the stations report to the world's weather services; this page reads those reports twice a day and lays them beside the station's own normal for the date (1991-2020). "Last 24 hours" is the average of the hourly reports of the last day. <b>Click a station</b> to see its last days hour by hour, its last twelve months and its whole record, for the year and for every month and season. A red light <span class="dot off" style="margin-right:0"></span> means that a station has been silent for more than a day; without one, it is reporting. Click a column to sort. Asked for on the forum in December 2026.</p>
 
-  <div class="panel-head" style="margin-top:1.5rem"><h2>The stations</h2><span class="src" id="st-updated">Source: NOAA</span></div>
-  <div class="card"><div class="table-wrap"><table class="data" id="st-table">
+  <div id="st-lists">
+  <div class="panel-head" style="margin-top:1.5rem"><h2>Arctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
+  <div class="card"><div class="table-wrap"><table class="data" data-region="Arctic">
     <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
       <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
-      <th data-k="month_anomaly" class="num" id="st-month">This month<span class="sub">against normal</span></th></tr></thead>
+      <th data-k="month_anomaly" class="num st-month">This month<span class="sub">against normal</span></th></tr></thead>
     <tbody></tbody></table></div></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>Antarctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
+  <div class="card"><div class="table-wrap"><table class="data" data-region="Antarctic">
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
+      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
+      <th data-k="month_anomaly" class="num st-month">This month<span class="sub">against normal</span></th></tr></thead>
+    <tbody></tbody></table></div></div>
+  </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>The last twelve months, day by day</h2><span class="src">Source: NOAA NWS, NOAA NCEI</span></div>
   <p class="intro">Red: the daily mean. Dark line: the normal for the date. Blue band: where four days in five fall. The stations are in order from north to south.</p>
@@ -48,7 +56,7 @@
   <div class="grid">
     <figure class="card wide" style="margin:0"><img src="charts/stations/Long%20records.png" alt="Mean temperature of every year at each station, over its whole record" loading="lazy" onerror="this.closest('figure').remove()"></figure>
   </div>
-  <p class="intro" style="margin-top:1.25rem"><b>What is missing, and why.</b> The stations on the Russian Arctic coast and islands (Tiksi, Dikson, Vize, Kotelny, Wrangel) do not report in the open hourly feed, and the daily feed that used to carry them (NOAA's Global Summary of the Day) stopped in August 2025. The red lines of the last twelve months come from NOAA's long station records where those are up to date, which is not everywhere; since 21 December 2026 the page builds up its own daily means for every station, so the gaps close from here on. Want a station added, or know a source for the Russian coast? Say so on the forum. For the forecast at these places, see the <a href="weather.html#fc-places">weather page</a>.</p>
+  <p class="intro" style="margin-top:1.25rem"><b>What is missing, and why.</b> The stations on the Russian Arctic coast and islands (Tiksi, Dikson, Vize, Kotelny, Wrangel) do not report in the open hourly feed, and the daily feed that used to carry them (NOAA's Global Summary of the Day) stopped in August 2025. The daily values of the last twelve months come from NOAA's long station records where those are up to date. Where they are not, the site works them out from the hourly reports: its own since 21 December 2026, and before that those in <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA's hourly archive</a>. Want a station added, or know a source for the Russian coast? Say so on the forum. For the forecast at these places, see the <a href="weather.html#fc-places">weather page</a>.</p>
 
   <section class="card cta" style="margin-top:2rem">
     <div><h2>Talk about it on the forum</h2><p>The weather of the season is discussed in the season threads.</p></div>
@@ -60,7 +68,7 @@
 </main>
 
 <footer>
-  Data: hourly station reports (METAR) from the <a href="https://www.weather.gov/">US National Weather Service</a> · long station records from <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA GHCN-Daily</a><br>
+  Data: hourly station reports (METAR) from the <a href="https://www.weather.gov/">US National Weather Service</a> and <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA GHCN-Hourly</a> · long station records from <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA GHCN-Daily</a><br>
   Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
@@ -81,25 +89,29 @@
     if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " °C"; document.getElementById("st-cold-name").textContent = "coldest: " + cold.name; }
     if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " °C"; document.getElementById("st-warm-name").textContent = "furthest above normal: " + warm.name; }
     if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").textContent = "furthest below normal: " + below.name; }
-    document.getElementById("st-updated").textContent = "Latest report " + d.newest_report + " UTC · NOAA";
-    document.getElementById("st-month").innerHTML = `${d.month} so far<span class="sub">against normal</span>`;
+    document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + d.newest_report + " UTC · NOAA");
+    document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
     let key = "lat", dir = -1, open = null;
-    const body = document.querySelector("#st-table tbody");
+    const body = document.getElementById("st-lists");
     const colour = v => v == null ? "" : v >= 5 ? ' style="color:#b3261e;font-weight:700"' : v > 0 ? ' style="color:#b3261e"' : v <= -5 ? ' style="color:#1d4f91;font-weight:700"' : v < 0 ? ' style="color:#1d4f91"' : "";
     const show = () => {
       const rows = all.slice().sort((a, b) => {
         const x = a[key], y = b[key];
         if (x == null) return 1; if (y == null) return -1;
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
-      body.innerHTML = rows.map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the measurements of this station"><td><b>${s.name}</b><span class="sub">${s.place}</span></td>
+      body.querySelectorAll("table[data-region]").forEach(tb => tb.tBodies[0].innerHTML = rows.filter(s => s.region === tb.dataset.region).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the measurements of this station"><td>${silent(s) ? '<span class="dot off" title="Silent"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}${silent(s) ? " · " + since(s) : ""}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td>
         <td class="num"><b>${t(s.now)}</b>${s.now_time ? `<span class="sub">${s.now_time.slice(11)} UTC</span>` : '<span class="sub">no report</span>'}</td>
         <td class="num">${s.low24 == null ? "…" : t(s.low24) + " to " + t(s.high24)}</td>
         <td class="num">${t(s.normal)}${s.normal != null && s.record_years && s.record_years < 25 ? `<span class="sub">from ${s.record_years} years</span>` : ""}</td>
         <td class="num"${colour(s.anomaly24)}>${sign(s.anomaly24)}</td>
-        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join("");
+        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
       if (open) { const row = body.querySelector(`tr.pick[data-id="${open}"]`); open = null; if (row) toggle(row); }
     };
+    // silent: nothing heard for more than a day (the South Pole is normally quiet for six hours at a time)
+    const utc = x => Date.parse(x.replace(" ", "T") + "Z");
+    const silent = s => s.now == null && (!s.last_report || utc(d.newest_report) - utc(s.last_report) > 864e5);
+    const since = s => s.last_report ? "silent since " + new Date(utc(s.last_report)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "not heard from yet";
     // --- one station: its last days, its last twelve months and its whole record, from the files the site keeps
     const DAY = 864e5, RED = "#e10600", NAVY = "#13293d", dir_ = "charts/stations/";
     let files = null;
@@ -107,7 +119,7 @@
       const by = {};
       x.trim().split("\n").slice(1).forEach(l => { const p = l.trim().split(","); (by[p[0]] = by[p[0]] || []).push(p.slice(1)); });
       return by; });
-    const load = () => files = files || Promise.all(["obs", "daily", "ghcn_recent", "normals", "annual"].map(csv)).catch(e => { files = null; throw e; });
+    const load = () => files = files || Promise.all(["obs", "daily", "ghcn_recent", "normals", "annual"].map(csv).concat(csv("monthly").catch(() => ({})))).catch(e => { files = null; throw e; });
     const doy = ms => { const x = new Date(ms), m = x.getUTCMonth(), n = x.getUTCDate();          // day 1 to 365; 29 February counts as the 28th
       return m === 1 && n === 29 ? 59 : Math.round((Date.UTC(2001, m, n) - Date.UTC(2001, 0, 1)) / DAY) + 1; };
     const say = (ms, o) => new Date(ms).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, o));
@@ -127,12 +139,26 @@
         let part = []; const parts = [part];
         l.pts.forEach((p, i) => { if (i && p[0] - l.pts[i - 1][0] > l.gap) parts.push(part = []); part.push(p); });
         parts.forEach(q => { if (q.length > 1) g += `<polyline fill="none" stroke="${l.colour}" stroke-width="${l.w}" stroke-linejoin="round" points="${q.map(p => X(p[0]) + "," + Y(p[1])).join(" ")}"/>`;
-          if (l.dots || q.length === 1) g += q.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="1.8" fill="${l.colour}"/>`).join(""); });
+          if (l.dots || q.length === 1) g += q.map(p => `<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${l.big ? 4 : 1.8}" fill="${l.colour}"/>`).join(""); });
       });
       return `<figure class="spark${o.wide ? " wide" : ""}"><figcaption>${title}<span>${note}</span></figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">${g}</svg></figure>`;
     };
     const mark = (c, x, band) => `<i class="key${band ? " band" : ""}" style="background:${c}"></i>${x}`;
-    const detail = (s, [obs, own, long, norm, year]) => {
+    // the whole record of one month, one season or the year; the buttons choose which
+    const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], SEASONS = ["Dec-Feb", "Mar-May", "Jun-Aug", "Sep-Nov"];
+    const LABEL = { year: "Whole year" };
+    SEASONS.forEach((x, i) => LABEL["s" + i] = x); MONTHS.forEach((x, i) => LABEL["m" + i] = x);
+    let records = {};
+    const record = k => {
+      const ys = records[k], x0 = ys[0][0], x1 = ys[ys.length - 1][0], ten = [], ticks = [], every = x1 - x0 > 90 ? 20 : 10;
+      ys.forEach(p => { const w = ys.filter(q => q[0] > p[0] - 10 && q[0] <= p[0]); if (w.length > 6) ten.push([p[0], w.reduce((a, q) => a + q[1], 0) / w.length]); });
+      for (let x = Math.ceil(x0 / every) * every; x <= x1; x += every) ticks.push([x, x]);
+      const rank = ys.slice().sort((a, b) => b[1] - a[1]), hot = rank[0], cold = rank[rank.length - 1];
+      return plot((k === "year" ? "Every year" : "Every " + LABEL[k]) + " since " + x0, mark("#7f9bb3", "mean, °C") + mark(RED, "ten years"), { x0: x0 - 1, x1: x1 + 1, ticks,
+        lines: [{ pts: ys, colour: "#7f9bb3", w: 1, gap: 1, dots: true }, { pts: ten, colour: RED, w: 2, gap: 1 }] })
+        + `<p class="note">Warmest: ${hot[0]} (${t(hot[1])} °C). Coldest: ${cold[0]} (${t(cold[1])} °C). ${ys.length} years with data, the last one ${x1}.</p>`;
+    };
+    const detail = (s, [obs, own, long, norm, year, month]) => {
       const now = Date.parse(d.newest_report.replace(" ", "T") + "Z"), today = Math.floor(now / DAY) * DAY, out = [], notes = [];
       const n = {}; (norm[s.icao] || []).forEach(p => n[+p[0]] = [+p[1], +p[2], +p[3]]);
       const has = !!n[1];
@@ -145,31 +171,53 @@
         if (has) lines.unshift({ pts: [[x0, n[doy(x0)][0]], [x1, n[doy(x1)][0]]], colour: NAVY, w: 1, gap: Infinity });
         out.push(plot("The last days, every report", mark(RED, "°C, times in UTC") + (has ? mark(NAVY, "normal for the date") : ""), { x0, x1, ticks, lines }));
       }
-      // every year of the record
-      const ys = (year[s.icao] || []).map(p => [+p[0], +p[1]]);
-      if (ys.length > 9) {
-        const x0 = ys[0][0], x1 = ys[ys.length - 1][0], ten = [], ticks = [], every = x1 - x0 > 90 ? 20 : 10;
-        ys.forEach(p => { const w = ys.filter(q => q[0] > p[0] - 10 && q[0] <= p[0]); if (w.length > 6) ten.push([p[0], w.reduce((a, q) => a + q[1], 0) / w.length]); });
-        for (let x = Math.ceil(x0 / every) * every; x <= x1; x += every) ticks.push([x, x]);
-        out.push(plot("Every year since " + x0, mark("#7f9bb3", "mean of the year, °C") + mark(RED, "ten years"), { x0: x0 - 1, x1: x1 + 1, ticks,
-          lines: [{ pts: ys, colour: "#7f9bb3", w: 1, gap: 1, dots: true }, { pts: ten, colour: RED, w: 2, gap: 1 }] }));
-        const rank = ys.slice().sort((a, b) => b[1] - a[1]), hot = rank[0], cold = rank[rank.length - 1];
-        notes.push(`Warmest whole year: ${hot[0]} (${t(hot[1])} °C). Coldest: ${cold[0]} (${t(cold[1])} °C). ${ys.length} whole years of data between ${x0} and ${x1}.`);
-      }
       // the last twelve months: the site's own daily means go before NOAA's long record, as in the big picture
       const from = today - 365 * DAY, m = {};
       (long[s.icao] || []).concat(own[s.icao] || []).forEach(p => m[p[0]] = +p[1]);
       const days = Object.keys(m).sort().map(k => [Date.parse(k + "T00:00:00Z"), m[k]]).filter(p => p[0] >= from && (!has || Math.abs(p[1] - n[doy(p[0])][0]) < 25));
-      if (has) {
+      const lately = s.now == null ? [] : hours.filter(p => p[0] > now - DAY), dot = lately.length ? [[now, lately.reduce((a, p) => a + p[1], 0) / lately.length]] : [];
+      if (days.length > 1 || (has && dot.length)) {
         const band = [], mean = [], ticks = [];
-        for (let x = from; x <= today; x += DAY) { const q = n[doy(x)]; band.push([x, q[1], q[2]]); mean.push([x, q[0]]); if (new Date(x).getUTCDate() === 1) ticks.push([x, say(x, { day: undefined })]); }
-        const few = window.innerWidth <= 760 ? ticks.filter((k, i) => i % 2 === 0) : ticks;
-        out.push(plot(days.length ? "The last twelve months, day by day" : "What is normal here through the year", (days.length ? mark(RED, "daily mean, °C") : "") + mark(NAVY, "normal 1991-2020") + mark("#b9dbea", "four days in five", true),
-          { wide: true, x0: from, x1: today, ticks: few, band, lines: [{ pts: mean, colour: NAVY, w: 1.2, gap: Infinity }, { pts: days, colour: RED, w: 1.6, gap: DAY }] }));
-        if (!days.length) notes.push("No daily values of the past year yet: NOAA's long record of this station is not up to date. The site builds up its own from 21 December 2026.");
-        else if (today - days[days.length - 1][0] > 4 * DAY) notes.push(`The red line stops on ${say(days[days.length - 1][0], { month: "long" })}: NOAA's long record is behind.`);
-      } else notes.push("There is no long record for this station that can be used, so no normal either: only the reports of the last days.");
-      return `<div class="st-detail"><p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · station code ${s.icao}<br>${notes.join(" ")}</p><div class="sparks">${out.join("")}</div></div>`;
+        for (let x = from; x <= today + DAY; x += DAY) { if (has) { const q = n[doy(x)]; band.push([x, q[1], q[2]]); mean.push([x, q[0]]); } if (new Date(x).getUTCDate() === 1) ticks.push([x, say(x, { day: undefined })]); }
+        const lines = [{ pts: days, colour: RED, w: 1.6, gap: DAY }, { pts: dot, colour: RED, w: 1, gap: DAY, big: true }];
+        if (has) lines.unshift({ pts: mean, colour: NAVY, w: 1.2, gap: Infinity });
+        out.push(plot("The last twelve months, day by day", mark(RED, "daily mean, °C") + (dot.length ? `<i class="dot now"></i>last 24 hours: ${t(dot[0][1])} °C` : "") + (has ? mark(NAVY, "normal 1991-2020") + mark("#b9dbea", "four days in five", true) : ""),
+          { wide: true, x0: from, x1: today + DAY, ticks: window.innerWidth <= 760 ? ticks.filter((k, i) => i % 2 === 0) : ticks, band, lines }));
+        const last = days.length ? days[days.length - 1][0] : 0;
+        if (today - last > 4 * DAY) notes.push(days.length ? `The daily values stop on ${say(last, { month: "long" })}: the archives are behind.` : "No daily values of the past year could be found for this station yet; the site builds up its own.");
+      }
+      if (!has) notes.push("There is no long record for this station that can be used, so there is no normal to compare with.");
+      if (s.filled) notes.push(`${s.filled.days} of these days come from NOAA's hourly archive (its station ${s.filled.name || s.filled.id}, number ${s.filled.id}).`);
+      // every month of the record; months that are not in it yet come from the daily values above, when 25 days are there
+      const months = {}, sums = {};
+      (month[s.icao] || []).forEach(p => months[+p[0]] = p.slice(1).map(v => v === "" ? null : +v));
+      days.forEach(p => { const x = new Date(p[0]), k = x.getUTCFullYear() * 12 + x.getUTCMonth(); (sums[k] = sums[k] || []).push(p[1]); });
+      Object.keys(sums).forEach(k => { const y = Math.floor(k / 12), i = k % 12; if (sums[k].length < 25) return;
+        months[y] = months[y] || Array(12).fill(null); if (months[y][i] == null) months[y][i] = sums[k].reduce((a, v) => a + v, 0) / sums[k].length; });
+      const val = (y, i) => months[y] ? months[y][i] : null, years = Object.keys(months).map(Number).sort((a, b) => a - b);
+      const series = { year: (year[s.icao] || []).map(p => [+p[0], +p[1]]) };
+      MONTHS.forEach((q, i) => series["m" + i] = years.map(y => [y, val(y, i)]).filter(p => p[1] != null));
+      SEASONS.forEach((q, i) => series["s" + i] = years.concat(years.length ? [years[years.length - 1] + 1] : []).map(y => {      // December counts with the January after it
+        const v = i ? [0, 1, 2].map(k => val(y, i * 3 - 1 + k)) : [val(y - 1, 11), val(y, 0), val(y, 1)];
+        return [y, v.some(q => q == null) ? null : (v[0] + v[1] + v[2]) / 3]; }).filter(p => p[1] != null));
+      records = series;
+      const can = Object.keys(series).filter(k => series[k].length > 9), first = can.includes("year") ? "year" : can[0];
+      const pick = can.length ? `<p class="note st-pick">${can.map(k => `<button class="linkbtn" data-rec="${k}"${k === first ? " disabled" : ""}>${LABEL[k]}</button>`).join(" ")}</p>` : "";
+      if (can.length) out.splice(hours.length > 2 ? 1 : 0, 0, `<div class="st-rec">${record(first)}</div>`);
+      // each of the last twelve whole months among all the same months of the record
+      let table = "";
+      if (has) {
+        const list = [], here = new Date(today);
+        for (let k = 1; k <= 12; k++) { const x = new Date(Date.UTC(here.getUTCFullYear(), here.getUTCMonth() - k, 1)), y = x.getUTCFullYear(), i = x.getUTCMonth(), v = val(y, i), all_ = series["m" + i];
+          if (v == null || all_.length < 10) continue;
+          const len = new Date(Date.UTC(y, i + 1, 0)).getUTCDate(); let usual = 0; for (let q = 0; q < len; q++) usual += n[doy(x.getTime() + q * DAY)][0] / len;
+          const warmer = all_.filter(p => p[1] > v + 1e-9).length + 1, colder = all_.filter(p => p[1] < v - 1e-9).length + 1, hot = warmer <= colder, place = hot ? warmer : colder;
+          const nth = place === 1 ? "" : place + (place % 10 === 1 && place % 100 !== 11 ? "st " : place % 10 === 2 && place % 100 !== 12 ? "nd " : place % 10 === 3 && place % 100 !== 13 ? "rd " : "th ");
+          list.push(`<tr><td>${MONTHS[i]} ${y}</td><td class="num">${t(v)}</td><td class="num">${t(usual)}</td><td class="num"${colour(v - usual)}>${sign(v - usual)}</td><td>${nth}${hot ? "warmest" : "coldest"} of ${all_.length}</td></tr>`); }
+        if (list.length) table = `<table class="data st-months"><thead><tr><th>Month</th><th class="num">Mean °C</th><th class="num">Normal</th><th class="num">Difference</th><th>Among all the same months since ${years[0]}</th></tr></thead><tbody>${list.join("")}</tbody></table>`;
+      }
+      if (silent(s)) notes.unshift(`<span class="dot off"></span>${since(s)[0].toUpperCase() + since(s).slice(1)}.`);
+      return `<div class="st-detail"><p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · station code ${s.icao}<br>${notes.join(" ")}</p>${pick}<div class="sparks">${out.join("")}</div>${table}</div>`;
     };
     const toggle = row => {
       const id = row.dataset.id, was = open === id;
@@ -182,10 +230,12 @@
         const box = cell.querySelector(".st-detail"), wrap = cell.closest(".table-wrap"); if (box) box.style.width = Math.min(cell.clientWidth, wrap.clientWidth) - 24 + "px"; };
       load().then(f => put(detail(all.find(s => s.icao === id), f))).catch(e => { console.error(e); put('<p class="note">The measurements could not be loaded.</p>'); });
     };
+    body.addEventListener("click", e => { const b = e.target.closest("[data-rec]"); if (!b) return;
+      b.parentNode.querySelectorAll("button").forEach(x => x.disabled = x === b); body.querySelector(".st-rec").innerHTML = record(b.dataset.rec); });
     body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
     body.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const row = e.target.closest("tr.pick"); if (row) { e.preventDefault(); toggle(row); } } });
 
-    document.querySelectorAll("#st-table th").forEach(th => th.addEventListener("click", () => {
+    document.querySelectorAll("#st-lists th[data-k]").forEach(th => th.addEventListener("click", () => {
       dir = key === th.dataset.k ? -dir : (th.dataset.k === "name" ? 1 : -1); key = th.dataset.k; show(); }));
     show();
   }).catch(() => document.getElementById("st-status").remove());

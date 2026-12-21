@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requests | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="What forum members asked for on this site, and where it stands.">
+<link rel="stylesheet" href="style.css?v=20261221q">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Requests</h1>
+  <p>What forum members asked for, and where it stands.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="stations.html">Station temperatures</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>About</summary><div class="nav-menu"><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="requests.html" class="active">Requests</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <p class="intro" id="nw-intro"></p>
+  <section class="cta card" style="margin-bottom:1.5rem">
+    <div><h2>Want something added?</h2>
+      <p>A chart, a map, a place, a better explanation: ask in the ASIG thread on the forum. You don't need to know how it could be made.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Go to the ASIG thread</a></div>
+  </section>
+  <div id="nw"></div>
+</main>
+
+<footer>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  fetch("data/requests.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    document.getElementById("nw-intro").innerHTML = d.intro;   // our own file: may hold links
+    document.getElementById("nw").innerHTML = d.groups.filter(g => g.items.length).map(g => `
+      <div class="panel-head" style="margin-top:1.75rem"><h2>${esc(g.title)}</h2><span class="src">${g.items.length} ${g.items.length === 1 ? "item" : "items"}</span></div>
+      <div class="nw-list">${g.items.map(it => `
+        <div class="card nw nw-${g.key}">
+          <span class="nw-tag">${g.key === "back" ? "Done" : g.key === "rebuild" ? "Planned" : "Help wanted"}</span>
+          <h3>${it.now ? `<a href="${esc(it.now)}">${esc(it.name)}</a>` : esc(it.name)}</h3>
+          ${it.was ? `<p class="nw-was">Asked: ${esc(it.was)}</p>` : ""}
+          <p>${esc(it.note)}</p>
+        </div>`).join("")}</div>`).join("");
+  });
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

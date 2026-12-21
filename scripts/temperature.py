@@ -99,7 +99,7 @@ def dmi_chart():
     ax.annotate(f"{last_date:%-d %b}", (doy_x([last.doy])[0], last.temp), xytext=(8, 8), textcoords="offset points", color=CURRENT,
                 fontweight="bold", fontsize=11, zorder=6, bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.8))
     if behind > 5:
-        ax.text(0.5, 0.04, f"DMI has not added new days since {last_date:%-d %B}: the red line stops there ({behind} days ago)", transform=ax.transAxes,
+        ax.text(0.57, 0.03, f"DMI has not added new days since {last_date:%-d %B}: the red line stops there ({behind} days ago)", transform=ax.transAxes,
                 ha="center", va="bottom", fontsize=10.5, color="#8a4b00", bbox=dict(boxstyle="round,pad=0.35", fc="#fff4de", ec="#e0b060"))
     style(ax, f"DMI daily mean temperature north of 80°N | Latest: {last_date:%d-%b-%Y}, {last.temp:.1f} °C",
           "Data: Danish Meteorological Institute (DMI)")

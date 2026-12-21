@@ -1,6 +1,6 @@
 """North Atlantic sea surface temperature and El Niño / La Niña, for climate.html.
 
-Requested by Uniquorn in the ASIG thread. Writes (run from inside charts/):
+Asked for in the ASIG thread. Writes (run from inside charts/):
   climate/North Atlantic SST.png       daily SST, every year since 1982 (Climate Reanalyzer, NOAA OISST v2.1)
   climate/North Atlantic SST anom.png  daily anomaly vs 1991-2020, last 3 years + this year's rank
   climate/ENSO.png                     El Niño / La Niña: the Oceanic Niño Index since 1950 + weekly Niño 3.4

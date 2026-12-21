@@ -1,0 +1,65 @@
+{
+ "intro": "This site grows by what members ask for. Every request made in the forum's <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a> gets a place here. No names, only the ideas.",
+ "groups": [
+  {
+   "key": "back",
+   "title": "Done",
+   "items": [
+    {
+     "name": "ASCAT radar images",
+     "was": "December 2026",
+     "now": "maps.html",
+     "note": "On the Ice maps page."
+    },
+    {
+     "name": "El Niño and La Niña",
+     "was": "December 2026",
+     "now": "enso.html",
+     "note": "A page of its own, with the strength of every event since 1950."
+    },
+    {
+     "name": "North Atlantic sea surface temperature",
+     "was": "December 2026",
+     "now": "climate.html",
+     "note": "The temperature and how far it is from normal, every year since 1982."
+    },
+    {
+     "name": "Lows and highs",
+     "was": "December 2026",
+     "now": "records.html",
+     "note": "How many days of the year were the lowest or highest for the date, for the Arctic, the Antarctic and the two together."
+    },
+    {
+     "name": "Temperature at weather stations",
+     "was": "December 2026",
+     "now": "stations.html",
+     "note": "26 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
+    }
+   ]
+  },
+  {
+   "key": "rebuild",
+   "title": "Planned",
+   "items": [
+    {
+     "name": "Stations on the Russian Arctic coast",
+     "was": "December 2026",
+     "now": "",
+     "note": "They do not report in the open hourly feed. NOAA's archive, a few days behind, has at least Kotelny; which others it holds is still to be checked."
+    }
+   ]
+  },
+  {
+   "key": "help",
+   "title": "Help wanted",
+   "items": [
+    {
+     "name": "Voyages into the Central Arctic",
+     "was": "December 2026",
+     "now": "",
+     "note": "A chronology of ship and submarine voyages and the ice they reported: thickness, ridges, melt ponds, open water. This needs people who know the books and logs, because every entry must name its source."
+    }
+   ]
+  }
+ ]
+}

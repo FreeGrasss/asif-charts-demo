@@ -6,7 +6,7 @@
 <title>Drifting buoys | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
-<link rel="stylesheet" href="style.css?v=20261221o">
+<link rel="stylesheet" href="style.css?v=20261221q">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Drifting buoys</h1>
   <p>The buoys frozen into the Arctic pack ice, and where they are taking it. Updated automatically.</p>
-    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html" class="active">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="stations.html">Station temperatures</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><a href="charts.html">Daily extent &amp; area</a><a href="records.html">Lows &amp; highs</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="maps.html">Ice maps</a><a href="buoys.html" class="active">Drifting buoys</a><a href="temperature.html">Temperature</a><a href="stations.html">Station temperatures</a><a href="history.html">Climate history</a><a href="snow.html">Snow &amp; Greenland</a><a href="climate.html">Greenhouse gases</a><a href="volume.html">Volume</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out</a><a href="requests.html">Requests</a><a href="needs-work.html">Needs work</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -71,7 +71,7 @@
     set("by-cold", temps.length ? Math.min(...temps).toFixed(1) : "–");
     document.getElementById("by-date").textContent = "Source: IABP · positions of " + s.through;
     const body = document.querySelector("#by-table tbody"), num = (v, n) => v == null ? "" : v.toFixed(n);
-    let key = "lat", dir = -1;
+    let key = "name", dir = 1;
     // --- one buoy: its track on a small map and what it measured, from the daily positions the site keeps
     let tracks = null, open = null;
     const loadTracks = () => tracks ? Promise.resolve(tracks) : fetch("charts/buoys/tracks.csv", { cache: "no-store" }).then(r => r.text()).then(t => {
@@ -131,6 +131,7 @@
     const show = () => {
       const pool = (document.getElementById("by-ice").checked ? rows.filter(b => b.ice !== false) : rows).filter(b => b.active || document.getElementById("by-silent").checked);
       const sorted = pool.slice().sort((a, b) => { const x = a[key], y = b[key];
+        if (key === "name") return (!x - !y) || String(x || a.id).localeCompare(String(y || b.id), "en", { numeric: true, sensitivity: "base" }) * dir;
         if (x == null || x === "") return 1; if (y == null || y === "") return -1;
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
       body.innerHTML = sorted.map(b => `<tr class="pick" data-id="${esc(b.id)}" tabindex="0" title="Click for the track and the measurements"><td><span class="dot ${b.active ? "on" : "off"}" title="${b.active ? "Heard from in the last two days" : "Silent"}"></span>${esc(b.name || b.id)}<span class="sub">${esc(b.type)}${b.active ? "" : (b.type ? " · " : "") + "silent since " + day(b.last)}</span></td><td>${esc(b.owner)}</td>

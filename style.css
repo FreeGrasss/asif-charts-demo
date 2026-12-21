@@ -305,3 +305,17 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .st-detail .spark.wide { grid-column: 1 / -1; }
 .st-detail .key { display: inline-block; width: .9rem; height: .2rem; margin: 0 .3rem 0 .6rem; vertical-align: middle; }
 .st-detail .key.band { height: .7rem; }
+.st-detail .st-pick { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
+.st-detail .st-rec p.note { margin-top: .2rem; }
+.st-detail .st-months { margin-top: 1rem; }
+.st-detail .dot.now { background: #e10600; margin: 0 .3rem 0 .6rem; }
+
+/* Front page: today at a glance */
+.glance { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-bottom: 2rem; }
+.glance .card { display: flex; flex-direction: column; gap: .2rem; text-decoration: none; color: var(--ink); padding: .9rem 1rem; margin: 0; }
+.glance .card:hover { border-color: var(--accent); }
+.glance strong { font-size: 1.75rem; line-height: 1.15; }
+.glance small { font-size: .85rem; font-weight: 400; color: var(--ink-soft); }
+.glance .gl-date { margin-top: auto; padding-top: .3rem; font-size: .76rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .glance { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .glance strong { font-size: 1.4rem; } .glance small { display: block; } }
