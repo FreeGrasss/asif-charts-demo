@@ -184,7 +184,7 @@ def animate(files, x, y, a):
     for name, days, step, gif in PERIODS:
         chosen = [f for f in files if (last - pd.Timestamp(f.stem)).days < days][::-1][::step][::-1]
         span = (last - pd.Timestamp(chosen[0].stem)).days + 1
-        if len(chosen) < 5 or (days > 30 and span < days * 0.4):      # not enough history collected yet
+        if len(chosen) < 5 or (days > 30 and span < days * 0.9):      # not enough history collected yet
             continue
         tmp = OUT / "_frames"
         shutil.rmtree(tmp, ignore_errors=True); tmp.mkdir()

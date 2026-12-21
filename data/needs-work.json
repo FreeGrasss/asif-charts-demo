@@ -124,6 +124,12 @@
      "was": "ASIG concentration-maps pages",
      "note": "Back as one picture: this date in nine years from 1980 to now, with this year's ice edge drawn in.",
      "now": "maps.html"
+    },
+    {
+     "name": "IABP buoy map",
+     "was": "iabp.apl.washington.edu (moved)",
+     "note": "Back as a daily map: every buoy north of 60°N and the temperature it reports.",
+     "now": "maps.html"
     }
    ]
   },
@@ -140,11 +146,6 @@
      "name": "NSIDC sea ice age",
      "was": "nsidc.org",
      "note": "Weekly ice age maps and the multi-year ice history. Needs the Earthdata login, which we have now."
-    },
-    {
-     "name": "IABP buoy map",
-     "was": "iabp.apl.washington.edu (moved)",
-     "note": "The buoy positions are still published. We can map them daily."
     },
     {
      "name": "Satellite images of the Arctic",
