@@ -9,6 +9,7 @@ Asked for in the ASIG thread. Writes (run from inside charts/):
 import datetime as dt
 import io
 import json
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -134,10 +135,11 @@ def enso(status):
     oni = pd.Series({pd.Timestamp(int(r[1]), seasons.index(r[0]) + 1, 15): float(r[3]) for r in rows if r[0] in seasons})
     wk = []
     for l in fetch(WEEKLY).decode().splitlines():
-        p = l.split()
-        if len(p) >= 9 and p[0][:2].isdigit() and len(p[0]) == 9:   # e.g. 03JAN1990  then pairs SST/anom for 4 regions
+        # e.g. 03JAN1990, then pairs SST/anomaly for 4 regions. A minus sticks to the number before it ("26.5-0.3"): no split on spaces
+        m, v = re.match(r"\s*(\d\d[A-Z]{3}\d{4})\s", l), re.findall(r"-?\d+\.\d+", l)
+        if m and len(v) == 8:
             try:
-                wk.append((pd.to_datetime(p[0], format="%d%b%Y"), float(p[6])))   # Niño 3.4 anomaly
+                wk.append((pd.to_datetime(m.group(1), format="%d%b%Y"), float(v[5])))   # Niño 3.4 anomaly
             except ValueError:
                 pass
     weekly = pd.Series(dict(wk)).sort_index()
