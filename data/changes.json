@@ -3,10 +3,10 @@
   "date": "2026-12-22",
   "items": [
    {
-    "what": "Where is that weather station?",
-    "note": "Hover over the coldest or warmest station for a small map, or click its name to open it. Every station has a map in its details now.",
+    "what": "The weather stations on a map",
+    "note": "The temperature at all 69 stations at once, red where it is warmer than normal and blue where it is colder. Click one to open it.",
     "page": "weather.html#stations",
-    "more": "Not everybody knows where Cambridge Bay or Kangerlussuaq is. The red dot shows the station, the small blue dots are the others."
+    "more": "Hover over a dot for the name and the difference from normal. The names in the card above can be clicked too, with a small map that shows where the station is. Stations that come in late show the newest day there is; grey ones have nothing new."
    },
    {
     "what": "A short daily summary for the forum",
