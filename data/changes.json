@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "The daily report",
+    "note": "Rewritten in plain English, with the last week, how many days ahead or behind the ice is, and how sure the projection is.",
+    "page": "./",
+    "more": "The report now also says which years had less ice, and what the difference with the 1980s looks like on a map. The projection comes with the lowest and highest outcome when the ice grows as it did in each of the last ten years. \"Copy for the forum\" copies the new text."
+   },
+   {
     "what": "Webcams",
     "note": "Live pictures from the South Pole, seven more stations in Antarctica, Utqiaġvik and thirteen places on glaciers in the Alps.",
     "page": "webcams.html",

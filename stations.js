@@ -199,7 +199,7 @@
     }));
     show();
     // one part at a time; #late, #warmest or the code of a station in the address opens that part
-    const PARTS = { arctic: "Arctic", antarctic: "Antarctica", late: "Arctic, coming in late", warmest: document.getElementById("st-yearhead").textContent, year: "The last twelve months", records: "The long records" }, tabs = document.getElementById("st-tabs");
+    const PARTS = { arctic: "Arctic", late: "Arctic, coming in late", antarctic: "Antarctica", warmest: document.getElementById("st-yearhead").textContent, year: "The last twelve months", records: "The long records" }, tabs = document.getElementById("st-tabs");
     if (!placed.length) delete PARTS.warmest;
     const part = k => { document.querySelectorAll("[data-st-panel]").forEach(p => p.hidden = p.dataset.stPanel !== k); tabs.innerHTML = Object.entries(PARTS).map(([q, n]) => `<button class="tab" data-p="${q}" aria-selected="${q === k}">${n}</button>`).join(""); };
     tabs.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) part(b.dataset.p); });

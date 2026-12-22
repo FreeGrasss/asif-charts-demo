@@ -111,10 +111,10 @@
       <div class="panel-head"><h2>${ds.label}</h2><span class="src">Source: ${ds.source}</span></div>
       <div class="grid">${cards}</div>
       <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
-    fetch(enc((ds.report || ds.data) + "_Text_Report.txt"), { cache: "no-store" })
+    fetch(enc((ds.report || ds.data) + "_Report.txt"), { cache: "no-store" })
       .then(r => r.ok ? r.text() : Promise.reject())
       .then(t => {
-                panel.querySelector("#dl-report").href = enc((ds.report || ds.data) + "_Text_Report.txt");
+                panel.querySelector("#dl-report").href = enc((ds.report || ds.data) + "_Report.txt");
         const b = panel.querySelector("#copy-report");
         b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
       })
