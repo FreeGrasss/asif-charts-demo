@@ -6,7 +6,7 @@
     "what": "Double-click for full screen",
     "note": "The big charts go full screen with a double click, and back with another one, just like the animations.",
     "page": "./",
-    "more": "Until now a double click undid the zoom. The button \"Whole period\" under the chart does that."
+    "more": "When you are zoomed in, a double click first takes you back to the whole period. The next one opens or closes full screen."
    },
    {
     "what": "The menu stays in view",
