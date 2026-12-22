@@ -18,14 +18,15 @@
     document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + d.newest_report + " UTC · NOAA");
     document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
     document.getElementById("st-many").textContent = all.length;
-    let key = "lat", dir = -1, open = null;
+    let key = "lat", dir = -1, lateKey = "last_day", lateDir = -1, open = null;      // the late stations have an order of their own: newest day first
     const body = document.getElementById("st-lists");
     const colour = v => v == null ? "" : v >= 5 ? ' style="color:#b3261e;font-weight:700"' : v > 0 ? ' style="color:#b3261e"' : v <= -5 ? ' style="color:#1d4f91;font-weight:700"' : v < 0 ? ' style="color:#1d4f91"' : "";
     const show = () => {
-      const rows = all.slice().sort((a, b) => {
-        const x = a[key], y = b[key];
-        if (x == null) return 1; if (y == null) return -1;
-        return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
+      const order = (k, way) => all.slice().sort((a, b) => {
+        const x = a[k], y = b[k];
+        if (x == null || y == null) return (x == null) - (y == null) || b.lat - a.lat;
+        return (typeof x === "string" ? x.localeCompare(y) : x - y) * way || b.lat - a.lat; });
+      const rows = order(key, dir), lateRows = order(lateKey, lateDir);
       body.querySelectorAll("table[data-region]").forEach(tb => tb.tBodies[0].innerHTML = rows.filter(s => !s.late && s.region === tb.dataset.region).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the measurements of this station"><td>${silent(s) ? '<span class="dot off" title="Silent"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}${silent(s) ? " · " + since(s) : ""}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td>
         <td class="num"><b>${t(s.now)}</b>${s.now_time ? `<span class="sub">${s.now_time.slice(11)} UTC</span>` : '<span class="sub">no report</span>'}</td>
@@ -33,7 +34,7 @@
         <td class="num">${t(s.normal)}${s.normal != null && s.record_years && s.record_years < 25 ? `<span class="sub">from ${s.record_years} years</span>` : ""}</td>
         <td class="num"${colour(s.anomaly24)}>${sign(s.anomaly24)}</td>
         <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
-      const late = rows.filter(s => s.late && s.last_day), old = s => utc(d.newest_report) - Date.parse(s.last_day) > 60 * 864e5, long_ = x => new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+      const late = lateRows.filter(s => s.late && s.last_day), old = s => utc(d.newest_report) - Date.parse(s.last_day) > 60 * 864e5, long_ = x => new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
             body.querySelectorAll("table[data-late]").forEach(tb => tb.tBodies[0].innerHTML = late.filter(s => s.region === tb.dataset.late).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the record of this station"><td>${old(s) ? '<span class="dot off" title="Nothing new for more than two months"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td><td class="num">${long_(s.last_day)}</td><td class="num"><b>${t(s.last_mean)}</b></td><td class="num">${t(s.last30)}</td><td class="num"${colour(s.last30_anomaly)}>${sign(s.last30_anomaly)}</td></tr>`).join(""));
       if (open) { const row = body.querySelector(`tr.pick[data-id="${open}"]`); open = null; if (row) toggle(row); }
@@ -192,7 +193,10 @@
     body.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const row = e.target.closest("tr.pick"); if (row) { e.preventDefault(); toggle(row); } } });
 
     document.querySelectorAll("#st-lists th[data-k]").forEach(th => th.addEventListener("click", () => {
-      dir = key === th.dataset.k ? -dir : (th.dataset.k === "name" ? 1 : -1); key = th.dataset.k; show(); }));
+      const k = th.dataset.k, first = k === "name" ? 1 : -1;
+      if (th.closest("table[data-late]")) { lateDir = lateKey === k ? -lateDir : first; lateKey = k; } else { dir = key === k ? -dir : first; key = k; }
+      show();
+    }));
     show();
     // one part at a time; #late, #warmest or the code of a station in the address opens that part
     const PARTS = { arctic: "Arctic", antarctic: "Antarctica", late: "Arctic, coming in late", warmest: document.getElementById("st-yearhead").textContent, year: "The last twelve months", records: "The long records" }, tabs = document.getElementById("st-tabs");
