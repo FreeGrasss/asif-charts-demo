@@ -19,6 +19,7 @@ window.stationData = (() => {
   const busy = (button, work) => { const was = button.textContent; button.disabled = true; button.textContent = "Getting the data…";
     return work().then(() => { button.textContent = was; }).catch(e => { console.error(e); button.textContent = "That did not work, try again"; }).finally(() => { button.disabled = false; }); };
   return {
+    text: s => lines(s).then(l => HEAD + "\n" + l.join("\n")),
     one: (button, s) => busy(button, () => lines(s).then(l => save(plain(s.name) + "_daily.csv", HEAD + "\n" + l.join("\n") + "\n"))),
     all: (button, list) => busy(button, async () => {
       const out = ["station,code,latitude,longitude," + HEAD];

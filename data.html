@@ -6,7 +6,7 @@
 <title>Download the data | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The data behind the charts as CSV files: sea ice, temperature, greenhouse gases, drifting buoys, and the full daily records of weather stations in the Arctic and Antarctic.">
-<link rel="stylesheet" href="style.css?v=20261222j">
+<link rel="stylesheet" href="style.css?v=20261222k">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
 </header>
 
 <main>
-  <p class="intro">The files are renewed together with the charts; most sources add one value a day. The numbers come from the institutes named with each file: if you use them, name that source and follow its rules. For a publication, go to the source itself, which also says how the data were made.</p>
+  <p class="intro"><b>Click a row</b> to look inside a file first: a chart, the newest lines and what the columns mean. The files are renewed together with the charts; most sources add one value a day. The numbers come from the institutes named with each file: if you use them, name that source and follow its rules. For a publication, go to the source itself, which also says how the data were made.</p>
 
   <div class="panel-head" id="stations" style="margin-top:1.5rem"><h2>Weather stations</h2><span class="src">Source: NOAA GHCN-Daily, NOAA NWS, DMI</span></div>
   <p class="intro">The whole daily record of every station on our <a href="stations.html">station page</a>, one line a day: lowest, highest and mean temperature, and precipitation and snow depth where the station measured them. For Greenland, days that NOAA does not have come from the open data of the <a href="https://www.dmi.dk/friedata">Danish Meteorological Institute</a> (CC BY 4.0). The newest days, not yet in the long records, are worked out from the station's hourly reports and have a mean only; the last column says where each line comes from.</p>
@@ -46,17 +46,29 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="downloads.js?v=2"></script>
+<script src="downloads.js?v=3"></script>
+<script src="preview.js?v=1"></script>
 <script>
   fetch("charts/downloads.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const size = b => b < 95000 ? Math.max(1, Math.round(b / 1000)) + " KB" : (b / 1e6).toFixed(1) + " MB";
     const when = x => { const p = x.split("-"); return new Date(Date.UTC(p[0], (p[1] || 1) - 1, p[2] || 1)).toLocaleDateString("en-GB", { year: "numeric", month: p[1] ? "short" : undefined, day: p[2] ? "numeric" : undefined, timeZone: "UTC" }); };
     const body = document.querySelector("#dl-stations tbody"), all = document.getElementById("dl-all");
-    body.innerHTML = d.stations.map((s, i) => `<tr><td><b>${s.name}</b><span class="sub">${s.place} · ${s.icao}</span></td><td><button class="linkbtn" data-i="${i}">CSV</button><span class="sub">${size(s.bytes)}</span></td><td>${s.file ? s.first.slice(0, 4) + `<span class="sub">the long record runs to ${when(s.noaa_last)}</span>` : when(s.first) + '<span class="sub">no long record at NOAA</span>'}</td><td class="num">${s.lines.toLocaleString("en-GB")}</td></tr>`).join("") || '<tr><td colspan="4">The station files are being made. Check back soon.</td></tr>';
-    body.addEventListener("click", e => { const b = e.target.closest("button"); if (b) stationData.one(b, d.stations[b.dataset.i]); });
+    body.innerHTML = d.stations.map((s, i) => `<tr class="pick" data-s="${i}" tabindex="0" title="Click to look inside"><td><b>${s.name}</b><span class="sub">${s.place} · ${s.icao}</span></td><td><button class="linkbtn" data-i="${i}">CSV</button><span class="sub">${size(s.bytes)}</span></td><td>${s.file ? s.first.slice(0, 4) + `<span class="sub">the long record runs to ${when(s.noaa_last)}</span>` : when(s.first) + '<span class="sub">no long record at NOAA</span>'}</td><td class="num">${s.lines.toLocaleString("en-GB")}</td></tr>`).join("") || '<tr><td colspan="4">The station files are being made. Check back soon.</td></tr>';
+    body.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) stationData.one(b, d.stations[b.dataset.i]); });
     if (d.stations.length) { all.hidden = false; all.textContent = `All ${d.stations.length} stations in one file (CSV, about ${Math.round(d.stations.reduce((t, s) => t + s.bytes + s.lines * 45, 0) / 1e6)} MB)`; all.addEventListener("click", () => stationData.all(all, d.stations)); }
-    document.getElementById("dl-groups").innerHTML = d.groups.map(g => `<div class="panel-head" id="${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}" style="margin-top:2rem"><h2>${g.title}</h2></div>
-      <div class="card table-wrap"><table class="data plain"><thead><tr><th>What</th><th>Download</th><th>Period</th><th>Source</th></tr></thead><tbody>${g.files.map(f => `<tr><td class="dl-what"><b>${f.name}</b><span class="sub">${f.what}</span></td><td><a href="charts/${f.file}" download>CSV</a><span class="sub">${size(f.bytes)}</span></td><td class="dl-when">${when(f.first)}<span class="sub">to ${when(f.last)}</span></td><td>${f.sources.map(s => `<a href="${s[1]}">${s[0]}</a>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`).join("");
+    document.getElementById("dl-groups").innerHTML = d.groups.map((g, i) => `<div class="panel-head" id="${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}" style="margin-top:2rem"><h2>${g.title}</h2></div>
+      <div class="card table-wrap"><table class="data plain"><thead><tr><th>What</th><th>Download</th><th>Period</th><th>Source</th></tr></thead><tbody>${g.files.map((f, j) => `<tr class="pick" data-g="${i}" data-f="${j}" tabindex="0" title="Click to look inside"><td class="dl-what"><b>${f.name}</b><span class="sub">${f.what}</span></td><td><a href="charts/${f.file}" download>CSV</a><span class="sub">${size(f.bytes)}</span></td><td class="dl-when">${when(f.first)}<span class="sub">to ${when(f.last)}</span></td><td>${f.sources.map(s => `<a href="${s[1]}">${s[0]}</a>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`).join("");
+    const main = document.querySelector("main"), toggle = row => {
+      const was = row.classList.contains("open");
+      main.querySelectorAll("tr.detail").forEach(x => x.remove()); main.querySelectorAll("tr.open").forEach(x => x.classList.remove("open"));
+      if (was) return;
+      row.classList.add("open"); row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="4"><div class="pv-box"></div></td></tr>');
+      const box = row.nextElementSibling.querySelector(".pv-box"); box.style.width = Math.min(row.clientWidth, row.closest(".table-wrap").clientWidth) - 24 + "px";
+      if (row.dataset.s) { const s = d.stations[row.dataset.s]; filePreview(box, "stations/" + s.icao, () => stationData.text(s), `<button class="linkbtn" data-i="${row.dataset.s}">Download ${s.name} (CSV)</button>`); }
+      else { const f = d.groups[row.dataset.g].files[row.dataset.f]; filePreview(box, f.file, () => fetch("charts/" + f.file, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f.file); return r.text(); }), `<a href="charts/${f.file}" download>Download the file (CSV)</a>`); }
+    };
+    main.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row && !e.target.closest("a, button")) toggle(row); });
+    main.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.pick")) { e.preventDefault(); toggle(e.target); } });
     if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
   }).catch(e => { console.error(e); document.querySelector("#dl-stations tbody").innerHTML = '<tr><td colspan="4">The list of files could not be loaded.</td></tr>'; });
 </script>

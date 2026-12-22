@@ -275,6 +275,21 @@ table.data tbody tr:hover { background: #f1f7fa; }
 .ck-story dd { margin: .1rem 0 0; }
 .ck-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1rem 0 .4rem; font-weight: 600; }
 
+/* Download the data: a look inside a file */
+.pv-box { position: sticky; left: 0; }
+.pv { font-weight: 400; }
+.pv-pick { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: .3rem 0; }
+.pv-chart svg { display: block; width: 100%; height: auto; margin-top: .4rem; }
+.pv-chart text { font-size: 11px; fill: #4a5b6a; }
+.pv h3 { font-size: .95rem; margin: 1rem 0 .3rem; }
+.pv-scroll { overflow-x: auto; }
+.pv-lines { border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
+.pv-lines th, .pv-lines td { text-align: right !important; white-space: nowrap; padding: .2rem .7rem !important; border-bottom: 1px solid var(--line); cursor: default !important; }
+.pv-lines th:first-child, .pv-lines td:first-child { text-align: left !important; }
+.pv-words { margin: 0; font-size: .88rem; max-width: 46rem; }
+.pv-words dt { font-weight: 700; margin-top: .4rem; overflow-wrap: anywhere; }
+.pv-words dd { margin: 0; }
+
 /* Is this the warmest year? */
 #st-year td:nth-child(2) { min-width: 9.5rem; }
 
