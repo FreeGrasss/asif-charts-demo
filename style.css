@@ -479,3 +479,10 @@ a.ff-row:hover .ff-title { color: var(--accent); }
   .site-nav .nav-menu.two a { padding: .42rem .55rem; font-size: .88rem; white-space: normal; }
   .nav-menu.two .nav-head { padding: .4rem .55rem .15rem; font-size: .68rem; }
 }
+
+#leads { flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 1.6rem; }
+.leads-pic { flex: 0 0 38%; margin: 0; }
+.leads-pic img { display: block; width: 100%; border-radius: 10px; }
+.leads-pic figcaption { font-size: .76rem; color: var(--ink-soft); margin-top: .35rem; padding: 0; }
+.leads-text .cta-buttons { margin-top: 1rem; }
+@media (max-width: 700px) { #leads { flex-wrap: wrap; } .leads-pic { flex-basis: 100%; } }

@@ -58,7 +58,7 @@
    },
    {
     "what": "The leads animation on the front page",
-    "note": "A link to the forum favourite at seaice.de, until we may show it here.",
+    "note": "A link to the forum favourite at seaice.de, with a NASA picture that shows what leads look like.",
     "page": "./#leads",
     "more": "Leads are the lanes of open water in the pack ice. The animation is made by Lars Kaleschke from the AMSR2 satellite. It is his work, so the site only links to it as long as he has not said that we may show it."
    },
@@ -211,16 +211,57 @@
   "date": "2026-12-20",
   "items": [
    {
-    "what": "The first version",
-    "note": "Daily extent and area, regional seas, volume, ice maps, temperature, snow, greenhouse gases, El Niño, Antarctica, Tara, highlights and news.",
-    "page": "./",
-    "more": "The old Arctic Sea Ice Graphs page had fallen behind. This site takes over its idea: everything about the ice in one place, updated by itself, with the forum as the place to talk about it."
-   },
-   {
     "what": "Animations",
     "note": "The weather over the Arctic, made three times a day.",
     "page": "weather.html",
     "more": "Made with the same generator as the videos that have been posted on the forum: temperature, wind, jet stream and more."
+   },
+   {
+    "what": "Ice maps",
+    "note": "Where the ice grew and retreated, the drift, the ice type and the thickness, drawn from the data every day.",
+    "page": "maps.html",
+    "more": "The maps are drawn by the site itself from the files of NSIDC, OSI SAF and the US Navy model, so they always carry their own date. The live pictures of the institutes stand below them."
+   },
+   {
+    "what": "Highlights",
+    "note": "Records and striking numbers, found automatically.",
+    "page": "highlights.html",
+    "more": "A script goes through all the series after every update and picks what stands out, such as a day that is the lowest for the date in all the years measured."
+   },
+   {
+    "what": "Regional seas, snow and Greenland",
+    "note": "Fourteen seas one by one, the snow on land and the ice sheet of Greenland.",
+    "page": "regional.html",
+    "more": "NSIDC and OSI SAF both measure the seas separately, so you can switch between the two. The snow cover comes from Rutgers University and Greenland from the Danish Polar Portal."
+   },
+   {
+    "what": "Ice volume, every day",
+    "note": "From the ice model of the US Navy, next to PIOMAS.",
+    "page": "volume.html",
+    "more": "PIOMAS came out once a month. The model of the US Navy runs every day, and we add up its thickness and concentration into a volume."
+   },
+   {
+    "what": "Greenhouse gases",
+    "note": "CO2, methane, nitrous oxide and SF6, and the temperature of the air and the oceans.",
+    "page": "climate.html",
+    "more": "From the measurements of NOAA, with the stations in the Arctic apart."
+   },
+   {
+    "what": "El Niño and La Niña, and Tara Polar Station",
+    "note": "The first two topic pages.",
+    "page": "enso.html",
+    "more": "El Niño has a page because it moves the temperature of the whole world. The page about Tara follows the station that drifts through the ice, with its buoys and the news about it."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "items": [
+   {
+    "what": "The first version",
+    "note": "Season charts, PIOMAS, Arctic temperature, live images from the institutes, news and links.",
+    "page": "./",
+    "more": "The old Arctic Sea Ice Graphs page had fallen behind. This site takes over its idea: everything about the ice in one place, updated by itself, with the forum as the place to talk about it."
    }
   ]
  }
