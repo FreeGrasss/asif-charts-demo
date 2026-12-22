@@ -1,6 +1,14 @@
 // "Post on the forum": prepares a forum post for a news article (link, source, the publisher's own
 // summary as a quote), suggests the best ASIF thread, copies the text and opens that thread's reply page.
 (function () {
+  // The publisher's summary is cut at a fixed length: stop after the last whole sentence, or at a whole word with dots.
+  // Some summaries also miss the space between two sentences ("report.The").
+  const whole = text => {
+    const t = text.trim().replace(/([a-z0-9)”"][.!?])(?=[A-Z])/g, "$1 ");
+    if (/[.!?…]["”’']?$/.test(t)) return t;
+    const ends = [...t.matchAll(/[a-z0-9)%][.!?]["”’']?(?=\s)/g)], last = ends.length ? ends[ends.length - 1].index + ends[ends.length - 1][0].length : 0;
+    return last >= 80 ? t.slice(0, last) : t.length < 280 ? t : t.replace(/\s+\S*$/, "") + "…";
+  };
   const FORUM = "https://forum.arctic-sea-ice.net/index.php";
   // [words in the title or summary, thread name to look for in data/threads.json]
   const RULES = [
@@ -32,7 +40,7 @@
   function bbcode(it) {
     const url = it.final || it.url;
     let s = `[url=${url}][b]${it.title}[/b][/url]\n[i]${it.source || ""}${it.date ? ", " + it.date : ""}[/i]\n`;
-    if (it.summary) s += `[quote]${it.summary}[/quote]\n`;
+    if (it.summary) s += `[quote]${whole(it.summary)}[/quote]\n`;
     return s;
   }
 
