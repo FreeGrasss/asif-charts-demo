@@ -1,6 +1,17 @@
 // The weather stations on weather.html: tables, the details that open with a click, and "is this the warmest year". Reads charts/stations/ (scripts/stations.py).
 (() => {
-  fetch("charts/stations/stations.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+  // where a station is: a small map of the Arctic or Antarctica with a red dot (data/polar-land.json, Natural Earth)
+  let land = null;
+  const landed = fetch("data/polar-land.json").then(r => r.json()).then(l => land = l).catch(() => {});
+  const LABELS = { Arctic: [["Greenland", 74, -41], ["Canada", 62, -108], ["Alaska", 65.5, -152], ["Siberia", 65, 105], ["Svalbard", 81.3, 22], ["Norway", 60, 9], ["Pole", 90, 0]], Antarctic: [["East Antarctica", -78, 75], ["Weddell Sea", -71, -42], ["Ross Sea", -74.5, -172], ["Pole", -90, 0]] };
+  const whereMap = (s, all) => { if (!land || !land[s.region]) return "";
+    const L = land[s.region], north = s.region === "Arctic", rad = Math.PI / 180, k = 100 / Math.tan((90 - L.edge) / 2 * rad);
+    const at = (lat, lon) => { const q = k * Math.tan((90 - Math.abs(lat)) / 2 * rad), a = (north ? lon + 45 : lon) * rad; return [q * Math.sin(a), (north ? 1 : -1) * q * Math.cos(a)]; };
+    const xy = (lat, lon) => at(lat, lon).map(v => v.toFixed(1)), circle = k * Math.tan((90 - 66.56) / 2 * rad), [x, y] = xy(s.lat, s.lon), clip = "stc" + Math.random().toString(36).slice(2, 8);
+    return `<svg class="st-where" viewBox="-101 -101 202 202" role="img" aria-label="Map: ${s.name}, ${s.place}"><clipPath id="${clip}"><circle r="100"/></clipPath><g clip-path="url(#${clip})"><circle r="100" fill="#d3e6f2"/><path d="${L.path}" fill="#fff" stroke="#9fb7c6" stroke-width=".5"/><circle r="${circle.toFixed(1)}" fill="none" stroke="#7fa3ba" stroke-width=".6" stroke-dasharray="3 2.5"/>
+      ${all.filter(q => q.region === s.region && q !== s).map(q => { const [a, b] = xy(q.lat, q.lon); return `<circle cx="${a}" cy="${b}" r="1.5" fill="#8fb4cb"/>`; }).join("")}${LABELS[s.region].map(([n, la, lo]) => { const [a, b] = xy(la, lo); return n === "Pole" ? `<path d="M-2.5 0H2.5M0 -2.5V2.5" stroke="#4a6075" stroke-width=".8"/><text x="4" y="2.2">Pole</text>` : `<text x="${a}" y="${b}" text-anchor="middle">${n}</text>`; }).join("")}</g><circle r="100" fill="none" stroke="#9fb7c6"/><circle cx="${x}" cy="${y}" r="8" fill="#e10600" opacity=".22"/><circle cx="${x}" cy="${y}" r="3.6" fill="#e10600" stroke="#fff" stroke-width="1"/></svg>`; };
+  fetch("charts/stations/stations.json", { cache: "no-store" }).then(r => r.json()).then(async d => {
+    await Promise.race([landed, new Promise(ok => setTimeout(ok, 2500))]);
     const all = d.stations, live = all.filter(s => s.now != null);
     const sign = v => v == null ? "…" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
     const t = v => v == null ? "…" : (v <= -0.05 ? "−" : "") + Math.abs(v).toFixed(1);
@@ -12,9 +23,10 @@
     document.getElementById("st-phase").textContent = arctic.length ? `${up} of ${arctic.length} Arctic stations warmer than normal` : "The stations are reporting";
     document.getElementById("st-status").className = "card enso-status " + (arctic.length && up * 2 >= arctic.length ? "warm" : "cold");
     document.getElementById("st-count").textContent = live.length;
-    if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " °C"; document.getElementById("st-cold-name").textContent = "coldest: " + cold.name; }
-    if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " °C"; document.getElementById("st-warm-name").textContent = "furthest above normal: " + warm.name; }
-    if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").textContent = "furthest below normal: " + below.name; }
+    const nameOf = (what, s) => `${what}<br><a class="st-go" href="#${s.icao}" data-s="${s.icao}">${s.name}</a><br>${s.place.split(":")[0]}`;
+    if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " °C"; document.getElementById("st-cold-name").innerHTML = nameOf("coldest", cold); }
+    if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " °C"; document.getElementById("st-warm-name").innerHTML = nameOf("furthest above normal", warm); }
+    if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").innerHTML = nameOf("furthest below normal", below); }
     document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + d.newest_report + " UTC · NOAA");
     document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
     document.getElementById("st-many").textContent = all.length;
@@ -160,7 +172,7 @@
         if (list.length) table = `<table class="data st-months"><thead><tr><th>Month</th><th class="num">Mean °C</th><th class="num">Normal</th><th class="num">Difference</th><th>Among all the same months since ${years[0]}</th></tr></thead><tbody>${list.join("")}</tbody></table>`;
       }
       if (silent(s)) notes.unshift(`<span class="dot off"></span>${since(s)[0].toUpperCase() + since(s).slice(1)}.`);
-      return `<div class="st-detail"><p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · ${s.late ? "WMO number " + s.wmo : "station code " + s.icao} · <button class="linkbtn" data-dl="${s.icao}">${s.record_years ? "Download the whole record" : "Download the daily means"} (CSV)</button><br>${notes.join(" ")}</p><div class="st-fc" hidden><h3>The next ten days</h3><div class="tc-box"></div></div>${pick}<div class="sparks">${out.join("")}</div><div class="timechart st-any"></div>${table}</div>`;
+      return `<div class="st-detail">${whereMap(s, all)}<p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · ${s.late ? "WMO number " + s.wmo : "station code " + s.icao} · <button class="linkbtn" data-dl="${s.icao}">${s.record_years ? "Download the whole record" : "Download the daily means"} (CSV)</button><br>${notes.join(" ")}</p><div class="st-fc" hidden><h3>The next ten days</h3><div class="tc-box"></div></div>${pick}<div class="sparks">${out.join("")}</div><div class="timechart st-any"></div>${table}</div>`;
     };
     // under the small charts: the forecast, and the whole daily record in the big chart of the front page, with every measurement the station makes
     const NAMES = { mean_C: ["Mean", "°C", 1, 1], min_C: ["Lowest", "°C", 1, 1], max_C: ["Highest", "°C", 1, 1], precipitation_mm: ["Precipitation", "mm", 1, "plain"], snow_depth_cm: ["Snow depth", "cm", 0, "plain"] };
@@ -210,5 +222,14 @@
       if (s) { part(s.region === "Antarctic" ? "antarctic" : s.late ? "late" : "arctic"); const row = body.querySelector(`tr.pick[data-id="${k}"]`); if (row) { if (open !== k) toggle(row); keep(row); } }
       else if (PARTS[k]) { part(k); keep(document.getElementById("stations")); } else if (["stations", "animations", "ao", "videos-head"].includes(k)) keep(document.getElementById(k)); };
     part("arctic"); follow(); addEventListener("hashchange", follow);
+    // the names in the card at the top: hover for the map, click for the station
+    const card = document.getElementById("st-status"), pop = document.createElement("div"); pop.className = "st-pop"; pop.hidden = true; document.body.append(pop);
+    const hide = () => pop.hidden = true;
+    const peek = e => { const a = e.target.closest(".st-go"); if (!a) return; const s = all.find(q => q.icao === a.dataset.s), map = whereMap(s, all); if (!map) return;
+      pop.innerHTML = `${map}<b>${s.name}</b><span>${s.place}</span><span>${t(s.now)} °C now${s.normal != null ? `, normal ${t(s.normal)}` : ""}</span>`; pop.hidden = false;
+      const q = a.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2)) + "px"; pop.style.top = (q.bottom + 8 + h < innerHeight ? q.bottom + 8 : Math.max(8, q.top - h - 8)) + "px"; };
+    card.addEventListener("pointerover", e => { if (e.pointerType === "mouse") peek(e); }); card.addEventListener("pointerout", e => { if (e.target.closest(".st-go")) hide(); });
+    card.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) peek(e); }); card.addEventListener("focusout", hide); addEventListener("scroll", hide, { passive: true });
+    card.addEventListener("click", e => { const a = e.target.closest(".st-go"); if (!a) return; hide(); if (location.hash === a.hash) { e.preventDefault(); follow(); } });
   }).catch(e => { console.error(e); document.getElementById("stations").remove(); });
 })();

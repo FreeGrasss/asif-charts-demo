@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Where is that weather station?",
+    "note": "Hover over the coldest or warmest station for a small map, or click its name to open it. Every station has a map in its details now.",
+    "page": "weather.html#stations",
+    "more": "Not everybody knows where Cambridge Bay or Kangerlussuaq is. The red dot shows the station, the small blue dots are the others."
+   },
+   {
     "what": "A short daily summary for the forum",
     "note": "Under the daily report: \"Copy the short version\", a few lines about NSIDC and OSI SAF together, ready to post.",
     "page": "./",
