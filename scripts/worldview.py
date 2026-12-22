@@ -53,7 +53,7 @@ def main():
         ax.axis("off")
         fig.text(0.5, 0.965, f"The Arctic in infrared, from space | {day:%d %b %Y}", ha="center", fontsize=12, fontweight="bold", color=INK)
         fig.text(0.012, 0.05, "The heat coming off the surface, measured at night. Lighter is warmer, darker is colder: open water and thin ice are light,\n"
-                 "cracks in the pack ice (leads) show as thin light lines, the Greenland ice sheet is dark. Clouds hide the surface.",
+                 "leads in the pack ice show as thin light lines, the Greenland ice sheet is dark. Clouds hide the surface.",
                  fontsize=8, color=INK, va="top")
         fig.text(0.988, 0.012, "Image: NASA Worldview Snapshots, MODIS on Aqua (brightness temperature, band 31, night) · ASIF Charts",
                  ha="right", fontsize=8, style="italic", color=INK)

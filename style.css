@@ -464,3 +464,18 @@ a.ff-row:hover .ff-title { color: var(--accent); }
 
 .wx-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0 0 1.4rem; }
 #stations, #animations, #ao, #videos-head, #forecast { scroll-margin-top: 1rem; }
+
+/* the Charts menu: two columns instead of one long list */
+.nav-menu.two[class] { gap: .2rem; padding: .5rem; }
+.nav-group[open] .nav-menu.two { display: flex; }
+.nav-col { flex: 1 1 auto; }
+.nav-menu.two .nav-head { white-space: nowrap; }
+.nav-col + .nav-col { border-left: 1px solid var(--line); padding-left: .2rem; }
+.site-nav .nav-menu.two a { padding: .42rem .9rem; }
+@media (max-width: 700px) {
+  .nav-group:has(.nav-menu.two) { position: static; }
+  .nav-menu.two { left: 0; right: 0; transform: none; min-width: 0; }
+  .nav-col { flex: 1 1 0; min-width: 0; }
+  .site-nav .nav-menu.two a { padding: .42rem .55rem; font-size: .88rem; white-space: normal; }
+  .nav-menu.two .nav-head { padding: .4rem .55rem .15rem; font-size: .68rem; }
+}
