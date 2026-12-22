@@ -6,15 +6,15 @@
 <title>News and research | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261222w">
+<link rel="stylesheet" href="style.css?v=20261222x">
 </head>
 <body>
+<div class="topbar"><button class="nav-open" aria-expanded="false">Menu</button><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html" class="active">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="forum.html">Forum search</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
 
 <header>
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>News &amp; research</h1>
   <p>News, research, charts and the best of the Arctic Sea Ice Forum. Arctic sea ice and the rest of the cryosphere, all in one place.</p>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html" class="active">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="forum.html">Find it on the forum</a><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -97,7 +97,7 @@
       return `<article class="card share">
         ${it.image ? `<a href="${url}" target="_blank" rel="noopener" class="share-img"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
         <div class="share-body">
-          <span class="post-meta"><b>${esc(it.source)}</b><br>${[it.via ? "shared " + howOld(it.time) : howOld(it.time, it.date), it.outlets > 1 ? (it.also || []).length ? `<button class="linkbtn outlets" aria-expanded="false" title="Show them all">${it.outlets} outlets ▾</button>` : `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span>
+          <span class="post-meta"><b>${esc(it.source)}</b><br>${[it.via ? "shared " + howOld(it.time) : howOld(it.time, it.date), it.outlets > 1 ? (it.also || []).length ? `<button class="linkbtn outlets" aria-expanded="false" title="Show them all">${it.also.length + 1} outlets ▾</button>` : `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span>
           ${(it.also || []).length ? `<ul class="outs" hidden><li><a href="${url}" target="_blank" rel="noopener">${esc(it.source)}</a><span>${esc(it.title)}</span></li>${it.also.map(a => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source)}</a><span>${esc(a.title)}</span></li>`).join("")}</ul>` : ""}
           <a class="share-title" href="${url}" target="_blank" rel="noopener">${esc(it.title)}</a>
           ${it.summary ? `<span class="post-text">${esc(it.via ? it.summary : wholeText(it.summary))}</span>` : ""}
@@ -105,7 +105,10 @@
             : forumButton(it)}</span>
         </div>
       </article>`; };
-    nlist.addEventListener("click", e => { const b = e.target.closest("button.outlets"); if (!b) return; const list = b.closest(".share-body").querySelector(".outs"); list.hidden = !list.hidden; b.setAttribute("aria-expanded", !list.hidden); });
+    const shut = () => { nlist.querySelectorAll(".outs").forEach(u => u.hidden = true); nlist.querySelectorAll("button.outlets").forEach(b => b.setAttribute("aria-expanded", false)); };
+    nlist.addEventListener("click", e => { const b = e.target.closest("button.outlets"); if (!b) return; const list = b.closest(".share-body").querySelector(".outs"); const open = list.hidden; shut(); list.hidden = !open; b.setAttribute("aria-expanded", open); });
+    document.addEventListener("click", e => { if (!e.target.closest("button.outlets, .outs")) shut(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
     function showNews(k) {
       for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
       document.getElementById("news-note").textContent = notes[k] || "";
@@ -156,6 +159,6 @@
   }).catch(() => $("papers").innerHTML = '<p class="feed-src">The papers are being collected. Check back soon.</p>');
   })();
 </script>
-<script src="lightbox.js?v=4"></script>
+<script src="lightbox.js?v=5"></script>
 </body>
 </html>

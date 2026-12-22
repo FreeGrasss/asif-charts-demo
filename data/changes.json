@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "The menu stays in view",
+    "note": "The menu is at the top of the page now and comes along when you scroll. On a phone it is a small Menu button.",
+    "page": "./",
+    "more": "Many pages are long, and to go to another one you first had to scroll all the way back. \"Find it on the forum\" is now called Forum search, and is in the About menu."
+   },
+   {
     "what": "More news shared on the forum",
     "note": "Articles posted in the threads of Consequences (floods, El Niño, heatwaves, wildfires) are now shown too.",
     "page": "./",
@@ -45,7 +51,7 @@
     "more": "It used to be twice a day, with only the date. Some newspapers give no time, only a day; then you see today, yesterday or the date. The newest posts of the forum and the news that members shared come along every hour too. All news and new papers also have a link to post them on the forum, or a link to the post when a member shared them already."
    },
    {
-    "what": "Find it on the forum",
+    "what": "Forum search",
     "note": "Search all threads of the forum by title, or see the newest posts and the most read and most discussed threads.",
     "page": "forum.html",
     "more": "The forum has almost 3,000 threads and its own search is hard to use. This page holds a list of all of them, read from the public board pages: title, board, replies, how often it was read and the last post. Type a few words, or sort by what is new, most read or most discussed. It does not look inside older posts; for that there are buttons to Google and DuckDuckGo. No posts are copied."

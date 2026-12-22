@@ -24,7 +24,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 |---|---|
 | `index.html` | Front page, "This season": "Today at a glance" (nine fixed numbers, read in the page from the files of the scripts, and the Arctic weather ahead from `words.py` in `asif-gifs`; nothing there about what the daily report below already says), then the season charts (freezing Oct-Feb, melting Mar-Sep), the chart with any year and any period (`timechart.js`), two weather animations, shared news, highlights, forum posts, ice maps |
 | `news.html` | News, latest research, forum posts, picks. "Latest research": new papers by topic, from `scripts/research.py` (Crossref; the journals, words and topics are lists at the top of the script); a summary is only shown when the paper has a Creative Commons licence. `research.html` only redirects here |
-| `forum.html` | "Find it on the forum": search all threads by title, most read, most discussed, newest posts. From `scripts/forum_index.py`, which reads only the public board pages (robots.txt allows those; nothing with `action`, so not the statistics page), slowly, and copies no posts. Searching inside posts needs the forum owner's OK and a copy of the database |
+| `forum.html` | Menu name "Forum search": search all threads by title, most read, most discussed, newest posts. From `scripts/forum_index.py`, which reads only the public board pages (robots.txt allows those; nothing with `action`, so not the statistics page), slowly, and copies no posts. Searching inside posts needs the forum owner's OK and a copy of the database |
 | `charts.html` | Daily extent and area charts, one tab per series (JAXA, NSIDC, OSI SAF with six charts each; Bremen and MASIE with a whole-year chart, see `images` in the page's `datasets`) |
 | `temperature.html` | Arctic temperature charts, and maps of where it is warmer or colder than normal from `scripts/temp_maps.py` (weekly: NOAA CPC, land only; monthly: NASA GISTEMP). The free daily reanalyses at NOAA PSL (NCEP R1 and R2) stopped in early 2026 |
 | `volume.html`, `regional.html`, `snow.html`, `climate.html` | Chart pages (`longterm.html`, `reading.html`, `season.html`, `melting.html`, `live.html` and `videos.html` only redirect) |
@@ -91,6 +91,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - Copy the structure of an existing page (header, menu, `<main>`, footer, `lightbox.js`). Keep everything in English.
 - Use the existing CSS classes (`card`, `grid`, `wide`, `panel-head`, `intro`, `links`, `feed`, `cta`, `btn`). Add new styles to `style.css`, not inline.
 - After changing `style.css`, bump the version in `style.css?v=...` on every page, so browsers load the new file.
+- The menu floats at the top (`.topbar`, the first thing in `<body>`, not in the header); on a phone it sits behind the "Menu" button (`lightbox.js`).
 - After adding a page, add it to the menu list in `tools/update_nav.py` and run `python3 tools/update_nav.py`.
 - No buttons at the top of a page that jump to its parts: tried on the Antarctica page on 22 Dec 2026, Freegrass did not like them.
 - Every image in a `.card` gets the image viewer automatically. For a small preview with a large version, add `data-full="large-url"`.

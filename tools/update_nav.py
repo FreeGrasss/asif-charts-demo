@@ -37,8 +37,8 @@ MENU = [
     ]),
     ("News &amp; research", "news.html"),
     ("About", [
-        ("Find it on the forum", "forum.html"),
         ("Recent changes", "changes.html"),
+        ("Forum search", "forum.html"),
         ("Download the data", "data.html"),
         ("How it is checked", "check.html"),
         ("Links &amp; sources", "links.html"),
@@ -66,7 +66,8 @@ def nav_for(current):
             else:
                 items = "".join(link(*q) for q in target)
             parts.append(f'<details class="nav-group{" active" if inside else ""}"><summary>{label}</summary><div class="nav-menu{" two" if len(heads) > 1 else ""}">{items}</div></details>')
-    return '<div><nav class="site-nav" aria-label="Site menu">' + "".join(parts) + "</nav></div>"
+    return ('<div class="topbar"><button class="nav-open" aria-expanded="false">Menu</button>'
+            '<nav class="site-nav" aria-label="Site menu">' + "".join(parts) + "</nav></div>")
 
 
 def pages():
@@ -84,7 +85,7 @@ def main():
             print(f"skip {page} (not found)")
             continue
         html = f.read_text()
-        new, n = re.subn(r'<div><nav class="site-nav".*?</nav></div>', nav_for(page), html, flags=re.S)
+        new, n = re.subn(r'<div(?: class="topbar")?>(?:<button class="nav-open".*?</button>)?<nav class="site-nav".*?</nav></div>', nav_for(page), html, flags=re.S)
         f.write_text(new)
         print(f"{page}: {'updated' if n else 'no menu found'}")
 
