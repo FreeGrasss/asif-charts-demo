@@ -12,7 +12,10 @@
       { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "NSIDC area", about: "5-day trailing average", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "OSI SAF extent", file: "OSI_SAF_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
-      { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] },
+      { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
+      { name: "Bremen extent", file: "more/bremen_extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "University of Bremen (ASI algorithm)" },
+      { name: "Bremen area", file: "more/bremen_area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "University of Bremen (ASI algorithm)" },
+      { name: "MASIE extent", about: "since 2006", file: "more/masie.csv", div: 1e6, unit: "million km²", n: 2, source: "NSIDC / US National Ice Center, MASIE-NH (4 km)" }] },
     volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [
       { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
       { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
