@@ -20,6 +20,7 @@ MENU = [
         ("Lows &amp; highs", "records.html"),
         ("Volume &amp; thickness", "volume.html"),
         ("Ice maps", "maps.html"),
+        ("HYCOM", "hycom.html"),
         ("Drifting buoys", "buoys.html"),
         ("Temperature &amp; snow", None),
         ("Arctic temperature", "temperature.html"),

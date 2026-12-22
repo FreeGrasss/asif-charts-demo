@@ -543,3 +543,23 @@ header .site-nav { margin-top: 0; }
 .wx-pair .wx-small { grid-template-columns: repeat(5, 1fr); gap: .45rem; }
 .wx-pair .wx-small button { font-size: .68rem; border-radius: 9px; padding-bottom: .3rem; } .wx-pair .wx-small span { padding: .25rem .35rem 0; line-height: 1.2; }
 @media (max-width: 860px) { .wx-pair { grid-template-columns: 1fr; } .wx-pair .wx-small { grid-template-columns: repeat(3, 1fr); } .wx-pair .wx-small button { font-size: .72rem; } }
+
+/* the HYCOM page */
+.hy-kinds { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: .4rem 0 1rem; } .hy-kinds h3 { margin: 0 0 .3rem; font-size: .95rem; }
+.hy-small { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hy-small button { width: 82px; font: inherit; font-size: .64rem; font-weight: 600; line-height: 1.2; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0 0 .35rem; overflow: hidden; cursor: pointer; }
+.hy-small canvas { display: block; width: 100%; aspect-ratio: 1; background: #10243a; } .hy-small span { display: block; padding: .3rem .2rem 0; }
+.hy-small button:hover { border-color: var(--accent); } .hy-small button[aria-pressed="true"] { border-color: #e10600; box-shadow: 0 0 0 1px #e10600; }
+.hy-box { padding: .8rem; } .hy-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; }
+.hy-head h2 { margin: 0; font-size: 1.25rem; } .hy-head h2 span { font-weight: 500; font-size: .95rem; color: var(--ink-soft); margin-left: .7rem; }
+.hy-tools, .hy-seas, .hy-pals { display: flex; flex-wrap: wrap; gap: .35rem; }
+.hy-tools button, .hy-seas button, .hy-pals button { font: inherit; font-size: .8rem; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .28rem .75rem; cursor: pointer; }
+.hy-tools button:hover, .hy-seas button:hover, .hy-pals button:hover { border-color: var(--accent); } .hy-seas button[aria-pressed="true"], .hy-tools button[aria-pressed="true"], .hy-pals button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hy-seas { margin: .55rem 0; } .hy-pals i { display: inline-block; width: 2.4rem; height: .6rem; border-radius: 3px; margin-right: .4rem; vertical-align: 0; }
+.hy-stage { position: relative; } .hy-stage canvas { display: block; width: 100%; border-radius: 10px; cursor: crosshair; background: #0b1b2b; } .hy-box.busy canvas { opacity: .82; }
+.hy-read { position: absolute; left: .6rem; bottom: .6rem; padding: .3rem .7rem; border-radius: 8px; background: rgba(8,20,32,.78); color: #dbe8f1; font-size: .88rem; pointer-events: none; } .hy-read:empty { display: none; } .hy-read b { color: #fff; margin-right: .4rem; }
+.hy-time { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; } .hy-time[hidden] { display: none; } .hy-time input { flex: 1; accent-color: var(--accent); }
+.hy-legend { display: grid; grid-template-columns: minmax(220px, 1fr) auto auto; gap: .3rem .9rem; align-items: center; margin-top: .6rem; } .hy-legend > b { font-size: .85rem; }
+.hy-bar { height: .85rem; border-radius: 4px; } .hy-ticks { display: flex; justify-content: space-between; font-size: .75rem; color: var(--ink-soft); }
+.hy-box:fullscreen { overflow: hidden; border-radius: 0; margin: 0; padding: .6rem 1rem; background: #fff; }
+@media (max-width: 760px) { .hy-legend { grid-template-columns: 1fr auto; } .hy-pals { grid-column: 1 / -1; } .hy-small button { width: 72px; } .hy-seas { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; } .hy-seas button { flex: none; } }

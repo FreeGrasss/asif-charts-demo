@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HYCOM | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The Arctic Ocean in the ice and ocean model of the US Navy: ice thickness, leads, drift, salinity, temperature and currents, every day, full screen.">
+<link rel="stylesheet" href="style.css?v=20261223e">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>HYCOM</h1>
+  <p>The ice and the ocean under it, in the model of the US Navy.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html" class="active">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <p class="intro">For years the Navy's HYCOM maps were a favourite on the forum. That page stopped in September 2024, but the model lives on, so the maps are made here now, at the full resolution of the model. Pick a map, click a sea to go closer, and double-click for full screen.</p>
+  <div id="hy-kinds" class="hy-kinds"></div>
+  <section class="card hy-box" id="hy-box">
+    <div id="hy-over">
+      <div class="hy-head"><h2 id="hy-title">HYCOM</h2><div class="hy-tools"><button id="hy-arrows" aria-pressed="true" hidden>Arrows</button><button id="hy-in" aria-label="Zoom in">+</button><button id="hy-out" aria-label="Zoom out">−</button><button id="hy-save">Save the picture</button><button id="hy-full">Full screen</button></div></div>
+      <div class="hy-seas" id="hy-seas"></div>
+    </div>
+    <div class="hy-stage"><canvas id="hy-map" role="img" aria-label="Map of the Arctic Ocean in the HYCOM model"></canvas><div class="hy-read" id="hy-read"></div></div>
+    <div id="hy-under">
+      <div class="hy-time" id="hy-time" hidden><button class="anim-play" id="hy-play" aria-label="Play or pause">▶</button><input type="range" id="hy-day" min="0" max="0" value="0" aria-label="Day"></div>
+      <div class="hy-legend"><div id="hy-scale"></div><b id="hy-unit"></b><div class="hy-pals" id="hy-pals"></div></div>
+    </div>
+  </section>
+  <p class="intro" id="hy-text" style="margin-top:.9rem"></p>
+  <p class="feed-src"><span id="hy-note">Loading…</span> <span id="hy-updated"></span></p>
+
+  <div class="panel-head" style="margin-top:1.8rem"><h2>Good to know</h2></div>
+  <div class="links">
+    <section class="card"><h2>It is a model</h2><p>Every day the Navy feeds it with satellite data and buoys, and it works out the rest. The big lines are usually right. A single lead or ridge on the map does not have to be there in reality.</p></section>
+    <section class="card"><h2>How sharp is it?</h2><p>The model has a value about every four kilometres. These maps use all of them. The old maps on the Navy's page were small pictures.</p></section>
+    <section class="card"><h2>Talk about it</h2><p>The forum has followed these maps for years.</p><p><a href="https://forum.arctic-sea-ice.net/index.php/topic,3150.0.html">The HYCOM thread →</a><br><a href="https://forum.arctic-sea-ice.net/index.php/topic,298.0.html">Fram Export →</a></p></section>
+  </div>
+</main>
+
+<footer>
+  Model: US Navy, ESPC-D V02 (HYCOM + CICE), through <a href="https://www.hycom.org/">HYCOM.org</a><br>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script src="hycom.js?v=1"></script>
+<script src="lightbox.js?v=6"></script>
+</body>
+</html>
