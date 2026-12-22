@@ -42,7 +42,6 @@ def chart(data_name, out_name, label, credit):
     df = df[df[col] > 0]
     df["val"] = df[col] / 1e6
     df["year"] = df["date"].dt.year
-    df = df[df["year"] >= 1979].copy()  # the first whole year; 1978 has only its last weeks
     df["x"] = on_2000(df["date"])
     last = df["date"].max()
     this, prev = last.year, last.year - 1
@@ -66,7 +65,7 @@ def chart(data_name, out_name, label, credit):
         ax.plot(m.index, m.values, color=color, lw=2.2, label=f"{name} average")
 
     # Lowest year on record at the yearly minimum (complete years only)
-    full = df[(df["year"] < this) & (df["year"] >= 1979)]
+    full = df[(df["year"] < this) & (df["year"] > df["year"].min())]
     low_year = int(full.loc[full.groupby("year")["val"].idxmin()].sort_values("val").iloc[0]["year"])
     recent = list(range(this - 10, this))
     palette = ["#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",

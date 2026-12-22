@@ -35,13 +35,6 @@ def parse(text):
     title, headline, date = lines[0], lines[1], ""
     if " as at " in headline:
         headline, date = headline.split(" as at ", 1)
-    if "km²" not in headline:  # "Area (5-Day Trailing Average)" stands above the number: put the number on top
-        number = next((l for l in lines[2:4] if re.match(r"\W*[\d,]{7,}\s*km²", l)), None)
-        if number:
-            lines.remove(number)
-            note = headline.strip(" ()")
-            headline, _, date = number.lstrip("* ").partition(" as at ")
-            title = f"{title} ({note[0].lower() + note[1:]})"
     facts, compare, projection = [], [], []
     target = facts
     for l in lines[2:]:
