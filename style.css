@@ -380,3 +380,5 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 /* Help out & requests */
 .nw-list + .nw-list { margin-top: .8rem; }
 .nw-done .nw-list { margin-top: .8rem; }
+.tc-choice b { font-size: .86rem; align-self: center; margin-right: .2rem; }
+@media (max-width: 560px) { .tc-chips { max-height: 8.6rem; overflow-y: auto; } }

@@ -1,12 +1,13 @@
 // Charts with a choice of period, drawn in the page from the data files the scripts save.
 // Put <div class="timechart" data-chart="extent"></div> on a page; what it shows is in CHARTS below.
-// With years: 1 a chart also has "Compare years": every year is a button, every chosen year a line. pick: the years shown at first.
+// With years: 1 every year is a button and every chosen year a line, for every period up to ten years: the same stretch of days, ending on
+// the same date in that year. pick: the years shown at first.
 // To add one: a file in charts/ with a date (or month) and a value on every line, and an entry here.
 //   file: under charts/ · y: column with the value (default: the last one) · wide: a line per day of the year, a column per year
 //   div: divide by this · gap: days without data after which the line breaks · normal: also the 1991-2020 normal · zero: a line at 0
 (() => {
   const D = 864e5, CHARTS = {
-    extent: { title: "Arctic sea ice: any year, any period", start: "years", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], series: [
+    extent: { title: "Arctic sea ice: any year, any period", start: "jan", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], series: [
       { name: "JAXA extent", file: "JAXA_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
       { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "NSIDC area", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
@@ -21,7 +22,7 @@
       { name: "Arctic (66.5-90°N)", file: "ERA5_Arctic_T2.csv", wide: 1, unit: "°C", n: 1, normal: 1, zero: 1, source: "ERA5 via Climate Reanalyzer" }] },
     world_temperature: { title: "Global air temperature: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2016, 1980], series: [
       { name: "World", file: "climate/ERA5_World_T2.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "ERA5 via Climate Reanalyzer" }] },
-    sst: { title: "Sea surface temperature: any year, any period", start: "3y", years: 1, pick: [2025, 2024, 2023, 2016, 1985], series: [
+    sst: { title: "Sea surface temperature: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2023, 2016, 1985], series: [
       { name: "World (60°S-60°N)", file: "other/sst_world.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "NOAA OISST v2.1 via Climate Reanalyzer" },
       { name: "North Atlantic (0-60°N)", file: "climate/north_atlantic_sst.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "NOAA OISST v2.1 via Climate Reanalyzer" }] },
     gases: { title: "Greenhouse gases, any period", start: "10y", series: [
@@ -37,7 +38,7 @@
       { name: "Oceanic Niño Index since 1950", file: "climate/oni.csv", unit: "°C", n: 1, gap: 45, zero: 1, source: "NOAA Climate Prediction Center" }] },
     snow: { title: "Snow cover of the Northern Hemisphere, any period", start: "3y", series: [
       { name: "Weekly, on land", file: "other/snow_weekly.csv", unit: "million km²", n: 1, gap: 20, source: "Rutgers University Global Snow Lab" }] } };
-  const LABEL = { "3m": "3 months", "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years", "30y": "30 years", all: "All" };
+  const LABEL = { jan: "January to December", near: "60 days either side", "3m": "3 months", "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years", "30y": "30 years", all: "All" };
   const back = (t, r) => { const d = new Date(t), k = parseInt(r); r.endsWith("m") ? d.setUTCMonth(d.getUTCMonth() - k) : d.setUTCFullYear(d.getUTCFullYear() - k); return d.getTime(); };
   const day = (t, o) => new Date(t).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }, o));
   const doy = t => { const d = new Date(t), m = d.getUTCMonth(), n = d.getUTCDate(); return m === 1 && n === 29 ? 58 : Math.round((Date.UTC(2001, m, n) - Date.UTC(2001, 0, 1)) / D); };
@@ -118,15 +119,18 @@
   const places = (sel, cur, held) => { Object.keys(held).forEach(y => { if (!sel.includes(+y)) delete held[y]; });
     sel.forEach(y => { if (y !== cur && held[y] == null) { const used = Object.values(held); let i = 0; while (used.includes(i)) i++; held[y] = i; } }); };
   const colourOf = (y, held, cur) => y === cur ? "#e10600" : COLOURS[held[y] % COLOURS.length];
-  const drawYears = (box, s, data, sel, near, held) => {
+  const idx = t => new Date(t).getUTCFullYear() * 365 + doy(t);             // days counted without 29 February, so every year is as long
+  const dateOf = i => { const d = new Date(Date.UTC(2001, 0, 1 + ((i % 365) + 365) % 365)); return Date.UTC(Math.floor(i / 365), d.getUTCMonth(), d.getUTCDate()); };
+  const drawYears = (box, s, data, sel, range, held) => {
     const { pts, normal } = data, last = pts[pts.length - 1], cur = new Date(last[0]).getUTCFullYear(), L0 = new Date(last[0]);
-    const from = y => near ? Date.UTC(y, L0.getUTCMonth(), L0.getUTCDate()) - 60 * D : Date.UTC(y, 0, 1), len = near ? 120 : 364;
+    const end = near => Date.UTC(near, L0.getUTCMonth(), L0.getUTCDate()), near = range === "near", jan = range === "jan";
+    const from = y => idx(jan ? Date.UTC(y, 0, 1) : near ? end(y) - 60 * D : back(end(y), range)), len = jan ? 364 : near ? 120 : idx(end(cur)) - from(cur), long = len > 400;
     // lined up by date, so that 20 December is 20 December in a leap year too; 29 February is left out
-    const lines = sel.map(y => { const a = from(y); return { y, pts: pts.filter(p => p[0] >= a && p[0] <= a + (len + 1) * D && !(new Date(p[0]).getUTCMonth() === 1 && new Date(p[0]).getUTCDate() === 29)).map(p => [(doy(p[0]) - doy(a) + 365) % 365, p[1]]).filter((p, i, q) => p[0] <= len && !(i && p[0] < q[i - 1][0])) }; }).filter(l => l.pts.length);
-    const small = box.clientWidth < 560, W = small ? 420 : 1000, H = small ? 300 : 440, L = 46, R = W - 10, T = 10, B = H - 24, base = from(cur), band = [];
+    const lines = sel.map(y => { const a = from(y), q = pts.filter(p => { const d = new Date(p[0]); return !(d.getUTCMonth() === 1 && d.getUTCDate() === 29); }).map(p => [idx(p[0]) - a, p[1]]).filter(p => p[0] >= 0 && p[0] <= len); return { y, pts: q, at: new Map(q) }; }).filter(l => l.pts.length);
+    const small = box.clientWidth < 560, W = small ? 420 : 1000, H = small ? 300 : 440, L = 46, R = W - 10, T = 10, B = H - 24, base = from(cur), band = [], when = i => dateOf(base + i);
     let lo = 1e99, hi = -1e99; const fit = v => { if (v < lo) lo = v; if (v > hi) hi = v; };
     lines.forEach(l => l.pts.forEach(p => fit(p[1])));
-    if (normal) for (let i = 0; i <= len; i++) { const q = normal[doy(base + i * D)]; band.push([i, ...q]); fit(q[1]); fit(q[2]); }
+    if (normal && len < 1850) for (let i = 0; i <= len; i++) { const q = normal[doy(when(i))]; band.push([i, ...q]); fit(q[1]); fit(q[2]); }
     if (hi < lo) { box.innerHTML = '<p class="tc-note">Choose a year above.</p>'; return; }
     const pad = (hi - lo) * .04 || 1; lo -= pad; hi += pad;
     const p10 = 10 ** Math.floor(Math.log10((hi - lo) / 5)), step = [1, 2, 5, 10].map(k => k * p10).find(q => (hi - lo) / q <= 8), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
@@ -134,21 +138,25 @@
     let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
     if (band.length) g += `<polygon fill="#c9e3ee" points="${band.map(b => f(X(b[0])) + "," + f(Y(b[3]))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(Y(b[2])))).join(" ")}"/>`;
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid-line" x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L - 5}" y="${f(Y(v) + 3.5)}" text-anchor="end">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text>`;
-    for (let i = 0; i <= len; i++) { const t = new Date(base + i * D); if (t.getUTCDate() !== 1) continue;
-      g += `<line class="grid-line" x1="${f(X(i))}" x2="${f(X(i))}" y1="${T}" y2="${B}"/>` + ((small && !near && t.getUTCMonth() % 2) || X(i) > R - 16 ? "" : `<text x="${f(X(i))}" y="${H - 7}" text-anchor="${X(i) < L + 8 ? "start" : "middle"}">${day(t, { day: undefined, year: undefined })}</text>`); }
+    const months = len < 580 ? 1 : len < 1300 ? 3 : 12, sayAll = !small || len < 150;
+    for (let i = 0; i <= len; i++) { const t = new Date(when(i)), m = t.getUTCMonth(); if (t.getUTCDate() !== 1 || m % months) continue;
+      const label = months === 12 ? t.getUTCFullYear() : day(t, { day: undefined, year: long && m === 0 ? "numeric" : undefined });
+      g += `<line class="grid-line" x1="${f(X(i))}" x2="${f(X(i))}" y1="${T}" y2="${B}"/>` + (X(i) > R - 16 || (!sayAll && (months === 1 ? m % 2 : months === 3 ? m % 6 : t.getUTCFullYear() % 2)) ? "" : `<text x="${f(X(i))}" y="${H - 7}" text-anchor="${X(i) < L + 8 ? "start" : "middle"}">${label}</text>`); }
     if (band.length) g += `<polyline fill="none" stroke="#5d7389" stroke-width="1.2" stroke-dasharray="5 3" points="${band.map(b => f(X(b[0])) + "," + f(Y(b[1]))).join(" ")}"/>`;
+    const thin = q => { if (len < 1100) return q;           // more days than pixels: the lowest and highest of each pixel
+      const out = []; for (let i = 0; i < q.length;) { const x = Math.floor(X(q[i][0])); let a = q[i], b = q[i]; while (i < q.length && Math.floor(X(q[i][0])) === x) { if (q[i][1] < a[1]) a = q[i]; if (q[i][1] > b[1]) b = q[i]; i++; } out.push(...(a === b ? [a] : a[0] < b[0] ? [a, b] : [b, a])); } return out; };
     lines.sort((a, b) => (a.y === cur) - (b.y === cur)).forEach(l => {
       const parts = [[]]; l.pts.forEach((p, i) => { if (i && p[0] - l.pts[i - 1][0] > (s.gap || 10)) parts.push([]); parts[parts.length - 1].push(p); });
       const again = l.y !== cur && held[l.y] >= COLOURS.length ? ' stroke-dasharray="7 3"' : "";
-      parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${l.y === cur ? 2.8 : 1.6}"${again} stroke-linejoin="round" points="${q.map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; }); });
+      parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${(l.y === cur ? 2.8 : 1.6) * (long ? .7 : 1)}"${again} stroke-linejoin="round" points="${thin(q).map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; }); });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
-      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${near && new Date(base + len * D).getUTCFullYear() > cur ? "After New Year every line runs on into the next year. " : ""}${near && new Date(base).getUTCFullYear() < cur ? "The part before New Year is from the year before. " : ""}${s.name}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.name}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
     const tell = i => {                                     // the chosen years on this day, highest first
-      const v = lines.map(l => { const q = l.pts.find(p => p[0] === i), a = l.pts.find(p => p[0] === i - 1), b = l.pts.find(p => p[0] === i + 1);
-        return q ? [l.y, q[1]] : a && b ? [l.y, (a[1] + b[1]) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
-      out.innerHTML = `<b>${day(base + i * D, { year: undefined })}</b> ` + v.map(q => `<span style="color:${colourOf(q[0], held, cur)}"><b>${q[0]}</b> ${num(q[1], s.n)}</span>`).join(" ") + (normal ? ` <span>normal ${num(normal[doy(base + i * D)][0], s.n)}</span>` : ""); };
-    const rest = near ? 60 : Math.min(len, Math.round((last[0] - base) / D)); tell(rest);
+      const v = lines.map(l => { const q = l.at.get(i), a = l.at.get(i - 1), b = l.at.get(i + 1); return q != null ? [l.y, q] : a != null && b != null ? [l.y, (a + b) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
+      const ago = long ? Math.round((len - i) / 365 * 10) / 10 : 0;
+      out.innerHTML = `<b>${day(when(i), { year: undefined })}${long && ago >= .1 ? ", " + ago + " years before the end" : ""}</b> ` + v.map(q => `<span style="color:${colourOf(q[0], held, cur)}"><b>${q[0]}</b> ${num(q[1], s.n)}</span>`).join(" ") + (normal ? ` <span>normal ${num(normal[doy(when(i))][0], s.n)}</span>` : ""); };
+    const rest = Math.max(0, Math.min(len, idx(last[0]) - base)); tell(rest);
     const at = e => { const q = svg.getBoundingClientRect(), i = Math.max(0, Math.min(len, Math.round(((e.clientX - q.left) / q.width * W - L) / (R - L) * len))); mark.setAttribute("visibility", "visible"); mark.setAttribute("x1", X(i)); mark.setAttribute("x2", X(i)); tell(i); };
     svg.addEventListener("pointermove", at); svg.addEventListener("pointerdown", at);
     svg.addEventListener("pointerleave", () => { mark.setAttribute("visibility", "hidden"); tell(rest); });
@@ -156,7 +164,7 @@
 
   document.querySelectorAll(".timechart[data-chart]").forEach(el => {
     const c = CHARTS[el.dataset.chart]; if (!c) return;
-    let now = 0, range = c.start, good = [], sel = null, near = false; const held = {};
+    let now = 0, range = c.start, good = [], sel = null; const held = {};
     const store = "tc-years-" + el.dataset.chart;           // the chosen years stay in this visitor's own browser, nowhere else
     try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
@@ -167,22 +175,25 @@
       names.hidden = good.length < 2;
       names.innerHTML = good.map((x, i) => `<button data-i="${i}" aria-pressed="${i === now}">${x.name}</button>`).join("");
       const p = s.data.pts, long = (p[p.length - 1][0] - p[0][0]) / D / 365.25, dense = p.length / long > 40;
-      const have = (c.ranges || Object.keys(LABEL)).filter(r => r === "all" || (r === "3m" ? dense : parseInt(r) < long));
-      if (range !== "picture" && !(range === "years" && c.years) && !have.includes(range)) range = have.includes(c.start) ? c.start : "all";
-      periods.innerHTML = (c.years ? `<button data-r="years" aria-pressed="${range === "years"}">Compare years</button>` : "") + have.map(r => `<button data-r="${r}" aria-pressed="${r === range}">${LABEL[r]}</button>`).join("") + (c.picture ? `<button data-r="picture" aria-pressed="${range === "picture"}">${c.picture[0]}</button>` : "");
-      yearBox.hidden = range !== "years";
-      if (range === "years") {
+      const have = (c.ranges || Object.keys(LABEL).filter(k => k !== "jan" && k !== "near")).filter(r => r === "all" || (r === "3m" ? dense : parseInt(r) < long));
+      if (c.years) have.unshift("jan", "near");
+      if (range !== "picture" && !have.includes(range)) range = have.includes(c.start) ? c.start : "all";
+      periods.innerHTML = have.map(r => `<button data-r="${r}" aria-pressed="${r === range}">${LABEL[r]}</button>`).join("") + (c.picture ? `<button data-r="picture" aria-pressed="${range === "picture"}">${c.picture[0]}</button>` : "");
+      const byYear = c.years && range !== "picture" && range !== "all" && range !== "30y";     // thirty years or everything: one line has them all
+      yearBox.hidden = !byYear;
+      if (byYear) {
         const ys = [...new Set(p.map(q => new Date(q[0]).getUTCFullYear()))], cur = ys[ys.length - 1];
         if (!sel) sel = [cur, ...c.pick];
         const on = sel.filter(y => ys.includes(y)); places(on, cur, held); const chip = y => { const k = on.includes(y); return `<button data-y="${y}" aria-pressed="${k}"${k ? ` style="background:${colourOf(y, held, cur)};border-color:${colourOf(y, held, cur)}"` : ""}>${y}</button>`; };
-        yearBox.innerHTML = `<div class="tc-choice"><button data-y="none">Clear</button><button data-y="last">Last ten years</button><button data-y="near" aria-pressed="${near}">Zoom in: 60 days either side</button></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
-        drawYears(box, s, s.data, on, near, held); return;
+        yearBox.innerHTML = `<div class="tc-choice"><b>Compare with</b><button data-y="last">the last ten years</button><button data-y="none">no other year</button></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
+        if (on.length === 1 && on[0] === cur && range !== "jan" && range !== "near") draw(box, s, s.data, range); else drawYears(box, s, s.data, on, range, held);
+        return;
       }
       if (range === "picture") box.innerHTML = `<img src="${enc(c.picture[1])}" alt="${c.picture[0]}" loading="lazy">`; else draw(box, s, s.data, range);
     };
     el.addEventListener("click", e => { const b = e.target.closest("button[data-y]"); if (!b) return;
       const y = b.dataset.y, p = good[now].data.pts, cur = new Date(p[p.length - 1][0]).getUTCFullYear();
-      if (y === "near") near = !near; else if (y === "none") sel = [cur]; else if (y === "last") sel = Array.from({ length: 11 }, (_, i) => cur - i);
+      if (y === "none") sel = [cur]; else if (y === "last") sel = Array.from({ length: 11 }, (_, i) => cur - i);
       else sel = sel.includes(+y) ? sel.filter(q => q !== +y) : [...sel, +y];
       try { localStorage.setItem(store, JSON.stringify(sel)); } catch (e2) { /* not kept */ }
       show(); });
