@@ -294,7 +294,7 @@ table.data tbody tr:hover { background: #f1f7fa; }
 #st-year td:nth-child(2) { min-width: 9.5rem; }
 
 /* Recent changes */
-.changes details { border-bottom: 1px solid var(--line); }
+.changes details { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; margin: 0; padding: 0; }
 .changes details:last-child { border-bottom: 0; }
 .changes summary { padding: .6rem 0; cursor: pointer; list-style: none; }
 .changes summary::-webkit-details-marker { display: none; }
