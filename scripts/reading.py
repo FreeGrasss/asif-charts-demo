@@ -96,7 +96,7 @@ STOP = set("a an the of to in on for and or with from by at as is are was were b
 
 
 # Words that half of the headlines here have: sharing them does not make it the same story
-COMMON = set("climate change changes global warming arctic antarctic antarctica sea ice glacier environment environmental study research researcher scientist science scientific energy renewable green nature natural world year report record weather impact future planet people help show find warn nino nina data 2025 2026 2027".split())
+COMMON = set("climate change changes global warming arctic antarctic antarctica sea ice glacier environment environmental study research researcher scientist science scientific energy renewable green nature natural world year report record weather impact future planet people help show find warn nino nina data battery storage solar wind power heat pump project system energy grid european union 2025 2026 2027".split())
 
 
 def words(title):
