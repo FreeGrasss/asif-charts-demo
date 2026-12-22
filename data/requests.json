@@ -34,6 +34,18 @@
      "was": "December 2026",
      "now": "stations.html",
      "note": "26 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
+    },
+    {
+     "name": "Is this the warmest year at the polar stations?",
+     "was": "December 2026",
+     "now": "stations.html#warmest",
+     "note": "This year against every earlier year, station by station."
+    },
+    {
+     "name": "Recent days missing at the Greenland stations",
+     "was": "December 2026",
+     "now": "stations.html",
+     "note": "Filled in with the open data of the Danish Meteorological Institute."
     }
    ]
   },
@@ -53,6 +65,12 @@
    "key": "help",
    "title": "Help wanted",
    "items": [
+    {
+     "name": "Permission to read Ogimet",
+     "was": "December 2026",
+     "now": "",
+     "note": "Ogimet has the missing months of Murmansk and Yakutsk, and possibly the Russian Arctic coast. The site asks automatic programs to stay out, so we need the owner's permission first. Does anyone know him?"
+    },
     {
      "name": "Voyages into the Central Arctic",
      "was": "December 2026",

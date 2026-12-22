@@ -44,7 +44,7 @@ GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
-VERSION = 6                       # raise it to have the normals made again at the next run
+VERSION = 7                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -252,6 +252,71 @@ def fill_year(kept, rec, today, normals):
     return pd.DataFrame(new, columns=["icao", "date", "mean"])
 
 
+# ---------------------------------------------------------------- Greenland: the Danish weather service itself
+DMI_URL = "https://opendataapi.dmi.dk/v2/climateData/collections/stationValue/items?stationId={}&parameterId={}&timeResolution=day&datetime={}T00:00:00Z/{}T00:00:00Z&limit=100000"
+DMI = {"BGGH": "04250", "BGJN": "04221", "BGSF": "04231", "BGKK": "04360"}      # Nuuk, Ilulissat, Kangerlussuaq, Tasiilaq; open data, CC BY 4.0, no key
+
+
+def dmi_series(station, parameter, start, end):
+    """One value a day; DMI's day runs from 06 to 06 UTC and is named after the day it starts. Days made from only a few reports are left out."""
+    out = {}
+    for a in range(start.year, end.year + 1, 10):
+        first, last = max(start, pd.Timestamp(a, 1, 1)), min(end, pd.Timestamp(a + 9, 12, 31) + pd.Timedelta(days=1))
+        for f in json.loads(get(DMI_URL.format(station, parameter, f"{first:%Y-%m-%d}", f"{last:%Y-%m-%d}")))["features"]:
+            p = f["properties"]
+            d = pd.Timestamp(p["from"][:10])
+            need = 20 if d >= end - pd.Timedelta(days=5) else 8            # the newest day may still be running
+            if d < end and p.get("validity", True) and (parameter == "acc_precip" or (p.get("noValuesInCalculation") or 0) >= need):
+                out[d] = float(p["value"])
+    return pd.Series(out, dtype=float).sort_index()
+
+
+def dmi_record(icao, today):
+    col = {n: dmi_series(DMI[icao], p, pd.Timestamp(1950, 1, 1), today) for n, p in (("mean", "mean_temp"), ("TMAX", "max_temp_w_date"), ("TMIN", "min_temp"), ("PRCP", "acc_precip"))}
+    df = pd.DataFrame(col).rename_axis("DATE").reset_index()
+    df["SNWD"] = np.nan
+    return df
+
+
+def dmi_recent(today):
+    """The past year of the Greenland stations, new at every run."""
+    rows = []
+    for icao, number in DMI.items():
+        try:
+            s = dmi_series(number, "mean_temp", today - pd.Timedelta(days=KEEP_DAYS), today)
+            rows += [(icao, d, round(v, 1), "DMI") for d, v in s.items() if -90 < v < 50]
+            log(f"{icao}: {len(s)} days from DMI, to {s.index.max():%Y-%m-%d}")
+        except Exception as e:
+            log(f"{icao}: DMI not read ({e!r})")
+    return pd.DataFrame(rows, columns=["icao", "date", "mean", "source"])
+
+
+# ---------------------------------------------------------------- this year among all years
+NEIGHBOUR = {"SCRM", "BIAR"}        # their past year comes from a station next door (see fill_year): not fair to rank
+
+
+def year_place(icao, days, norm, today):
+    """How warm the year is so far, against the same part of every earlier year. Every day is compared with its own normal first, so
+    a few missing days do not tilt the result; a year counts when nine days in ten are there. In January: the whole year before."""
+    year, upto = (today.year, doy_of(today) - 1) if doy_of(today) > 31 else (today.year - 1, 365)
+    try:
+        full = pd.read_csv(os.path.join(OUT, "full", icao + ".csv"), usecols=["date", "mean_C"], parse_dates=["date"]).dropna().set_index("date")["mean_C"]
+    except Exception:
+        return None
+    s = pd.concat([days, full[~full.index.isin(days.index)]]).sort_index()
+    k = np.array([doy_of(d) for d in s.index])
+    dev = pd.Series(s.values - norm["mean"].reindex(k).values, index=s.index)
+    dev = dev[(k <= upto) & (dev.abs().values < 25)]
+    g = dev.groupby(dev.index.year).agg(["mean", "count"])
+    g = g[g["count"] >= 0.9 * upto]["mean"]
+    if year not in g.index or len(g) < 20:
+        return None
+    others = g.drop(year)
+    usual = float(norm["mean"].loc[1:upto].mean())
+    return {"year": year, "to": upto, "anomaly": round(float(g[year]), 2), "mean": round(usual + float(g[year]), 1), "place": int((others > g[year]).sum()) + 1, "of": int(len(g)),
+            "since": int(g.index.min()), "recent": year - 1991, "missing": sum(y not in g.index for y in range(1991, year)), "warmest": int(others.idxmax()), "warmest_anomaly": round(float(others.max()), 2)}
+
+
 # ---------------------------------------------------------------- the long records
 def save_record(icao, df):
     """The whole record of a station, a line a day, for the downloads. Values that failed one of NOAA's checks are left out."""
@@ -259,8 +324,9 @@ def save_record(icao, df):
     for c in ("TMIN", "TMAX", "mean"):
         d[c] = d[c].where((d[c] > -90) & (d[c] < 50))
     d = d.dropna(subset=["TMIN", "TMAX", "mean", "PRCP", "SNWD"], how="all")
+    d["source"] = d["source"] if "source" in d else "GHCN-Daily"
     out = pd.DataFrame({"date": d["DATE"].dt.strftime("%Y-%m-%d"), "min_C": d["TMIN"].round(1), "max_C": d["TMAX"].round(1), "mean_C": d["mean"].round(1),
-                        "precipitation_mm": d["PRCP"].round(1), "snow_depth_cm": d["SNWD"].round(1)})
+                        "precipitation_mm": d["PRCP"].round(1), "snow_depth_cm": d["SNWD"].round(1), "source": d["source"]})
     os.makedirs(os.path.join(OUT, "full"), exist_ok=True)
     out.to_csv(os.path.join(OUT, "full", icao + ".csv"), index=False)
 
@@ -297,6 +363,22 @@ def build_normals():
             base = s[(s.index.year >= 1991) & (s.index.year <= 2020)]
             if best is None or len(base) > len(best[1]):
                 best = (gid, base, s, df)
+        if icao in DMI:                                      # Greenland: the days NOAA does not have, from the Danish weather service
+            try:
+                more = dmi_record(icao, pd.Timestamp.utcnow().tz_localize(None).normalize())
+                mine = more.dropna(subset=["mean"]).set_index("DATE")["mean"]
+                mine = mine[(mine > -90) & (mine < 50)]
+                gid, _, s, df = best or ("DMI " + DMI[icao], None, pd.Series(dtype=float), pd.DataFrame(columns=more.columns))
+                both = (mine - s).dropna()
+                if len(both) and abs(both.mean()) > 1:
+                    raise RuntimeError(f"differs {both.mean():+.1f} degrees from NOAA's record")
+                s = pd.concat([s, mine[~mine.index.isin(s.index)]]).sort_index()
+                df = df.dropna(subset=["mean"]) if len(df) else df
+                df = pd.concat([x for x in (df.assign(source="GHCN-Daily"), more[~more["DATE"].isin(df["DATE"])].assign(source="DMI")) if len(x)])
+                best = (gid, s[(s.index.year >= 1991) & (s.index.year <= 2020)], s, df)
+                log(f"{name}: {(df['source'] == 'DMI').sum()} days added from DMI; {len(both)} days in both, DMI {both.mean() if len(both) else 0:+.2f} degrees")
+            except Exception as e:
+                log(f"{name}: DMI's record not used ({e!r})")
         if best is None or len(best[1]) < 3650:
             log(f"{name}: no long record found (WMO {wmo})")
             continue
@@ -321,7 +403,7 @@ def build_normals():
         elif s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
             recent += [(icao, d.strftime("%Y-%m-%d"), round(v, 1)) for d, v in last.items()]
         per_year = s.groupby(s.index.year).agg(["mean", "count"])
-        annual += [(icao, int(y), round(float(r["mean"]), 2)) for y, r in per_year.iterrows() if r["count"] >= 350]
+        annual += [(icao, int(y), round(float(r["mean"]), 2)) for y, r in per_year.iterrows() if r["count"] >= 350 and y < pd.Timestamp.utcnow().year]   # never the running year
         per_month = s.groupby([s.index.year, s.index.month]).agg(["mean", "count"])
         per_month = per_month[per_month["count"] >= 25]["mean"].unstack().reindex(columns=range(1, 13))
         monthly += [[icao, int(y)] + ["" if pd.isna(v) else round(float(v), 1) for v in r] for y, r in per_month.iterrows()]
@@ -476,6 +558,11 @@ def main():
         kept["date"] = pd.to_datetime(kept["date"])
     except Exception as e:
         log(f"the missing days were not filled: {e!r}")
+    danish = dmi_recent(today)                               # goes before our own: the same thermometer as the long record
+    if "source" not in kept:
+        kept["source"] = ""
+    kept = pd.concat([danish, kept]).drop_duplicates(["icao", "date"], keep="first")
+    kept["date"], kept["source"] = pd.to_datetime(kept["date"]), kept["source"].fillna("")
     kept = kept[kept["date"] >= today - pd.Timedelta(days=KEEP_DAYS)].sort_values(["icao", "date"])
     kept.to_csv(dpath, index=False)
     try:                                                     # when each station was last heard from, also when that is long ago
@@ -520,6 +607,16 @@ def main():
             if len(month) >= 3:
                 mn = float(np.mean([norm.loc[doy_of(d), "mean"] for d in month.index]))
                 row.update({"month_mean": round(float(month.mean()), 1), "month_days": int(len(month)), "month_anomaly": round(float(month.mean()) - mn, 1)})
+            if icao not in NEIGHBOUR:
+                try:
+                    place = year_place(icao, days, norm, today)
+                    if place:
+                        row["year"] = place
+                except Exception as e:
+                    log(f"{name}: this year not placed ({e!r})")
+        n_dmi = int((kept[kept["icao"] == icao]["source"] == "DMI").sum())
+        if n_dmi:
+            row["dmi"] = n_dmi
         rows.append(row)                                     # a silent station stays in the table, with a red light
     for region in ("Arctic", "Antarctic"):
         part = [r for r in rows if r["region"] == region]

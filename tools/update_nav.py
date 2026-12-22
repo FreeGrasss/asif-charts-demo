@@ -37,6 +37,7 @@ MENU = [
     ]),
     ("News &amp; research", "news.html"),
     ("About", [
+        ("Recent changes", "changes.html"),
         ("Download the data", "data.html"),
         ("How it is checked", "check.html"),
         ("Links &amp; sources", "links.html"),

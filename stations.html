@@ -6,7 +6,7 @@
 <title>Station temperatures | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The temperature right now at weather stations around the Arctic Ocean and on Antarctica, against what is normal for the date, and the month so far.">
-<link rel="stylesheet" href="style.css?v=20261222h">
+<link rel="stylesheet" href="style.css?v=20261222i">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Station temperatures</h1>
   <p>What the thermometers say right now around the Arctic Ocean and on Antarctica, against what is normal for the date. Updated automatically.</p>
-    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html" class="active">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html" class="active">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -45,6 +45,13 @@
     <tbody></tbody></table></div></div>
   </div>
 
+  <div id="st-yearbox" hidden>
+  <div class="panel-head" id="warmest" style="margin-top:2rem"><h2 id="st-yearhead">Is this the warmest year?</h2><span class="src">Source: NOAA, DMI</span></div>
+  <p class="intro" id="st-yearline"></p>
+  <div class="card table-wrap"><table class="data plain" id="st-year"><thead><tr><th>Station</th><th>Place</th><th class="num">So far<span class="sub">°C, mean</span></th><th class="num">Difference<span class="sub">from normal</span></th><th>Warmest before<span class="sub">same part of the year</span></th></tr></thead><tbody></tbody></table></div>
+  <p class="intro" style="margin-top:.8rem">Every day is compared with its own normal (1991-2020) first, and then the same part of every year with each other. A year counts when nine days in ten were measured. "Too close to call": 2026 and the other year are less than 0.3 degrees apart. The way a daily mean is made changed over the years, and that alone can make such a difference. Not in the table: Frei and Akureyri, because their past year comes from a station next door, and stations with too few days this year or no long record.</p>
+  </div>
+
   <div class="panel-head" style="margin-top:2rem"><h2>The last twelve months, day by day</h2><span class="src">Source: NOAA NWS, NOAA NCEI</span></div>
   <p class="intro">Red: the daily mean. Dark line: the normal for the date. Blue band: where four days in five fall. The stations are in order from north to south.</p>
   <div class="grid">
@@ -56,7 +63,7 @@
   <div class="grid">
     <figure class="card wide" style="margin:0"><img src="charts/stations/Long%20records.png" alt="Mean temperature of every year at each station, over its whole record" loading="lazy" onerror="this.closest('figure').remove()"></figure>
   </div>
-  <p class="intro" style="margin-top:1.25rem"><b>What is missing, and why.</b> The stations on the Russian Arctic coast and islands (Tiksi, Dikson, Vize, Kotelny, Wrangel) do not report in the open hourly feed, and the daily feed that used to carry them (NOAA's Global Summary of the Day) stopped in August 2025. The daily values of the last twelve months come from NOAA's long station records where those are up to date. Where they are not, the site works them out from the hourly reports: its own since 21 December 2026, and before that those in <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA's hourly archive</a>. Want a station added, or know a source for the Russian coast? Say so on the forum. For the forecast at these places, see the <a href="weather.html#fc-places">weather page</a>.</p>
+  <p class="intro" style="margin-top:1.25rem"><b>What is missing, and why.</b> The stations on the Russian Arctic coast and islands (Tiksi, Dikson, Vize, Kotelny, Wrangel) do not report in the open hourly feed, and the daily feed that used to carry them (NOAA's Global Summary of the Day) stopped in August 2025. The daily values of the last twelve months come from NOAA's long station records where those are up to date. Where they are not, the site works them out from the hourly reports: its own since 21 December 2026, and before that those in <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA's hourly archive</a>. Want a station added, or know a source for the Russian coast? Say so on the forum. The Greenland stations are completed with the open data of the <a href="https://www.dmi.dk/friedata">Danish Meteorological Institute</a>. For the forecast at these places, see the <a href="weather.html#fc-places">weather page</a>.</p>
 
   <section class="card cta" style="margin-top:2rem">
     <div><h2>Talk about it on the forum</h2><p>The weather of the season is discussed in the season threads.</p></div>
@@ -108,6 +115,18 @@
         <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
       if (open) { const row = body.querySelector(`tr.pick[data-id="${open}"]`); open = null; if (row) toggle(row); }
     };
+    // this year among all years
+    const placed = all.filter(s => s.year).sort((a, b) => (a.year.missing > 8) - (b.year.missing > 8) || a.year.place - b.year.place || b.year.anomaly - a.year.anomaly);
+    if (placed.length) {
+      const y = placed[0].year, th = n => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"), gap = s => s.year.anomaly - s.year.warmest_anomaly;
+      const holes = s => s.year.missing > 8, sure = placed.filter(s => s.year.place === 1 && gap(s) >= .3 && !holes(s)), close = placed.filter(s => Math.abs(gap(s)) < .3 && !holes(s)), lead = close.filter(s => s.year.place === 1), chase = close.filter(s => s.year.place > 1), names = l => l.map(s => "<b>" + s.name + "</b>").join(", ").replace(/, ([^,]*)$/, " and $1");
+      const whole = y.to > 364, till = new Date(Date.UTC(2001, 0, y.to)).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+      document.getElementById("st-yearhead").textContent = whole ? `Was ${y.year} the warmest year?` : `Is ${y.year} the warmest year?`;
+      document.getElementById("st-yearline").innerHTML = `${whole ? "The whole of" : "Up to " + till + ","} ${y.year} ${sure.length ? `is the warmest of all measured years at ${names(sure)}` : "is not clearly the warmest at any station"}. ${lead.length ? `At ${names(lead)} it is in front, but too close to call. ` : ""}${chase.length ? `At ${names(chase)} it is within 0.3 degrees of the warmest. ` : ""}It was warmer than normal at ${placed.filter(s => s.year.anomaly > 0).length} of the ${placed.length} stations that can be compared.`;
+      document.querySelector("#st-year tbody").innerHTML = placed.map(s => { const q = s.year, near = Math.abs(gap(s)) < .3, odd = holes(s);
+        return `<tr><td><b>${s.name}</b><span class="sub">${s.region}</span></td><td>${q.place === 1 ? (odd ? "warmest" : "<b>warmest</b>") : th(q.place) + " warmest"}<span class="sub">of ${q.of} years since ${q.since}${near && !odd ? " · too close to call" : ""}${odd ? `<br>not a fair place: ${q.missing} of the ${q.recent} years since 1991 are missing` : ""}</span></td><td class="num">${t(q.mean)}</td><td class="num"${colour(q.anomaly)}>${sign(q.anomaly)}</td><td>${q.warmest}<span class="sub">${sign(q.warmest_anomaly)}</span></td></tr>`; }).join("");
+      document.getElementById("st-yearbox").hidden = false;
+    }
     // silent: nothing heard for more than a day (the South Pole is normally quiet for six hours at a time)
     const utc = x => Date.parse(x.replace(" ", "T") + "Z");
     const silent = s => s.now == null && (!s.last_report || utc(d.newest_report) - utc(s.last_report) > 864e5);
@@ -184,10 +203,11 @@
         out.push(plot("The last twelve months, day by day", mark(RED, "daily mean, °C") + (dot.length ? `<i class="dot now"></i>last 24 hours: ${t(dot[0][1])} °C` : "") + (has ? mark(NAVY, "normal 1991-2020") + mark("#b9dbea", "four days in five", true) : ""),
           { wide: true, x0: from, x1: today + DAY, ticks: window.innerWidth <= 760 ? ticks.filter((k, i) => i % 2 === 0) : ticks, band, lines }));
         const last = days.length ? days[days.length - 1][0] : 0;
-        if (today - last > 4 * DAY) notes.push(days.length ? `The daily values stop on ${say(last, { month: "long" })}: the archives are behind.` : "No daily values of the past year could be found for this station yet; the site builds up its own.");
+        if (today - last > 4 * DAY) notes.push(days.length ? `The daily values stop on ${say(last, { month: "long" })}: nothing newer has been published yet.` : "No daily values of the past year could be found for this station yet; the site builds up its own.");
       }
       if (!has) notes.push("There is no long record for this station that can be used, so there is no normal to compare with.");
-      if (s.filled) notes.push(`${s.filled.days} of these days come from NOAA's hourly archive (its station ${s.filled.name || s.filled.id}, number ${s.filled.id}).`);
+      if (s.dmi) notes.push(`The days of the past year come from the <a href="https://www.dmi.dk/friedata">Danish Meteorological Institute</a> (DMI, CC BY 4.0).`);
+      else if (s.filled) notes.push(`${s.filled.days} of these days come from NOAA's hourly archive (its station ${s.filled.name || s.filled.id}, number ${s.filled.id}).`);
       // every month of the record; months that are not in it yet come from the daily values above, when 25 days are there
       const months = {}, sums = {};
       (month[s.icao] || []).forEach(p => months[+p[0]] = p.slice(1).map(v => v === "" ? null : +v));
@@ -241,7 +261,7 @@
     show();
   }).catch(() => document.getElementById("st-status").remove());
 </script>
-<script src="downloads.js?v=1"></script>
+<script src="downloads.js?v=2"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

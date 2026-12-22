@@ -1,0 +1,132 @@
+[
+ {
+  "date": "2026-12-22",
+  "items": [
+   {
+    "what": "Station temperatures: is this the warmest year?",
+    "note": "This year laid beside every earlier year at each station, and said plainly when it is too close to call.",
+    "page": "stations.html#warmest"
+   },
+   {
+    "what": "Station temperatures: Greenland filled in",
+    "note": "Nuuk, Ilulissat, Kangerlussuaq and Tasiilaq now have their missing days, from the open data of the Danish Meteorological Institute.",
+    "page": "stations.html"
+   },
+   {
+    "what": "New page: Recent changes",
+    "note": "This one.",
+    "page": ""
+   },
+   {
+    "what": "New page: Download the data",
+    "note": "Every file behind the charts in one place, with the whole daily records of the weather stations.",
+    "page": "data.html"
+   },
+   {
+    "what": "Any year, any period: Bremen and MASIE",
+    "note": "Three more buttons on the chart where you pick your own years.",
+    "page": "./"
+   },
+   {
+    "what": "NSIDC averages named",
+    "note": "NSIDC's area and its regional seas are 5-day trailing averages. Every chart that shows them now says so.",
+    "page": "regional.html"
+   },
+   {
+    "what": "Any year, any period",
+    "note": "A chart where every year is a button: compare any years, in any period, zoom in, go full screen.",
+    "page": "./"
+   },
+   {
+    "what": "Weather page rebuilt",
+    "note": "One large forecast map at a time with a slider through ten days: the whole hemisphere, jet stream, moisture, 500 hPa. Plus the forecast in words.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Charts with a choice of period",
+    "note": "From three months to everything, on eight pages.",
+    "page": "volume.html"
+   },
+   {
+    "what": "Help out, requests and old charts on one page",
+    "note": "What members asked for, what is done and where help is wanted.",
+    "page": "contribute.html"
+   },
+   {
+    "what": "The whole site read through",
+    "note": "Titles, texts and labels corrected. Mistakes in the data are listed on the page How it is checked.",
+    "page": "check.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "items": [
+   {
+    "what": "New page: Station temperatures",
+    "note": "26 weather stations in the Arctic and on Antarctica. Click one for its last days, last twelve months and whole record.",
+    "page": "stations.html"
+   },
+   {
+    "what": "New page: Lows & highs",
+    "note": "How many days of the year were the lowest or highest for the date, for the Arctic, the Antarctic and both together.",
+    "page": "records.html"
+   },
+   {
+    "what": "New page: Drifting buoys",
+    "note": "Where the buoys are and what they measure. Click one for its track.",
+    "page": "buoys.html"
+   },
+   {
+    "what": "New page: How it is checked",
+    "note": "The site lays its numbers beside those of the institutes at every update, and lists its own mistakes.",
+    "page": "check.html"
+   },
+   {
+    "what": "New page: Glaciers & ice sheets",
+    "note": "Greenland and Antarctic mass, the world's glaciers, sea level, and forecast maps for the mountains.",
+    "page": "glaciers.html"
+   },
+   {
+    "what": "New page: The climate through history",
+    "note": "From 800,000 years of ice cores to the thermometers of today.",
+    "page": "history.html"
+   },
+   {
+    "what": "New page: Global sea ice",
+    "note": "Both poles added up.",
+    "page": "global.html"
+   },
+   {
+    "what": "Forecast maps",
+    "note": "Ten days ahead for the Arctic and Antarctic, from the European and the American model.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Today at a glance",
+    "note": "The numbers of the day at the top of the front page.",
+    "page": "./"
+   },
+   {
+    "what": "Ice age is back",
+    "note": "NSIDC's weekly map, and ice by age since 1984.",
+    "page": "maps.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "items": [
+   {
+    "what": "The first version",
+    "note": "Daily extent and area, regional seas, volume, ice maps, temperature, snow, greenhouse gases, El Niño, Antarctica, Tara, highlights and news.",
+    "page": "./"
+   },
+   {
+    "what": "Animations",
+    "note": "The weather over the Arctic, made three times a day.",
+    "page": "weather.html"
+   }
+  ]
+ }
+]

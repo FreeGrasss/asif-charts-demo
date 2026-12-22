@@ -266,6 +266,15 @@ table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
 table.data .sub { display: block; font-size: .78rem; opacity: .65; }
 table.data tbody tr:hover { background: #f1f7fa; }
 
+/* Is this the warmest year? */
+#st-year td:nth-child(2) { min-width: 9.5rem; }
+
+/* Recent changes */
+.changes ul { list-style: none; margin: 0; padding: 0; }
+.changes li { padding: .6rem 0; border-bottom: 1px solid var(--line); }
+.changes li:last-child { border-bottom: 0; }
+.changes li span { display: block; font-size: .92rem; color: var(--ink-soft); }
+
 /* Lows and highs: tables that are not sortable, and the list of who holds each date */
 table.data caption, p.cap { caption-side: top; text-align: left; font-weight: 700; color: var(--ink, #13293d); padding: .2rem .6rem .5rem; margin: 0; font-size: 1rem; }
 p.cap { padding-left: 0; }
