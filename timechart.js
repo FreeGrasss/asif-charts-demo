@@ -91,7 +91,7 @@
     return box.clientWidth < 560 ? [true, 420, tall ? 300 : 270] : [false, 1000, tall ? 440 : 380]; };
   // zoom: [a, b], the part of the period that is shown, from 0 to 1. Both draw functions give back the length of the whole period in days
   // the newest value: a ball at the end of the line, and the number in red on the scale beside it
-  const flag = (x, y, R, text) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#e10600"/><rect x="${R + 4}" y="${(y - 15).toFixed(1)}" width="42" height="30" style="fill:var(--card)"/><rect x="${R + 2}" y="${(y - 9).toFixed(1)}" width="${Math.min(44, text.length * 6.6 + 7).toFixed(1)}" height="18" rx="4" fill="#e10600"/><text x="${R + 5}" y="${(y + 4).toFixed(1)}" style="fill:#fff;font-weight:700">${text}</text>`;
+  const flag = (g, x, y, R, text) => g.replace(new RegExp(`<text x="${R + 5}" y="([\\d.]+)">[^<]*</text>`, "g"), (m, at) => Math.abs(at - 3.5 - y) < 16 ? "" : m) + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#e10600"/><rect x="${R + 2}" y="${(y - 9).toFixed(1)}" width="${Math.min(44, text.length * 6.6 + 7).toFixed(1)}" height="18" rx="4" fill="#e10600"/><text x="${R + 5}" y="${(y + 4).toFixed(1)}" style="fill:#fff;font-weight:700">${text}</text>`;
   const draw = (box, s, data, range, zoom) => {
     const { pts, normal } = data, end0 = pts[pts.length - 1][0], from0 = range === "all" ? pts[0][0] : Math.max(pts[0][0], back(end0, range));
     const from = from0 + zoom[0] * (end0 - from0), end = from0 + zoom[1] * (end0 - from0);
@@ -128,7 +128,7 @@
       if (show.length > 1) g += `<polyline fill="none" stroke="#e10600" stroke-width="${years > 12 ? 1.1 : 1.8}" stroke-linejoin="round" points="${show.map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`;
       if (s.dots || show.length === 1) g += show.map(p => `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="2.6" fill="#e10600"/>`).join("");
     });
-    const newest = see[see.length - 1]; if (zoom[1] > .995) g += flag(X(newest[0]), Y(newest[1]), R, num(newest[1], s.n));
+    const newest = see[see.length - 1]; if (zoom[1] > .995) g = flag(g, X(newest[0]), Y(newest[1]), R, num(newest[1], s.n));
     const mn = see.reduce((x, p) => p[1] < x[1] ? p : x, see[0]), mx = see.reduce((x, p) => p[1] > x[1] ? p : x, see[0]), last = pts[pts.length - 1];
     const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + s.unit : ""}`;
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#e10600" stroke-width="2"/></g></svg>
@@ -208,7 +208,7 @@
       const parts = [[]]; l.pts.forEach((p, i) => { if (i && p[0] - l.pts[i - 1][0] > (s.gap || 10)) parts.push([]); parts[parts.length - 1].push(p); });
       const again = l.y !== cur && held[l.y] >= COLOURS.length ? ' stroke-dasharray="7 3"' : "";
       parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${(l.y === cur ? 2.8 : shade.on ? .9 : 1.6) * (len > 400 ? .7 : 1)}"${shade.on ? "" : again} stroke-linejoin="round" points="${thin(q).map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; });
-      const z = l.pts[l.pts.length - 1]; if (l.y === cur && z[0] === idx(last[0]) - base) g += flag(X(z[0]), Y(z[1]), R, num(z[1], s.n)); });
+      const z = l.pts[l.pts.length - 1]; if (l.y === cur && z[0] === idx(last[0]) - base) g = flag(g, X(z[0]), Y(z[1]), R, num(z[1], s.n)); });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
       <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
