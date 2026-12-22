@@ -28,7 +28,7 @@ CATALOGUE = [
         ("history/sea_ice_since_1850.csv", "Arctic extent since 1850", "Per month in million km²: the reconstruction of Walsh et al., which ends in 2017.", [["NSIDC", "https://nsidc.org/data/g10010"]]),
     ]),
     ("The seas of the Arctic", [
-        ("regional/regional_seas_nsidc_5day_average.csv", "14 seas, NSIDC", "Extent and area of every sea per day in km². All values are 5-day trailing averages: that is how NSIDC gives them in this file. The area of the Central Arctic does not include the hole around the Pole that the satellites cannot see.", [["NSIDC", NSIDC]]),
+        ("regional/regional_seas_nsidc_5day_average.csv", "14 seas, NSIDC", "Extent and area of every sea per day in km². In this file NSIDC gives 5-day trailing averages for both, also for the extent. (NSIDC's extent of the whole Arctic comes from another file and is a value per single day.) The area of the Central Arctic does not include the hole around the Pole that the satellites cannot see.", [["NSIDC", NSIDC]]),
         ("regional/regional_seas_osisaf.csv", "14 seas, OSI SAF", "Extent and area of every sea per day in km².", [["EUMETSAT OSI SAF", OSI]]),
     ]),
     ("Volume, thickness and age", [
