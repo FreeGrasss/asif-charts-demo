@@ -156,7 +156,7 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 
-  const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere"];
+  const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere", "Consequences"];
   const shareCard = a => `
       <article class="card share">
         ${a.image ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="share-img"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}

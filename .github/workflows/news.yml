@@ -3,7 +3,10 @@ name: News and forum
 # The big update (update-charts.yml) does them too.
 on:
   schedule:
-    - cron: "43 * * * *"
+    # GitHub skips many planned runs, so it is asked three times an hour; a run that comes too soon stops at once
+    - cron: "4 * * * *"
+    - cron: "24 * * * *"
+    - cron: "44 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,15 +17,20 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - id: fresh
+        run: python3 -c "import json,datetime as d; t=json.load(open('data/webcams.json'))['updated'][:16]; print('go='+str('${{ github.event_name }}'!='schedule' or (d.datetime.utcnow()-d.datetime.fromisoformat(t)).total_seconds()>2700).lower())" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.fresh.outputs.go == 'true'
         with: { python-version: "3.12" }
       - name: Collect
+        if: steps.fresh.outputs.go == 'true'
         working-directory: charts
         run: |
           python ../scripts/reading.py || echo "::warning::Reading script failed"
           python ../scripts/webcams.py || echo "::warning::Webcams failed"
           python ../scripts/forum_index.py || echo "::warning::Forum index failed"
       - name: Save
+        if: steps.fresh.outputs.go == 'true'
         run: |
           git config user.name "asif-charts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
