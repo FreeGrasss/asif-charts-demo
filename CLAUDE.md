@@ -91,7 +91,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - Copy the structure of an existing page (header, menu, `<main>`, footer, `lightbox.js`). Keep everything in English.
 - Use the existing CSS classes (`card`, `grid`, `wide`, `panel-head`, `intro`, `links`, `feed`, `cta`, `btn`). Add new styles to `style.css`, not inline.
 - After changing `style.css`, bump the version in `style.css?v=...` on every page, so browsers load the new file.
-- The menu stands in the header, under the title. At the very top, floating or not, was tried on 22 Dec 2026: Freegrass wants it as it was.
+- The menu stands at the very top of the header, in a light see-through colour, and scrolls away with the page (Freegrass, 23 Dec 2026, after trying it under the title, floating and dark).
 - After adding a page, add it to the menu list in `tools/update_nav.py` and run `python3 tools/update_nav.py`.
 - No buttons at the top of a page that jump to its parts: tried on the Antarctica page on 22 Dec 2026, Freegrass did not like them.
 - Every image in a `.card` gets the image viewer automatically. For a small preview with a large version, add `data-full="large-url"`.

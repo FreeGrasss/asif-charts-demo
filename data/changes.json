@@ -4,9 +4,15 @@
   "items": [
    {
     "what": "All the weather animations on the front page",
-    "note": "One large animation, and the others as small previews under it, for the Arctic and Antarctica. Click one to play it.",
+    "note": "One animation, and all the others as small previews beside it, for the Arctic and Antarctica. Click one to play it, double-click for full screen.",
     "page": "./#weather-head",
     "more": "Until now there were two large ones, and the rest was only on the weather page. An animation is loaded when you play it, so the page stays light."
+   },
+   {
+    "what": "The menu at the top",
+    "note": "The menu is at the very top of every page now.",
+    "page": "./",
+    "more": "It used to be under the title. It scrolls away with the page, so it doesn't get in the way."
    }
   ]
  },
