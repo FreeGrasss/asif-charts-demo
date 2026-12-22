@@ -54,7 +54,7 @@
     const card = c => `<figure class="card cam"><a href="${esc(c.page)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="Webcam: ${esc(c.name)}" loading="lazy" onerror="this.closest('figure').remove()"></a>
       <figcaption><b>${esc(c.name)}</b> <span class="cam-age">${/foto-webcam/.test(c.image) ? "every 10 minutes" : ago(c.time)}</span><br>${esc(c.what)}. <a href="${esc(c.page)}" target="_blank" rel="noopener">${c.owner === "foto-webcam.eu" ? "www.foto-webcam.eu" : esc(c.owner)}</a></figcaption></figure>`;
     document.getElementById("cams").innerHTML = PARTS.map(p => { const all = good.filter(c => c.part === p), on = all.filter(live), off = all.filter(c => !live(c));
-      return `<div class="panel-head" style="margin-top:1.8rem" id="${p.split(" ")[0].toLowerCase()}"><h2>${p}</h2><span class="src">${on.length} live</span></div><div class="cams">${on.map(card).join("")}</div>${off.length ? `<p class="feed-src">Silent at the moment: ${off.map(c => `<a href="${esc(c.page)}">${esc(c.name)}</a> (last picture ${ago(c.time)})`).join(", ")}.</p>` : ""}`; }).join("");
+      return `<div class="panel-head" style="margin-top:1.8rem" id="${p.split(" ")[0].toLowerCase()}"><h2>${p === "Antarctica" ? "Antarctica and South Georgia" : p}</h2><span class="src">${on.length} live</span></div><div class="cams">${on.map(card).join("")}</div>${off.length ? `<p class="feed-src">Silent at the moment: ${off.map(c => `<a href="${esc(c.page)}">${esc(c.name)}</a> (last picture ${ago(c.time)})`).join(", ")}.</p>` : ""}`; }).join("");
   }).catch(() => document.getElementById("cams").innerHTML = '<p class="feed-src">The webcams could not be loaded.</p>');
 </script>
 <script src="lightbox.js?v=4"></script>
