@@ -200,7 +200,7 @@
       body.querySelectorAll("tr.detail").forEach(x => x.remove()); body.querySelectorAll("tr.pick.open").forEach(x => x.classList.remove("open"));
       open = was ? null : id; shutter.hidden = true; watch.disconnect();
       if (was) return;
-      shutter.textContent = "✕ Close " + all.find(s => s.icao === id).name;
+      shutter.innerHTML = `✕ Close<span> ${all.find(s => s.icao === id).name}</span>`;
       row.classList.add("open");
       row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="7"><p class="note">Loading the measurements…</p></td></tr>'); watch.observe(body.querySelector("tr.detail"));
       const put = x => { const cell = body.querySelector("tr.detail td"); if (!cell || open !== id) return; cell.innerHTML = x;
