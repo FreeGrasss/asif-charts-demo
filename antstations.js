@@ -28,5 +28,5 @@
     $("as-table").addEventListener("keydown", e => { const r = e.target.closest("tr[data-n]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pick(r.dataset.n, true); } });
     $("as-find").oninput = $("as-year").onchange = table; $("as-more").onclick = () => { more = !more; table(); };
     map(); info(); table(); if (location.hash === "#stations") setTimeout(() => $("stations").scrollIntoView(), 600);
-  }).catch(e => { console.error(e); ["stations", "as-intro", "as-map", "as-info", "as-table"].forEach(i => { const x = $(i); if (x) x.remove(); }); document.querySelectorAll('.jump a[href="#stations"]').forEach(x => x.remove()); });
+  }).catch(e => { console.error(e); ["stations", "as-intro", "as-map", "as-info", "as-table"].forEach(i => { const x = $(i); if (x) x.remove(); }); });
 })();

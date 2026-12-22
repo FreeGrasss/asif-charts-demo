@@ -134,7 +134,11 @@ def cluster(items):
         g["items"].sort(key=lambda x: x["date"], reverse=True)
         lead = dict(g["items"][0])
         lead["outlets"] = len({x["source"] for x in g["items"]})
-        lead["also"] = [{"source": x["source"], "url": x["url"]} for x in g["items"][1:4]]
+        others, seen = [], {lead["source"]}
+        for x in g["items"][1:]:                            # every other outlet once, with its own headline
+            if x["source"] not in seen:
+                seen.add(x["source"]); others.append({"source": x["source"], "url": x["url"], "title": x["title"]})
+        lead["also"] = others[:30]
         stories.append(lead)
     return stories
 

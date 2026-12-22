@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "See who writes about a story",
+    "note": "On the news page the number of outlets can be clicked: every one of them, with its own headline and a link.",
+    "page": "news.html",
+    "more": "Top stories are ranked by how many different news outlets write about the same subject. Until now you only saw the number. The computer puts articles together by the words in their headlines, so now and then one is in the list that is about something else."
+   },
+   {
     "what": "The daily report",
     "note": "Rewritten in plain English, with the last week, how many days ahead or behind the ice is, and how sure the projection is.",
     "page": "./",

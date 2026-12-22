@@ -35,11 +35,9 @@ MENU = [
         ("Tara Polar Station", "tara.html"),
         ("Webcams", "webcams.html"),
     ]),
-    ("News &amp; research", [
-        ("News &amp; latest research", "news.html"),
-        ("Find it on the forum", "forum.html"),
-    ]),
+    ("News &amp; research", "news.html"),
     ("About", [
+        ("Find it on the forum", "forum.html"),
         ("Recent changes", "changes.html"),
         ("Download the data", "data.html"),
         ("How it is checked", "check.html"),
