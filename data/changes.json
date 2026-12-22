@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "A short daily summary for the forum",
+    "note": "Under the daily report: \"Copy the short version\", a few lines about NSIDC and OSI SAF together, ready to post.",
+    "page": "./",
+    "more": "It has the four numbers with their place for the date, where the ice grew or shrank, something special when there is something, and how many days ahead or behind the season is. The full report for each source is still there."
+   },
+   {
     "what": "Double-click for full screen",
     "note": "The big charts go full screen with a double click, and back with another one, just like the animations.",
     "page": "./",

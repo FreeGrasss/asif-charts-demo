@@ -301,6 +301,31 @@ def forum(r, name, lead, parts, tab):
     return "\n".join(out + ["", f"[url={SITE}#{tab}]The charts and tables on ASIF Charts[/url]", ""])
 
 
+def summary(done):
+    """A few lines about all sources together, to post on the forum. JAXA is not in it: a member posts that one every day."""
+    rows = [(k, *done[k]) for k in ("NSIDC_Extent", "NSIDC_Area", "OSI SAF_Extent", "OSI SAF_Area") if k in done]
+    if not rows:
+        return ""
+    newest = max(r["date"] for _, r, _ in rows)
+    rows = [q for q in rows if (newest - q[1]["date"]).days <= 3]
+    out = [f"[b]Arctic sea ice, {day(newest, True)}[/b]", ""]
+    for k, r, x in rows:
+        rank = "lowest" if r["rank"] == 1 else nth(r["rank"]) + " lowest"
+        note = ", 5-day average" if r["trailing"] else ""
+        late = f", {day(r['date'])}" if r["date"] != newest else ""
+        out.append(f"{k.replace('_', ' ').replace('Extent', 'extent').replace('Area', 'area')}: [b]{r['value'] / 1000:.2f} million km²[/b] ({'+' if r['day'] >= 0 else '-'}{abs(r['day']):,.0f},000 in a day{note}{late}), {rank} for the date")
+    first = rows[0]
+    special = next(((k, x["special"]) for k, r, x in rows if x.get("special")), None)
+    if special:
+        out += ["", f"Special on this day: {special[1]} ({special[0].replace('_', ' ').lower().replace('nsidc', 'NSIDC').replace('osi saf', 'OSI SAF')})"]
+    if first[2].get("where"):
+        out += ["", first[2]["where"]]
+    n = first[2].get("shift")
+    if n and abs(n) >= 2:
+        out += ["", f"The {'melting' if first[1]['melting'] else 'freezing'} season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} the average of the 2010s."]
+    return "\n".join(out + ["", f"[url={SITE}]All charts, tables and the full report[/url]", ""])
+
+
 def paragraph(fig, text, x, y, chars, size, color=INK, weight="normal"):
     lh = size * 1.5 * DPI / 72
     for row in textwrap.wrap(text, chars):
@@ -361,6 +386,7 @@ def card(r, name, lead, parts, out):
 
 def main():
     for folder in [Path("."), Path("melt")]:
+        done = {}
         for key, (chart, csv, tab) in REPORTS.items():
             src = folder / f"{key}_Text_Report.txt"
             if not src.exists():
@@ -376,12 +402,19 @@ def main():
                     x["where"] = where(Path("regional"), r, "area" if key.endswith("Area") else "extent")
                 except Exception as e:
                     print(f"[report_cards] {key}: seas left out: {e!r}")
+                done[key] = (r, x)
                 name, metric, lead, parts = write(r, x)
                 card(r, name, lead, parts, folder / f"{chart} 6.png")
                 (folder / f"{key}_Report.txt").write_text(forum(r, name, lead, parts, tab), encoding="utf-8")
                 print(f"[report_cards] {folder / (chart + ' 6.png')}; extra: {', '.join(k for k in x if x[k])}")
             except Exception as e:
                 print(f"[report_cards] {src} failed, keeping the previous card: {e!r}")
+        try:
+            text = summary(done)
+            if text:
+                (folder / "Daily_Summary.txt").write_text(text, encoding="utf-8")
+        except Exception as e:
+            print(f"[report_cards] summary failed, keeping the previous one: {e!r}")
 
 
 if __name__ == "__main__":

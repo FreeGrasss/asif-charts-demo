@@ -105,7 +105,7 @@
       <figure class="card" style="margin:0">
         <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
-        <figcaption>${captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
+        <figcaption>${captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <button class="linkbtn" id="copy-short" title="A few lines about NSIDC and OSI SAF together" hidden>Copy the short version</button><span id="short-dot" hidden> · </span><a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
       </figure>`).join("");
     panel.innerHTML = `
       <div class="panel-head"><h2>${ds.label}</h2><span class="src">Source: ${ds.source}</span></div>
@@ -119,6 +119,11 @@
         b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
       })
       .catch(() => { const a = panel.querySelector("#report-actions"); if (a) a.remove(); });
+    // a few lines about NSIDC and OSI SAF together, the same under every tab
+    fetch(enc("Daily_Summary.txt"), { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+      const b = panel.querySelector("#copy-short"); if (!b) return; b.hidden = panel.querySelector("#short-dot").hidden = false;
+      b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy the short version", 2000); });
+    }).catch(() => {});
     history.replaceState(null, "", "#" + ds.id);
   }
 
