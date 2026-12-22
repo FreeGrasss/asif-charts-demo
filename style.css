@@ -269,6 +269,8 @@ table.data tbody tr:hover { background: #f1f7fa; }
 /* Lows and highs: tables that are not sortable, and the list of who holds each date */
 table.data caption, p.cap { caption-side: top; text-align: left; font-weight: 700; color: var(--ink, #13293d); padding: .2rem .6rem .5rem; margin: 0; font-size: 1rem; }
 p.cap { padding-left: 0; }
+table.data .dl-what { width: 55%; min-width: 12rem; }
+table.data .dl-when, table.data .dl-when .sub { white-space: nowrap; }
 table.data.plain th { cursor: default; vertical-align: bottom; }
 table.data tr.now td { font-weight: 700; color: #e10600; }
 .table-wrap p.note { margin: .6rem 0 0; font-size: .82rem; color: var(--ink-soft); }

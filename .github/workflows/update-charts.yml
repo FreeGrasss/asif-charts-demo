@@ -96,6 +96,7 @@ jobs:
         run: |
           python ../scripts/report_cards.py || echo "::warning::Report cards failed"
           python ../scripts/source_watch.py || echo "::warning::Source check failed"
+          python ../scripts/downloads.py || echo "::warning::List of downloads failed"
           python ../scripts/check.py || echo "::warning::Self-check failed"
           python ../scripts/highlights.py || echo "::warning::Highlights script failed"
 

@@ -6,7 +6,7 @@
 <title>Station temperatures | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The temperature right now at weather stations around the Arctic Ocean and on Antarctica, against what is normal for the date, and the month so far.">
-<link rel="stylesheet" href="style.css?v=20261222f">
+<link rel="stylesheet" href="style.css?v=20261222h">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Station temperatures</h1>
   <p>What the thermometers say right now around the Arctic Ocean and on Antarctica, against what is normal for the date. Updated automatically.</p>
-    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html" class="active">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+    <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html" class="active">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -28,7 +28,7 @@
       <div><b id="st-below">…</b><span id="st-below-name">furthest below normal</span></div>
     </div>
   </section>
-  <p class="intro">Models and satellites cover the whole Arctic, but these are real thermometers. Every hour the stations report to the world's weather services; this page reads those reports twice a day and lays them beside the station's own normal for the date (1991-2020). "Last 24 hours" is the average of the hourly reports of the last day. <b>Click a station</b> to see its last days hour by hour, its last twelve months and its whole record, for the year and for every month and season. A red light <span class="dot off" style="margin-right:0"></span> means that a station has been silent for more than a day; without one, it is reporting. Click a column to sort. Asked for on the forum in December 2026.</p>
+  <p class="intro">Models and satellites cover the whole Arctic, but these are real thermometers. Every hour the stations report to the world's weather services; this page reads those reports twice a day and lays them beside the station's own normal for the date (1991-2020). "Last 24 hours" is the average of the hourly reports of the last day. <b>Click a station</b> to see its last days hour by hour, its last twelve months and its whole record, for the year and for every month and season. A red light <span class="dot off" style="margin-right:0"></span> means that a station has been silent for more than a day; without one, it is reporting. Click a column to sort. All the records can be <a href="data.html#stations">downloaded</a>. Asked for on the forum in December 2026.</p>
 
   <div id="st-lists">
   <div class="panel-head" style="margin-top:1.5rem"><h2>Arctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
@@ -217,7 +217,7 @@
         if (list.length) table = `<table class="data st-months"><thead><tr><th>Month</th><th class="num">Mean °C</th><th class="num">Normal</th><th class="num">Difference</th><th>Among all the same months since ${years[0]}</th></tr></thead><tbody>${list.join("")}</tbody></table>`;
       }
       if (silent(s)) notes.unshift(`<span class="dot off"></span>${since(s)[0].toUpperCase() + since(s).slice(1)}.`);
-      return `<div class="st-detail"><p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · station code ${s.icao}<br>${notes.join(" ")}</p>${pick}<div class="sparks">${out.join("")}</div>${table}</div>`;
+      return `<div class="st-detail"><p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · station code ${s.icao} · <button class="linkbtn" data-dl="${s.icao}">${s.record_years ? "Download the whole record" : "Download the daily means"} (CSV)</button><br>${notes.join(" ")}</p>${pick}<div class="sparks">${out.join("")}</div>${table}</div>`;
     };
     const toggle = row => {
       const id = row.dataset.id, was = open === id;
@@ -230,6 +230,7 @@
         const box = cell.querySelector(".st-detail"), wrap = cell.closest(".table-wrap"); if (box) box.style.width = Math.min(cell.clientWidth, wrap.clientWidth) - 24 + "px"; };
       load().then(f => put(detail(all.find(s => s.icao === id), f))).catch(e => { console.error(e); put('<p class="note">The measurements could not be loaded.</p>'); });
     };
+    body.addEventListener("click", e => { const b = e.target.closest("[data-dl]"); if (b) { const s = all.find(x => x.icao === b.dataset.dl); stationData.one(b, s.record_years ? s : Object.assign({}, s, { file: null })); } });
     body.addEventListener("click", e => { const b = e.target.closest("[data-rec]"); if (!b) return;
       b.parentNode.querySelectorAll("button").forEach(x => x.disabled = x === b); body.querySelector(".st-rec").innerHTML = record(b.dataset.rec); });
     body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
@@ -240,6 +241,7 @@
     show();
   }).catch(() => document.getElementById("st-status").remove());
 </script>
+<script src="downloads.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

@@ -44,7 +44,7 @@ GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
-VERSION = 5                       # raise it to have the normals made again at the next run
+VERSION = 6                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -253,6 +253,18 @@ def fill_year(kept, rec, today, normals):
 
 
 # ---------------------------------------------------------------- the long records
+def save_record(icao, df):
+    """The whole record of a station, a line a day, for the downloads. Values that failed one of NOAA's checks are left out."""
+    d = df.dropna(subset=["DATE"]).drop_duplicates("DATE").sort_values("DATE")
+    for c in ("TMIN", "TMAX", "mean"):
+        d[c] = d[c].where((d[c] > -90) & (d[c] < 50))
+    d = d.dropna(subset=["TMIN", "TMAX", "mean", "PRCP", "SNWD"], how="all")
+    out = pd.DataFrame({"date": d["DATE"].dt.strftime("%Y-%m-%d"), "min_C": d["TMIN"].round(1), "max_C": d["TMAX"].round(1), "mean_C": d["mean"].round(1),
+                        "precipitation_mm": d["PRCP"].round(1), "snow_depth_cm": d["SNWD"].round(1)})
+    os.makedirs(os.path.join(OUT, "full"), exist_ok=True)
+    out.to_csv(os.path.join(OUT, "full", icao + ".csv"), index=False)
+
+
 def build_normals():
     """Once a month: the normal for each day of the year and the latest daily values, from GHCN-Daily."""
     listing = get(GHCN_LIST, t=300).decode("latin-1").splitlines()
@@ -269,12 +281,12 @@ def build_normals():
             ids += [l[:11] for l in listing if hint in l[41:71].upper() and abs(float(l[12:20]) - lat) < 1.5 and l[:11] not in ids][:4]
         for gid in ids:
             try:
-                df = pd.read_csv(io.BytesIO(get(GHCN.format(gid), t=300)), usecols=lambda c: c in ("DATE", "TMAX", "TMIN", "TAVG", "TMAX_ATTRIBUTES", "TMIN_ATTRIBUTES", "TAVG_ATTRIBUTES"), low_memory=False)
+                df = pd.read_csv(io.BytesIO(get(GHCN.format(gid), t=300)), usecols=lambda c: c == "DATE" or c.replace("_ATTRIBUTES", "") in ("TMAX", "TMIN", "TAVG", "PRCP", "SNWD"), low_memory=False)
             except Exception as e:
                 log(f"{name}: {gid} not read ({e})")
                 continue
             df["DATE"] = pd.to_datetime(df["DATE"], errors="coerce")
-            for c in ("TMAX", "TMIN", "TAVG"):
+            for c in ("TMAX", "TMIN", "TAVG", "PRCP", "SNWD"):   # tenths of a degree, tenths of a mm, snow depth in mm (so: cm)
                 df[c] = pd.to_numeric(df[c], errors="coerce") / 10 if c in df else np.nan
                 if c + "_ATTRIBUTES" in df:                 # second field: NOAA's quality flag; anything there means the value failed a check
                     flag = df[c + "_ATTRIBUTES"].astype(str).str.split(",").str[1].fillna("")
@@ -284,11 +296,11 @@ def build_normals():
             s = s[(s > -90) & (s < 50)]
             base = s[(s.index.year >= 1991) & (s.index.year <= 2020)]
             if best is None or len(base) > len(best[1]):
-                best = (gid, base, s)
+                best = (gid, base, s, df)
         if best is None or len(best[1]) < 3650:
             log(f"{name}: no long record found (WMO {wmo})")
             continue
-        gid, base, s = best
+        gid, base, s, whole = best
         doy = base.index.dayofyear - ((base.index.is_leap_year) & (base.index.month > 2)).astype(int)
         doy = np.where((base.index.month == 2) & (base.index.day == 29), 59, doy)
         g = pd.Series(base.values, index=doy).groupby(level=0)
@@ -305,6 +317,7 @@ def build_normals():
         if abs(off) > 8:
             log(f"{name}: latest values of the long record are {off:+.1f} degrees from normal on average: not used")
             s = s[s.index < last.index.min()]                 # nor in the means of the months and years
+            whole = whole[whole["DATE"] < last.index.min()]
         elif s.index.max() > pd.Timestamp.utcnow().tz_localize(None) - pd.Timedelta(days=200):
             recent += [(icao, d.strftime("%Y-%m-%d"), round(v, 1)) for d, v in last.items()]
         per_year = s.groupby(s.index.year).agg(["mean", "count"])
@@ -312,6 +325,7 @@ def build_normals():
         per_month = s.groupby([s.index.year, s.index.month]).agg(["mean", "count"])
         per_month = per_month[per_month["count"] >= 25]["mean"].unstack().reindex(columns=range(1, 13))
         monthly += [[icao, int(y)] + ["" if pd.isna(v) else round(float(v), 1) for v in r] for y, r in per_month.iterrows()]
+        save_record(icao, whole)
         info[icao] = {"ghcn": gid, "years": int(base.index.year.nunique()), "ghcn_last": s.index.max().strftime("%Y-%m-%d")}
         log(f"{name}: {gid}, {info[icao]['years']} years in 1991-2020, long record to {info[icao]['ghcn_last']}")
     if not normals:

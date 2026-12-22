@@ -111,16 +111,35 @@ def daily(s):
 ORDER = ["JAXA extent", "NSIDC extent", "OSI SAF extent", "NSIDC area", "OSI SAF area"]
 
 
+COLUMN = {"JAXA extent": "jaxa_extent_km2", "NSIDC extent": "nsidc_extent_km2", "OSI SAF extent": "osisaf_extent_km2",
+          "NSIDC area": "nsidc_area_5day_average_km2", "OSI SAF area": "osisaf_area_km2"}
+
+
+def save_series(raw):
+    """One file per region with all sources side by side, in km². Only when every source answered, so a column never goes missing."""
+    for region, series in raw.items():
+        if len(series) < len(ORDER):
+            print(f"[records] {region}: not every source answered, the download file stays as it was")
+            continue
+        df = pd.DataFrame({COLUMN[k]: series[k].round() for k in ORDER}).dropna(how="all").astype("Int64")
+        df.index.name = "date"
+        os.makedirs(OUT, exist_ok=True)
+        df.to_csv(os.path.join(OUT, f"{region}_daily.csv"), date_format="%Y-%m-%d")
+
+
 def load():
     out = {"arctic": {}, "antarctic": {}, "global": {}}
     offline = os.environ.get("RECORDS_OFFLINE")
+    raw = {"arctic": {}, "antarctic": {}, "global": {}}      # as the institutes give them, for the downloads
 
     def add(region, key, getter):
         try:
-            s = daily(getter())
+            given = getter()
+            s = daily(given)
             if len(s.dropna()) < 3650:
                 raise RuntimeError("fewer than ten years of data")
             out[region][key] = s
+            raw[region][key] = given[~given.index.duplicated(keep="last")].sort_index()
             print(f"[records] {region} {key}: {s.dropna().index[0].date()} to {s.dropna().index[-1].date()}")
         except Exception as e:
             print(f"[records] {region} {key} left out: {e}")
@@ -141,6 +160,11 @@ def load():
         if key in out["arctic"] and key in out["antarctic"]:
             g = (out["arctic"][key] + out["antarctic"][key]).dropna()
             out["global"][key] = g.resample("D").mean()
+            raw["global"][key] = (raw["arctic"][key] + raw["antarctic"][key]).dropna()
+    try:
+        save_series(raw)
+    except Exception as e:
+        print(f"[records] files for the downloads not written: {e}")
     return out
 
 

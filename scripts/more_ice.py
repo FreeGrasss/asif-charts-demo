@@ -58,6 +58,7 @@ def nsidc(h):
 
 def year_chart(s, title, credit, name, status_key, status):
     """Every year on one January-December axis, decade averages, last 10 years, this year in red."""
+    given = s
     s = s[s.index.year >= 1979]  # the first whole year; 1978 has only its last weeks
     s = s.resample("D").mean().interpolate(limit=3)
     df = pd.DataFrame({"v": s.values}, index=s.index)
@@ -97,6 +98,8 @@ def year_chart(s, title, credit, name, status_key, status):
                 ha="right", fontsize=8, style="italic", color=INK)
     fig.savefig(OUT / name, dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
+    if status_key.startswith(("masie", "bremen")):            # for the downloads; the NSIDC series are in records/
+        given.dropna().mul(1e6).round().astype(int).rename("km2").rename_axis("date").to_csv(OUT / f"{status_key}.csv", date_format="%Y-%m-%d")
     status[status_key] = {"date": f"{last:%Y-%m-%d}", "value": round(float(today), 3), "rank_low": rank, "years": int(len(same))}
 
 

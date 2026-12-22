@@ -9,10 +9,12 @@ Writes to regional/ (run from the charts folder):
   regional_status.json            - latest values and ranking per sea (NSIDC)
   OSI ... and regional_status_osi.json - the same from OSI SAF
 """
+import calendar
 import datetime
 import io
 import json
 import pathlib
+import re
 import urllib.request
 
 import matplotlib.dates as mdates
@@ -50,6 +52,31 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def save_csv(data, tag):
+    """All seas in one file for the downloads: a line a day, extent and area of every sea in km²."""
+    try:
+        cols = {}
+        for region in sorted(data, key=lambda r: NAMES.get(r, r)):
+            sea = re.sub(r"[^a-z]+", "_", NAMES.get(region, region).lower()).strip("_")
+            for measure in ("Extent", "Area"):
+                if measure not in data[region]:
+                    continue
+                s = data[region][measure].stack().dropna()
+                days, vals = [], []
+                for (doy, year), v in s.items():
+                    d = BASE + datetime.timedelta(days=int(doy) - 1)
+                    if d.month == 2 and d.day == 29 and not calendar.isleap(int(year)):
+                        continue
+                    days.append(f"{int(year)}-{d.month:02d}-{d.day:02d}")
+                    vals.append(round(v * 1e6))
+                cols[f"{sea}_{measure.lower()}_km2"] = pd.Series(vals, index=days)
+        df = pd.DataFrame(cols).sort_index().astype("Int64")
+        df.index.name = "date"
+        df.to_csv(OUT / f"regional_seas_{tag}.csv")
+    except Exception as e:
+        print(f"[Regional] file for the downloads not written: {e}")
+
+
 def load():
     req = urllib.request.Request(URL, headers=UA)
     with urllib.request.urlopen(req, timeout=180) as r:
@@ -64,11 +91,12 @@ def load():
         tbl.columns = [int(c) for c in years]
         tbl.index = range(1, len(tbl) + 1)  # day of (leap) year 1..366
         data.setdefault(region, {})[measure] = tbl
+    save_csv(data, "nsidc_5day_average")
     return data
 
 
 def load_osi():
-    data = {}
+    data, given = {}, {}
     for folder, region in OSI_REGIONS.items():
         for measure, q in (("Extent", "extent"), ("Area", "area")):
             url = f"{OSI_BASE}{folder}/ice_{q}_{folder}_sii-v3p0_daily.txt"
@@ -87,8 +115,11 @@ def load_osi():
                     rows.append((y, doy, float(parts[4]) / 1e6))
             df = pd.DataFrame(rows, columns=["year", "doy", "v"])
             tbl = df.pivot_table(index="doy", columns="year", values="v").reindex(range(1, 367))
+            given.setdefault(region, {})[measure] = tbl     # before short gaps are filled
             tbl = tbl.interpolate(limit=3, limit_area="inside")  # fill short gaps in the early record
             data.setdefault(region, {})[measure] = tbl
+    if len(given) == len(OSI_REGIONS) and all(len(m) == 2 for m in given.values()):
+        save_csv(given, "osisaf")
     return data
 
 
