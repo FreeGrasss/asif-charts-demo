@@ -10,7 +10,7 @@
     extent: { title: "Arctic sea ice: any year, any period", start: "jan", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], series: [
       { name: "JAXA extent", file: "JAXA_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
       { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
-      { name: "NSIDC area (5-day trailing average)", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "NSIDC area", about: "5-day trailing average", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "OSI SAF extent", file: "OSI_SAF_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
       { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] },
     volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [
@@ -109,7 +109,7 @@
     const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + s.unit : ""}`;
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#e10600" stroke-width="2"/></g></svg>
       <p class="tc-read"><b>${when(last)}: ${say(last)}</b></p>
-      <p class="tc-note"><i style="background:#e10600"></i>${s.name}${band.length ? '<i style="background:#13293d"></i>normal 1991-2020<i class="band" style="background:#b9dbea"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+      <p class="tc-note"><i style="background:#e10600"></i>${s.name}${s.about ? ` (${s.about})` : ""}${band.length ? '<i style="background:#13293d"></i>normal 1991-2020<i class="band" style="background:#b9dbea"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-point"), out = box.querySelector(".tc-read");
     const at = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, t = from + (x - L) / (R - L) * (end - from);
       let i = 0, j = see.length - 1; while (j - i > 1) { const m = (i + j) >> 1; see[m][0] < t ? i = m : j = m; }
@@ -161,7 +161,7 @@
       const again = l.y !== cur && held[l.y] >= COLOURS.length ? ' stroke-dasharray="7 3"' : "";
       parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${(l.y === cur ? 2.8 : 1.6) * (len > 400 ? .7 : 1)}"${again} stroke-linejoin="round" points="${thin(q).map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; }); });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
-      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.name}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
     const tell = i => {                                     // the chosen years on this day, highest first
       const v = lines.map(l => { const q = l.at.get(i), a = l.at.get(i - 1), b = l.at.get(i + 1); return q != null ? [l.y, q] : a != null && b != null ? [l.y, (a + b) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
