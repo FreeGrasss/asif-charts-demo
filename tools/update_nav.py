@@ -36,8 +36,7 @@ MENU = [
         ("Tara Polar Station", "tara.html"),
     ]),
     ("News &amp; research", [
-        ("News &amp; picks", "news.html"),
-        ("Latest research", "research.html"),
+        ("News &amp; latest research", "news.html"),
         ("Find it on the forum", "forum.html"),
     ]),
     ("About", [

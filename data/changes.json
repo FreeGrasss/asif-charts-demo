@@ -4,9 +4,9 @@
   "items": [
    {
     "what": "News: how fresh it is, and more often",
-    "note": "The news now says how many minutes or hours ago it came out, and is collected every two hours.",
+    "note": "The news now says how many minutes or hours ago it came out, and is collected every hour.",
     "page": "news.html",
-    "more": "It used to be twice a day, with only the date. Some newspapers give no time, only a day; then you see today, yesterday or the date. The newest posts of the forum come along every two hours too. All news and new papers also have a link to post them on the forum, or a link to the post when a member shared them already."
+    "more": "It used to be twice a day, with only the date. Some newspapers give no time, only a day; then you see today, yesterday or the date. The newest posts of the forum and the news that members shared come along every hour too. All news and new papers also have a link to post them on the forum, or a link to the post when a member shared them already."
    },
    {
     "what": "Find it on the forum",
@@ -33,10 +33,10 @@
     "more": "The temperature for the next ten days at each station, from the European and the American model, with the normal for the date behind it. Where the two lines part, the forecast is less sure. The same chart is in the details of a station on the station page."
    },
    {
-    "what": "Latest research: a page of its own",
+    "what": "Latest research: much more of it",
     "note": "New papers from more than sixty journals, by topic, with a search box. Click a paper for its summary.",
-    "page": "research.html",
-    "more": "The old list had only the titles of one journal. The new page asks Crossref, the open register of scientific papers, twice a day for new papers about the ice and sorts them into seven topics. The summary is shown when the licence allows it, and a label tells which papers are free to read and which are not yet peer reviewed."
+    "page": "news.html#research",
+    "more": "The old list had only the titles of one journal. Now the site asks Crossref, the open register of scientific papers, twice a day for new papers about the ice and sorts them into seven topics. The summary is shown when the licence allows it, and a label tells which papers are free to read and which are not yet peer reviewed."
    },
    {
     "what": "Any year, any period: more to compare with",

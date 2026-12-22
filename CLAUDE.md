@@ -15,7 +15,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 
 - Hosted for free on GitHub Pages, straight from the `main` branch. No build step: the HTML files are the site.
 - `.github/workflows/update-charts.yml` runs every script twice a day (06:17 and 14:17 UTC), and on every push that changes `scripts/` or `data/picks.json`. It commits the new charts and data back to the repository.
-- `.github/workflows/news.yml` collects only the news, the forum posts and the list of threads (`reading.py`, `forum_index.py`), every two hours.
+- `.github/workflows/news.yml` collects only the news, the forum posts and the list of threads (`reading.py`, `forum_index.py`), every hour.
 - Each script runs inside its own `|| echo "::warning::..."` so one broken source never stops the others.
 
 ## Files
@@ -23,9 +23,8 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | Path | What it is |
 |---|---|
 | `index.html` | Front page, "This season": "Today at a glance" (nine fixed numbers, read in the page from the files of the scripts, and the Arctic weather ahead from `words.py` in `asif-gifs`; nothing there about what the daily report below already says), then the season charts (freezing Oct-Feb, melting Mar-Sep), the chart with any year and any period (`timechart.js`), two weather animations, shared news, highlights, forum posts, ice maps |
-| `news.html` | News: news, the newest sea ice papers, latest forum posts, picks |
+| `news.html` | News, latest research, forum posts, picks. "Latest research": new papers by topic, from `scripts/research.py` (Crossref; the journals, words and topics are lists at the top of the script); a summary is only shown when the paper has a Creative Commons licence. `research.html` only redirects here |
 | `forum.html` | "Find it on the forum": search all threads by title, most read, most discussed, newest posts. From `scripts/forum_index.py`, which reads only the public board pages (robots.txt allows those; nothing with `action`, so not the statistics page), slowly, and copies no posts. Searching inside posts needs the forum owner's OK and a copy of the database |
-| `research.html` | "Latest research": new papers by topic, from `scripts/research.py` (Crossref; the journals, words and topics are lists at the top of the script). A summary is only shown when the paper has a Creative Commons licence |
 | `charts.html` | Daily extent and area charts, one tab per series (JAXA, NSIDC, OSI SAF with six charts each; Bremen and MASIE with a whole-year chart, see `images` in the page's `datasets`) |
 | `temperature.html` | Arctic temperature charts, and maps of where it is warmer or colder than normal from `scripts/temp_maps.py` (weekly: NOAA CPC, land only; monthly: NASA GISTEMP). The free daily reanalyses at NOAA PSL (NCEP R1 and R2) stopped in early 2026 |
 | `volume.html`, `regional.html`, `snow.html`, `climate.html` | Chart pages (`longterm.html`, `reading.html`, `season.html`, `melting.html`, `live.html` and `videos.html` only redirect) |

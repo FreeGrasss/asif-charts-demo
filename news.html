@@ -14,21 +14,26 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>News &amp; research</h1>
   <p>News, research, charts and the best of the Arctic Sea Ice Forum. Arctic sea ice and the rest of the cryosphere, all in one place.</p>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group active"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html" class="active">News &amp; picks</a><a href="research.html">Latest research</a><a href="forum.html">Find it on the forum</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group active"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html" class="active">News &amp; latest research</a><a href="forum.html">Find it on the forum</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
 <main>
   <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
   <section class="news-box plain">
-    <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, every two hours</span></div>
+    <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, every hour</span></div>
     <nav class="tabs" id="news-tabs" style="margin-bottom:.5rem"></nav>
     <p class="feed-src" id="news-note"></p>
     <div id="news" class="shares news-cards"><p class="feed-src">Loading…</p></div>
   </section>
-  <div class="links" style="margin-top:1rem">
-    <section class="card"><div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">Latest research</h2><a class="src" href="research.html">All new papers, by topic →</a></div><p class="feed-src">The newest papers about sea ice</p><ul id="research" class="feed"><li>Loading…</li></ul></section>
-  </div>
+  <div class="panel-head" id="research" style="margin-top:2rem"><h2>Latest research</h2><span class="src" id="stamp"></span></div>
+  <p class="intro">New scientific papers about the ice, from more than sixty journals. Click a paper for its summary and authors.</p>
+  <nav class="tabs" id="topics"></nav>
+  <div class="paper-tools"><input type="search" id="find" placeholder="Search in titles, authors and summaries" aria-label="Search">
+    <label><input type="checkbox" id="free"> Only free to read</label><label><input type="checkbox" id="pre" checked> Preprints too</label></div>
+  <p class="feed-src" id="count"></p>
+  <div id="papers"><p class="feed-src">Loading…</p></div>
+  <p class="feed-src" style="margin-top:1.2rem"><b>Preprint:</b> open for discussion, not yet checked by other scientists. <b>Free to read:</b> the paper has an open licence; others may ask for a subscription. The summary is shown when its licence allows it. Papers stay in the list for four months. The topics are sorted by the words in the title, so now and then one is in the wrong place.</p>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Latest from the forum</h2><a class="src" href="forum.html">Search the forum →</a></div>
   <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
@@ -65,10 +70,6 @@
         </span>
       </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
   }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
-  fetch("data/research.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const q = d.papers.filter(p => !p.preprint && p.topics.some(k => k === "arctic" || k === "antarctic")).slice(0, 8);
-    document.getElementById("research").innerHTML = q.map(p => li({ url: "https://doi.org/" + p.doi, title: p.title, source: p.journal, date: p.date, summary: (p.summary || "").slice(0, 600) })).join("") || "<li>Nothing new right now.</li>";
-  }).catch(() => document.getElementById("research").innerHTML = "<li>Being collected. Check back soon.</li>");
   window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x.filter(a => a.article !== false && a.title && a.title !== a.site)).catch(() => window.__shared = []);
   window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     document.getElementById("picks").innerHTML = d.picks.map(sec => `
@@ -96,7 +97,7 @@
       return `<article class="card share">
         ${it.image ? `<a href="${url}" target="_blank" rel="noopener" class="share-img"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
         <div class="share-body">
-          <span class="post-meta">${[esc(it.source), it.via ? "shared " + howOld(it.time) : howOld(it.time, it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span>
+          <span class="post-meta"><b>${esc(it.source)}</b><br>${[it.via ? "shared " + howOld(it.time) : howOld(it.time, it.date), it.outlets > 1 ? `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span>
           <a class="share-title" href="${url}" target="_blank" rel="noopener">${esc(it.title)}</a>
           ${it.summary ? `<span class="post-text">${esc(it.via ? it.summary : wholeText(it.summary))}</span>` : ""}
           <span class="share-from">${it.via ? `Shared in <a href="${esc(it.via)}">${esc(it.topic)}</a> · <a href="${esc(it.via)}">Discuss on the forum →</a>`
@@ -120,6 +121,38 @@
   }).catch(() => {
     for (const k of ["news"]) document.getElementById(k).innerHTML = "<li>Being collected. Check back soon.</li>";
   }));
+</script>
+<script>
+  // the papers: topics, search and one line per paper that opens with a click (data/research.json)
+  (() => {
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const $ = id => document.getElementById(id), STEP = 8;
+  let data, topic = "arctic", most = STEP, seen = [];
+  const show = () => {
+    const words = $("find").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const base = data.papers.filter(p => (!$("free").checked || p.licence) && ($("pre").checked || !p.preprint) && words.every(w => p.text.includes(w)));
+    const tabs = { ...data.topics, all: "All" }, of = k => k === "all" ? base : base.filter(p => p.topics.includes(k));
+    $("topics").innerHTML = Object.entries(tabs).map(([k, n]) => `<button class="tab" data-k="${k}" aria-selected="${k === topic}">${esc(n)} <small>${of(k).length}</small></button>`).join("");
+    seen = of(topic); $("count").textContent = seen.length === 1 ? "1 paper" : `${seen.length} papers, newest first`;
+    $("papers").innerHTML = seen.slice(0, most).map((p, i) => `<details class="card paper"><summary><span class="paper-title">${esc(p.title)}</span>
+        <span class="paper-meta">${esc(p.journal)} · ${fmt(p.date)}${p.preprint ? ' <b class="tag pre">preprint</b>' : ""}${p.licence ? ' <b class="tag free">free to read</b>' : ""}</span></summary>
+      ${p.authors.length ? `<p class="paper-meta">${esc(p.authors.join(", "))}${p.more ? ` and ${p.more} more` : ""}</p>` : ""}
+      ${p.summary ? `<p>${esc(p.summary)}</p><p class="paper-meta">Summary by the authors, <a href="${esc(p.licence)}" target="_blank" rel="noopener">Creative Commons licence</a>. It can be shortened, and symbols may be missing.</p>` : '<p class="paper-meta">The summary is on the page of the journal.</p>'}
+      <p class="cta-buttons"><a class="btn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Read the paper</a> <button class="btn ghost" data-i="${i}">Post on the forum</button></p></details>`).join("")
+      + (seen.length > most ? `<button class="tab" id="more">Show more</button>` : "") || '<p class="feed-src">Nothing found. Try another topic or fewer words.</p>';
+  };
+  $("topics").onclick = e => { const b = e.target.closest("button"); if (b) { topic = b.dataset.k; most = STEP; history.replaceState(null, "", "#research-" + topic); show(); } };
+  $("find").oninput = $("free").onchange = $("pre").onchange = () => { most = STEP; show(); };
+  $("papers").onclick = e => { if (e.target.id === "more") { most += 25; return show(); }
+    const p = e.target.dataset.i && seen[e.target.dataset.i]; if (!p) return;
+    forumPost({ title: p.title, url: "https://doi.org/" + p.doi, source: p.journal + (p.preprint ? " (preprint)" : ""), date: fmt(p.date), summary: (p.summary || "").slice(0, 600) }); };
+  fetch("data/research.json", { cache: "no-store" }).then(r => r.json()).then(d => { data = d;
+    d.papers.forEach(p => p.text = [p.title, p.journal, p.authors.join(" "), p.summary].join(" ").toLowerCase());
+    const k = location.hash.replace("#research-", ""); if (d.topics[k] || k === "all") topic = k;
+    $("stamp").textContent = "Updated " + fmt(d.updated.slice(0, 10)); show(); if (location.hash.startsWith("#research")) $("research").scrollIntoView();
+  }).catch(() => $("papers").innerHTML = '<p class="feed-src">The papers are being collected. Check back soon.</p>');
+  })();
 </script>
 <script src="lightbox.js?v=4"></script>
 </body>

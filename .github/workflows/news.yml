@@ -1,9 +1,9 @@
 name: News and forum
-# The news, the forum posts and the list of threads, every two hours: light, so they are fresher than the charts.
+# The news, the forum posts and the list of threads, every hour: light, so they are fresher than the charts.
 # The big update (update-charts.yml) does them too.
 on:
   schedule:
-    - cron: "43 */2 * * *"
+    - cron: "43 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
