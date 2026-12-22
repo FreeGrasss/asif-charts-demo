@@ -486,3 +486,16 @@ a.ff-row:hover .ff-title { color: var(--accent); }
 .leads-pic figcaption { font-size: .76rem; color: var(--ink-soft); margin-top: .35rem; padding: 0; }
 .leads-text .cta-buttons { margin-top: 1rem; }
 @media (max-width: 700px) { #leads { flex-wrap: wrap; } .leads-pic { flex-basis: 100%; } }
+
+/* webcams.html and the stations on antarctica.html */
+.cams { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.cam { margin: 0; padding: 0; overflow: hidden; }
+.cam a { display: block; } .cam figcaption a { display: inline; }
+.cam img { display: block; width: 100%; height: auto; }
+.cam figcaption { padding: .7rem .9rem .9rem; font-size: .9rem; }
+.cam-age { float: right; font-size: .78rem; color: var(--ink-soft); }
+.as-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; align-items: start; }
+.as-map { background: #dcebf5; } .as-map svg { display: block; width: 100%; } .as-map circle { cursor: pointer; }
+.as-info h3 { margin: 0 0 .3rem; } .as-info img { display: block; width: 100%; border-radius: 10px; margin-top: .6rem; }
+#stations { scroll-margin-top: 1rem; }
+@media (max-width: 760px) { .as-wrap { grid-template-columns: 1fr; } .cams { grid-template-columns: 1fr; } }

@@ -3,6 +3,18 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Webcams",
+    "note": "Live pictures from the South Pole, seven more stations in Antarctica, Utqiaġvik and thirteen places on glaciers in the Alps.",
+    "page": "webcams.html",
+    "more": "The pictures come straight from their owners, so they cost this site no traffic. Each one says how old it is, and one that has been silent for more than a day and a half is not shown. For webcams that we may not show, there are links: McMurdo, the penguins of Palmer, Ilulissat, Svalbard and Mount Everest."
+   },
+   {
+    "what": "The stations of Antarctica",
+    "note": "All 82 of them on a map: who runs them, since when, how many people, and what is special about them.",
+    "page": "antarctica.html#stations",
+    "more": "The list comes from COMNAP, the council of the national Antarctic programmes. For more than thirty stations we also read the temperature, 27 of them new on the weather page, with their whole record and the forecast."
+   },
+   {
     "what": "All the weather on one page",
     "note": "The weather stations are on the weather page now, under the forecast maps.",
     "page": "weather.html#stations",

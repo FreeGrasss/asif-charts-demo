@@ -44,7 +44,7 @@ GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
-VERSION = 8                       # raise it to have the normals made again at the next run
+VERSION = 9                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -76,6 +76,7 @@ STATIONS = [
     ("Frei", "King George Island, off the Antarctic Peninsula", "SCRM", "89056", -62.19, -58.98, "Antarctic"),
 ]
 
+# Not in the list on purpose: Kunlun (89577), whose thermometer is being buried: its Decembers fell from -32 to -46 degrees in ten years.
 # Stations that are not in the hourly feed: their days come from NOAA's archives, some days behind, or stop where those stop
 # (the Russian ones on 24 August 2025). They have a code of their own here: W and the WMO number.
 LATE = [(name, place, "W" + wmo, wmo, lat, lon, region) for name, place, wmo, lat, lon, region in [
@@ -95,6 +96,33 @@ LATE = [(name, place, "W" + wmo, wmo, lat, lon, region) for name, place, wmo, la
     ("Casey", "East Antarctica, coast", "89611", -66.28, 110.52, "Antarctic"),
     ("Neumayer", "Weddell Sea, ice shelf", "89002", -70.67, -8.25, "Antarctic"),
     ("Vostok", "High on the East Antarctic ice sheet, the coldest place on Earth", "89606", -78.45, 106.87, "Antarctic"),
+    ("Orcadas", "Antarctic Peninsula and islands, Argentina", "88968", -60.74, -44.74, "Antarctic"),
+    ("Artigas", "Antarctic Peninsula and islands, Uruguay", "89054", -62.19, -58.90, "Antarctic"),
+    ("Bellingshausen", "Antarctic Peninsula and islands, Russia", "89050", -62.20, -58.96, "Antarctic"),
+    ("King Sejong", "Antarctic Peninsula and islands, South Korea", "89251", -62.22, -58.78, "Antarctic"),
+    ("Great Wall", "Antarctic Peninsula and islands, China", "89058", -62.22, -58.96, "Antarctic"),
+    ("Carlini", "Antarctic Peninsula and islands, Argentina", "89053", -62.24, -58.67, "Antarctic"),
+    ("Arturo Prat", "Antarctic Peninsula and islands, Chile", "89057", -62.48, -59.66, "Antarctic"),
+    ("O'Higgins", "Antarctic Peninsula and islands, Chile", "89059", -63.32, -57.90, "Antarctic"),
+    ("Esperanza", "Antarctic Peninsula and islands, Argentina", "88963", -63.40, -57.00, "Antarctic"),
+    ("Vernadsky", "Antarctic Peninsula and islands, Ukraine", "89063", -65.25, -64.26, "Antarctic"),
+    ("Dumont d'Urville", "East Antarctica, France", "89642", -66.66, 140.00, "Antarctic"),
+    ("Mawson", "East Antarctica, Australia", "89564", -67.60, 62.87, "Antarctic"),
+    ("Molodezhnaya", "East Antarctica, Russia", "89542", -67.67, 45.84, "Antarctic"),
+    ("San Martín", "Antarctic Peninsula and islands, Argentina", "89066", -68.13, -67.10, "Antarctic"),
+    ("Syowa", "East Antarctica, Japan", "89532", -69.00, 39.58, "Antarctic"),
+    ("Zhongshan", "East Antarctica, China", "89573", -69.37, 76.37, "Antarctic"),
+    ("Progress", "East Antarctica, Russia", "89574", -69.38, 76.39, "Antarctic"),
+    ("Druzhnaya IV", "East Antarctica, Russia", "89575", -69.75, 73.71, "Antarctic"),
+    ("Maitri", "East Antarctica, India", "89514", -70.77, 11.73, "Antarctic"),
+    ("Novolazarevskaya", "East Antarctica, Russia", "89512", -70.78, 11.83, "Antarctic"),
+    ("SANAE IV", "East Antarctica, South Africa", "89004", -71.67, -2.84, "Antarctic"),
+    ("Troll", "East Antarctica, Norway", "89504", -72.01, 2.53, "Antarctic"),
+    ("Mario Zucchelli", "Ross Sea, Italy", "89662", -74.69, 164.11, "Antarctic"),
+    ("Concordia", "High on the ice sheet, Italy", "89828", -75.10, 123.33, "Antarctic"),
+    ("Halley VI", "Weddell Sea, United Kingdom", "89022", -75.57, -25.47, "Antarctic"),
+    ("Dome Fuji", "High on the ice sheet, Japan", "89734", -77.32, 39.70, "Antarctic"),
+    ("Belgrano II", "Weddell Sea, Argentina", "89034", -77.87, -34.63, "Antarctic"),
 ]]
 STATIONS += LATE
 SLOW = {s[2] for s in LATE}
@@ -206,7 +234,8 @@ def hourly_ids(listing, icao, wmo, lat, lon):
     first = listing[(listing["ICAO"] == icao) | (listing["WMO_ID"].str.zfill(5) == wmo)]
     ids = pd.concat([first[first["ICAO"] == icao], first, near])["GHCN_ID"]
     guess = [c + "I0000" + icao for c in {str(i)[:2] for i in ids}]      # how the archive numbers stations it knows by their airport code
-    return list(dict.fromkeys(list(ids)[:1] + guess + list(ids)))[:16]
+    # 89056, the number of Frei, carries the values of a much warmer place since 2025 (11 degrees when its neighbours have 2)
+    return [i for i in dict.fromkeys(list(ids)[:1] + guess + list(ids)) if i != "AYM00089056"][:16]
 
 
 def fill_year(kept, rec, today, normals):
@@ -632,7 +661,8 @@ def main():
             if len(month) >= 3:
                 mn = float(np.mean([norm.loc[doy_of(d), "mean"] for d in month.index]))
                 row.update({"month_mean": round(float(month.mean()), 1), "month_days": int(len(month)), "month_anomaly": round(float(month.mean()) - mn, 1)})
-            if icao not in NEIGHBOUR:
+            f = filled.get(icao, {})                         # weeks of the year from the station next door: not fair to rank either
+            if icao not in NEIGHBOUR and not (f.get("days", 0) > 30 and f.get("id", "").startswith("AY") and wmo not in f["id"]):
                 try:
                     place = year_place(icao, days, norm, today)
                     if place:

@@ -17,6 +17,7 @@
     if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").textContent = "furthest below normal: " + below.name; }
     document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + d.newest_report + " UTC · NOAA");
     document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
+    document.getElementById("st-many").textContent = all.length;
     let key = "lat", dir = -1, open = null;
     const body = document.getElementById("st-lists");
     const colour = v => v == null ? "" : v >= 5 ? ' style="color:#b3261e;font-weight:700"' : v > 0 ? ' style="color:#b3261e"' : v <= -5 ? ' style="color:#1d4f91;font-weight:700"' : v < 0 ? ' style="color:#1d4f91"' : "";
@@ -33,8 +34,8 @@
         <td class="num"${colour(s.anomaly24)}>${sign(s.anomaly24)}</td>
         <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
       const late = rows.filter(s => s.late && s.last_day), old = s => utc(d.newest_report) - Date.parse(s.last_day) > 60 * 864e5, long_ = x => new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-            body.querySelector("table[data-late]").tBodies[0].innerHTML = late.map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the record of this station"><td>${old(s) ? '<span class="dot off" title="Nothing new for more than two months"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}</span></td>
-        <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td><td class="num">${long_(s.last_day)}</td><td class="num"><b>${t(s.last_mean)}</b></td><td class="num">${t(s.last30)}</td><td class="num"${colour(s.last30_anomaly)}>${sign(s.last30_anomaly)}</td></tr>`).join("");
+            body.querySelectorAll("table[data-late]").forEach(tb => tb.tBodies[0].innerHTML = late.filter(s => s.region === tb.dataset.late).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the record of this station"><td>${old(s) ? '<span class="dot off" title="Nothing new for more than two months"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}</span></td>
+        <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td><td class="num">${long_(s.last_day)}</td><td class="num"><b>${t(s.last_mean)}</b></td><td class="num">${t(s.last30)}</td><td class="num"${colour(s.last30_anomaly)}>${sign(s.last30_anomaly)}</td></tr>`).join(""));
       if (open) { const row = body.querySelector(`tr.pick[data-id="${open}"]`); open = null; if (row) toggle(row); }
     };
     // this year among all years
@@ -194,7 +195,7 @@
       dir = key === th.dataset.k ? -dir : (th.dataset.k === "name" ? 1 : -1); key = th.dataset.k; show(); }));
     show();
     // one part at a time; #late, #warmest or the code of a station in the address opens that part
-    const PARTS = { arctic: "Arctic", antarctic: "Antarctica", late: "Coming in late", warmest: document.getElementById("st-yearhead").textContent, year: "The last twelve months", records: "The long records" }, tabs = document.getElementById("st-tabs");
+    const PARTS = { arctic: "Arctic", antarctic: "Antarctica", late: "Arctic, coming in late", warmest: document.getElementById("st-yearhead").textContent, year: "The last twelve months", records: "The long records" }, tabs = document.getElementById("st-tabs");
     if (!placed.length) delete PARTS.warmest;
     const part = k => { document.querySelectorAll("[data-st-panel]").forEach(p => p.hidden = p.dataset.stPanel !== k); tabs.innerHTML = Object.entries(PARTS).map(([q, n]) => `<button class="tab" data-p="${q}" aria-selected="${q === k}">${n}</button>`).join(""); };
     tabs.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) part(b.dataset.p); });
@@ -202,7 +203,7 @@
     let hold = null; ["wheel", "touchstart", "keydown", "pointerdown"].forEach(k => addEventListener(k, () => hold = null, { passive: true }));
     const keep = x => { hold = x; [0, 400, 1200, 2500].forEach(t => setTimeout(() => hold === x && x.scrollIntoView(), t)); };
     const follow = () => { const k = location.hash.slice(1), s = all.find(s => s.icao === k);
-      if (s) { part(s.late ? "late" : s.region === "Antarctic" ? "antarctic" : "arctic"); const row = body.querySelector(`tr.pick[data-id="${k}"]`); if (row) { if (open !== k) toggle(row); keep(row); } }
+      if (s) { part(s.region === "Antarctic" ? "antarctic" : s.late ? "late" : "arctic"); const row = body.querySelector(`tr.pick[data-id="${k}"]`); if (row) { if (open !== k) toggle(row); keep(row); } }
       else if (PARTS[k]) { part(k); keep(document.getElementById("stations")); } else if (["stations", "animations", "ao", "videos-head"].includes(k)) keep(document.getElementById(k)); };
     part("arctic"); follow(); addEventListener("hashchange", follow);
   }).catch(e => { console.error(e); document.getElementById("stations").remove(); });

@@ -20,6 +20,7 @@ jobs:
         working-directory: charts
         run: |
           python ../scripts/reading.py || echo "::warning::Reading script failed"
+          python ../scripts/webcams.py || echo "::warning::Webcams failed"
           python ../scripts/forum_index.py || echo "::warning::Forum index failed"
       - name: Save
         run: |
