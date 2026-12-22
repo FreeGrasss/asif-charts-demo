@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Easier to close a weather station",
+    "note": "Double-click anywhere in an open station, or use the Close button that stays in view at the bottom of the screen.",
+    "page": "weather.html#stations",
+    "more": "The details of a station have become long. In the big chart a double click still opens full screen; the Escape key closes the station too."
+   },
+   {
     "what": "Where is that weather station?",
     "note": "Hover over the coldest or warmest station for a small map, or click its name to open it. Every station has a map in its details now.",
     "page": "weather.html#stations",

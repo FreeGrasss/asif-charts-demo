@@ -187,13 +187,22 @@
         timechart(el, { title: "Any year, any period", start: "jan", years: 1, warm: 1, pick: [year - 1, year - 2, year - 10], series }, "station");
       }).catch(e => { console.error(e); el.remove(); });
     };
+    // an open station is long: a button that stays in view closes it, and so do a double click and Escape
+    const shutter = document.createElement("button"); shutter.className = "st-close"; shutter.hidden = true; document.body.append(shutter);
+    const watch = new IntersectionObserver(x => { shutter.hidden = !open || !x[x.length - 1].isIntersecting; });
+    const close = () => { const row = open && body.querySelector(`tr.pick[data-id="${open}"]`); if (!row) return; toggle(row);
+      const q = row.getBoundingClientRect(); if (q.top < 0 || q.bottom > innerHeight) row.scrollIntoView({ block: "center" }); };
+    shutter.onclick = close;
+    body.addEventListener("dblclick", e => { if (!e.target.closest(".st-detail") || e.target.closest("a, button, input, select, label, .timechart svg")) return; getSelection().removeAllRanges(); close(); });      // in the big chart a double click is full screen
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && open && !document.fullscreenElement && !document.querySelector(".zoom.open")) close(); });
     const toggle = row => {
       const id = row.dataset.id, was = open === id;
       body.querySelectorAll("tr.detail").forEach(x => x.remove()); body.querySelectorAll("tr.pick.open").forEach(x => x.classList.remove("open"));
-      open = was ? null : id;
+      open = was ? null : id; shutter.hidden = true; watch.disconnect();
       if (was) return;
+      shutter.textContent = "✕ Close " + all.find(s => s.icao === id).name;
       row.classList.add("open");
-      row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="7"><p class="note">Loading the measurements…</p></td></tr>');
+      row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="7"><p class="note">Loading the measurements…</p></td></tr>'); watch.observe(body.querySelector("tr.detail"));
       const put = x => { const cell = body.querySelector("tr.detail td"); if (!cell || open !== id) return; cell.innerHTML = x;
         const box = cell.querySelector(".st-detail"), wrap = cell.closest(".table-wrap"); if (box) box.style.width = Math.min(cell.clientWidth, wrap.clientWidth) - 24 + "px"; };
       load().then(f => { const s = all.find(s => s.icao === id); put(detail(s, f)); const box = body.querySelector("tr.detail .st-detail"); if (box && open === id) extras(box, s, f[3]); }).catch(e => { console.error(e); put('<p class="note">The measurements could not be loaded.</p>'); });
@@ -201,7 +210,7 @@
     body.addEventListener("click", e => { const b = e.target.closest("[data-dl]"); if (b) { const s = all.find(x => x.icao === b.dataset.dl); stationData.one(b, s.record_years ? s : Object.assign({}, s, { file: null })); } });
     body.addEventListener("click", e => { const b = e.target.closest("[data-rec]"); if (!b) return;
       b.parentNode.querySelectorAll("button").forEach(x => x.disabled = x === b); body.querySelector(".st-rec").innerHTML = record(b.dataset.rec); });
-    body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
+    body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row && e.detail < 2) toggle(row); });      // the second half of a double click does not open it again
     body.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const row = e.target.closest("tr.pick"); if (row) { e.preventDefault(); toggle(row); } } });
 
     document.querySelectorAll("#st-lists th[data-k]").forEach(th => th.addEventListener("click", () => {

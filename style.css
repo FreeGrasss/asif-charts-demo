@@ -531,3 +531,6 @@ header { padding-top: 6.4rem; padding-bottom: 5rem; }
 .st-pop[hidden] { display: none; } .st-pop svg { display: block; width: 100%; margin-bottom: .4rem; } .st-pop b, .st-pop span { display: block; } .st-pop span { color: var(--ink-soft); }
 @media (max-width: 760px) { .st-detail > .st-where { float: none; display: block; margin: 0 auto .6rem; } }
 
+
+.st-close { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 39; max-width: calc(100vw - 13rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; font-weight: 600; font-size: .92rem; color: #fff; background: #13293d; border: 0; border-radius: 999px; padding: .7rem 1.2rem; cursor: pointer; box-shadow: 0 6px 22px rgba(6,24,42,.3); }
+.st-close:hover { background: #e10600; } .st-close[hidden] { display: none; }
