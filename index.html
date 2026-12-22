@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261222n">
+<link rel="stylesheet" href="style.css?v=20261222o">
 </head>
 <body>
 
@@ -80,6 +80,7 @@
 </footer>
 
 
+<script src="forumpost.js?v=5"></script>
 <script>
   const month = new Date().getMonth() + 1;
   const melting = month >= 3 && month <= 9;
@@ -157,7 +158,7 @@
       <article class="card share">
         ${a.image ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="share-img"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
         <div class="share-body">
-          <span class="post-meta">${esc(a.site)}</span>
+          <span class="post-meta">${esc(a.site)} · shared ${howOld(a.date)}</span>
           <a class="share-title" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
           ${a.summary ? `<span class="post-text">${esc(a.summary)}</span>` : ""}
           <span class="share-from">Shared in <a href="${esc(a.post)}">${esc(a.topic)}</a> · <a href="${esc(a.post)}">Discuss on the forum →</a></span>

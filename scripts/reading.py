@@ -6,6 +6,7 @@
   authors, journal and year filled in from Crossref.
 """
 import base64
+import datetime
 import html
 import json
 import time
@@ -75,13 +76,17 @@ def read_feed(name, url):
         date = it.findtext("pubDate") or ""
         source = clean(it.findtext("source")) or name
         try:
-            iso = parsedate_to_datetime(date).date().isoformat()
+            at = parsedate_to_datetime(date)
+            at = at.replace(tzinfo=datetime.timezone.utc) if at.tzinfo is None else at.astimezone(datetime.timezone.utc)
+            iso = at.date().isoformat()
+            # Google News gives a round 07:00 or 08:00 GMT when it knows only the day: that is no time of publication
+            clock = "" if (at.hour in (0, 7, 8) and at.minute == at.second == 0) else at.strftime("%Y-%m-%dT%H:%M:%SZ")
         except Exception:
-            iso = ""
+            iso = clock = ""
         if source != name and title.endswith(" - " + source):
             title = title[: -len(source) - 3]
         if title and link:
-            items.append({"title": title, "url": link, "date": iso, "source": source})
+            items.append({"title": title, "url": link, "date": iso, "source": source, **({"time": clock} if clock else {})})
     print(f"[reading] {name}: {len(items)} items")
     return items
 
@@ -428,7 +433,7 @@ def main():
             unique = cluster([u for u in unique if not is_noise(u)])
             for st in unique:
                 st["topic"] = kind
-            unique.sort(key=lambda x: (x["date"], x["outlets"]), reverse=True)
+            unique.sort(key=lambda x: (x.get("time") or x["date"], x["outlets"]), reverse=True)
         out[kind] = unique[: MAX_ITEMS[kind]] or old.get(kind, [])
         if not unique:
             print(f"[reading] {kind}: nothing new, keeping the previous list")

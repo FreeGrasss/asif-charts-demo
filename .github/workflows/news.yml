@@ -1,0 +1,36 @@
+name: News and forum
+# The news, the forum posts and the list of threads, every two hours: light, so they are fresher than the charts.
+# The big update (update-charts.yml) does them too.
+on:
+  schedule:
+    - cron: "43 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: news, cancel-in-progress: false }
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Collect
+        working-directory: charts
+        run: |
+          python ../scripts/reading.py || echo "::warning::Reading script failed"
+          python ../scripts/forum_index.py || echo "::warning::Forum index failed"
+      - name: Save
+        run: |
+          git config user.name "asif-charts-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "News and forum"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 10))
+          done
+          exit 1

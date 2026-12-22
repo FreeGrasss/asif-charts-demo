@@ -3,109 +3,136 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "News: how fresh it is, and more often",
+    "note": "The news now says how many minutes or hours ago it came out, and is collected every two hours.",
+    "page": "news.html",
+    "more": "It used to be twice a day, with only the date. Some newspapers give no time, only a day; then you see today, yesterday or the date. The newest posts of the forum come along every two hours too. All news and new papers also have a link to post them on the forum, or a link to the post when a member shared them already."
+   },
+   {
     "what": "Find it on the forum",
     "note": "Search all threads of the forum by title, or see the newest posts and the most read and most discussed threads.",
-    "page": "forum.html"
+    "page": "forum.html",
+    "more": "The forum has almost 3,000 threads and its own search is hard to use. This page holds a list of all of them, read from the public board pages: title, board, replies, how often it was read and the last post. Type a few words, or sort by what is new, most read or most discussed. It does not look inside older posts; for that there are buttons to Google and DuckDuckGo. No posts are copied."
    },
    {
     "what": "Ice thickness measured from space, every day",
     "note": "CryoSat-2, Sentinel-3 and SMOS: maps, and the thickness and volume of every winter since 2010.",
-    "page": "volume.html#measured"
+    "page": "volume.html#measured",
+    "more": "The radar of CryoSat-2 and Sentinel-3 measures how high the ice floats, and SMOS sees the thin ice that the radar misses. The Alfred Wegener Institute joins them into one map a day. We read those maps, add up the volume and the mean thickness, and did the same for every winter since 2010, so this winter can be laid beside any other. The second map shows where the ice is thicker or thinner than usual. Mid October to mid April only: on melting ice it does not work."
    },
    {
     "what": "Station temperatures: more stations, more to choose",
     "note": "16 more stations, with the Russian islands, Jan Mayen and Vostok. Click a station for any year, highs, lows, rain and snow, and its forecast.",
-    "page": "stations.html"
+    "page": "stations.html",
+    "more": "Sixteen stations that are not in the open hourly feed, read from NOAA's archives: eleven in the Arctic, with Kotelny, Wrangel, Novaya Zemlya and Severnaya Zemlya, and five on Antarctica, with Vostok. Most Russian records stop on 24 August 2025, and the page says so. Every station now opens with the same big chart as the front page: mean, lowest, highest, rain and snow depth, in any year."
    },
    {
     "what": "Weather page: the forecast at every weather station",
     "note": "Ten days ahead beside the normal for the date. Choose Places & stations.",
-    "page": "weather.html#fc-places"
+    "page": "weather.html#fc-places",
+    "more": "The temperature for the next ten days at each station, from the European and the American model, with the normal for the date behind it. Where the two lines part, the forecast is less sure. The same chart is in the details of a station on the station page."
    },
    {
     "what": "Latest research: a page of its own",
     "note": "New papers from more than sixty journals, by topic, with a search box. Click a paper for its summary.",
-    "page": "research.html"
+    "page": "research.html",
+    "more": "The old list had only the titles of one journal. The new page asks Crossref, the open register of scientific papers, twice a day for new papers about the ice and sorts them into seven topics. The summary is shown when the licence allows it, and a label tells which papers are free to read and which are not yet peer reviewed."
    },
    {
     "what": "Any year, any period: more to compare with",
     "note": "The lowest and highest years, the years most like this one, one per decade, the big El Niño years, or every year at once.",
-    "page": "./"
+    "page": "./",
+    "more": "The buttons choose the years for you, worked out from the numbers of the source that is on the screen. 'Most like this year' looks for the three years that ran closest to this one over the last 60 days. 'Every year' draws them all, from light blue long ago to dark blue now."
    },
    {
     "what": "Any year, any period: the Antarctic and both poles together",
     "note": "Choose Arctic, Antarctic or Global above the chart. Also on the Antarctica and Global sea ice pages.",
-    "page": "./"
+    "page": "./",
+    "more": "The same chart, with three regions. Global is the Arctic and the Antarctic of the same day and the same source added up."
    },
    {
     "what": "The leads animation on the front page",
     "note": "A link to the forum favourite at seaice.de, until we may show it here.",
-    "page": "./#leads"
+    "page": "./#leads",
+    "more": "Leads are the lanes of open water in the pack ice. The animation is made by Lars Kaleschke from the AMSR2 satellite. It is his work, so the site only links to it as long as he has not said that we may show it."
    },
    {
     "what": "Download the data: look inside a file first",
     "note": "Click a row for a chart, the newest lines and what every column means.",
-    "page": "data.html"
+    "page": "data.html",
+    "more": "Click a row and you see the newest lines of the file, a chart of any column and what each column means, before you download anything."
    },
    {
     "what": "How it is checked: the story behind every mistake",
     "note": "Click a mistake for what went wrong and why, how it was fixed, and the change in the code.",
-    "page": "check.html"
+    "page": "check.html",
+    "more": "Every mistake that was live on the site stays in the list. A click shows how it was found, what it did to the charts, how it was repaired, and the exact change in the code."
    },
    {
     "what": "Station temperatures: is this the warmest year?",
     "note": "This year laid beside every earlier year at each station, and said plainly when it is too close to call.",
-    "page": "stations.html#warmest"
+    "page": "stations.html#warmest",
+    "more": "Every day is first compared with its own normal, then the same part of every year with each other. That way a few missing days do not tilt the result. Differences under 0.3 degrees are called too close to call, because the way a daily mean is made has changed over the years."
    },
    {
     "what": "Station temperatures: Greenland filled in",
     "note": "Nuuk, Ilulissat, Kangerlussuaq and Tasiilaq now have their missing days, from the open data of the Danish Meteorological Institute.",
-    "page": "stations.html"
+    "page": "stations.html",
+    "more": "NOAA's files miss many recent days of the Greenland stations. The Danish Meteorological Institute, which runs the network there, gives them as open data. On the days that both have, the two agree to within about 0.1 degrees."
    },
    {
     "what": "New page: Recent changes",
     "note": "This one.",
-    "page": ""
+    "page": "",
+    "more": "So that everybody can see what happened since the last visit. Click a line for the explanation."
    },
    {
     "what": "New page: Download the data",
     "note": "Every file behind the charts in one place, with the whole daily records of the weather stations.",
-    "page": "data.html"
+    "page": "data.html",
+    "more": "Every file that the charts are drawn from, as CSV, with the period, the size and the source. The weather stations have their whole daily record, for some of them more than a century."
    },
    {
     "what": "Any year, any period: Bremen and MASIE",
     "note": "Three more buttons on the chart where you pick your own years.",
-    "page": "./"
+    "page": "./",
+    "more": "The University of Bremen sees more detail than the other sources, with AMSR2. MASIE is drawn by the ice analysts of the US National Ice Center. A few days with an obvious fault in the Bremen series are left out."
    },
    {
     "what": "NSIDC averages named",
     "note": "NSIDC's area and its regional seas are 5-day trailing averages. Every chart that shows them now says so.",
-    "page": "regional.html"
+    "page": "regional.html",
+    "more": "NSIDC gives its area, and the extent and area of the regional seas, as the average of the last five days. Its extent of the whole Arctic is a value for a single day. That matters when you compare them, so it is now written under the charts."
    },
    {
     "what": "Any year, any period",
     "note": "A chart where every year is a button: compare any years, in any period, zoom in, go full screen.",
-    "page": "./"
+    "page": "./",
+    "more": "The first version of the big chart on the front page. The years are lined up by date, the normal of 1991-2020 lies behind them, and the chart is drawn in your own browser from the data files."
    },
    {
     "what": "Weather page rebuilt",
     "note": "One large forecast map at a time with a slider through ten days: the whole hemisphere, jet stream, moisture, 500 hPa. Plus the forecast in words.",
-    "page": "weather.html"
+    "page": "weather.html",
+    "more": "One large map instead of many small ones, and you stay at the same moment when you change the map. The forecast in words is written by fixed rules straight from the numbers of the models. Nobody edits it, and no AI writes it."
    },
    {
     "what": "Charts with a choice of period",
     "note": "From three months to everything, on eight pages.",
-    "page": "volume.html"
+    "page": "volume.html",
+    "more": "Many charts had one fixed period. With the buttons you choose it yourself, from three months to the whole series."
    },
    {
     "what": "Help out, requests and old charts on one page",
     "note": "What members asked for, what is done and where help is wanted.",
-    "page": "contribute.html"
+    "page": "contribute.html",
+    "more": "There were three pages about this. Now one page says how you can help, what members asked for and which charts of the old ASIG page are back."
    },
    {
     "what": "The whole site read through",
     "note": "Titles, texts and labels corrected. Mistakes in the data are listed on the page How it is checked.",
-    "page": "check.html"
+    "page": "check.html",
+    "more": "Every page was read and compared with the data behind it. What was wrong in the numbers is on the page How it is checked; the rest were titles, texts and labels."
    }
   ]
  },
@@ -115,52 +142,62 @@
    {
     "what": "New page: Station temperatures",
     "note": "26 weather stations in the Arctic and on Antarctica. Click one for its last days, last twelve months and whole record.",
-    "page": "stations.html"
+    "page": "stations.html",
+    "more": "Real thermometers next to the models and the satellites. The page reads the hourly reports of the stations and lays them beside the normal of each station for the date."
    },
    {
     "what": "New page: Lows & highs",
     "note": "How many days of the year were the lowest or highest for the date, for the Arctic, the Antarctic and both together.",
-    "page": "records.html"
+    "page": "records.html",
+    "more": "For every day of the year: was it the lowest or the highest for that date in all the years measured? Counted per month, for three regions and several sources."
    },
    {
     "what": "New page: Drifting buoys",
     "note": "Where the buoys are and what they measure. Click one for its track.",
-    "page": "buoys.html"
+    "page": "buoys.html",
+    "more": "The buoys of the International Arctic Buoy Programme drift along with the ice and report air pressure, temperature and position. The page draws their tracks and says which ones are silent."
    },
    {
     "what": "New page: How it is checked",
     "note": "The site lays its numbers beside those of the institutes at every update, and lists its own mistakes.",
-    "page": "check.html"
+    "page": "check.html",
+    "more": "At every update a second script, with code of its own, fetches the files of the institutes again and compares fifteen numbers with those on the site. The result is shown as it is, also when something differs."
    },
    {
     "what": "New page: Glaciers & ice sheets",
     "note": "Greenland and Antarctic mass, the world's glaciers, sea level, and forecast maps for the mountains.",
-    "page": "glaciers.html"
+    "page": "glaciers.html",
+    "more": "The mass of Greenland and Antarctica comes from the GRACE satellites, which feel the ice through its gravity. The mountain glaciers come from the World Glacier Monitoring Service, and the forecast maps show the snow and rain that will fall on them."
    },
    {
     "what": "New page: The climate through history",
     "note": "From 800,000 years of ice cores to the thermometers of today.",
-    "page": "history.html"
+    "page": "history.html",
+    "more": "Ice cores, other traces of old climates, and thermometers, each on its own time scale, and the climate spirals that show every month since 1850."
    },
    {
     "what": "New page: Global sea ice",
     "note": "Both poles added up.",
-    "page": "global.html"
+    "page": "global.html",
+    "more": "The Arctic and the Antarctic of the same day added up, for extent and area."
    },
    {
     "what": "Forecast maps",
     "note": "Ten days ahead for the Arctic and Antarctic, from the European and the American model.",
-    "page": "weather.html"
+    "page": "weather.html",
+    "more": "Drawn for this site three times a day from the open data of the European and the American weather model."
    },
    {
     "what": "Today at a glance",
     "note": "The numbers of the day at the top of the front page.",
-    "page": "./"
+    "page": "./",
+    "more": "Nine numbers of the day, each a link to its own charts, and the Arctic weather for the days ahead."
    },
    {
     "what": "Ice age is back",
     "note": "NSIDC's weekly map, and ice by age since 1984.",
-    "page": "maps.html"
+    "page": "maps.html",
+    "more": "NSIDC follows every patch of ice from week to week, and so knows how old it is. Old ice is thicker and survives the summer more easily. There is not much of it left."
    }
   ]
  },
@@ -170,12 +207,14 @@
    {
     "what": "The first version",
     "note": "Daily extent and area, regional seas, volume, ice maps, temperature, snow, greenhouse gases, El Niño, Antarctica, Tara, highlights and news.",
-    "page": "./"
+    "page": "./",
+    "more": "The old Arctic Sea Ice Graphs page had fallen behind. This site takes over its idea: everything about the ice in one place, updated by itself, with the forum as the place to talk about it."
    },
    {
     "what": "Animations",
     "note": "The weather over the Arctic, made three times a day.",
-    "page": "weather.html"
+    "page": "weather.html",
+    "more": "Made with the same generator as the videos that have been posted on the forum: temperature, wind, jet stream and more."
    }
   ]
  }

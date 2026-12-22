@@ -6,7 +6,7 @@
 <title>Tara Polar Station | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Follow the Tara Polar Station drifting in the Arctic ice: buoy positions, drift track, ice, air and ocean temperatures, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261222n">
+<link rel="stylesheet" href="style.css?v=20261222o">
 </head>
 <body>
 
@@ -69,7 +69,7 @@
       </section>`).join("");
   }).catch(() => document.getElementById("status").innerHTML = '<p class="feed-src">Buoy positions are being collected. Check back soon.</p>');
 </script>
-<script src="forumpost.js?v=4"></script>
+<script src="forumpost.js?v=5"></script>
 <script>
   // News about the station (the "tara" feed of scripts/reading.py): cards with the publisher's own preview picture
   fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
@@ -80,7 +80,7 @@
     document.getElementById("tara-news").innerHTML = items.map(it => { const url = esc(it.final || it.url); return `<article class="card share">
         ${it.image ? `<a href="${url}" target="_blank" rel="noopener" class="share-img"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
         <div class="share-body">
-          <span class="post-meta">${[esc(it.source), day(it.date)].filter(Boolean).join(" · ")}</span>
+          <span class="post-meta">${[esc(it.source), howOld(it.time, it.date)].filter(Boolean).join(" · ")}</span>
           <a class="share-title" href="${url}" target="_blank" rel="noopener">${esc(it.title)}</a>
           ${it.summary ? `<span class="post-text">${esc(wholeText(it.summary))}</span>` : ""}
           <span class="share-from">${forumButton(Object.assign({}, it, { topic: "tara", date: day(it.date) }))}</span>

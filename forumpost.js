@@ -78,6 +78,13 @@
   }
   window.forumPost = open;
   window.wholeText = whole;
+  // how fresh it is: "20 min ago", "3 hours ago", "yesterday", then the date. Without a time of publication: today, yesterday or the date
+  window.howOld = (time, date) => {
+    const show = d => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    if (time) { const m = Math.max(1, Math.round((Date.now() - new Date(time)) / 6e4)), h = Math.round(m / 60), at = new Date(time).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      return `<span title="${at}" style="display:inline">${m < 60 ? m + " min ago" : h < 24 ? h + (h === 1 ? " hour ago" : " hours ago") : h < 48 ? "yesterday" : show(time)}</span>`; }
+    if (!date) return "";
+    const days = Math.round((new Date(new Date().toDateString()) - new Date(date + "T00:00:00")) / 864e5); return days <= 0 ? "today" : days === 1 ? "yesterday" : show(date + "T00:00:00"); };
 
   // forumButton(article): the words "Post on the forum" for under an article, or a link to the post when a member shared it already
   const items = [], plain = u => String(u || "").toLowerCase().replace(/^https?:\/\/(www\.|dx\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");

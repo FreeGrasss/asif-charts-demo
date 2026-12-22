@@ -6,7 +6,7 @@
 <title>Recent changes | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="What is new on ASIF Charts, day by day.">
-<link rel="stylesheet" href="style.css?v=20261222n">
+<link rel="stylesheet" href="style.css?v=20261222o">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
 </header>
 
 <main>
-  <p class="intro">New pages, new charts and new sources. Mistakes that were live on the site have their own list on <a href="check.html">How it is checked</a>, and what is still to come is on <a href="contribute.html">Help out &amp; requests</a>. Want to say something about a change? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Do it on the forum →</a></p>
+  <p class="intro">New pages, new charts and new sources. Click a line for the explanation. Mistakes that were live on the site have their own list on <a href="check.html">How it is checked</a>, and what is still to come is on <a href="contribute.html">Help out &amp; requests</a>. Want to say something about a change? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Do it on the forum →</a></p>
   <div id="ch-list"><p class="intro">Loading…</p></div>
 </main>
 
@@ -32,7 +32,7 @@
   fetch("data/changes.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const day = x => new Date(x + "T00:00:00Z").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
     document.getElementById("ch-list").innerHTML = d.map(g => `<div class="panel-head" style="margin-top:1.75rem"><h2>${day(g.date)}</h2></div>
-      <div class="card changes"><ul>${g.items.map(i => `<li>${i.page ? `<a href="${i.page}"><b>${i.what}</b></a>` : `<b>${i.what}</b>`}<span>${i.note}</span></li>`).join("")}</ul></div>`).join("");
+      <div class="card changes">${g.items.map(i => `<details><summary><b>${i.what}</b><span>${i.note}</span></summary><p>${i.more || ""}</p>${i.page ? `<p><a class="btn" href="${i.page}">Show me</a></p>` : ""}</details>`).join("")}</div>`).join("");
   }).catch(e => { console.error(e); document.getElementById("ch-list").innerHTML = '<p class="intro">The list could not be loaded.</p>'; });
 </script>
 <script src="lightbox.js?v=4"></script>
