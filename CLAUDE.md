@@ -92,6 +92,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - Use the existing CSS classes (`card`, `grid`, `wide`, `panel-head`, `intro`, `links`, `feed`, `cta`, `btn`). Add new styles to `style.css`, not inline.
 - After changing `style.css`, bump the version in `style.css?v=...` on every page, so browsers load the new file.
 - After adding a page, add it to the menu list in `tools/update_nav.py` and run `python3 tools/update_nav.py`.
+- Buttons that jump to the parts of a long page: `<nav class="jump">` with links to the `id` of each `panel-head` (see `antarctica.html`).
 - Every image in a `.card` gets the image viewer automatically. For a small preview with a large version, add `data-full="large-url"`.
 - Every topic page needs a clear link to its forum thread.
 

@@ -499,3 +499,10 @@ a.ff-row:hover .ff-title { color: var(--accent); }
 .as-info h3 { margin: 0 0 .3rem; } .as-info img { display: block; width: 100%; border-radius: 10px; margin-top: .6rem; }
 #stations { scroll-margin-top: 1rem; }
 @media (max-width: 760px) { .as-wrap { grid-template-columns: 1fr; } .cams { grid-template-columns: 1fr; } }
+
+/* buttons at the top of a long page that jump to its parts */
+.jump { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .4rem; }
+.jump a { padding: .45rem .95rem; border: 1px solid var(--line, #cfdde6); border-radius: 999px; background: #fff; text-decoration: none; font-size: .92rem; font-weight: 600; }
+.jump a:hover { border-color: var(--accent); }
+.panel-head[id] { scroll-margin-top: 1rem; }
+main:has(#weather-head[hidden]) .jump a[href="#weather-head"] { display: none; }
