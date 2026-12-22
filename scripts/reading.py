@@ -12,6 +12,7 @@ import json
 import time
 import pathlib
 import re
+import unicodedata
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -94,12 +95,25 @@ def read_feed(name, url):
 STOP = set("a an the of to in on for and or with from by at as is are was were be has have had its it this that new says after over into about than more most how why what will can could may amid".split())
 
 
+# Words that half of the headlines here have: sharing them does not make it the same story
+COMMON = set("climate change changes global warming arctic antarctic antarctica sea ice glacier environment environmental study research researcher scientist science scientific energy renewable green nature natural world year report record weather impact future planet people help show find warn nino nina data 2025 2026 2027".split())
+
+
 def words(title):
-    return {w for w in re.findall(r"[a-z0-9]+", title.lower()) if len(w) > 2 and w not in STOP}
+    title = unicodedata.normalize("NFKD", title.lower()).encode("ascii", "ignore").decode()
+    out = {w for w in re.findall(r"[a-z0-9]+", title) if len(w) > 2 and w not in STOP}
+    return {w[:-1] if len(w) > 4 and w.endswith("s") and not w.endswith("ss") else w for w in out}
+
+
+def same_story(a, b):
+    """Two headlines are about the same thing when they share at least two telling words, and enough of all their words."""
+    telling = (a & b) - COMMON
+    weigh = lambda ws: sum(.3 if w in COMMON else 1 for w in ws)
+    return len(telling) >= 2 and weigh(a & b) / max(1, min(weigh(a), weigh(b))) >= .5
 
 
 # Noise that matches the search words but isn't news about the subject
-BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay"}
+BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica"}
 BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "baseball", "softball", "wrestling",
                "obituary", "obituaries", "real estate", "for sale", "coupon", "horoscope", "recipe", "national park lodge",
                "glacier national park hotel", "wolfpack", "varsity", "playoff"}
@@ -124,11 +138,22 @@ def cluster(items):
     for it in items:
         w = words(it["title"])
         for g in groups:
-            if len(w & g["words"]) / max(1, min(len(w), len(g["words"]))) >= 0.5:
-                g["items"].append(it); g["words"] |= w
+            # like at least half of the headlines already in the group, so a chain of small likenesses does not grow into one story
+            if sum(same_story(w, x) for x in g["words"]) * 2 >= len(g["words"]):
+                g["items"].append(it); g["words"].append(w)
                 break
         else:
-            groups.append({"words": set(w), "items": [it]})
+            groups.append({"words": [w], "items": [it]})
+    # two groups about the same thing become one
+    done = []
+    for g in sorted(groups, key=lambda g: -len(g["items"])):
+        for h in done:
+            if sum(same_story(x, y) for x in g["words"] for y in h["words"]) >= .4 * len(g["words"]) * len(h["words"]):
+                h["items"] += g["items"]; h["words"] += g["words"]
+                break
+        else:
+            done.append(g)
+    groups = done
     stories = []
     for g in groups:
         g["items"].sort(key=lambda x: x["date"], reverse=True)
@@ -281,7 +306,7 @@ def shared_news(feeds):
                 seen_posts[u] = p
     fetched = 0
     for url, p in seen_posts.items():
-        if url in store:
+        if url in store and not (store[url].get("article") is False and store[url].get("title") == store[url].get("site")):
             continue
         if fetched >= 30:
             break
@@ -290,7 +315,10 @@ def shared_news(feeds):
         try:
             item.update(preview(url))
         except Exception as e:
-            item.update({"title": "", "summary": "", "image": "", "article": False,
+            # the site refuses a preview: the headline the member quoted above the link, when there is one
+            said = re.sub(r"^Quote( from:.*? (AM|PM))?\s*", "", p.get("excerpt", "").split("http")[0]).strip()
+            said = said if 20 <= len(said) <= 160 else ""
+            item.update({"title": said, "summary": "", "image": "", "article": bool(said),
                          "site": urllib.parse.urlparse(url).netloc.replace("www.", "")})
             print(f"[shared] no preview for {url[:70]}: {str(e)[:60]}")
         if not item["title"]:

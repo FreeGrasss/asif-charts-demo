@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-22",
+  "where": "News, top stories",
+  "what": "The number of outlets was too high for some stories: articles about different things were counted as one. The words of the headlines are compared more strictly now.",
+  "found": "By making the number clickable, so that the articles behind it could be seen.",
+  "why": "The computer put headlines together when they shared half of their words. \"Climate change\" alone was enough, because those words are in half of all headlines here.",
+  "effect": "The order of the top stories, and the number beside them. A story about Christmas trees in Oregon stood first with 7 outlets; the other six wrote about something else. The articles themselves were right.",
+  "fix": "Two headlines must share at least two words that say what the story is about. Words like climate, change, ice and study hardly count.",
+  "page": [
+   "News & research",
+   "news.html"
+  ],
+  "code": [
+   "scripts/reading.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/reading.py"
+  ]
+ },
+ {
+  "date": "2026-12-22",
   "where": "Daily charts, Bremen area",
   "what": "The line of 2026 had two deep spikes, in October and December: days on which Bremen's file misses part of the ice. Such days are now left out.",
   "found": "While looking at every chart on the site, one by one.",

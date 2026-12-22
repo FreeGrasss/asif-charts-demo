@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "More news shared on the forum",
+    "note": "Articles posted in the threads of Consequences (floods, El Niño, heatwaves, wildfires) are now shown too.",
+    "page": "./",
+    "more": "Until now only links from the ice and science boards were collected. The news is also asked for more often, because GitHub skipped the hourly runs."
+   },
+   {
     "what": "See who writes about a story",
     "note": "On the news page the number of outlets can be clicked: every one of them, with its own headline and a link.",
     "page": "news.html",
