@@ -535,3 +535,11 @@ header { padding-top: 6.4rem; padding-bottom: 5rem; }
 .st-close { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 39; max-width: calc(100vw - 13rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; font-weight: 600; font-size: .92rem; color: #fff; background: #13293d; border: 0; border-radius: 999px; padding: .7rem 1.2rem; cursor: pointer; box-shadow: 0 6px 22px rgba(6,24,42,.3); }
 .st-close:hover { background: #e10600; } .st-close[hidden] { display: none; }
 @media (max-width: 760px) { .st-close span { display: none; } }
+
+/* small previews of the weather animations on the front page */
+#weather-anim video { height: auto; aspect-ratio: 1040 / 640; } #weather-anim .anim:fullscreen video { height: 100vh; aspect-ratio: auto; }
+.wx-small { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: .7rem; }
+.wx-small button { display: flex; flex-direction: column; justify-content: flex-start; font: inherit; font-size: .82rem; font-weight: 600; text-align: left; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 0 .45rem; overflow: hidden; cursor: pointer; }
+.wx-small img { display: block; width: 100%; height: auto; } .wx-small span { display: block; padding: .4rem .6rem 0; line-height: 1.3; }
+.wx-small button:hover { border-color: var(--accent); } .wx-small button[aria-pressed="true"] { border-color: #e10600; box-shadow: 0 0 0 1px #e10600; }
+@media (max-width: 600px) { .wx-small { grid-template-columns: repeat(3, 1fr); gap: .5rem; } .wx-small button { font-size: .72rem; } .wx-small span { padding: .3rem .4rem 0; } }

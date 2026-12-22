@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261222ze">
+<link rel="stylesheet" href="style.css?v=20261223b">
 </head>
 <body>
 <div class="topbar"><button class="nav-open" aria-expanded="false">Menu</button><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
@@ -42,10 +42,11 @@
     </div>
   </section>
 
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over the Arctic</h2><a class="src" href="weather.html">All weather →</a></div>
-  <div class="grid" id="weather-anim"></div>
+  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">Forecast maps and weather stations →</a></div>
+  <div id="weather-anim"></div>
+  <div id="weather-list"></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice, climate and nature threads</span></div>
   <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
 
   <div class="panel-head" style="margin-top:1.75rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
@@ -257,19 +258,24 @@
 </script>
 <script src="player.js?v=4"></script>
 <script>
-  // Two of today's weather animations (made three times a day in the FreeGrasss/asif-gifs repository); the rest are on the videos page.
+  // Today's weather animations (made three times a day in the FreeGrasss/asif-gifs repository): one large, the others as small previews that take its place with a click.
   (() => {
-    const GIFS = "https://freegrasss.github.io/asif-gifs/", WANT = ["Temperature", "Jet stream"];
+    const GIFS = "https://freegrasss.github.io/asif-gifs/";
     fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
       const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-      const items = WANT.map(w => (d.items || []).find(a => a.video && a.name.startsWith(w))).filter(Boolean);
-      if (!items.length) return;
-      document.getElementById("weather-anim").innerHTML = items.map(a => `
+      const items = (d.items || []).filter(a => a.video && a.still); if (!items.length) return;
+      const src = f => GIFS + f.split("/").map(encodeURIComponent).join("/"), box = document.getElementById("weather-anim"), list = document.getElementById("weather-list");
+      const short = a => a.name.replace(/^Antarctica: /, "").replace(/, about .*/, "").replace(/^./, c => c.toUpperCase());
+      const large = (a, play) => { box.innerHTML = `
         <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
-          <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" muted playsinline preload="none"></video>
+          <video src="${src(a.video)}" poster="${src(a.still)}" width="1040" height="640" muted playsinline preload="none"></video>
           <figcaption><strong>${esc(a.name)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
-            <button class="linkbtn" data-speed>speed 1×</button> · <a href="weather.html">all ${d.items.length} animations →</a></figcaption></figure>`).join("");
-      document.querySelectorAll("#weather-anim figure.anim").forEach(animPlayer);
+            <button class="linkbtn" data-speed>speed 1×</button> · double-click for full screen</figcaption></figure>`;
+        const fig = box.firstElementChild; animPlayer(fig); if (play) fig.querySelector("video").play().catch(() => {});
+        list.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", items[b.dataset.n] === a)); };
+      list.innerHTML = [["Arctic", a => a.group !== "Antarctica"], ["Antarctica", a => a.group === "Antarctica"]].map(([name, fits]) => !items.some(fits) ? "" : `<h3 class="anim-group">${name}</h3><div class="wx-small">${items.map((a, n) => fits(a) ? `<button data-n="${n}" title="${esc(a.name)}"><img src="${src(a.thumb || a.still)}" alt="" loading="lazy" width="320" height="197"><span>${esc(short(a))}</span></button>` : "").join("")}</div>`).join("");
+      list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; large(items[b.dataset.n], true); const q = box.getBoundingClientRect(); if (q.top < 0) box.scrollIntoView({ behavior: "smooth" }); });
+      large(items.find(a => a.name === "Temperature and wind") || items[0], false);
       document.getElementById("weather-head").hidden = false;
     }).catch(() => {});
   })();

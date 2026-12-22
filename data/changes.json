@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-23",
+  "items": [
+   {
+    "what": "All the weather animations on the front page",
+    "note": "One large animation, and the others as small previews under it, for the Arctic and Antarctica. Click one to play it.",
+    "page": "./#weather-head",
+    "more": "Until now there were two large ones, and the rest was only on the weather page. An animation is loaded when you play it, so the page stays light."
+   }
+  ]
+ },
+ {
   "date": "2026-12-22",
   "items": [
    {
