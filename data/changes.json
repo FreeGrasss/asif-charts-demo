@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "All the weather on one page",
+    "note": "The weather stations are on the weather page now, under the forecast maps.",
+    "page": "weather.html#stations",
+    "more": "The forecast, the temperature now, the animations and the Arctic Oscillation belong together. The tables of the stations have buttons, so you see one at a time: Arctic, Antarctica, the stations that come in late, the warmest year and the long records. Old links to the station page still work."
+   },
+   {
     "what": "News: how fresh it is, and more often",
     "note": "The news now says how many minutes or hours ago it came out, and is collected every hour.",
     "page": "news.html",
@@ -23,7 +29,7 @@
    {
     "what": "Station temperatures: more stations, more to choose",
     "note": "16 more stations, with the Russian islands, Jan Mayen and Vostok. Click a station for any year, highs, lows, rain and snow, and its forecast.",
-    "page": "stations.html",
+    "page": "weather.html#stations",
     "more": "Sixteen stations that are not in the open hourly feed, read from NOAA's archives: eleven in the Arctic, with Kotelny, Wrangel, Novaya Zemlya and Severnaya Zemlya, and five on Antarctica, with Vostok. Most Russian records stop on 24 August 2025, and the page says so. Every station now opens with the same big chart as the front page: mean, lowest, highest, rain and snow depth, in any year."
    },
    {
@@ -42,7 +48,7 @@
     "what": "Any year, any period: more to compare with",
     "note": "The lowest and highest years, also per decade, the biggest melt, the years most like this one, the big El Niño years, or every year at once.",
     "page": "./",
-    "more": "The buttons choose the years for you, worked out from the numbers of the source that is on the screen. There is also the lowest and the highest year of every decade, the lowest averages and the biggest melt. 'Most like this year' looks for the three years that ran closest to this one over the last 60 days. 'Every year' draws them all, from light blue long ago to dark blue now."
+    "more": "The buttons choose the years for you, worked out from the numbers of the source that is on the screen. There is also the lowest and the highest year of every decade, the lowest averages and the biggest melt. 'Most like this year' looks for the three years that ran closest to this one over the last 60 days. 'Every year' draws them all, from light blue long ago to dark blue now. The newest value stands in red on the scale."
    },
    {
     "what": "Any year, any period: the Antarctic and both poles together",
@@ -71,13 +77,13 @@
    {
     "what": "Station temperatures: is this the warmest year?",
     "note": "This year laid beside every earlier year at each station, and said plainly when it is too close to call.",
-    "page": "stations.html#warmest",
+    "page": "weather.html#warmest",
     "more": "Every day is first compared with its own normal, then the same part of every year with each other. That way a few missing days do not tilt the result. Differences under 0.3 degrees are called too close to call, because the way a daily mean is made has changed over the years."
    },
    {
     "what": "Station temperatures: Greenland filled in",
     "note": "Nuuk, Ilulissat, Kangerlussuaq and Tasiilaq now have their missing days, from the open data of the Danish Meteorological Institute.",
-    "page": "stations.html",
+    "page": "weather.html#stations",
     "more": "NOAA's files miss many recent days of the Greenland stations. The Danish Meteorological Institute, which runs the network there, gives them as open data. On the days that both have, the two agree to within about 0.1 degrees."
    },
    {
@@ -142,7 +148,7 @@
    {
     "what": "New page: Station temperatures",
     "note": "26 weather stations in the Arctic and on Antarctica. Click one for its last days, last twelve months and whole record.",
-    "page": "stations.html",
+    "page": "weather.html#stations",
     "more": "Real thermometers next to the models and the satellites. The page reads the hourly reports of the stations and lays them beside the normal of each station for the date."
    },
    {

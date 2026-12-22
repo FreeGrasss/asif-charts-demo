@@ -461,3 +461,6 @@ a.ff-row:hover .ff-title { color: var(--accent); }
 .ff-row .paper-meta { display: block; }
 .ff-row mark { background: #ffe9a8; color: inherit; padding: 0 .1rem; border-radius: 3px; }
 .ff-head { font-size: 1.1rem; margin: 1.2rem 0 .6rem; }
+
+.wx-jump { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0 0 1.4rem; }
+#stations, #animations, #ao, #videos-head, #forecast { scroll-margin-top: 1rem; }

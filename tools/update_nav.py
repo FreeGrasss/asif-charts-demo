@@ -23,7 +23,6 @@ MENU = [
         ("Drifting buoys", "buoys.html"),
         ("Temperature &amp; snow", None),
         ("Arctic temperature", "temperature.html"),
-        ("Station temperatures", "stations.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Climate", None),
         ("Greenhouse gases", "climate.html"),

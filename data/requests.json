@@ -32,19 +32,19 @@
     {
      "name": "Temperature at weather stations",
      "was": "December 2026",
-     "now": "stations.html",
+     "now": "weather.html#stations",
      "note": "42 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
     },
     {
      "name": "Is this the warmest year at the polar stations?",
      "was": "December 2026",
-     "now": "stations.html#warmest",
+     "now": "weather.html#warmest",
      "note": "This year against every earlier year, station by station."
     },
     {
      "name": "Recent days missing at the Greenland stations",
      "was": "December 2026",
-     "now": "stations.html",
+     "now": "weather.html#stations",
      "note": "Filled in with the open data of the Danish Meteorological Institute."
     },
     {
@@ -56,7 +56,7 @@
     {
      "name": "Stations on the Russian Arctic islands",
      "was": "December 2026",
-     "now": "stations.html#late",
+     "now": "weather.html#late",
      "note": "Nine long records. Kotelny is a few days behind; the others stop on 24 August 2025, because the feed that carried them ended."
     }
    ]

@@ -6,7 +6,7 @@
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The weather over the Arctic and Antarctica: animations of wind, temperature, the jet stream and the polar vortex, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261222p">
+<link rel="stylesheet" href="style.css?v=20261222q">
 </head>
 <body>
 
@@ -14,17 +14,85 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Weather</h1>
   <p>The weather that moves the ice. The forecast for the next ten days over the Arctic, its seas and the Antarctic, then wind, temperature, the jet stream, the polar vortex and the Arctic Oscillation. Renewed automatically, three times a day.</p>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html" class="active">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html">News &amp; latest research</a><a href="forum.html">Find it on the forum</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html" class="active">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html">News &amp; latest research</a><a href="forum.html">Find it on the forum</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
 <main>
+  <nav class="extras wx-jump" aria-label="On this page"><a href="#forecast">Forecast maps</a><a href="#stations">Temperature now</a><a href="#animations">Animations</a><a href="#ao">Arctic Oscillation</a><a href="#videos-head">YouTube</a></nav>
   <section id="forecast" hidden>
     <div class="panel-head"><h2>The next ten days</h2><span class="src" id="fc-runs"></span></div>
     <p class="intro">Forecast maps drawn for this site, three times a day, from the newest run of the European model (ECMWF) and the American one (GFS): one picture for every six hours, ten days ahead. Pick a region and a map, then drag the slider through the days or click the map to play it. Change the map and you stay at the same moment. Double-click for full screen.</p>
     <div class="tabs" id="fc-tabs" role="tablist" aria-label="Region"></div>
     <div id="fc-body"></div>
     <p class="intro" style="margin-top:1rem">The first days of a forecast are solid; treat everything after day five or six as one possibility among several. The thin black lines on most maps are lines of equal air pressure: wind blows along them, and the closer together they lie, the harder it blows. L and H mark the lows and the highs. Snow, rain and temperature maps for the Alps, High Asia, Alaska, Iceland and Norway, and Patagonia are on the <a href="glaciers.html#forecast">glaciers page</a>.</p>
+  </section>
+
+  <section id="stations" style="margin-top:2.5rem">
+  <div class="panel-head"><h2>The temperature now, at the weather stations</h2><span class="src st-updated">Source: NOAA</span></div>
+  <p class="intro">Real thermometers, 42 of them, each beside its own normal for the date (1991-2020). <b>Click a station</b> for its last days, its last twelve months, its whole record, any year beside any other, and its forecast. A red light <span class="dot off" style="margin-right:0"></span> means silent for more than a day. Click a column to sort. All the records can be <a href="data.html#stations">downloaded</a>.</p>
+  <section class="card enso-status cold" id="st-status">
+    <div class="enso-big"><span class="hl-cat">Right now</span><strong id="st-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="st-count">…</b><span>stations reporting</span></div>
+      <div><b id="st-cold">…</b><span id="st-cold-name">coldest</span></div>
+      <div><b id="st-warm">…</b><span id="st-warm-name">furthest above normal</span></div>
+      <div><b id="st-below">…</b><span id="st-below-name">furthest below normal</span></div>
+    </div>
+  </section>
+  <nav class="tabs" id="st-tabs" style="margin:1rem 0 0"></nav>
+  <div id="st-lists">
+  <div data-st-panel="arctic">
+  <div class="panel-head" style="margin-top:.8rem"><h2>Arctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
+  <div class="card"><div class="table-wrap"><table class="data" data-region="Arctic">
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
+      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
+      <th data-k="month_anomaly" class="num st-month">This month<span class="sub">against normal</span></th></tr></thead>
+    <tbody></tbody></table></div></div>
+  </div>
+  <div data-st-panel="antarctic" hidden>
+  <div class="panel-head" style="margin-top:.8rem"><h2>Antarctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
+  <div class="card"><div class="table-wrap"><table class="data" data-region="Antarctic">
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
+      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
+      <th data-k="month_anomaly" class="num st-month">This month<span class="sub">against normal</span></th></tr></thead>
+    <tbody></tbody></table></div></div>
+  </div>
+  <div data-st-panel="late" hidden>
+  <div id="st-latebox">
+  <div class="panel-head" id="late" style="margin-top:.8rem"><h2>Stations that come in late</h2><span class="src">Source: NOAA GHCN-Daily, GHCN-Hourly</span></div>
+  <p class="intro">The Russian islands and coast, Jan Mayen, Bjørnøya, Vostok and others are not in the open hourly feed. We read them from NOAA's archives, which are some days behind. A red light <span class="dot off" style="margin-right:0"></span> means that nothing has come in for more than two months: most Russian records stop on 24 August 2025, when the feed that carried them ended. Their history is still worth a click.</p>
+  <div class="card"><div class="table-wrap"><table class="data" data-late="1">
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="last_day" class="num">Newest day</th><th data-k="last_mean" class="num">Mean of that day<span class="sub">°C</span></th>
+      <th data-k="last30" class="num">Last 30 days<span class="sub">°C, up to that day</span></th><th data-k="last30_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
+    <tbody></tbody></table></div></div>
+  </div>
+  </div>
+  </div>
+  <div data-st-panel="warmest" hidden>
+  <div id="st-yearbox">
+  <div class="panel-head" id="warmest" style="margin-top:.8rem"><h2 id="st-yearhead">Is this the warmest year?</h2><span class="src">Source: NOAA, DMI</span></div>
+  <p class="intro" id="st-yearline"></p>
+  <div class="card table-wrap"><table class="data plain" id="st-year"><thead><tr><th>Station</th><th>Place</th><th class="num">So far<span class="sub">°C, mean</span></th><th class="num">Difference<span class="sub">from normal</span></th><th>Warmest before<span class="sub">same part of the year</span></th></tr></thead><tbody></tbody></table></div>
+  <p class="intro" style="margin-top:.8rem">Every day is compared with its own normal (1991-2020) first, and then the same part of every year with each other. A year counts when nine days in ten were measured. "Too close to call": 2026 and the other year are less than 0.3 degrees apart. The way a daily mean is made changed over the years, and that alone can make such a difference. Not in the table: Frei and Akureyri, because their past year comes from a station next door, and stations with too few days this year or no long record.</p>
+  </div>
+  </div>
+  <div data-st-panel="year" hidden>
+  <div class="panel-head" style="margin-top:.8rem"><h2>The last twelve months, day by day</h2><span class="src">Source: NOAA NWS, NOAA NCEI</span></div>
+  <p class="intro">Red: the daily mean. Dark line: the normal for the date. Blue band: where four days in five fall. The stations are in order from north to south.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/stations/Arctic%20stations.png" alt="Temperature at Arctic stations, day by day" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/stations/Antarctic%20stations.png" alt="Temperature at Antarctic stations, day by day" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+  </div>
+  </div>
+  <div data-st-panel="records" hidden>
+  <div class="panel-head" style="margin-top:.8rem"><h2>The long records</h2><span class="src">Source: NOAA GHCN-Daily</span></div>
+  <p class="intro">Some of these thermometers have been read every day for a lifetime: Salekhard since 1883, Yakutsk since 1889, many of the others since the 1930s to 1950s. One dot is the mean of one year; the red line is the mean of ten years. Each panel has its own scale. Several records end in 2023 or 2024: the daily feed that carried them stopped in August 2025.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/stations/Long%20records.png" alt="Mean temperature of every year at each station, over its whole record" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+  </div>
+  <p class="intro" style="margin-top:1.25rem"><b>What is missing, and why.</b> Most stations on the Russian Arctic coast and islands do not report in the open hourly feed, and the daily feed that used to carry them (NOAA's Global Summary of the Day) stopped in August 2025. Kotelny is the exception: it still reaches NOAA's hourly archive. The daily values of the last twelve months come from NOAA's long station records where those are up to date. Where they are not, the site works them out from the hourly reports: its own since 21 December 2026, and before that those in <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA's hourly archive</a>. Want a station added, or know an open source for the Russian coast? Say so on the forum. The Greenland stations are completed with the open data of the <a href="https://www.dmi.dk/friedata">Danish Meteorological Institute</a>. For the forecast at these places, see the <a href="weather.html#fc-places">weather page</a>.</p>
+  </div>
   </section>
 
   <section id="animations" hidden>
@@ -41,13 +109,14 @@
 
   <div class="timechart" data-chart="ao"></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>On YouTube</h2><span class="src">Freegrass's channel</span></div>
+  <div class="panel-head" id="videos-head" style="margin-top:2rem"><h2>On YouTube</h2><span class="src">Freegrass's channel</span></div>
   <div id="featured"></div>
   <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
   <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
 </main>
 
 <footer>
+  Data: hourly station reports (METAR) from the <a href="https://www.weather.gov/">US National Weather Service</a> and <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA GHCN-Hourly</a> · long station records from <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA GHCN-Daily</a> · forecasts from ECMWF open data and NOAA GFS<br>
   Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
@@ -158,7 +227,7 @@
       const norm = {}; normals.trim().split("\n").slice(1).forEach(l => { const p = l.trim().split(","); (norm[p[0]] = norm[p[0]] || {})[+p[1]] = [+p[2], +p[3], +p[4]]; });
       const put = () => { const s = all.find(x => x.icao === station) || all[0]; station = s.icao;
         document.getElementById("fc-pick").innerHTML = ["Arctic", "Antarctic"].map(r => all.filter(x => x.region === r).map(x => `<button data-st="${x.icao}" aria-pressed="${x === s}"${x === s ? ' style="background:#1b6ca8"' : ""}>${esc(x.name)}</button>`).join("")).join('<span class="tc-break"></span>');
-        document.getElementById("fc-more").innerHTML = `<b>${esc(s.name)}</b>, ${esc(s.place)}${s.now != null ? `. Measured now: ${s.now <= -.05 ? "−" : ""}${Math.abs(s.now).toFixed(1)} °C` : ""}. <a href="stations.html#${s.icao}">Its measurements and its whole record →</a>`;
+        document.getElementById("fc-more").innerHTML = `<b>${esc(s.name)}</b>, ${esc(s.place)}${s.now != null ? `. Measured now: ${s.now <= -.05 ? "−" : ""}${Math.abs(s.now).toFixed(1)} °C` : ""}. <a href="#${s.icao}">Its measurements and its whole record →</a>`;
         placeForecast.draw(card.querySelector(".tc-box"), s.icao, norm[s.icao]); };
       card.hidden = false; put(); document.getElementById("fc-pick").onclick = e => { const b = e.target.closest("[data-st]"); if (b) { station = b.dataset.st; put(); } };
     }).catch(e => { console.error(e); card.remove(); });
@@ -173,8 +242,10 @@
     document.getElementById("forecast").hidden = false;
   }).catch(() => {});
 </script>
+<script src="downloads.js?v=3"></script>
 <script src="placeforecast.js?v=1"></script>
 <script src="timechart.js?v=15"></script>
+<script src="stations.js?v=1"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

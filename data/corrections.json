@@ -60,7 +60,7 @@
   "fix": "The same cut now also applies to the means of the months and years. The past year of Frei comes from Bellingshausen, the station next door.",
   "page": [
    "Station temperatures",
-   "stations.html"
+   "weather.html#stations"
   ],
   "code": [
    "scripts/stations.py",
@@ -94,7 +94,7 @@
   "fix": "A year now needs 350 days. Since 22 December the running year is never counted as a whole year, whatever the number of days.",
   "page": [
    "The long records",
-   "stations.html"
+   "weather.html#stations"
   ],
   "code": [
    "scripts/stations.py",
@@ -111,7 +111,7 @@
   "fix": "The newest values of every long record are compared with the station's own normal. If they are more than 8 degrees away on average, they are not used.",
   "page": [
    "Station temperatures",
-   "stations.html"
+   "weather.html#stations"
   ],
   "code": [
    "scripts/stations.py",
