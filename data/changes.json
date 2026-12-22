@@ -3,6 +3,12 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Double-click for full screen",
+    "note": "The big charts go full screen with a double click, and back with another one, just like the animations.",
+    "page": "./",
+    "more": "Until now a double click undid the zoom. The button \"Whole period\" under the chart does that."
+   },
+   {
     "what": "The menu stays in view",
     "note": "The menu is at the top of the page now and comes along when you scroll. On a phone it is a small Menu button.",
     "page": "./",

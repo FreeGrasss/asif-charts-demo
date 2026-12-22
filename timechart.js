@@ -236,7 +236,7 @@
     const setZoom = (a, b) => { const least = Math.min(1, ((good[now].gap || 10) > 25 ? 370 : 10) / whole); let w = Math.min(1, Math.max(least, b - a)); a = Math.max(0, Math.min(1 - w, (a + b) / 2 - w / 2)); zoom = w > .995 ? [0, 1] : [a, a + w]; show(); };
     const after = () => {
       const svg = box.querySelector("svg"), full = zoom[1] - zoom[0] > .995, w = zoom[1] - zoom[0];
-      zoomBox.innerHTML = !svg ? "" : `<button data-z="in">+ Zoom in</button><button data-z="out"${full ? " disabled" : ""}>− Zoom out</button><button data-z="left"${zoom[0] <= 0 ? " disabled" : ""} aria-label="Earlier">◀</button><button data-z="right"${zoom[1] >= 1 ? " disabled" : ""} aria-label="Later">▶</button>${full ? "" : '<button data-z="all">Whole period</button>'}${el.requestFullscreen ? `<button data-z="screen">${document.fullscreenElement === el ? "Leave full screen" : "Full screen"}</button>` : ""}<span>${full ? "Or drag over the part you want to see closer" : "Double-click the chart for the whole period"}</span>`;
+      zoomBox.innerHTML = !svg ? "" : `<button data-z="in">+ Zoom in</button><button data-z="out"${full ? " disabled" : ""}>− Zoom out</button><button data-z="left"${zoom[0] <= 0 ? " disabled" : ""} aria-label="Earlier">◀</button><button data-z="right"${zoom[1] >= 1 ? " disabled" : ""} aria-label="Later">▶</button>${full ? "" : '<button data-z="all">Whole period</button>'}${el.requestFullscreen ? `<button data-z="screen">${document.fullscreenElement === el ? "Leave full screen" : "Full screen"}</button>` : ""}<span>Drag over a part to see it closer${el.requestFullscreen ? ", double-click for full screen" : ""}</span>`;
       if (!svg) return;
       const plot = svg.querySelector("rect"), at = e => { const q = plot.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - q.left) / q.width)); };
       let from = null, sel2 = null;
@@ -245,13 +245,14 @@
       svg.addEventListener("pointermove", e => { if (from == null) return; const x = at(e), W = +plot.getAttribute("width"); sel2.setAttribute("x", +plot.getAttribute("x") + Math.min(from, x) * W); sel2.setAttribute("width", Math.abs(x - from) * W); });
       const up = e => { if (from == null) return; const x = at(e), a = Math.min(from, x), b = Math.max(from, x); from = null; sel2.remove(); if (e.type === "pointerup" && b - a > .015) setZoom(zoom[0] + a * w, zoom[0] + b * w); };
       svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
-      svg.addEventListener("dblclick", () => { if (!full) setZoom(0, 1); });
+      svg.addEventListener("dblclick", e => { e.preventDefault(); toggleFull(); });       // like the animations; "Whole period" undoes a zoom
     };
     zoomBox.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const [a, c] = zoom, w = c - a, z = b.dataset.z;
       if (z === "in") { const m = focus != null && focus >= a && focus <= c ? focus : c - w / 4; setZoom(m - w / 4, m + w / 4); }
       else if (z === "out") setZoom(a - w / 2, c + w / 2); else if (z === "left") setZoom(a - w / 2, c - w / 2); else if (z === "right") setZoom(a + w / 2, c + w / 2);
       else if (z === "all") { focus = null; setZoom(0, 1); }
-      else if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen().catch(() => {}); });
+      else toggleFull(); });
+    function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
     document.addEventListener("fullscreenchange", () => { if (good.length) show(); });
     let whole = 365;
     const show = () => { paint(); after(); };
