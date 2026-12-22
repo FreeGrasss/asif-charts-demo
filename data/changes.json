@@ -40,9 +40,9 @@
    },
    {
     "what": "Any year, any period: more to compare with",
-    "note": "The lowest and highest years, the years most like this one, one per decade, the big El Niño years, or every year at once.",
+    "note": "The lowest and highest years, also per decade, the biggest melt, the years most like this one, the big El Niño years, or every year at once.",
     "page": "./",
-    "more": "The buttons choose the years for you, worked out from the numbers of the source that is on the screen. 'Most like this year' looks for the three years that ran closest to this one over the last 60 days. 'Every year' draws them all, from light blue long ago to dark blue now."
+    "more": "The buttons choose the years for you, worked out from the numbers of the source that is on the screen. There is also the lowest and the highest year of every decade, the lowest averages and the biggest melt. 'Most like this year' looks for the three years that ran closest to this one over the last 60 days. 'Every year' draws them all, from light blue long ago to dark blue now."
    },
    {
     "what": "Any year, any period: the Antarctic and both poles together",
