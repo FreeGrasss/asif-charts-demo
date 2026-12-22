@@ -1,26 +1,27 @@
 // Charts with a choice of period, drawn in the page from the data files the scripts save.
 // Put <div class="timechart" data-chart="extent"></div> on a page; what it shows is in CHARTS below.
+// With years: 1 a chart also has "Compare years": every year is a button, every chosen year a line. pick: the years shown at first.
 // To add one: a file in charts/ with a date (or month) and a value on every line, and an entry here.
 //   file: under charts/ · y: column with the value (default: the last one) · wide: a line per day of the year, a column per year
 //   div: divide by this · gap: days without data after which the line breaks · normal: also the 1991-2020 normal · zero: a line at 0
 (() => {
   const D = 864e5, CHARTS = {
-    extent: { title: "Arctic sea ice, any period", start: "1y", series: [
+    extent: { title: "Arctic sea ice: any year, any period", start: "years", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], series: [
       { name: "JAXA extent", file: "JAXA_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
       { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "NSIDC area", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "OSI SAF extent", file: "OSI_SAF_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
       { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] },
-    volume: { title: "Arctic sea ice volume, any period", start: "1y", series: [
+    volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [
       { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
       { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
     icesat2: { title: "Average ice thickness from space, month by month", start: "all", ranges: ["1y", "3y", "5y", "all"], picture: ["Winters compared", "volume/ICESat-2 mean thickness.png"], series: [
       { name: "ICESat-2", file: "volume/icesat2_monthly.csv", y: "mean_thickness_m", unit: "m", n: 2, gap: 45, dots: 1, source: "NASA ICESat-2, via NSIDC. No summer months: over melting ice the method does not work" }] },
-    arctic_temperature: { title: "Arctic air temperature, any period", start: "1y", series: [
+    arctic_temperature: { title: "Arctic air temperature: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2016, 1980], series: [
       { name: "Arctic (66.5-90°N)", file: "ERA5_Arctic_T2.csv", wide: 1, unit: "°C", n: 1, normal: 1, zero: 1, source: "ERA5 via Climate Reanalyzer" }] },
-    world_temperature: { title: "Global air temperature, any period", start: "1y", series: [
+    world_temperature: { title: "Global air temperature: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2016, 1980], series: [
       { name: "World", file: "climate/ERA5_World_T2.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "ERA5 via Climate Reanalyzer" }] },
-    sst: { title: "Sea surface temperature, any period", start: "3y", series: [
+    sst: { title: "Sea surface temperature: any year, any period", start: "3y", years: 1, pick: [2025, 2024, 2023, 2016, 1985], series: [
       { name: "World (60°S-60°N)", file: "other/sst_world.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "NOAA OISST v2.1 via Climate Reanalyzer" },
       { name: "North Atlantic (0-60°N)", file: "climate/north_atlantic_sst.csv", wide: 1, unit: "°C", n: 2, normal: 1, source: "NOAA OISST v2.1 via Climate Reanalyzer" }] },
     gases: { title: "Greenhouse gases, any period", start: "10y", series: [
@@ -111,22 +112,80 @@
     svg.addEventListener("pointerleave", () => { mark.setAttribute("visibility", "hidden"); out.innerHTML = `<b>${when(last)}: ${say(last)}</b>`; });
   };
 
+  // --- compare years: one line for every chosen year
+  const COLOURS = ["#1d4f91", "#d98c1f", "#2a7f62", "#7a3fa0", "#0aa3b8", "#8a5a2b", "#d6448f", "#6f8f1f", "#13293d", "#7d8f9c"];
+  // a year keeps its colour while others come and go: it holds the first free place in the list
+  const places = (sel, cur, held) => { Object.keys(held).forEach(y => { if (!sel.includes(+y)) delete held[y]; });
+    sel.forEach(y => { if (y !== cur && held[y] == null) { const used = Object.values(held); let i = 0; while (used.includes(i)) i++; held[y] = i; } }); };
+  const colourOf = (y, held, cur) => y === cur ? "#e10600" : COLOURS[held[y] % COLOURS.length];
+  const drawYears = (box, s, data, sel, near, held) => {
+    const { pts, normal } = data, last = pts[pts.length - 1], cur = new Date(last[0]).getUTCFullYear(), L0 = new Date(last[0]);
+    const from = y => near ? Date.UTC(y, L0.getUTCMonth(), L0.getUTCDate()) - 60 * D : Date.UTC(y, 0, 1), len = near ? 120 : 364;
+    // lined up by date, so that 20 December is 20 December in a leap year too; 29 February is left out
+    const lines = sel.map(y => { const a = from(y); return { y, pts: pts.filter(p => p[0] >= a && p[0] <= a + (len + 1) * D && !(new Date(p[0]).getUTCMonth() === 1 && new Date(p[0]).getUTCDate() === 29)).map(p => [(doy(p[0]) - doy(a) + 365) % 365, p[1]]).filter((p, i, q) => p[0] <= len && !(i && p[0] < q[i - 1][0])) }; }).filter(l => l.pts.length);
+    const small = box.clientWidth < 560, W = small ? 420 : 1000, H = small ? 300 : 440, L = 46, R = W - 10, T = 10, B = H - 24, base = from(cur), band = [];
+    let lo = 1e99, hi = -1e99; const fit = v => { if (v < lo) lo = v; if (v > hi) hi = v; };
+    lines.forEach(l => l.pts.forEach(p => fit(p[1])));
+    if (normal) for (let i = 0; i <= len; i++) { const q = normal[doy(base + i * D)]; band.push([i, ...q]); fit(q[1]); fit(q[2]); }
+    if (hi < lo) { box.innerHTML = '<p class="tc-note">Choose a year above.</p>'; return; }
+    const pad = (hi - lo) * .04 || 1; lo -= pad; hi += pad;
+    const p10 = 10 ** Math.floor(Math.log10((hi - lo) / 5)), step = [1, 2, 5, 10].map(k => k * p10).find(q => (hi - lo) / q <= 8), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+    const X = i => L + i / len * (R - L), Y = v => B - (v - lo) / (hi - lo) * (B - T), f = x => x.toFixed(1), num = (v, n) => (v < 0 && +v.toFixed(n) !== 0 ? "−" : "") + Math.abs(v).toFixed(n);
+    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
+    if (band.length) g += `<polygon fill="#c9e3ee" points="${band.map(b => f(X(b[0])) + "," + f(Y(b[3]))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(Y(b[2])))).join(" ")}"/>`;
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid-line" x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L - 5}" y="${f(Y(v) + 3.5)}" text-anchor="end">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text>`;
+    for (let i = 0; i <= len; i++) { const t = new Date(base + i * D); if (t.getUTCDate() !== 1) continue;
+      g += `<line class="grid-line" x1="${f(X(i))}" x2="${f(X(i))}" y1="${T}" y2="${B}"/>` + ((small && !near && t.getUTCMonth() % 2) || X(i) > R - 16 ? "" : `<text x="${f(X(i))}" y="${H - 7}" text-anchor="${X(i) < L + 8 ? "start" : "middle"}">${day(t, { day: undefined, year: undefined })}</text>`); }
+    if (band.length) g += `<polyline fill="none" stroke="#5d7389" stroke-width="1.2" stroke-dasharray="5 3" points="${band.map(b => f(X(b[0])) + "," + f(Y(b[1]))).join(" ")}"/>`;
+    lines.sort((a, b) => (a.y === cur) - (b.y === cur)).forEach(l => {
+      const parts = [[]]; l.pts.forEach((p, i) => { if (i && p[0] - l.pts[i - 1][0] > (s.gap || 10)) parts.push([]); parts[parts.length - 1].push(p); });
+      const again = l.y !== cur && held[l.y] >= COLOURS.length ? ' stroke-dasharray="7 3"' : "";
+      parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${l.y === cur ? 2.8 : 1.6}"${again} stroke-linejoin="round" points="${q.map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; }); });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
+      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${near && new Date(base + len * D).getUTCFullYear() > cur ? "After New Year every line runs on into the next year. " : ""}${near && new Date(base).getUTCFullYear() < cur ? "The part before New Year is from the year before. " : ""}${s.name}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+    const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
+    const tell = i => {                                     // the chosen years on this day, highest first
+      const v = lines.map(l => { const q = l.pts.find(p => p[0] === i), a = l.pts.find(p => p[0] === i - 1), b = l.pts.find(p => p[0] === i + 1);
+        return q ? [l.y, q[1]] : a && b ? [l.y, (a[1] + b[1]) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
+      out.innerHTML = `<b>${day(base + i * D, { year: undefined })}</b> ` + v.map(q => `<span style="color:${colourOf(q[0], held, cur)}"><b>${q[0]}</b> ${num(q[1], s.n)}</span>`).join(" ") + (normal ? ` <span>normal ${num(normal[doy(base + i * D)][0], s.n)}</span>` : ""); };
+    const rest = near ? 60 : Math.min(len, Math.round((last[0] - base) / D)); tell(rest);
+    const at = e => { const q = svg.getBoundingClientRect(), i = Math.max(0, Math.min(len, Math.round(((e.clientX - q.left) / q.width * W - L) / (R - L) * len))); mark.setAttribute("visibility", "visible"); mark.setAttribute("x1", X(i)); mark.setAttribute("x2", X(i)); tell(i); };
+    svg.addEventListener("pointermove", at); svg.addEventListener("pointerdown", at);
+    svg.addEventListener("pointerleave", () => { mark.setAttribute("visibility", "hidden"); tell(rest); });
+  };
+
   document.querySelectorAll(".timechart[data-chart]").forEach(el => {
     const c = CHARTS[el.dataset.chart]; if (!c) return;
-    let now = 0, range = c.start, good = [];
+    let now = 0, range = c.start, good = [], sel = null, near = false; const held = {};
+    const store = "tc-years-" + el.dataset.chart;           // the chosen years stay in this visitor's own browser, nowhere else
+    try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
-    el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-box"></div>`;
-    const [names, periods] = el.querySelectorAll(".tc-choice"), box = el.querySelector(".tc-box");
+    el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-years" hidden></div><div class="tc-box"></div>`;
+    const [names, periods] = el.querySelectorAll(".tc-choice"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years");
     const show = () => {
       const s = good[now]; if (!s) return;
       names.hidden = good.length < 2;
       names.innerHTML = good.map((x, i) => `<button data-i="${i}" aria-pressed="${i === now}">${x.name}</button>`).join("");
       const p = s.data.pts, long = (p[p.length - 1][0] - p[0][0]) / D / 365.25, dense = p.length / long > 40;
       const have = (c.ranges || Object.keys(LABEL)).filter(r => r === "all" || (r === "3m" ? dense : parseInt(r) < long));
-      if (range !== "picture" && !have.includes(range)) range = have.includes(c.start) ? c.start : "all";
-      periods.innerHTML = have.map(r => `<button data-r="${r}" aria-pressed="${r === range}">${LABEL[r]}</button>`).join("") + (c.picture ? `<button data-r="picture" aria-pressed="${range === "picture"}">${c.picture[0]}</button>` : "");
+      if (range !== "picture" && !(range === "years" && c.years) && !have.includes(range)) range = have.includes(c.start) ? c.start : "all";
+      periods.innerHTML = (c.years ? `<button data-r="years" aria-pressed="${range === "years"}">Compare years</button>` : "") + have.map(r => `<button data-r="${r}" aria-pressed="${r === range}">${LABEL[r]}</button>`).join("") + (c.picture ? `<button data-r="picture" aria-pressed="${range === "picture"}">${c.picture[0]}</button>` : "");
+      yearBox.hidden = range !== "years";
+      if (range === "years") {
+        const ys = [...new Set(p.map(q => new Date(q[0]).getUTCFullYear()))], cur = ys[ys.length - 1];
+        if (!sel) sel = [cur, ...c.pick];
+        const on = sel.filter(y => ys.includes(y)); places(on, cur, held); const chip = y => { const k = on.includes(y); return `<button data-y="${y}" aria-pressed="${k}"${k ? ` style="background:${colourOf(y, held, cur)};border-color:${colourOf(y, held, cur)}"` : ""}>${y}</button>`; };
+        yearBox.innerHTML = `<div class="tc-choice"><button data-y="none">Clear</button><button data-y="last">Last ten years</button><button data-y="near" aria-pressed="${near}">Zoom in: 60 days either side</button></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
+        drawYears(box, s, s.data, on, near, held); return;
+      }
       if (range === "picture") box.innerHTML = `<img src="${enc(c.picture[1])}" alt="${c.picture[0]}" loading="lazy">`; else draw(box, s, s.data, range);
     };
+    el.addEventListener("click", e => { const b = e.target.closest("button[data-y]"); if (!b) return;
+      const y = b.dataset.y, p = good[now].data.pts, cur = new Date(p[p.length - 1][0]).getUTCFullYear();
+      if (y === "near") near = !near; else if (y === "none") sel = [cur]; else if (y === "last") sel = Array.from({ length: 11 }, (_, i) => cur - i);
+      else sel = sel.includes(+y) ? sel.filter(q => q !== +y) : [...sel, +y];
+      try { localStorage.setItem(store, JSON.stringify(sel)); } catch (e2) { /* not kept */ }
+      show(); });
     el.addEventListener("click", e => { const b = e.target.closest("button[data-i], button[data-r]"); if (!b) return; if (b.dataset.i) { now = +b.dataset.i; if (range === "picture") range = c.start; } else range = b.dataset.r; show(); });
     // only what has its file; nothing at all: the chart is left out, the pictures around it stay
     const load = () => Promise.all(c.series.map(s => read(s).then(data => data.pts.length > 1 ? Object.assign(s, { data }) : null).catch(() => null))).then(all => { good = all.filter(Boolean); good.length ? show() : el.remove(); });
