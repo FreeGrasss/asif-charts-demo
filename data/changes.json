@@ -3,6 +3,11 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "How it is checked: the story behind every mistake",
+    "note": "Click a mistake for what went wrong and why, how it was fixed, and the change in the code.",
+    "page": "check.html"
+   },
+   {
     "what": "Station temperatures: is this the warmest year?",
     "note": "This year laid beside every earlier year at each station, and said plainly when it is too close to call.",
     "page": "stations.html#warmest"

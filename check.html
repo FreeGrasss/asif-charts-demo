@@ -6,7 +6,7 @@
 <title>How the site is checked | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Every day the site lays its own numbers beside the numbers the institutes publish, and lists the mistakes that were found and fixed.">
-<link rel="stylesheet" href="style.css?v=20261222i">
+<link rel="stylesheet" href="style.css?v=20261222j">
 </head>
 <body>
 
@@ -38,9 +38,9 @@
     <p class="note" id="ck-note"></p></div></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Mistakes found and fixed</h2><span class="src">Kept by hand</span></div>
-  <p class="intro">Every mistake that made it onto the site, with how it was found. The list will grow: that is what it is for.</p>
+  <p class="intro">Every mistake that made it onto the site. <b>Click a row</b> for what went wrong and why, what was affected, how it was found and fixed, and the change in the code. The list will grow: that is what it is for.</p>
   <div class="card"><div class="table-wrap"><table class="data plain" id="ck-fixed">
-    <thead><tr><th>Date</th><th>Where</th><th>What was wrong</th><th>How it was found</th></tr></thead><tbody></tbody></table></div></div>
+    <thead><tr><th>Date</th><th>What was wrong</th></tr></thead><tbody></tbody></table></div></div>
 
   <section class="card cta" style="margin-top:2rem">
     <div><h2>Seen something that looks wrong?</h2><p>Tell us on the forum. It gets fixed, and it gets listed here.</p></div>
@@ -71,7 +71,19 @@
     set("ck-note", "Green: within what is allowed. Red: not. Grey: could not be compared today. A small difference is allowed where the site rounds or where NSIDC works out its monthly value a little differently." + ((d.not_checked || []).length ? " Not reached today: " + d.not_checked.join("; ") + "." : ""));
   }).catch(() => { document.getElementById("ck-status").remove(); document.querySelector("#ck-table tbody").innerHTML = '<tr><td colspan="5">The first check is being made. Check back soon.</td></tr>'; });
   fetch("data/corrections.json", { cache: "no-store" }).then(r => r.json()).then(list => {
-    document.querySelector("#ck-fixed tbody").innerHTML = list.map(x => `<tr><td style="white-space:nowrap">${esc(x.date)}</td><td>${esc(x.where)}</td><td>${esc(x.what)}</td><td>${esc(x.found)}</td></tr>`).join("");
+    const body = document.querySelector("#ck-fixed tbody"), day = x => new Date(x + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    body.innerHTML = list.map((x, i) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td class="ck-day">${day(x.date)}</td><td><b>${esc(x.where)}</b><br>${esc(x.what)}</td></tr>`).join("");
+    const toggle = row => {
+      const was = row.classList.contains("open"), x = list[row.dataset.i];
+      body.querySelectorAll("tr.detail").forEach(r => r.remove()); body.querySelectorAll("tr.open").forEach(r => { r.classList.remove("open"); r.setAttribute("aria-expanded", "false"); });
+      if (was) return;
+      row.classList.add("open"); row.setAttribute("aria-expanded", "true");
+      const part = (name, t) => t ? `<dt>${name}</dt><dd>${esc(t)}</dd>` : "";
+      row.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="2"><dl class="ck-story">${part("Why it went wrong", x.why)}${part("What was affected", x.effect)}${part("How it was found", x.found)}${part("How it was fixed", x.fix)}</dl>
+        <p class="ck-links">${x.page ? `<a href="${esc(x.page[1])}">See it now: ${esc(x.page[0])} →</a>` : ""}${x.code ? `<a href="${esc(x.code[1])}">The change in the code (${esc(x.code[0])}) →</a>` : ""}</p></td></tr>`);
+    };
+    body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
+    body.addEventListener("keydown", e => { const row = e.target.closest("tr.pick"); if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(row); } });
   }).catch(() => {});
 </script>
 <script src="lightbox.js?v=4"></script>

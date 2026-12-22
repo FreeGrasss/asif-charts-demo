@@ -266,6 +266,15 @@ table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
 table.data .sub { display: block; font-size: .78rem; opacity: .65; }
 table.data tbody tr:hover { background: #f1f7fa; }
 
+/* Mistakes found and fixed: the story behind a row */
+.ck-day { white-space: nowrap; }
+#ck-fixed tr.pick.open td { font-weight: 400; }
+@media (max-width: 600px) { .ck-day { white-space: normal; min-width: 3.6rem; } }
+.ck-story { margin: .3rem 0 0; max-width: 46rem; }
+.ck-story dt { font-weight: 700; margin-top: .7rem; }
+.ck-story dd { margin: .1rem 0 0; }
+.ck-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 1rem 0 .4rem; font-weight: 600; }
+
 /* Is this the warmest year? */
 #st-year td:nth-child(2) { min-width: 9.5rem; }
 
