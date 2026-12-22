@@ -186,8 +186,19 @@ FORUM_BOARDS = {"all": "", "arctic_sea_ice": ";board=3"}
 
 
 ICE_BOARDS = ("Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere", "Consequences")
-# threads in Consequences that are not about the climate, the ocean or nature
-NOT_ICE = ("covid", "pathogen", "population", "human extinction", "catastrophe chat", "risk report", "water wars", "livable", "gemini", "refugee")
+# In the other boards (energy, policy, gardening, everything else) only threads whose title has one of these words
+ALSO = re.compile(r"\b(climate|arctic|antarctic|ice|snow|glaciers?|sea level|oceans?|carbon|co2|methane|emissions?|geoengineering|"
+                  r"wind|solar|hydrogen|nuclear|fusion|fission|geothermal|batter(y|ies)|electric|grid|energy|coal|oil and gas|cop ?\d\d|"
+                  r"heat pumps?|district heating|ecosystems?|wildlife|warming|reforestation|mangroves?|biochar|electricity|cryosat|copernicus|sentinel|buoys?|volcano(es)?|eruptions?)\b", re.I)
+# Never, whatever the board
+NOT_ICE = re.compile(r"\b(ai|robots?|artificial intelligence|gemini|data cent(er|re)s?|covid\S*|pathogens?|population|human extinction|"
+                     r"catastrophe chat|risk report|water wars|livable|refugees?|trump|biden|musk|tesla|spacex|crypto\S*|capitalism|war|gop|foul language|caf[eé]|humor)\b", re.I)
+
+
+def on_topic(p):
+    """Is this forum post or shared article about the ice, the climate or nature? The one place where that is decided."""
+    board, topic = p.get("board") or "", p.get("topic") or ""
+    return board not in ("The forum", "The politics") and not NOT_ICE.search(topic) and (any(b in board for b in ICE_BOARDS) or bool(ALSO.search(topic)))
 LINK_SKIP = ("forum.arctic-sea-ice.net", "arctic-sea-ice.net/forum", "imgur.com", "postimg", "ibb.co", "tinypic",
              "facebook.com", "instagram.com", "tiktok.com", "x.com/", "twitter.com", "bsky.app", "threads.net",
              "youtube.com", "youtu.be", "nullschool.net", "worldview.earthdata", "google.com/maps", "drive.google",
@@ -274,7 +285,7 @@ def forum():
     out = {}
     for key, extra in FORUM_BOARDS.items():
         try:
-            out[key] = read_forum(extra)
+            out[key] = [{**p, "fits": on_topic(p)} for p in read_forum(extra)]
             print(f"[forum] {key}: {len(out[key])} posts")
         except Exception as e:
             print(f"[forum] {key} failed: {e}")
@@ -296,13 +307,12 @@ def shared_news(feeds):
         store = {}
     # links that were kept before a site was put on the skip list go out again
     store = {u: x for u, x in store.items() if not any(skip in u.lower() for skip in LINK_SKIP)}
-    # only the ice and science boards: what is posted in the other boards (AI, politics, money) is not this site's subject
-    ice = lambda x: any(b in (x.get("board") or "") for b in ICE_BOARDS) and not any(w in (x.get("topic") or "").lower() for w in NOT_ICE)
-    store = {u: x for u, x in store.items() if ice(x)}
+    # AI, politics and money are not this site's subject
+    store = {u: x for u, x in store.items() if on_topic(x)}
     seen_posts = {}
     for p in feeds.get("all", []) + feeds.get("arctic_sea_ice", []):
         for u in p.get("links", []):
-            if u not in seen_posts and ice(p):
+            if u not in seen_posts and on_topic(p):
                 seen_posts[u] = p
     fetched = 0
     for url, p in seen_posts.items():

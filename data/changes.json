@@ -10,9 +10,9 @@
    },
    {
     "what": "More news shared on the forum",
-    "note": "Articles posted in the threads of Consequences (floods, El Niño, heatwaves, wildfires) are now shown too.",
+    "note": "Articles posted in the threads about floods, El Niño, heatwaves, wind and solar energy, batteries and the climate summits are now shown too.",
     "page": "./",
-    "more": "Until now only links from the ice and science boards were collected. The news is also asked for more often, because GitHub skipped the hourly runs."
+    "more": "Until now only links from the ice and science boards were collected. Threads about other subjects, like AI and politics, stay out, also from the newest forum posts on the news page. Forum search still finds everything. The news is asked for more often, because GitHub skipped the hourly runs."
    },
    {
     "what": "See who writes about a story",

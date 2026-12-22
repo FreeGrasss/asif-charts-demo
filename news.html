@@ -58,7 +58,7 @@
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
     return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
   fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const posts = (d.all || []).slice(0, 6);
+    const posts = (d.all || []).filter(p => p.fits !== false).slice(0, 6);
     document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
       <div class="post card">
         <span class="post-meta">${ago(p.date)}</span>
@@ -87,10 +87,8 @@
     const topics = Object.assign({ top: "Top stories" }, d.topics || { news: "Ice & cryosphere" });
     const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them. Click the number to see them all.",
                     shared: "Articles that forum members posted in the ice, climate and science threads, newest first." };
-    const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere", "Consequences"];
     const asItem = a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10), time: a.date, via: a.post, topic: a.topic, image: a.image, summary: a.summary });
-    const isIce = a => ICE_BOARDS.some(b => (a.board || "").includes(b));
-    d.shared = (window.__shared || []).filter(isIce).map(asItem);
+    d.shared = (window.__shared || []).map(asItem);
     const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
     // every story is a card with the picture the publisher provides for sharing (always linked to the article)
     const story = it => { const url = esc(it.final || it.url);

@@ -156,7 +156,6 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 
-  const ICE_BOARDS = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Cryosphere", "Consequences"];
   const shareCard = a => `
       <article class="card share">
         ${a.image ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="share-img"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
@@ -169,7 +168,7 @@
       </article>`;
   fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(all => {
     const list = all.filter(a => a.article !== false && a.title && a.title !== a.site);
-    const ice = list.filter(a => ICE_BOARDS.some(b => (a.board || "").includes(b)));
+    const ice = list;                  // scripts/reading.py keeps only what is about the ice, the climate or nature
     document.getElementById("shared").innerHTML = ice.slice(0, 9).map(shareCard).join("") || '<p class="feed-src">No articles shared yet.</p>';
   }).catch(() => document.getElementById("shared").innerHTML = '<p class="feed-src">The shared articles are being collected. Check back soon.</p>');
   const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
