@@ -40,7 +40,7 @@ MENU = [
         ("Recent changes", "changes.html"),
         ("Forum search", "forum.html"),
         ("Download the data", "data.html"),
-        ("How it is checked", "check.html"),
+        ("Checks &amp; corrections", "check.html"),
         ("Links &amp; sources", "links.html"),
         ("Help out &amp; requests", "contribute.html"),
     ]),

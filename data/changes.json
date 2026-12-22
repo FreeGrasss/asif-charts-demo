@@ -111,7 +111,7 @@
     "more": "Click a row and you see the newest lines of the file, a chart of any column and what each column means, before you download anything."
    },
    {
-    "what": "How it is checked: the story behind every mistake",
+    "what": "Checks & corrections: the story behind every mistake",
     "note": "Click a mistake for what went wrong and why, how it was fixed, and the change in the code.",
     "page": "check.html",
     "more": "Every mistake that was live on the site stays in the list. A click shows how it was found, what it did to the charts, how it was repaired, and the exact change in the code."
@@ -178,9 +178,9 @@
    },
    {
     "what": "The whole site read through",
-    "note": "Titles, texts and labels corrected. Mistakes in the data are listed on the page How it is checked.",
+    "note": "Titles, texts and labels corrected. Mistakes in the data are listed on the page Checks & corrections.",
     "page": "check.html",
-    "more": "Every page was read and compared with the data behind it. What was wrong in the numbers is on the page How it is checked; the rest were titles, texts and labels."
+    "more": "Every page was read and compared with the data behind it. What was wrong in the numbers is on the page Checks & corrections; the rest were titles, texts and labels."
    }
   ]
  },
@@ -206,7 +206,7 @@
     "more": "The buoys of the International Arctic Buoy Programme drift along with the ice and report air pressure, temperature and position. The page draws their tracks and says which ones are silent."
    },
    {
-    "what": "New page: How it is checked",
+    "what": "New page: Checks & corrections",
     "note": "The site lays its numbers beside those of the institutes at every update, and lists its own mistakes.",
     "page": "check.html",
     "more": "At every update a second script, with code of its own, fetches the files of the institutes again and compares fifteen numbers with those on the site. The result is shown as it is, also when something differs."
