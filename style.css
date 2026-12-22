@@ -382,3 +382,13 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .nw-done .nw-list { margin-top: .8rem; }
 .tc-choice b { font-size: .86rem; align-self: center; margin-right: .2rem; }
 @media (max-width: 560px) { .tc-chips { max-height: 8.6rem; overflow-y: auto; } }
+
+/* Zoom in the charts */
+.tc-zoom { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: .7rem; }
+.tc-zoom button { font: inherit; font-size: .86rem; padding: .3rem .75rem; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); cursor: pointer; }
+.tc-zoom button:hover:not(:disabled) { border-color: var(--accent); }
+.tc-zoom button:disabled { opacity: .4; cursor: default; }
+.tc-zoom span { font-size: .82rem; color: var(--ink-soft); margin-left: .3rem; }
+.tc-box svg { cursor: crosshair; user-select: none; -webkit-user-select: none; }
+.timechart:fullscreen { overflow: auto; border-radius: 0; margin: 0; padding: .8rem 1.4rem; background: #fff; }
+@media (hover: none) { .tc-zoom span { display: none; } }
