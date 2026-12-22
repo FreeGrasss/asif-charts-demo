@@ -39,9 +39,7 @@ MENU = [
     ("About", [
         ("How it is checked", "check.html"),
         ("Links &amp; sources", "links.html"),
-        ("Help out", "contribute.html"),
-        ("Requests", "requests.html"),
-        ("Needs work", "needs-work.html"),
+        ("Help out &amp; requests", "contribute.html"),
     ]),
 ]
 

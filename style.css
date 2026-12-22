@@ -376,3 +376,7 @@ table.data tr.detail td, table.data tbody tr.detail:hover { background: #f7fafc;
 .tc-chips button:hover { border-color: var(--accent); }
 .tc-chips button[aria-pressed=true] { color: #fff; font-weight: 700; }
 .tc-values { display: flex; flex-wrap: wrap; gap: .1rem .9rem; min-height: 1.6em; }
+
+/* Help out & requests */
+.nw-list + .nw-list { margin-top: .8rem; }
+.nw-done .nw-list { margin-top: .8rem; }

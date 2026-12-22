@@ -40,9 +40,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `tara.html` | Topic page: charts + live images + forum links |
 | `check.html`, `data/corrections.json` | "How it is checked" (About menu): `scripts/check.py` fetches the institutes' files again, reads them with its own code and lays the site's numbers beside them (`charts/check/check.json`); differences are shown as they are. **When you fix a mistake that was live on the site, add it to `data/corrections.json`** (date, where, what, how it was found) |
 | `links.html` | Curated link list |
-| `needs-work.html`, `data/needs-work.json` | The old ASIG charts: back, on our list, or help wanted. Edit the JSON when a chart comes back |
-| `requests.html`, `data/requests.json` | What forum members asked for: done, planned, help wanted. **No member names on it, or in any "requested by" line elsewhere on the site** (Freegrass, 21 Dec 2026). Add every new request to the JSON |
-| `contribute.html` | How to help, in plain language |
+| `contribute.html`, `data/requests.json`, `data/needs-work.json` | "Help out & requests" (About menu): how to help in plain language, what forum members asked for (done, planned, help wanted), and the old ASIG charts. Edit the two JSON files. **No member names in the requests, or in any "requested by" line elsewhere on the site** (Freegrass, 21 Dec 2026). `requests.html` and `needs-work.html` only redirect to it |
 | `style.css` | All styling. Shared by every page |
 | `player.js` | Animation player (click to play or pause, pause at the end, slider, frame steps), with full screen on double-click; used on `weather.html`, `maps.html`, `index.html`, `antarctica.html` and `history.html` |
 | `timechart.js` | Charts with a choice of period (3 months to all) or with a line for every year you pick (`years: 1`), drawn in the page from the CSV files the scripts save: `<div class="timechart" data-chart="extent"></div>`. The list of charts and their files is at the top of the script; a chart whose file is missing is left out |
