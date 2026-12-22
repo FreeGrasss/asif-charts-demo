@@ -95,7 +95,7 @@
       ${g ? `<h3 class="anim-group">${esc(g)}</h3>${notes[g] ? `<p class="intro">${notes[g]}</p>` : ""}` : ""}
       <div class="grid">${d.items.filter(a => (a.group || "") === g).map(card).join("")}</div>`).join("") + `</div>`;
     document.querySelectorAll("#anim-grid figure.anim").forEach(animPlayer);
-    document.getElementById("anim-updated").textContent = "Updated " + d.updated.replace("T", " ");
+    document.getElementById("anim-updated").textContent = "Updated " + d.updated.replace(/(\d)T(\d)/, "$1 $2");
     document.getElementById("animations").hidden = false;
   }).catch(() => {});
 </script>
@@ -159,7 +159,7 @@
     document.getElementById("forecast").hidden = false;
   }).catch(() => {});
 </script>
-<script src="timechart.js?v=4"></script>
+<script src="timechart.js?v=5"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

@@ -8,6 +8,6 @@ Thanks for helping! The plain-language version is on the site: https://freegrass
 
 **The short version of the rules**
 - The forum comes first: every page leads back to it.
-- Every chart credits its data source and its maker. Contributors' scripts are not changed without their OK.
+- Every chart names its data source; contributors are named on the page that shows their work. Contributors' scripts are not changed without their OK.
 - No images without the owner's permission.
 - One change per pull request, with a clear description. Another maintainer reviews it before it goes live.

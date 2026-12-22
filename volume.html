@@ -37,7 +37,7 @@
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Measured from space</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
-  <p class="intro">Satellites measure ice thickness directly, from October to April (in summer, melt ponds make the measurements unreliable). NASA's ICESat-2 does it with a laser. More maps on the <a href="maps.html">Ice maps</a> page.</p>
+  <p class="intro">Satellites measure ice thickness directly, from September to April (in summer, melt ponds make the measurements unreliable). NASA's ICESat-2 does it with a laser. More maps on the <a href="maps.html">Ice maps</a> page.</p>
   <div class="grid">
     <div class="timechart" data-chart="icesat2"></div>
     <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
@@ -56,7 +56,7 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
-<script src="timechart.js?v=4"></script>
+<script src="timechart.js?v=5"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

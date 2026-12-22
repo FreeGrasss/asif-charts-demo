@@ -141,7 +141,7 @@ def volume_chart(table):
     ax.set_xlim(base, base + datetime.timedelta(days=364)); ax.set_ylim(bottom=0)
     ax.legend(loc="upper right", frameon=False)
     ax.annotate(CREDIT, xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
-    ax.annotate("Model data, available since August 2024. Daily values at 12:00 UTC.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
+    ax.annotate("Model data, available since August 2024. Daily values at 12:00 UTC.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -36), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
     fig.savefig(OUT / "HYCOM volume.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 

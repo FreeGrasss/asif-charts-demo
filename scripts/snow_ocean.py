@@ -32,6 +32,10 @@ plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
 
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def fetch(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
         return r.read()
@@ -97,7 +101,7 @@ def snow():
     name = datetime.date(2001, m, 1).strftime("%B")
     rank = int((sub < sub.iloc[-1]).sum()) + 1
     style(ax, f"Northern Hemisphere snow cover in {name}, 1967-{int(lm['year'])} (million km²) | "
-              f"{int(lm['year'])}: {sub.iloc[-1]:.1f}, #{rank} lowest of {len(sub)}", credit)
+              f"{int(lm['year'])}: {sub.iloc[-1]:.1f}, {'' if rank == 1 else ordinal(rank) + ' '}lowest of {len(sub)}", credit)
     ax.set_ylim(sub.min() * 0.9, sub.max() * 1.04)
     ax.legend(frameon=False, loc="upper left")
     save(fig, "Snow cover 2.png")

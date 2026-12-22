@@ -32,6 +32,16 @@ def ordinal(n):
     return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
+def words_date(iso):
+    """2026-12-20 -> 20 December 2026, 2026-10 -> October 2026; anything else stays as it is."""
+    for given, shown in (("%Y-%m-%d", "%-d %B %Y"), ("%Y-%m", "%B %Y")):
+        try:
+            return datetime.datetime.strptime(str(iso), given).strftime(shown)
+        except ValueError:
+            continue
+    return iso
+
+
 def rank_words(rank, kind):
     # "since measurements began" rather than "on record": on a data site "record" reads as "a data record"
     return f"the {kind}" if rank == 1 else f"the {ordinal(rank)} {kind}"
@@ -62,8 +72,8 @@ def arctic_extent():
     date = f"{last:%Y-%m-%d}"
     if rank <= 5:
         out.append(hl(100 - (rank - 1) * 12, "Sea ice",
-                      f"Arctic sea ice extent: {rank_words(rank, 'lowest')} for {last:%d %B}{SINCE}",
-                      f"{s.iloc[-1]:.2f} million km² on {last:%d %B %Y} (NSIDC), out of {len(same)} years of satellite data.",
+                      f"Arctic sea ice extent: {rank_words(rank, 'lowest')} for {last:%-d %B}{SINCE}",
+                      f"{s.iloc[-1]:.2f} million km² on {last:%-d %B %Y} (NSIDC), out of {len(same)} years of satellite data.",
                       "charts.html", date, "charts/NSIDC%20Extent%202.png"))
     # daily change compared with the same calendar day in other years
     ch = s.diff()
@@ -74,22 +84,22 @@ def arctic_extent():
         r = int((same_ch < today).sum()) + 1  # smallest gain = most striking in the freezing season
         if r <= 3:
             out.append(hl(85 - (r - 1) * 10, "Sea ice",
-                          f"{'The smallest' if r == 1 else 'One of the smallest'} daily gain in Arctic sea ice for {last:%d %B} since measurements began",
-                          f"{today * 1000:+.0f}k km² in one day ({ordinal(r)} smallest of {len(same_ch)} years).",
+                          f"{'The smallest' if r == 1 else 'One of the smallest'} daily gain in Arctic sea ice for {last:%-d %B} since measurements began",
+                          f"{round(today * 1000) * 1000:+,} km² in one day ({ordinal(r)} smallest of {len(same_ch)} years).",
                           "charts.html", date))
     else:
         r = int((same_ch < today).sum()) + 1  # most negative = biggest loss
         if r <= 3:
             out.append(hl(85 - (r - 1) * 10, "Sea ice",
-                          f"{'The biggest' if r == 1 else 'One of the biggest'} one-day ice loss for {last:%d %B} since measurements began",
-                          f"{today * 1000:+.0f}k km² in one day ({ordinal(r)} largest loss of {len(same_ch)} years).",
+                          f"{'The biggest' if r == 1 else 'One of the biggest'} one-day ice loss for {last:%-d %B} since measurements began",
+                          f"{round(today * 1000) * 1000:+,} km² in one day ({ordinal(r)} largest loss of {len(same_ch)} years).",
                           "charts.html", date))
     # biggest single-day move in the last week, in absolute terms
     wk = ch.iloc[-7:]
     big = wk.abs().idxmax()
     if abs(ch[big]) >= 0.15:
-        out.append(hl(60, "Sea ice", f"Big jump in Arctic sea ice on {big:%d %B}",
-                      f"Extent changed {ch[big] * 1000:+.0f}k km² in a single day (NSIDC).", "charts.html", f"{big:%Y-%m-%d}"))
+        out.append(hl(60, "Sea ice", f"Big jump in Arctic sea ice on {big:%-d %B}",
+                      f"Extent changed {round(ch[big] * 1000) * 1000:+,} km² in a single day (NSIDC).", "charts.html", f"{big:%Y-%m-%d}"))
     return out
 
 
@@ -120,8 +130,8 @@ def temperature():
         warm = a > 0
         return [hl(score, "Temperature",
                    f"Arctic air {abs(a):.1f} °C {'warmer' if warm else 'colder'} than normal"
-                   + (f": {rank_words(r, 'warmest')} for {d:%d %B}{SINCE}" if r <= 3 else ""),
-                   f"The average 2 m temperature over the whole Arctic (66.5-90°N) was {st['value']:.1f} °C on {d:%d %B %Y}, "
+                   + (f": {rank_words(r, 'warmest')} for {d:%-d %B}{SINCE}" if r <= 3 else ""),
+                   f"The average 2 m temperature over the whole Arctic (66.5-90°N) was {st['value']:.1f} °C on {d:%-d %B %Y}, "
                    f"{a:+.1f} °C compared with 1991-2020 (ERA5).", "temperature.html", st["date"], "charts/ERA5%20Arctic%201.png")]
     return []
 
@@ -150,8 +160,8 @@ def other():
     if isinstance(s, dict) and s.get("rank_warm") and s["rank_warm"] <= 2:
         out.append(hl(85 if s["rank_warm"] == 1 else 70, "Ocean",
                       f"World ocean surface: {rank_words(s['rank_warm'], 'warmest')} for this date{SINCE}",
-                      f"{s['value']:.2f} °C (60°S-60°N) on {s['date']}, {s['anomaly']:+.2f} °C compared with 1991-2020 (NOAA OISST).",
-                      "snow.html", s["date"], "charts/other/SST%20World.png"))
+                      f"{s['value']:.2f} °C (60°S-60°N) on {words_date(s['date'])}, {s['anomaly']:+.2f} °C compared with 1991-2020 (NOAA OISST).",
+                      "climate.html", s["date"], "charts/other/SST%20World.png"))
     sn = st.get("snow") or {}
     if isinstance(sn, dict) and sn.get("month_rank_low") and (sn["month_rank_low"] <= 5 or sn["month_rank_low"] > sn["month_years"] - 3):
         low = sn["month_rank_low"] <= 5
@@ -163,7 +173,7 @@ def other():
     ao = st.get("ao") or {}
     if isinstance(ao, dict) and ao.get("value") is not None and abs(ao["value"]) >= 3:
         out.append(hl(55, "Weather", f"Strongly {'positive' if ao['value'] > 0 else 'negative'} Arctic Oscillation",
-                      f"The AO index reached {ao['value']:+.1f} on {ao['date']} (NOAA CPC).", "weather.html#ao", ao["date"]))
+                      f"The AO index reached {ao['value']:+.1f} on {words_date(ao['date'])} (NOAA CPC).", "weather.html#ao", ao["date"]))
     return out
 
 
@@ -174,13 +184,13 @@ def south_and_global():
     if a.get("rank_low") and a["rank_low"] <= 3:
         out.append(hl(88 if a["rank_low"] == 1 else 68, "Sea ice",
                       f"Antarctic sea ice extent: {rank_words(a['rank_low'], 'lowest')} for this date{SINCE}",
-                      f"{a['value']:.2f} million km² on {a['date']}, {a.get('anomaly', 0):+.2f} million km² compared with 1991-2020 (NSIDC).",
+                      f"{a['value']:.2f} million km² on {words_date(a['date'])}, {a.get('anomaly', 0):+.2f} million km² compared with 1991-2020 (NSIDC).",
                       "antarctica.html", a["date"], "charts/antarctic/Antarctic%20extent.png"))
     g = load_json(CHARTS / "global" / "global_status.json") or (load_json(CHARTS / "more" / "more_ice_status.json") or {}).get("global") or {}
     if g.get("rank_low") and g["rank_low"] <= 3:
         out.append(hl(92 if g["rank_low"] == 1 else 70, "Sea ice",
                       f"Global sea ice extent: {rank_words(g['rank_low'], 'lowest')} for this date{SINCE}",
-                      f"Arctic and Antarctic together: {g['value']:.2f} million km² on {g['date']}, out of {g['years']} years (NSIDC)."
+                      f"Arctic and Antarctic together: {g['value']:.2f} million km² on {words_date(g['date'])}, out of {g['years']} years (NSIDC)."
                       + (f" That is {g['anomaly']:+.2f} million km² compared with 1991-2020." if g.get("anomaly") is not None else ""),
                       "global.html", g["date"], "charts/global/Global%20extent.png"))
     return out
@@ -195,11 +205,11 @@ def ocean_enso():
         strongest = ev.get("stronger_since_1950") == 0
         out.append(hl(90 if strongest else 70, "Ocean",
                       f"{e['phase'][0].upper() + e['phase'][1:]}" + (": the strongest since measurements began in 1950" if strongest else ""),
-                      f"Oceanic Niño Index {e['oni']:+.2f} °C ({e['oni_season']}); Niño 3.4 {e['nino34']:+.1f} °C in the week of {e['nino34_week']} (NOAA CPC).",
+                      f"Oceanic Niño Index {e['oni']:+.2f} °C ({words_date(e['oni_season'])}); Niño 3.4 {e['nino34']:+.1f} °C in the week of {words_date(e['nino34_week'])} (NOAA CPC).",
                       "enso.html", e["nino34_week"], "charts/climate/ENSO%20events.png"))
     if na.get("rank_warm") == 1:
         out.append(hl(80, "Ocean", f"North Atlantic: the warmest sea surface for this date{SINCE}",
-                      f"{na['sst']:.2f} °C on {na['date']}, {na['anomaly']:+.2f} °C compared with 1991-2020, out of {na['years']} years (NOAA OISST).",
+                      f"{na['sst']:.2f} °C on {words_date(na['date'])}, {na['anomaly']:+.2f} °C compared with 1991-2020, out of {na['years']} years (NOAA OISST).",
                       "climate.html", na["date"], "charts/climate/North%20Atlantic%20SST.png"))
     return out
 
@@ -212,12 +222,12 @@ def climate():
     if g.get("rank_warm") and g["rank_warm"] <= 2 and g.get("anomaly") is not None:
         out.append(hl(80 if g["rank_warm"] == 1 else 65, "Climate",
                       f"Global air temperature: {rank_words(g['rank_warm'], 'warmest')} for this date{SINCE}",
-                      f"{g['value']:.2f} °C on {g['date']}, {g['anomaly']:+.2f} °C compared with 1991-2020 (ERA5).",
+                      f"{g['value']:.2f} °C on {words_date(g['date'])}, {g['anomaly']:+.2f} °C compared with 1991-2020 (ERA5).",
                       "climate.html", g["date"], "charts/climate/Global%20temp.png"))
     c = st.get("co2") or {}
     if c.get("daily"):
         out.append(hl(45, "Climate", f"CO2 at Mauna Loa: {c['daily']:.1f} ppm",
-                      f"Measured on {c['date']}. In {c['growth_year']} CO2 rose {c['growth']:.2f} ppm"
+                      f"Measured on {words_date(c['date'])}. In {c['growth_year']} CO2 rose {c['growth']:.2f} ppm"
                       + (f", {rank_words(c['growth_rank'], 'largest')} yearly rise{SINCE}." if c['growth_rank'] <= 5 else "."),
                       "climate.html", c["date"], "charts/climate/CO2%201.png"))
     return out
@@ -263,7 +273,7 @@ def news():
 def sources():
     st = load_json(ROOT / "data" / "sources.json") or {}
     return [hl(75, "Sources", f"{s['name']} is updating again",
-               f"After a pause, new data has been coming in since {s['resumed']}. Its images are back on the site.", "links.html", s["resumed"])
+               f"After a pause, new data has been coming in since {words_date(s['resumed'])}. Its images are back on the site.", "links.html", s["resumed"])
             for s in st.values() if s.get("resumed")]
 
 

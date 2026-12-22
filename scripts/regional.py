@@ -39,11 +39,15 @@ OSI_BASE = "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeserie
 OSI_REGIONS = {"baffin": "Baffin", "barents": "Barents", "beaufort": "Beaufort", "bering": "Bering", "canarch": "CanadianArchipelago",
                "centralarc": "Central-Arctic", "chukchi": "Chukchi", "ess": "East-Siberian", "greenland": "Greenland",
                "hudson": "Hudson", "kara": "Kara", "laptev": "Laptev", "lawrence": "St-Lawrence", "okhotsk": "Okhotsk"}
-SOURCES = {"nsidc": {"prefix": "", "credit": "Data: NSIDC Sea Ice Index v4, regional daily data", "status": "regional_status.json"},
+SOURCES = {"nsidc": {"prefix": "", "credit": "Data: NSIDC Sea Ice Index v4, regional daily data (5-day trailing averages)", "status": "regional_status.json"},
            "osi": {"prefix": "OSI ", "credit": "Data: EUMETSAT OSI SAF Sea Ice Index v3, regional daily data", "status": "regional_status_osi.json"}}
 
 plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
+
+
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 
 
 def load():
@@ -124,7 +128,7 @@ def region_chart(name, label, measure, tbl, src="nsidc"):
     full = past.max() - past.min() < 0.01 * max(past.max(), 0.01) and abs(val - past.max()) < 0.01 * max(past.max(), 0.01)
     rank = int((past < val - 0.0005).sum()) + 1
     d = BASE + datetime.timedelta(days=day - 1)
-    verdict = "ice-covered, as every year on this date" if full else f"{'lowest' if rank == 1 else f'#{rank} lowest'} of {len(past) + 1} years"
+    verdict = "ice-covered, as every year on this date" if full else f"{'lowest' if rank == 1 else ordinal(rank) + ' lowest'} of {len(past) + 1} years"
     style(ax, f"{label} ({'OSI SAF' if src == 'osi' else 'NSIDC'}): sea ice {measure.lower()} (million km²) | {d:%d %b} {cur}: {val:.3f}, {verdict}")
     ax.set_ylabel(f"{measure} (million km²)", color=INK)
     ax.xaxis.set_major_locator(mdates.MonthLocator())

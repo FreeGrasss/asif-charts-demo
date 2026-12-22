@@ -51,7 +51,7 @@ def fetch(url):
 
 def clean(text):
     text = re.sub(r"<[^>]+>", " ", text or "")
-    return html.unescape(re.sub(r"\s+", " ", text)).strip()
+    return re.sub(r"\s+", " ", html.unescape(text).replace("\ufffd", "")).strip()
 
 
 def read_feed(name, url):

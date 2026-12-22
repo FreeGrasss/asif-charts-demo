@@ -296,7 +296,7 @@ def bars(info, title, name, year, date_text):
         ax.annotate(f"{cur['high_ytd']}", (year, -cur["high_ytd"]), xytext=(0, -11), textcoords="offset points", ha="center", color="#2f6fa8", fontweight="bold", fontsize=9)
     ax.set_title(title, fontweight="bold", color=NAVY, fontsize=13, loc="left")
     ax.legend(loc="upper left", ncol=2, fontsize=8.5, frameon=True, framealpha=0.9)
-    fig.text(0.99, 0.01, f"A day counts when it was lower (higher) than the same date in every earlier year since {info['first_year']}. Data: {name.rsplit(' ', 1)[0]}. ASIF Charts",
+    fig.text(0.99, 0.01, f"A day counts when it was lower (higher) than the same date in every earlier year since {info['first_year']}. Data: {name.rsplit(' ', 1)[0]}{' (5-day trailing average)' if name == 'NSIDC area' else ''}. ASIF Charts",
              ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     return fig
@@ -319,7 +319,7 @@ def strip(ranks, region, year, date_text):
             grid[i, d - 1] = 0 if lo == 1 else 1 if lo == 2 else 2 if lo == 3 else 3 if lo <= 5 else 8 if hi == 1 else 7 if hi == 2 else 6 if hi == 3 else 5 if hi <= 5 else 4
     height = 1.35 + 0.62 * len(keys)
     fig = plt.figure(figsize=(11, height))
-    ax = fig.add_axes([0.1, 0.78 / height, 0.885, 0.62 * len(keys) / height])
+    ax = fig.add_axes([0.115, 0.78 / height, 0.87, 0.62 * len(keys) / height])
     ax.set_facecolor("white")
     ax.imshow(np.ma.masked_invalid(grid), aspect="auto", cmap=ListedColormap(STRIP_COLOURS), vmin=-0.5, vmax=8.5,
               extent=(0.5, 365.5, len(keys) - 0.5, -0.5), interpolation="nearest")
@@ -339,7 +339,7 @@ def strip(ranks, region, year, date_text):
                  fontweight="bold", color=NAVY, fontsize=12, loc="left")
     fig.legend(handles=[Patch(color=c, label=l) for c, l in zip(STRIP_COLOURS, STRIP_LABELS)], loc="lower left",
                bbox_to_anchor=(0.01, 0.16 / height), ncol=9, fontsize=7.5, frameon=False, handlelength=1.2, columnspacing=1.0)
-    fig.text(0.99, 0.03 / height, "Data: JAXA, NSIDC, EUMETSAT OSI SAF. ASIF Charts", ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
+    fig.text(0.99, 0.03 / height, "Data: JAXA, NSIDC, EUMETSAT OSI SAF. NSIDC area: 5-day trailing average. ASIF Charts", ha="right", va="bottom", fontsize=7.5, style="italic", color="#4a5b6a")
     return fig
 
 

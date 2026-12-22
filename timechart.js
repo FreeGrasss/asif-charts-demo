@@ -10,7 +10,7 @@
     extent: { title: "Arctic sea ice: any year, any period", start: "jan", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], series: [
       { name: "JAXA extent", file: "JAXA_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
       { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
-      { name: "NSIDC area", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "NSIDC area", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4, 5-day trailing average" },
       { name: "OSI SAF extent", file: "OSI_SAF_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
       { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] },
     volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [

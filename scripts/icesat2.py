@@ -124,7 +124,7 @@ def main():
     ax.set_title(f"Sea ice thickness measured by ICESat-2 | {m:%B %Y}", fontsize=12.5, fontweight="bold", color=INK, pad=10)
     fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="max").set_label("Ice thickness (m)", color=INK)
     fig.text(0.98, 0.008, CREDIT, ha="right", fontsize=7, style="italic", color=INK)
-    fig.text(0.02, 0.035, "Monthly average, measured by laser from space. October to April only: no data in the melt season.",
+    fig.text(0.02, 0.035, "Monthly average, measured by laser from space. September to April only: no data in the melt season.",
              ha="left", fontsize=8.5, color=INK)
     fig.savefig(OUT / "ICESat-2 thickness.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)

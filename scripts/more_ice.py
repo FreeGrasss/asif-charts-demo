@@ -58,6 +58,7 @@ def nsidc(h):
 
 def year_chart(s, title, credit, name, status_key, status):
     """Every year on one January-December axis, decade averages, last 10 years, this year in red."""
+    s = s[s.index.year >= 1979]  # the first whole year; 1978 has only its last weeks
     s = s.resample("D").mean().interpolate(limit=3)
     df = pd.DataFrame({"v": s.values}, index=s.index)
     df["year"] = df.index.year
@@ -139,6 +140,11 @@ def main():
                     except ValueError:
                         continue
             b = pd.Series(dict(rows)).sort_index()
+            # a day on which part of the satellite picture is missing: millions of km² below the days around it
+            off = (b - b.rolling(5, center=True, min_periods=3).median()).abs() > 1
+            if off.any():
+                print(f"[more_ice] Bremen {q}: left out {[str(d.date()) for d in b.index[off]][-10:]}")
+            b = b[~off]
             year_chart(b, f"University of Bremen Arctic sea ice {q}", "Data: University of Bremen (ASI algorithm; AMSR2/AMSR3 at 6.25 km since 2012, older sensors before) · Chart: ASIF Charts",
                        f"Bremen {q}.png", f"bremen_{q}", status)
         except Exception as e:

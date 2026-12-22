@@ -64,7 +64,7 @@
 <footer>
   Forum posts: <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a> ·
   Data: <a href="https://nsidc.org/data/g02135">NSIDC</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> · <a href="https://seaice.uni-bremen.de/">University of Bremen</a><br>
-  Demo version.
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
@@ -82,7 +82,7 @@
   const datasets = [
     { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" },
     { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
-    { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4" },
+    { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4, 5-day trailing average" },
     { id: "osisaf-extent",label: "OSI SAF Extent", file: "OSI SAF Extent", data: "OSI_SAF_Extent", report: "OSI SAF_Extent", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
     { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" }
   ];
@@ -255,7 +255,7 @@
     }).catch(() => {});
   })();
 </script>
-<script src="timechart.js?v=4"></script>
+<script src="timechart.js?v=5"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

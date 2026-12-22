@@ -188,7 +188,7 @@ def main():
                 continue
             day = dt.date.fromisoformat(s["last_date"])
             again, n = place(sources[src], day)
-            add("Place among all years", f"{key.replace(' ', ' Arctic ', 1) if not key.startswith('OSI') else key.replace('SAF ', 'SAF Arctic ')} on {day:%-d %B}: how many-th lowest",
+            add("Place among all years", f"{key.replace(' ', ' Arctic ', 1) if not key.startswith('OSI') else key.replace('SAF ', 'SAF Arctic ')} on {day:%-d %B}: rank, counted from the lowest",
                 s["last_rank"], again, 0, f"of {n} years", "records.html", "1 means lowest for the date")
     except Exception as e:
         print(f"[check] place: {e}")

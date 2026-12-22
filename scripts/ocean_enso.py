@@ -33,6 +33,10 @@ WEEKLY = "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
 BASE = dt.date(2000, 1, 1)
 
 
+def ordinal(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
 def fetch(url):
     for i in range(3):
         try:
@@ -95,7 +99,7 @@ def north_atlantic(status):
     ax.set_xlim(x[0], x[-1])
     ax.set_ylabel("Sea surface temperature (°C)", color=INK)
     ax.set_title(f"North Atlantic sea surface temperature (0-60°N, 0-80°W) | {last_day:%d %b %Y}: {today:.2f} °C "
-                 f"({'warmest' if rank == 1 else f'{rank}th warmest'} of {len(same)} years)",
+                 f"({'warmest' if rank == 1 else ordinal(rank) + ' warmest'} of {len(same)} years)",
                  fontsize=12, fontweight="bold", color=INK, pad=12)
     ax.legend(loc="upper left", fontsize=9, frameon=False, ncol=2)
     credit(ax, "Data: NOAA OISST v2.1 via Climate Reanalyzer, University of Maine · Chart: ASIF Charts")

@@ -93,7 +93,7 @@ def co2():
     ax.set_ylabel("CO2 (ppm)", color=INK)
     ax.xaxis.set_major_locator(mdates.MonthLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
     ax.set_xlim(BASE, BASE + datetime.timedelta(days=364))
-    ax.legend(frameon=False, loc="upper right")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=4, frameon=False, fontsize=9)
     save(fig, "CO2 2.png")
 
     # 3. annual increase
