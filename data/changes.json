@@ -3,10 +3,10 @@
   "date": "2026-12-22",
   "items": [
    {
-    "what": "The weather stations on a map",
-    "note": "The temperature at all 69 stations at once, red where it is warmer than normal and blue where it is colder. Click one to open it.",
+    "what": "Where is that weather station?",
+    "note": "Hover over the coldest or warmest station for a small map, or click its name to open it. Every station has a map in its details now.",
     "page": "weather.html#stations",
-    "more": "Hover over a dot for the name and the difference from normal. The names in the card above can be clicked too, with a small map that shows where the station is. Stations that come in late show the newest day there is; grey ones have nothing new."
+    "more": "Not everybody knows where Cambridge Bay or Kangerlussuaq is. The red dot shows the station, the small blue dots are the others."
    },
    {
     "what": "A short daily summary for the forum",
@@ -21,10 +21,10 @@
     "more": "When you are zoomed in, a double click first takes you back to the whole period. The next one opens or closes full screen."
    },
    {
-    "what": "The menu stays in view",
-    "note": "The menu is at the top of the page now and comes along when you scroll. On a phone it is a small Menu button.",
+    "what": "The menu at the top",
+    "note": "The menu is at the very top of every page now. On a phone it is a small Menu button.",
     "page": "./",
-    "more": "Many pages are long, and to go to another one you first had to scroll all the way back. \"Find it on the forum\" is now called Forum search, and is in the About menu."
+    "more": "For one evening it also came along when you scrolled, but that was too distracting. \"Find it on the forum\" is now called Forum search, and is in the About menu."
    },
    {
     "what": "More news shared on the forum",

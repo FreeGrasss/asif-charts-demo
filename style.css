@@ -506,9 +506,9 @@ a.ff-row:hover .ff-title { color: var(--accent); }
 .outs li { padding: .3rem 0; } .outs li + li { border-top: 1px solid var(--line); }
 .outs a { font-weight: 600; } .outs span { display: block; color: var(--ink-soft); font-size: .8rem; }
 
-/* the menu floats at the top of the page */
-html { scroll-padding-top: 4.8rem; }
-.topbar { position: sticky; top: .6rem; z-index: 45; height: 0; padding: 0 .8rem; text-align: center; }
+/* the menu stands at the top of the page and scrolls away with it (floating was tried for one evening: too distracting) */
+html { scroll-padding-top: 1rem; }
+.topbar { position: relative; top: .9rem; z-index: 45; height: 0; padding: 0 .8rem; text-align: center; }
 .topbar .site-nav { margin: 0; background: rgba(13, 40, 64, .86) !important; border-color: rgba(255,255,255,.22); box-shadow: 0 6px 22px rgba(6,24,42,.28); }
 .nav-open { display: none; }
 header { padding-top: 6.4rem; padding-bottom: 5rem; }
@@ -531,11 +531,3 @@ header { padding-top: 6.4rem; padding-bottom: 5rem; }
 .st-pop[hidden] { display: none; } .st-pop svg { display: block; width: 100%; margin-bottom: .4rem; } .st-pop b, .st-pop span { display: block; } .st-pop span { color: var(--ink-soft); }
 @media (max-width: 760px) { .st-detail > .st-where { float: none; display: block; margin: 0 auto .6rem; } }
 
-.st-maps { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-.st-maps figure { margin: 0; padding: .8rem 1rem 1rem; } .st-maps h3 { margin: 0 0 .4rem; }
-.st-maps svg { display: block; width: 100%; } .st-maps svg text { font: 700 4.9px system-ui, sans-serif; pointer-events: none; }
-.st-maps a { cursor: pointer; } .st-maps a:hover circle, .st-maps a:focus-visible circle { stroke: #e10600; stroke-width: 1; } .st-maps a:focus { outline: none; }
-.st-key { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; font-size: .85rem; color: var(--ink-soft); }
-.st-key i { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; border: 1px solid #7d8f9b; margin-right: .35rem; vertical-align: -.1rem; }
-.st-pop.small { width: auto; max-width: 260px; }
-@media (max-width: 760px) { .st-maps { grid-template-columns: 1fr; } }

@@ -688,7 +688,6 @@ def main():
                 if norm is not None and len(week) >= 20:
                     row["last30"] = round(float(week.mean()), 1)
                     row["last30_anomaly"] = round(float(np.mean([v - norm.loc[doy_of(x), "mean"] for x, v in week.items()])), 1)
-                    row["last_normal"] = round(float(norm.loc[doy_of(max(week)), "mean"]), 1)          # the normal of the newest day itself, for the map
         rows.append(row)                                     # a silent station stays in the table, with a red light
     rows.sort(key=lambda r: -r["lat"])
     for region in ("Arctic", "Antarctic"):
