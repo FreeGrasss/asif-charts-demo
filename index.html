@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261222k">
+<link rel="stylesheet" href="style.css?v=20261222l">
 </head>
 <body>
 
@@ -15,7 +15,7 @@
   <h1 id="season-h1">This season</h1>
   <p id="season-sub">Charts, maps and the latest from the forum, all in one place.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html">News &amp; picks</a><a href="research.html">Latest research</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -30,19 +30,19 @@
 
   <div class="timechart" data-chart="extent" style="margin-top:2rem"></div>
 
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over the Arctic</h2><a class="src" href="weather.html">All weather →</a></div>
-  <div class="grid" id="weather-anim"></div>
-
   <section class="cta card" id="leads">
     <div>
-      <h2>Watch the ice crack: the leads animation</h2>
-      <p>A forum favourite, made and kept up to date by Lars Kaleschke: the Central Arctic seen by the AMSR2 satellite, with the cracks in the pack ice (leads) as they open and close. It opens on his own site, seaice.de.</p>
+      <h2>Watch the leads open and close</h2>
+      <p>A forum favourite, made and kept up to date by Lars Kaleschke: the Central Arctic seen by the AMSR2 satellite, with the leads in the pack ice day by day. It opens on his own site, seaice.de.</p>
     </div>
     <div class="cta-buttons">
       <a class="btn" href="https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif">Watch the animation (13 MB)</a>
       <a class="btn ghost" href="https://seaice.de/amsr3_test/viewer.html">His interactive viewer (test)</a>
     </div>
   </section>
+
+  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over the Arctic</h2><a class="src" href="weather.html">All weather →</a></div>
+  <div class="grid" id="weather-anim"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice threads</span></div>
   <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
@@ -266,7 +266,7 @@
     }).catch(() => {});
   })();
 </script>
-<script src="timechart.js?v=9"></script>
+<script src="timechart.js?v=10"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

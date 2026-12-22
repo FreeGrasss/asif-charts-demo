@@ -19,10 +19,11 @@
     [/\b(grid|battery|batteries|storage|transmission|solar)\b/i, /electric grid/i],
     [/geoengineer|solar radiation management|cloud brightening/i, /geoengineering/i],
     [/data cent(er|re)/i, /data center/i], [/\b(ai|artificial intelligence|robot)/i, /robots and ai/i],
-    [/satellite|launch|orbit/i, /satellite news/i], [/extinct|biodiversity|species loss/i, /holocene extinction/i],
+    [/extinct|biodiversity|species loss/i, /holocene extinction/i],
     [/(hottest|warmest|temperature record|record heat)/i, /temperature records/i],
     [/epa|trump administration|rollback/i, /assaults on science/i],
     [/sea ice|arctic ice|ice extent/i, /arctic (freezing|melting) season/i],
+    [/satellite|launch|orbit/i, /satellite news/i],
   ];
   let threads = null;
   const load = () => threads ? Promise.resolve(threads) :

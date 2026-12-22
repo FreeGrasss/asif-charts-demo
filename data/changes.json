@@ -3,6 +3,16 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Latest research: a page of its own",
+    "note": "New papers from more than sixty journals, by topic, with a search box. Click a paper for its summary.",
+    "page": "research.html"
+   },
+   {
+    "what": "Any year, any period: more to compare with",
+    "note": "The lowest and highest years, the years most like this one, one per decade, the big El Niño years, or every year at once.",
+    "page": "./"
+   },
+   {
     "what": "Any year, any period: the Antarctic and both poles together",
     "note": "Choose Arctic, Antarctic or Global above the chart. Also on the Antarctica and Global sea ice pages.",
     "page": "./"

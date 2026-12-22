@@ -544,7 +544,7 @@ def generate_ranking_table(df, metric):
     fig.suptitle(title_text, fontsize=13, fontweight='bold', y=0.985, backgroundcolor=HIGHLIGHT, color=TEXT_COLOR)
     
     out_img = f"{SOURCE_NAME} {metric} 3.png"
-    fig.text(0.98, 0.985, "Developed by Gerontocrat", ha='right', va='top', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
+    fig.text(0.98, 0.985, "By Gerontocrat", ha='right', va='top', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.savefig(out_img, dpi=200, bbox_inches='tight', pad_inches=0.15, facecolor='white')
     plt.close()
     print(f"[{SOURCE_NAME}] ✅ Saved: {out_img}")
@@ -720,7 +720,7 @@ def generate_projection_table(df, metric):
     fig.text(0.5, _y_frac(bar2_bottom_in + banner_bar2_h_in / 2), sub_title, ha='center', va='center', fontsize=12, fontweight='bold', color=TEXT_COLOR, zorder=2)
     
     out_img = f"{SOURCE_NAME} {metric} 4.png"
-    fig.text(0.98, 0.985, "Developed by Gerontocrat", ha='right', va='top', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
+    fig.text(0.98, 0.985, "By Gerontocrat", ha='right', va='top', fontsize=9, style='italic', color=TEXT_COLOR, bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.savefig(out_img, dpi=200, bbox_inches='tight', pad_inches=0.15, facecolor='white')
     plt.close()
     print(f"[{SOURCE_NAME}] ✅ Saved: {out_img}")

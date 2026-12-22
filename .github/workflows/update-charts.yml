@@ -58,6 +58,7 @@ jobs:
           python ../scripts/piomas.py || echo "::warning::PIOMAS script failed"
           python ../scripts/temperature.py || echo "::warning::Temperature script failed"
           python ../scripts/reading.py || echo "::warning::Reading script failed"
+          timeout 900 python ../scripts/research.py || echo "::warning::Research script failed"
           python ../scripts/videos.py || echo "::warning::Videos script failed"
           python ../scripts/ascat.py || echo "::warning::ASCAT script failed"
           python ../scripts/tara.py || echo "::warning::Tara script failed"

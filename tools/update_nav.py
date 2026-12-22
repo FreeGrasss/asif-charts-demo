@@ -35,7 +35,10 @@ MENU = [
         ("El Niño &amp; La Niña", "enso.html"),
         ("Tara Polar Station", "tara.html"),
     ]),
-    ("News &amp; research", "news.html"),
+    ("News &amp; research", [
+        ("News &amp; picks", "news.html"),
+        ("Latest research", "research.html"),
+    ]),
     ("About", [
         ("Recent changes", "changes.html"),
         ("Download the data", "data.html"),
