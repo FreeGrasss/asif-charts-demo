@@ -38,10 +38,10 @@
     "more": "When you are zoomed in, a double click first takes you back to the whole period. The next one opens or closes full screen."
    },
    {
-    "what": "The menu at the top",
-    "note": "The menu is at the very top of every page now. On a phone it is a small Menu button.",
+    "what": "About menu in a new order",
+    "note": "Recent changes first, then the checks and corrections, helping out, the data, the links and the forum search.",
     "page": "./",
-    "more": "For one evening it also came along when you scrolled, but that was too distracting. \"Find it on the forum\" is now called Forum search, and is in the About menu."
+    "more": "\"Find it on the forum\" is now called Forum search, and is in the About menu."
    },
    {
     "what": "More news shared on the forum",

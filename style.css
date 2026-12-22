@@ -506,21 +506,7 @@ a.ff-row:hover .ff-title { color: var(--accent); }
 .outs li { padding: .3rem 0; } .outs li + li { border-top: 1px solid var(--line); }
 .outs a { font-weight: 600; } .outs span { display: block; color: var(--ink-soft); font-size: .8rem; }
 
-/* the menu stands at the top of the page and scrolls away with it (floating was tried for one evening: too distracting) */
 html { scroll-padding-top: 1rem; }
-.topbar { position: relative; top: .9rem; z-index: 45; height: 0; padding: 0 .8rem; text-align: center; }
-.topbar .site-nav { margin: 0; background: rgba(13, 40, 64, .86) !important; border-color: rgba(255,255,255,.22); box-shadow: 0 6px 22px rgba(6,24,42,.28); }
-.nav-open { display: none; }
-header { padding-top: 6.4rem; padding-bottom: 5rem; }
-@media (max-width: 920px) {
-  header { padding-top: 4.6rem; }
-  .topbar { text-align: right; }
-  .nav-open { display: inline-block; font: inherit; font-weight: 600; font-size: .95rem; color: #fff; background: rgba(13,40,64,.9); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: .5rem 1.1rem; box-shadow: 0 6px 22px rgba(6,24,42,.28); }
-  .topbar .site-nav { display: none; }
-  .topbar.open .site-nav { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: .1rem; margin-top: .4rem; padding: .5rem; text-align: left; border-radius: 18px; background: rgba(13,40,64,.97) !important; max-height: calc(100vh - 5rem); overflow-y: auto; }
-  .topbar .site-nav > a, .topbar .nav-group summary { display: block; padding: .6rem .9rem; font-size: 1rem; }
-  .topbar .nav-menu, .topbar .nav-menu.two { position: static; transform: none; box-shadow: none; margin: .2rem 0 .4rem; }
-}
 .post-text, .share-title, .post-title { overflow-wrap: anywhere; }   /* a long link in a post must not make the page wider; not on .card, tables would cut their words */
 
 /* where a weather station is */

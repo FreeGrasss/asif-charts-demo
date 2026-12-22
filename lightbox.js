@@ -84,13 +84,7 @@
   }));
   document.addEventListener("click", e => {
     if (!e.target.closest(".nav-group")) groups.forEach(g => g.open = false);
-    if (!e.target.closest(".topbar")) menu(false);
   });
-  // on a phone the whole menu sits behind one button
-  const bar = document.querySelector(".topbar"), button = bar && bar.querySelector(".nav-open");
-  const menu = on => { if (bar) { bar.classList.toggle("open", on); button.setAttribute("aria-expanded", on); button.textContent = on ? "Close" : "Menu"; } };
-  if (button) button.onclick = () => menu(!bar.classList.contains("open"));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { groups.forEach(g => g.open = false); menu(false); } });
 })();
 
 // Source monitor: hide live images whose source has stopped updating, show them again when it resumes.
