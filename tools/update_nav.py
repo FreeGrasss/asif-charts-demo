@@ -38,6 +38,7 @@ MENU = [
     ("News &amp; research", [
         ("News &amp; picks", "news.html"),
         ("Latest research", "research.html"),
+        ("Find it on the forum", "forum.html"),
     ]),
     ("About", [
         ("Recent changes", "changes.html"),

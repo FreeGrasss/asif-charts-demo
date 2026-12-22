@@ -15,7 +15,7 @@ Two sources, both from NOAA and both free to download:
   (charts/stations/filled.json); the daily means go into daily.csv.
 
 The daily feed many station pages were built on (NOAA's Global Summary of the Day) stopped in August 2025.
-Stations on the Russian Arctic coast and islands do not report in the hourly feed, so they are not here.
+Stations that do not report in the hourly feed (the Russian Arctic coast and islands, Jan Mayen, Vostok and others) are in LATE.
 
 Writes charts/stations/stations.json and two pictures. Run from inside charts/.
 """
@@ -44,7 +44,7 @@ GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
 GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
-VERSION = 7                       # raise it to have the normals made again at the next run
+VERSION = 8                       # raise it to have the normals made again at the next run
 
 # name, place, ICAO code of the hourly reports, WMO number (to find the long record), latitude, longitude, region
 STATIONS = [
@@ -75,6 +75,29 @@ STATIONS = [
     ("Marambio", "Antarctic Peninsula, Weddell Sea side", "SAWB", "89055", -64.23, -56.72, "Antarctic"),
     ("Frei", "King George Island, off the Antarctic Peninsula", "SCRM", "89056", -62.19, -58.98, "Antarctic"),
 ]
+
+# Stations that are not in the hourly feed: their days come from NOAA's archives, some days behind, or stop where those stop
+# (the Russian ones on 24 August 2025). They have a code of their own here: W and the WMO number.
+LATE = [(name, place, "W" + wmo, wmo, lat, lon, region) for name, place, wmo, lat, lon, region in [
+    ("Heiss Island (Krenkel)", "Franz Josef Land, Russia", "20046", 80.60, 58.00, "Arctic"),
+    ("Golomyanny", "Severnaya Zemlya, Russia", "20087", 79.55, 90.62, "Arctic"),
+    ("Vize Island", "Kara Sea, Russia", "20069", 79.50, 76.98, "Arctic"),
+    ("Cape Chelyuskin", "The northern tip of Siberia", "20292", 77.72, 104.30, "Arctic"),
+    ("Kotelny Island", "New Siberian Islands, Russia", "21432", 76.00, 137.87, "Arctic"),
+    ("Bjørnøya (Bear Island)", "Barents Sea, Norway", "01028", 74.52, 19.02, "Arctic"),
+    ("Dikson", "Kara Sea coast, Russia", "20674", 73.50, 80.40, "Arctic"),
+    ("Malye Karmakuly", "Novaya Zemlya, Russia", "20744", 72.38, 52.73, "Arctic"),
+    ("Tiksi", "Laptev Sea coast, Russia", "21824", 71.58, 128.92, "Arctic"),
+    ("Wrangel Island", "Chukchi Sea, Russia", "21982", 70.98, -178.48, "Arctic"),
+    ("Jan Mayen", "Greenland Sea, Norway", "01001", 70.93, -8.67, "Arctic"),
+    ("Davis", "East Antarctica, coast", "89571", -68.58, 77.95, "Antarctic"),
+    ("Mirny", "East Antarctica, coast", "89592", -66.55, 93.02, "Antarctic"),
+    ("Casey", "East Antarctica, coast", "89611", -66.28, 110.52, "Antarctic"),
+    ("Neumayer", "Weddell Sea, ice shelf", "89002", -70.67, -8.25, "Antarctic"),
+    ("Vostok", "High on the East Antarctic ice sheet, the coldest place on Earth", "89606", -78.45, 106.87, "Antarctic"),
+]]
+STATIONS += LATE
+SLOW = {s[2] for s in LATE}
 
 
 def log(*a):
@@ -200,7 +223,9 @@ def fill_year(kept, rec, today, normals):
         missing = {d for d in year if d not in have}
         if icao in asked:
             lately = [d for d in missing if d >= today - pd.Timedelta(days=30)]
-            if not lately or (today - pd.Timestamp(asked[icao]["asked"])).days < 7:
+            if icao in SLOW and not asked[icao].get("days") and (today - pd.Timestamp(asked[icao]["asked"])).days < 14:
+                continue                                     # nothing there last time: ask less often
+            if not lately or (today - pd.Timestamp(asked[icao]["asked"])).days < (3 if icao in SLOW else 7):
                 continue
             missing = set(lately)
         if not missing:
@@ -617,7 +642,24 @@ def main():
         n_dmi = int((kept[kept["icao"] == icao]["source"] == "DMI").sum())
         if n_dmi:
             row["dmi"] = n_dmi
+        if icao in SLOW:                                     # not in the hourly feed: the newest day there is
+            row["late"] = True
+            row["wmo"] = wmo
+            got = days
+            if not len(got):
+                try:
+                    got = pd.read_csv(os.path.join(OUT, "full", icao + ".csv"), usecols=["date", "mean_C"], parse_dates=["date"]).dropna().set_index("date")["mean_C"]
+                except Exception:
+                    got = days
+            if len(got):
+                d = got.index.max()
+                row.update({"last_day": d.strftime("%Y-%m-%d"), "last_mean": round(float(got.loc[d]), 1)})
+                week = got[got.index > d - pd.Timedelta(days=30)]
+                if norm is not None and len(week) >= 20:
+                    row["last30"] = round(float(week.mean()), 1)
+                    row["last30_anomaly"] = round(float(np.mean([v - norm.loc[doy_of(x), "mean"] for x, v in week.items()])), 1)
         rows.append(row)                                     # a silent station stays in the table, with a red light
+    rows.sort(key=lambda r: -r["lat"])
     for region in ("Arctic", "Antarctic"):
         part = [r for r in rows if r["region"] == region]
         if part:
@@ -635,7 +677,7 @@ def main():
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "newest_report": newest.strftime("%Y-%m-%d %H:%M"),
                    "month": today.strftime("%B"), "stations": rows}, f, indent=1)
     cold = min(reporting, key=lambda r: r["now"]) if reporting else None
-    log(f"{len(reporting)} of {len(STATIONS)} stations reporting, {n_new} new reports; coldest now: {cold['name']} {cold['now']} °C" if cold else "no station reporting")
+    log(f"{len(reporting)} of {len(STATIONS) - len(LATE)} stations reporting, {n_new} new reports; coldest now: {cold['name']} {cold['now']} °C" if cold else "no station reporting")
 
 
 if __name__ == "__main__":

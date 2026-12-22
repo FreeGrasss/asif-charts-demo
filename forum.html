@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find it on the forum | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Search every thread of the Arctic Sea Ice Forum by title, see the most read and most discussed ones, and the newest posts.">
+<link rel="stylesheet" href="style.css?v=20261222n">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Find it on the forum</h1>
+  <p>Thirteen years of threads, and the newest posts, in one list you can search.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group active"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html">News &amp; picks</a><a href="research.html">Latest research</a><a href="forum.html" class="active">Find it on the forum</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <div class="paper-tools ff-find"><input type="search" id="find" placeholder="What are you looking for?" aria-label="Search the forum" autofocus></div>
+  <nav class="tabs" id="views"></nav>
+  <div class="tc-chips" id="boards" style="margin-top:.6rem"></div>
+  <p class="feed-src" id="count"></p>
+  <div id="list"><p class="feed-src">Loading…</p></div>
+  <section class="card cta" id="inside" style="margin-top:1.5rem">
+    <div><h2>Looking for words inside the posts?</h2><p>This page searches the titles of all threads, and the newest posts. For the text of older posts a search engine is still the best way. These buttons take your words along.</p></div>
+    <div class="cta-buttons"><a class="btn" id="google" target="_blank" rel="noopener">Search with Google</a><a class="btn ghost" id="duck" target="_blank" rel="noopener">DuckDuckGo</a></div>
+  </section>
+</main>
+
+<footer>
+  Threads and posts: <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a><br>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), $ = id => document.getElementById(id), STEP = 30, FORUM = "https://forum.arctic-sea-ice.net/index.php/";
+  const num = n => n.toLocaleString("en-GB"), day = t => t ? new Date(t.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) === 1 ? "yesterday" : Math.round(m / 1440) + " days ago"; };
+  // the boards about the ice and the science come first and are the ones shown at the start
+  const ICE = ["Arctic sea ice", "Arctic background", "Greenland and Arctic Circle", "Antarctica", "Glaciers", "Permafrost", "Science", "Consequences"];
+  const flat = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  let threads = [], posts = [], boards = {}, week = null, view = "new", board = "ice", most = STEP;
+  const VIEWS = { new: "New posts", active: "Active threads", read: "Most read", talk: "Most discussed", week: "Read most this week", old: "The oldest" };
+  const words = () => flat($("find").value).split(/[^a-z0-9]+/).filter(Boolean);
+  const inBoard = name => board === "all" || (board === "ice" ? ICE.includes(name) : name === board);
+  const mark = (t, ws) => { let s = esc(t); if (ws.length) s = s.replace(new RegExp("(" + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|") + ")(?![^&]*;)", "gi"), "<mark>$1</mark>"); return s; };
+  const postCard = (p, ws) => `<a class="card ff-row" href="${esc(p.url)}"><span class="ff-title">${mark(p.topic, ws)}</span><span class="ff-text">${mark(p.excerpt, ws)}</span><span class="paper-meta">${esc(p.board || "")}${p.board ? " · " : ""}${ago(p.date)}</span></a>`;
+  const threadRow = (t, ws, extra) => `<div class="card ff-row"><a class="ff-title" href="${FORUM}topic,${t.id}.0.html">${mark(t.title, ws)}</a><span class="paper-meta">${esc(t.board)} · ${num(t.replies)} ${t.replies === 1 ? "reply" : "replies"} · read ${num(t.views)} times${extra ? " · " + extra : ""}</span><span class="paper-meta">Last post ${day(t.last)} · <a href="${FORUM}topic,${t.id}.new.html#new">go to the newest post →</a></span></div>`;
+  const show = () => {
+    const ws = words(), q = $("find").value.trim();
+    $("google").href = "https://www.google.com/search?q=" + encodeURIComponent("site:forum.arctic-sea-ice.net " + q); $("duck").href = "https://duckduckgo.com/?q=" + encodeURIComponent("site:forum.arctic-sea-ice.net " + q);
+    const keys = Object.keys(VIEWS).filter(k => (k !== "week" || week) && (threads.length || k === "new") && !(ws.length && k === "old"));
+    if (!keys.includes(view)) view = keys[0];
+    $("views").innerHTML = ws.length ? "" : keys.map(k => `<button class="tab" data-v="${k}" aria-selected="${k === view}">${VIEWS[k]}</button>`).join("");
+    const names = [...new Set(threads.map(t => t.board).concat(posts.map(p => p.board)))].filter(Boolean), order = [...ICE.filter(n => names.includes(n)), ...names.filter(n => !ICE.includes(n)).sort()];
+    $("boards").innerHTML = [["ice", "Ice and science"], ["all", "The whole forum"], ...order.map(n => [n, n])].map(([k, n]) => `<button data-b="${esc(k)}" aria-pressed="${k === board}"${k === board ? ' style="background:#1b6ca8"' : ""}>${esc(n)}</button>`).join("");
+    let rows, line;
+    if (ws.length) {                                         // a search: threads whose title has all the words, the best first; then the newest posts with all the words
+      const hit = t => { let s = 0; for (const w of ws) { const i = (" " + t.find).indexOf(" " + w); if (i >= 0) s += 3 + (i === 0 ? 1 : 0); else if (w.length > 2 && t.find.includes(w)) s += 1; else return 0; } return s; };
+      const found = threads.filter(t => inBoard(t.board)).map(t => [hit(t), t]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || Math.log10(b[1].views + 10) + (b[1].last > recent ? 1 : 0) - Math.log10(a[1].views + 10) - (a[1].last > recent ? 1 : 0)).map(x => x[1]);
+      const fresh = posts.filter(p => inBoard(p.board) && ws.every(w => flat(p.topic + " " + p.excerpt).includes(w)));
+      rows = [...found.map(t => threadRow(t, ws)), ...(fresh.length ? [`<h2 class="ff-head">In the newest posts</h2>`, ...fresh.map(p => postCard(p, ws))] : [])];
+      line = `${num(found.length)} ${found.length === 1 ? "thread has" : "threads have"} ${ws.length === 1 ? "this word" : "these words"} in the title${fresh.length ? `, and ${fresh.length} of the newest posts` : ""}.${!found.length && board !== "all" ? " Try the whole forum, or fewer words." : ""}`;
+    } else if (view === "new") { const p = posts.filter(p => inBoard(p.board)); rows = p.map(x => postCard(x, [])); line = `The newest ${p.length} posts.`; }
+    else {
+      const t = threads.filter(t => inBoard(t.board)), by = { active: (a, b) => b.last.localeCompare(a.last), read: (a, b) => b.views - a.views, talk: (a, b) => b.replies - a.replies, old: (a, b) => a.id - b.id, week: (a, b) => (week[b.id] || 0) - (week[a.id] || 0) }[view];
+      const list = (view === "week" ? t.filter(x => week[x.id] > 0) : t).slice().sort(by);
+      rows = list.map(x => threadRow(x, [], view === "week" ? `<b>${num(week[x.id])} times in the last ${week.days} days</b>` : "")); line = `${num(list.length)} threads.`;
+    }
+    $("count").textContent = line;
+    $("list").innerHTML = rows.slice(0, most).join("") + (rows.length > most ? '<button class="tab" id="more">Show more</button>' : "");
+  };
+  const recent = new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10);
+  $("views").onclick = e => { const b = e.target.closest("[data-v]"); if (b) { view = b.dataset.v; most = STEP; history.replaceState(null, "", "#" + view); show(); } };
+  $("boards").onclick = e => { const b = e.target.closest("[data-b]"); if (b) { board = b.dataset.b; most = STEP; show(); } };
+  $("list").onclick = e => { if (e.target.id === "more") { most += STEP; show(); } };
+  $("find").oninput = () => { most = STEP; const q = $("find").value.trim(); history.replaceState(null, "", q ? "?q=" + encodeURIComponent(q) : "forum.html"); show(); };
+  const get = f => fetch("data/" + f, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f); return r.json(); });
+  Promise.allSettled([get("forum-threads.json"), get("forum.json"), get("forum-views.json")]).then(([a, b, c]) => {
+    if (a.status === "fulfilled") { boards = a.value.boards; threads = a.value.threads.map(([id, title, bo, replies, views, by, last]) => ({ id, title, board: boards[bo] || "", replies, views, by, last, find: flat(title).replace(/[^a-z0-9]+/g, " ") })); }
+    if (b.status === "fulfilled") { const seen = new Set(); posts = [...(b.value.all || []), ...(b.value.arctic_sea_ice || [])].filter(p => !seen.has(p.url) && seen.add(p.url)).sort((x, y) => y.date.localeCompare(x.date)); }
+    if (c.status === "fulfilled") { const days = Object.keys(c.value).sort(), z = c.value[days[days.length - 1]], back = days.filter(d => (Date.parse(days[days.length - 1]) - Date.parse(d)) / 864e5 <= 7)[0], n = (Date.parse(days[days.length - 1]) - Date.parse(back)) / 864e5;
+      if (n >= 3) { week = {}; Object.keys(z).forEach(i => { if (c.value[back][i]) week[i] = z[i][1] - c.value[back][i][1]; }); Object.defineProperty(week, "days", { value: n }); } }
+    if (!threads.length && !posts.length) { $("list").innerHTML = '<p class="feed-src">The list is being collected. Check back soon.</p>'; return; }
+    const q = new URLSearchParams(location.search).get("q"); if (q) $("find").value = q; const k = location.hash.slice(1); if (VIEWS[k]) view = k;
+    show();
+  });
+</script>
+<script src="lightbox.js?v=4"></script>
+</body>
+</html>

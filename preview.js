@@ -10,6 +10,7 @@ window.filePreview = (() => {
     "more/bremen_extent.csv|km2": ["Extent", KM, "Sea ice extent."], "more/bremen_area.csv|km2": ["Area", KM, "Sea ice area."], "more/masie.csv|km2": ["Extent", KM, "Sea ice extent."],
     "history/sea_ice_since_1850.csv|extent": ["Extent", MKM, "Mean extent of the month."], year: ["Year", "", "The year."], month: ["Month", "", "The month."], day: ["Day", "", "Day of the year, 1 to 366."],
     volume: ["Volume", "thousand km³", "Ice volume."], extent: ["Extent", MKM, "Ice extent in the model."], area: ["Area", MKM, "Ice area in the model."],
+    thickness: ["Mean thickness", "m", "Average thickness of all the ice."], "thickness/volume.csv|area": ["Area", MKM, "Ice area: the open water between the floes does not count."],
     mean_thickness_m: ["Mean thickness", "m", "Average thickness of the measured ice."], ice_cells: ["Measured cells", "", "How many squares of the map were measured that month."],
     "1": ["First-year ice", MKM, "Ice in its first year."], "2": ["Second-year ice", MKM, "Ice in its second year."], "3": ["Third-year ice", MKM, "Ice in its third year."], "4": ["Fourth-year ice", MKM, "Ice in its fourth year."], "5+": ["Older ice", MKM, "Ice in its fifth year or older."],
     co2: ["Carbon dioxide", "ppm", "Parts per million."], "climate/co2_monthly.csv|average": ["Carbon dioxide", "ppm", "Mean of the month, parts per million."], "climate/ch4_monthly.csv|average": ["Methane", "ppb", "Mean of the month, parts per billion."],
@@ -21,7 +22,7 @@ window.filePreview = (() => {
   const about = (file, c) => { const m = MEANS[file + "|" + c] || MEANS[c]; if (m) return m;
     const s = c.match(/^(.+)_(extent|area)_km2$/); if (s) return [s[1].split("_").map(w => w === "of" ? w : w[0].toUpperCase() + w.slice(1)).join(" ") + ", " + s[2], KM, ""]; return [c, "", ""]; };
   const PAGE = [[/^records\/arctic/, "charts.html", "Daily extent and area"], [/^records\/ant/, "antarctica.html", "Antarctica"], [/^records\/glo/, "global.html", "Global sea ice"], [/^more\//, "charts.html", "Daily extent and area"], [/^history\//, "history.html", "Climate history"],
-    [/^regional\//, "regional.html", "Regional seas"], [/^(volume\/|PIOMAS)/, "volume.html", "Volume and thickness"], [/^iceage\//, "maps.html", "Ice maps"], [/^ERA5/, "temperature.html", "Arctic temperature"], [/^other\/(snow)/, "snow.html", "Snow and Greenland"], [/^other\/ao/, "weather.html#ao", "Weather"],
+    [/^regional\//, "regional.html", "Regional seas"], [/^(volume\/|thickness\/|PIOMAS)/, "volume.html", "Volume and thickness"], [/^iceage\//, "maps.html", "Ice maps"], [/^ERA5/, "temperature.html", "Arctic temperature"], [/^other\/(snow)/, "snow.html", "Snow and Greenland"], [/^other\/ao/, "weather.html#ao", "Weather"],
     [/^climate\/(oni|nino)/, "enso.html", "El Niño and La Niña"], [/^(climate\/|other\/sst)/, "climate.html", "Greenhouse gases"], [/^stations\//, "stations.html", "Station temperatures"]];
   const show = v => { if (v === "" || v == null) return "–"; if (!isFinite(+v)) return esc(v); const a = Math.abs(+v); return (+v).toLocaleString("en-GB", { maximumFractionDigits: a >= 1000 ? 0 : a >= 100 ? 1 : 2 }).replace("-", "−"); };
   const day = (t, o) => new Date(t).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }, o));

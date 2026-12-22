@@ -64,6 +64,7 @@ def status_date(path, key="date"):
 # key: (name, function returning the newest data date, max age in days)
 DATA = {
     "piomas": ("PIOMAS ice volume", piomas_last, 45),
+    "cs2smos": ("CryoSat-2 and SMOS ice thickness (AWI)", lambda: csv_last(CHARTS / "thickness" / "volume.csv"), 12),
     "dmi_80n": ("DMI temperature north of 80°N", dmi_last, 20),
     "hycom": ("US Navy HYCOM/CICE ice model", lambda: csv_last(CHARTS / "volume" / "hycom_volume.csv"), 4),
     "greenland_dmi": ("DMI Polar Portal Greenland", lambda: status_date(CHARTS / "greenland" / "greenland_status.json"), 4),

@@ -3,6 +3,26 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Find it on the forum",
+    "note": "Search all threads of the forum by title, or see the newest posts and the most read and most discussed threads.",
+    "page": "forum.html"
+   },
+   {
+    "what": "Ice thickness measured from space, every day",
+    "note": "CryoSat-2, Sentinel-3 and SMOS: maps, and the thickness and volume of every winter since 2010.",
+    "page": "volume.html#measured"
+   },
+   {
+    "what": "Station temperatures: more stations, more to choose",
+    "note": "16 more stations, with the Russian islands, Jan Mayen and Vostok. Click a station for any year, highs, lows, rain and snow, and its forecast.",
+    "page": "stations.html"
+   },
+   {
+    "what": "Weather page: the forecast at every weather station",
+    "note": "Ten days ahead beside the normal for the date. Choose Places & stations.",
+    "page": "weather.html#fc-places"
+   },
+   {
     "what": "Latest research: a page of its own",
     "note": "New papers from more than sixty journals, by topic, with a search box. Click a paper for its summary.",
     "page": "research.html"

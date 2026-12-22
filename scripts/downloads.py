@@ -33,6 +33,7 @@ CATALOGUE = [
     ]),
     ("Volume, thickness and age", [
         ("volume/hycom_volume_all.csv", "Arctic ice volume, US Navy model", "Per day: volume in 1000 km³, extent and area in million km². Worked out by this site from the model's fields.", [["HYCOM.org", "https://www.hycom.org/"]]),
+        ("thickness/volume.csv", "Ice thickness and volume from space, CryoSat-2 + SMOS", "Volume in 1000 km³, mean thickness in metres and ice area in million km², mid October to mid April. One line a week, and one a day since October 2026; the date is the middle of seven days of measurements. Added up by this site from the maps.", [["AWI / ESA", "https://spaces.awi.de/confluence/x/DwVmEQ"]]),
         ("PIOMAS_Volume.csv", "Arctic ice volume, PIOMAS", "Per day in 1000 km³.", [["Polar Science Center", "https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/"]]),
         ("volume/icesat2_monthly.csv", "Ice thickness from space, ICESat-2", "Mean thickness per month in metres, September to April, and the number of measured cells. Averaged by this site.", [["NASA / NSIDC", "https://nsidc.org/data/is2sitmogr4"]]),
         ("iceage/ice_age_weekly.csv", "Ice by age", "Per week in million km²: ice in its first, second, third, fourth, and fifth or later year.", [["NSIDC", "https://nsidc.org/data/nsidc-0611"]]),

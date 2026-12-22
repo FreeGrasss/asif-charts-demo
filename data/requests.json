@@ -33,7 +33,7 @@
      "name": "Temperature at weather stations",
      "was": "December 2026",
      "now": "stations.html",
-     "note": "26 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
+     "note": "42 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
     },
     {
      "name": "Is this the warmest year at the polar stations?",
@@ -46,20 +46,25 @@
      "was": "December 2026",
      "now": "stations.html",
      "note": "Filled in with the open data of the Danish Meteorological Institute."
+    },
+    {
+     "name": "Ice thickness measured by CryoSat-2",
+     "was": "December 2026",
+     "now": "volume.html#measured",
+     "note": "Together with Sentinel-3 and SMOS: a map a day in winter, and the volume of every winter since 2010."
+    },
+    {
+     "name": "Stations on the Russian Arctic islands",
+     "was": "December 2026",
+     "now": "stations.html#late",
+     "note": "Nine long records. Kotelny is a few days behind; the others stop on 24 August 2025, because the feed that carried them ended."
     }
    ]
   },
   {
    "key": "rebuild",
    "title": "Planned",
-   "items": [
-    {
-     "name": "Stations on the Russian Arctic coast",
-     "was": "December 2026",
-     "now": "",
-     "note": "They do not report in the open hourly feed. NOAA's archive, a few days behind, has at least Kotelny; which others it holds is still to be checked."
-    }
-   ]
+   "items": []
   },
   {
    "key": "help",
@@ -69,7 +74,7 @@
      "name": "Permission to read Ogimet",
      "was": "December 2026",
      "now": "",
-     "note": "Ogimet has the missing months of Murmansk and Yakutsk, and possibly the Russian Arctic coast. The site asks automatic programs to stay out, so we need the owner's permission first. Does anyone know him?"
+     "note": "Ogimet has the missing months of Murmansk and Yakutsk, and possibly the Russian Arctic coast and islands since August 2025. The site asks automatic programs to stay out, so we need the owner's permission first. Does anyone know him?"
     },
     {
      "name": "Voyages into the Central Arctic",

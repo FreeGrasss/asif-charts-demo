@@ -6,7 +6,7 @@
 // regions: a row of buttons for the place, each with its own series; a file is only fetched when its region is chosen. data-region="Antarctic" starts there.
 // To add one: a file in charts/ with a date (or month) and a value on every line, and an entry here.
 //   file: under charts/ · y: column with the value (default: the last one) · wide: a line per day of the year, a column per year
-//   div: divide by this · gap: days without data after which the line breaks · normal: also the 1991-2020 normal · zero: a line at 0
+//   fill: one value a week, drawn as a line to be read on every day · div: divide by this · gap: days without data after which the line breaks · normal: also the 1991-2020 normal · zero: a line at 0
 (() => {
   const D = 864e5, CHARTS = {
     extent: { title: "Sea ice: any year, any period", start: "jan", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], regions: { Arctic: [
@@ -30,7 +30,10 @@
       { name: "OSI SAF area", file: "records/global_daily.csv", y: "osisaf_area_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] } },
     volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [
       { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "CryoSat-2 + SMOS (measured)", file: "thickness/volume.csv", y: "volume", unit: "thousand km³", n: 1, gap: 20, fill: 1, about: "October to April only, the mean of seven days", source: "AWI/ESA, CS2SMOS v300" },
       { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
+    thickness: { title: "Ice thickness measured from space: any winter", start: "near", years: 1, pick: [2025, 2024, 2023, 2017, 2013], series: [
+      { name: "CryoSat-2 + SMOS", file: "thickness/volume.csv", y: "thickness", unit: "m", n: 2, gap: 20, fill: 1, about: "the mean over all ice, seven days together", source: "AWI/ESA, CS2SMOS v300" }] },
     icesat2: { title: "Average ice thickness from space, month by month", start: "all", ranges: ["1y", "3y", "5y", "all"], picture: ["Winters compared", "volume/ICESat-2 mean thickness.png"], series: [
       { name: "ICESat-2", file: "volume/icesat2_monthly.csv", y: "mean_thickness_m", unit: "m", n: 2, gap: 45, dots: 1, source: "NASA ICESat-2, via NSIDC. No summer months: over melting ice the method does not work" }] },
     arctic_temperature: { title: "Arctic air temperature: any year, any period", warm: 1, start: "1y", years: 1, pick: [2025, 2024, 2016, 1980], series: [
@@ -60,7 +63,7 @@
   const enc = f => "charts/" + f.split("/").map(encodeURIComponent).join("/"), files = {}, texts = {};
   const text = f => texts[f] = texts[f] || fetch(enc(f), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f); return r.text(); });
 
-  const read = s => files[s.file + (s.y || "")] = files[s.file + (s.y || "")] || text(s.file).then(raw => {
+  const read = s => files[s.file + (s.y || "")] = files[s.file + (s.y || "")] || (s.get ? s.get() : text(s.file)).then(raw => {
     const rows = raw.trim().split("\n").map(l => l.trim().split(",")), head = rows.shift(), pts = [];
     const put = (t, v) => { if (v !== "" && v != null && isFinite(t) && isFinite(+v)) pts.push([t, +v / (s.div || 1)]); };
     if (s.wide) head.slice(1).forEach((y, c) => { const leap = new Date(Date.UTC(+y, 1, 29)).getUTCMonth() === 1; rows.forEach(r => { if (+r[0] < 366 || leap) put(Date.UTC(+y, 0, +r[0]), r[c + 1]); }); });
@@ -69,8 +72,10 @@
       rows.forEach(r => put(Date.parse(r[dc].length === 7 ? r[dc] + "-15T00:00:00Z" : r[dc].slice(0, 10) + "T00:00:00Z"), r[vc]));
     }
     pts.sort((a, b) => a[0] - b[0]);
-    let normal = null;                                      // for every day of the year: the mean and where four days in five fall, smoothed over 15 days
-    if (s.normal) {
+    if (s.fill) for (let i = pts.length - 1; i > 0; i--) {   // a value a week: a straight line between them, so that every day can be read
+      const [a, b] = [pts[i - 1], pts[i]], n = Math.round((b[0] - a[0]) / D); if (n > 1 && n <= s.gap) pts.splice(i, 0, ...Array.from({ length: n - 1 }, (_, k) => [a[0] + (k + 1) * D, a[1] + (b[1] - a[1]) * (k + 1) / n])); }
+    let normal = s.normals || null;                                      // for every day of the year: the mean and where four days in five fall, smoothed over 15 days
+    if (s.normal && !normal) {
       const by = Array.from({ length: 365 }, () => []);
       pts.forEach(p => { const y = new Date(p[0]).getUTCFullYear(); if (y >= 1991 && y <= 2020) by[doy(p[0])].push(p[1]); });
       if (by.every(b => b.length >= 25)) {
@@ -159,9 +164,9 @@
     const far = y => { let s = 0, n = 0; for (let k = 0; k < 60; k++) { const t = new Date(end - k * D), a = get(+t), b = get(Date.UTC(t.getUTCFullYear() - cur + y, t.getUTCMonth(), t.getUTCDate())); if (a != null && b != null) { s += (a - b) ** 2; n++; } } return n < 45 ? Infinity : s / n; };
     const like = all.filter(y => y < cur && isFinite(far(y))).map(y => [far(y), y]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
     const list = [["last", "the last ten years", "The ten years before this one", Array.from({ length: 10 }, (_, i) => cur - 1 - i)]];
-    if (whole.length > 9) list.push(...(warm ? [["hot", "warmest years", "The five years with the highest mean", top(y => stat[y].mean, true)], ["cold", "coldest years", "The five years with the lowest mean", top(y => stat[y].mean)]]
-      : [["min", "lowest minimums", "The five years with the lowest value of the year", top(y => stat[y].lo)], ["max", "lowest maximums", "The five years with the lowest peak", top(y => stat[y].hi)], ["high", "highest minimums", "The five years with the highest minimum", top(y => stat[y].lo, true)]]),
-      ["date", warm ? "warmest on this date" : "lowest on this date", "The five earlier years that were " + (warm ? "warmest" : "lowest") + " on the date of the newest value", dated], ["like", "most like this year", "The three years that ran closest to this one over the last 60 days", like],
+    if (whole.length > 9 && warm !== "plain") list.push(...(warm ? [["hot", "warmest years", "The five years with the highest mean", top(y => stat[y].mean, true)], ["cold", "coldest years", "The five years with the lowest mean", top(y => stat[y].mean)]]
+      : [["min", "lowest minimums", "The five years with the lowest value of the year", top(y => stat[y].lo)], ["max", "lowest maximums", "The five years with the lowest peak", top(y => stat[y].hi)], ["high", "highest minimums", "The five years with the highest minimum", top(y => stat[y].lo, true)]]));
+    if (all.length > 9) list.push(...(warm === "plain" ? [] : [["date", warm ? "warmest on this date" : "lowest on this date", "The five earlier years that were " + (warm ? "warmest" : "lowest") + " on the date of the newest value", dated], ["like", "most like this year", "The three years that ran closest to this one over the last 60 days", like]]),
       ["tens", "one per decade", "This year and every tenth year before it", [10, 20, 30, 40, 50, 60, 70, 80].map(k => cur - k)], ["nino", "big El Niño years", "The years after the start of the strongest El Niños: 1983, 1998, 2016 and 2024", [1983, 1998, 2016, 2024]], ["all", "every year", "From light blue (long ago) to dark blue (recent)", all.filter(y => y < cur)]);
     return data.choices = list.map(([key, name, tip, years]) => ({ key, name, tip, years: years.filter(y => all.includes(y)) })).filter(q => q.years.length);
   };
@@ -211,10 +216,10 @@
     return whole;
   };
 
-  document.querySelectorAll(".timechart[data-chart]").forEach(el => {
-    const c = CHARTS[el.dataset.chart]; if (!c) return;
+  // el: an empty element · c: a chart as in CHARTS · name: under which the chosen years are remembered. Also for charts other scripts make (stations.html)
+  const start = window.timechart = (el, c, name) => {
     let now = 0, range = c.start, good = [], sel = null, zoom = [0, 1], focus = null; const held = {};
-    const store = "tc-years-" + el.dataset.chart;           // the chosen years stay in this visitor's own browser, nowhere else
+    const store = "tc-years-" + name;           // the chosen years stay in this visitor's own browser, nowhere else
     try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
     el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice tc-region" hidden></div><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
@@ -259,7 +264,7 @@
         const ys = [...new Set(p.map(q => new Date(q[0]).getUTCFullYear()))], cur = ys[ys.length - 1];
         if (!sel) sel = [cur, ...c.pick];
         const on = sel.filter(y => ys.includes(y)); shade.on = on.length > MANY; shade.first = Math.min(...on); shade.last = cur - 1; places(on, cur, held); const same = q => q.length === on.filter(y => y !== cur).length && q.every(y => on.includes(y)) && on.includes(cur); const chip = y => { const k = on.includes(y); return `<button data-y="${y}" aria-pressed="${k}"${k ? ` style="background:${colourOf(y, held, cur)};border-color:${colourOf(y, held, cur)}"` : ""}>${y}</button>`; };
-        yearBox.innerHTML = `<div class="tc-choice"><b>Compare with</b>${choices(s.data, c.warm).map(q => `<button data-y="${q.key}" title="${q.tip}" aria-pressed="${same(q.years)}">${q.name}</button>`).join("")}<button data-y="none" aria-pressed="${same([])}">no other year</button></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
+        yearBox.innerHTML = `<div class="tc-choice"><b>Compare with</b>${choices(s.data, "warm" in s ? s.warm : c.warm).map(q => `<button data-y="${q.key}" title="${q.tip}" aria-pressed="${same(q.years)}">${q.name}</button>`).join("")}<button data-y="none" aria-pressed="${same([])}">no other year</button></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
         if (on.length === 1 && on[0] === cur && range !== "jan" && range !== "near") whole = draw(box, s, s.data, range, zoom); else whole = drawYears(box, s, s.data, on, range, held, zoom);
         return;
       }
@@ -267,7 +272,7 @@
     };
     el.addEventListener("click", e => { const b = e.target.closest("button[data-y]"); if (!b) return;
       const y = b.dataset.y, p = good[now].data.pts, cur = new Date(p[p.length - 1][0]).getUTCFullYear();
-      const pick = choices(good[now].data, c.warm).find(q => q.key === y); if (y === "none") sel = [cur]; else if (pick) sel = [cur, ...pick.years];
+      const pick = choices(good[now].data, "warm" in good[now] ? good[now].warm : c.warm).find(q => q.key === y); if (y === "none") sel = [cur]; else if (pick) sel = [cur, ...pick.years];
       else sel = sel.includes(+y) ? sel.filter(q => q !== +y) : [...sel, +y];
       try { localStorage.setItem(store, JSON.stringify(sel)); } catch (e2) { /* not kept */ }
       show(); });
@@ -283,5 +288,6 @@
         loaded[mine] = good = all; now = Math.max(0, all.findIndex(s => s.name === was)); zoom = [0, 1]; focus = null; show(); }); });
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(x => { if (x.some(q => q.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "400px" }); o.observe(el); } else load();
     let w = window.innerWidth; window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - w) > 60) { w = window.innerWidth; show(); } });
-  });
+  };
+  document.querySelectorAll(".timechart[data-chart]").forEach(el => { const c = CHARTS[el.dataset.chart]; if (c) start(el, c, el.dataset.chart); });
 })();

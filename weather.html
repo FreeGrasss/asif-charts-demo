@@ -6,7 +6,7 @@
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The weather over the Arctic and Antarctica: animations of wind, temperature, the jet stream and the polar vortex, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261222l">
+<link rel="stylesheet" href="style.css?v=20261222n">
 </head>
 <body>
 
@@ -14,7 +14,7 @@
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Weather</h1>
   <p>The weather that moves the ice. The forecast for the next ten days over the Arctic, its seas and the Antarctic, then wind, temperature, the jet stream, the polar vortex and the Arctic Oscillation. Renewed automatically, three times a day.</p>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html" class="active">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html">News &amp; picks</a><a href="research.html">Latest research</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html" class="active">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="buoys.html">Drifting buoys</a><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="stations.html">Station temperatures</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a></div></details><details class="nav-group"><summary>News &amp; research</summary><div class="nav-menu"><a href="news.html">News &amp; picks</a><a href="research.html">Latest research</a><a href="forum.html">Find it on the forum</a></div></details><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="data.html">Download the data</a><a href="check.html">How it is checked</a><a href="links.html">Links &amp; sources</a><a href="contribute.html">Help out &amp; requests</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
@@ -106,7 +106,7 @@
     // an old forecast is worse than none: after a day and a half without a new one the section stays hidden
     if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const short = { nhem: "Northern hemisphere", arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", antarctic: "Antarctic", places: "Twelve places" };
+    const short = { nhem: "Northern hemisphere", arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", antarctic: "Antarctic", places: "Places &amp; stations" };
     const kinds = {
       z500: ["Pressure and 500 hPa", "The big picture. The colours show how high you must climb, about five and a half kilometres, before half of the air is below you: low where the air is cold, high where it is warm. The waves in the colours steer the lows and highs at the surface, drawn in black."],
       jet: ["Jet stream", "The band of strong wind about ten kilometres up, where the airliners fly. It separates cold air from warm air. Big bends let warm air into the Arctic and cold air out."],
@@ -130,7 +130,9 @@
       tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === view));
       if (view === "places") {
         const f = d.stills.find(x => x.view === "places");
-        body.innerHTML = `<figure class="card" style="margin:0"><img src="${GIFS + f.file}" alt="${esc(f.title)}"><figcaption>${esc(f.title)}. Model values for the nearest grid cell, not measurements: red is the European model, blue the American one. Where the two lines part, the forecast is less sure.</figcaption></figure>`;
+        body.innerHTML = `<div class="card" id="fc-station" hidden><h3>The next ten days at a weather station</h3><div class="tc-chips" id="fc-pick"></div><div class="tc-box"></div><p class="tc-note" id="fc-more"></p></div>
+          <figure class="card" style="margin:1rem 0 0"><img src="${GIFS + f.file}" alt="${esc(f.title)}"><figcaption>${esc(f.title)}. Model values for the nearest grid cell, not measurements: red is the European model, blue the American one. Where the two lines part, the forecast is less sure.</figcaption></figure>`;
+        stationForecast(document.getElementById("fc-station"));
         return;
       }
       const here = d.items.filter(a => a.view === view), total = d.stills.find(f => f.view === view);
@@ -148,6 +150,18 @@
       const fig = body.querySelector("figure.anim");
       if (fig) { animPlayer(fig); if (moment != null) { const n = Math.round((moment - startOf(a)) / 36e5 / (a.step_hours || 6)); if (n > 0) fig.goTo(n); } }
     };
+    // the forecast at one weather station, beside its normal; pick a station with the buttons
+    let station = "ENSB";
+    const get = f => fetch("charts/stations/" + f, { cache: "no-store" }).then(r => r.ok ? r : Promise.reject(new Error(f)));
+    const stationForecast = card => Promise.all([get("stations.json").then(r => r.json()), get("normals.csv").then(r => r.text()), placeForecast.load()]).then(([list, normals, fc]) => {
+      const all = list.stations.filter(s => fc.places[s.icao]); if (!all.length || !card.isConnected) return;
+      const norm = {}; normals.trim().split("\n").slice(1).forEach(l => { const p = l.trim().split(","); (norm[p[0]] = norm[p[0]] || {})[+p[1]] = [+p[2], +p[3], +p[4]]; });
+      const put = () => { const s = all.find(x => x.icao === station) || all[0]; station = s.icao;
+        document.getElementById("fc-pick").innerHTML = ["Arctic", "Antarctic"].map(r => all.filter(x => x.region === r).map(x => `<button data-st="${x.icao}" aria-pressed="${x === s}"${x === s ? ' style="background:#1b6ca8"' : ""}>${esc(x.name)}</button>`).join("")).join('<span class="tc-break"></span>');
+        document.getElementById("fc-more").innerHTML = `<b>${esc(s.name)}</b>, ${esc(s.place)}${s.now != null ? `. Measured now: ${s.now <= -.05 ? "−" : ""}${Math.abs(s.now).toFixed(1)} °C` : ""}. <a href="stations.html#${s.icao}">Its measurements and its whole record →</a>`;
+        placeForecast.draw(card.querySelector(".tc-box"), s.icao, norm[s.icao]); };
+      card.hidden = false; put(); document.getElementById("fc-pick").onclick = e => { const b = e.target.closest("[data-st]"); if (b) { station = b.dataset.st; put(); } };
+    }).catch(e => { console.error(e); card.remove(); });
     const choose = change => { change(); show(); history.replaceState(null, "", "#fc-" + view + (view === "places" ? "" : "-" + kind)); };
     tabs.innerHTML = keys.map(k => `<button class="tab" role="tab" data-k="${k}">${short[k] || k}</button>`).join("");
     tabs.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) choose(() => { view = b.dataset.k; }); });
@@ -159,7 +173,8 @@
     document.getElementById("forecast").hidden = false;
   }).catch(() => {});
 </script>
-<script src="timechart.js?v=10"></script>
+<script src="placeforecast.js?v=1"></script>
+<script src="timechart.js?v=12"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

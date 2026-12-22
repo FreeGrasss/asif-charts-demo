@@ -34,6 +34,7 @@
     const list = Object.entries(threads).map(([id, t]) => ({ id, ...t }));
     const find = re => list.filter(t => re.test(t.name)).sort((a, b) => b.id - a.id)[0];
     for (const [words, name] of RULES) if (words.test(text)) { const t = find(name); if (t) return t.id; }
+    if (topic === "tara") { const t = find(/tara polar/i); if (t) return t.id; }
     if (topic === "news") { const t = find(/arctic (freezing|melting) season/i); if (t) return t.id; }
     return "";
   }
@@ -76,4 +77,17 @@
     });
   }
   window.forumPost = open;
+  window.wholeText = whole;
+
+  // forumButton(article): the words "Post on the forum" for under an article, or a link to the post when a member shared it already
+  const items = [], plain = u => String(u || "").toLowerCase().replace(/^https?:\/\/(www\.|dx\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
+  let shared = {};
+  const link = a => `<a href="${esc(a.post)}">Shared on the forum: ${esc(a.topic)} →</a>`;
+  fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    list.forEach(a => { shared[plain(a.url)] = a; if (a.final) shared[plain(a.final)] = a; });
+    document.querySelectorAll("button[data-fp]").forEach(b => { const a = known(items[b.dataset.fp]); if (a) b.outerHTML = link(a); });
+  }).catch(() => {});
+  const known = it => shared[plain(it.final)] || shared[plain(it.url)];
+  window.forumButton = it => { const a = known(it); return a ? link(a) : `<button class="linkbtn" data-fp="${items.push(it) - 1}">Post on the forum</button>`; };
+  document.addEventListener("click", e => { const b = e.target.closest("button[data-fp]"); if (b) open(items[b.dataset.fp]); });
 })();
