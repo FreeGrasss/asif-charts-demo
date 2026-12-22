@@ -521,3 +521,4 @@ header { padding-top: 6.4rem; padding-bottom: 5rem; }
   .topbar .site-nav > a, .topbar .nav-group summary { display: block; padding: .6rem .9rem; font-size: 1rem; }
   .topbar .nav-menu, .topbar .nav-menu.two { position: static; transform: none; box-shadow: none; margin: .2rem 0 .4rem; }
 }
+.card, .post-text, .share-title { overflow-wrap: anywhere; }   /* a long link in a post must not make the page wider */
