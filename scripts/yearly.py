@@ -18,7 +18,7 @@ DECADES = {"1980s": (1980, 1989, "#b0c1ce"), "1990s": (1990, 1999, "#8fa6b8"),
            "2000s": (2000, 2009, "#6f8ba0"), "2010s": (2010, 2019, "#3f5e78")}
 SERIES = [  # data file, chart file, label, credit
     ("NSIDC_Extent", "NSIDC Extent", "NSIDC Arctic sea ice extent", "Data: NSIDC Sea Ice Index v4"),
-    ("NSIDC_Area", "NSIDC Area", "NSIDC Arctic sea ice area (5-day trailing average)", "Data: NSIDC Sea Ice Index v4"),
+    ("NSIDC_Area", "NSIDC Area", "NSIDC Arctic sea ice area", "Data: NSIDC Sea Ice Index v4 (5-day trailing average)"),
     ("OSI_SAF_Extent", "OSI SAF Extent", "OSI SAF Arctic sea ice extent", "Data: EUMETSAT OSI SAF Sea Ice Index v3"),
     ("OSI_SAF_Area", "OSI SAF Area", "OSI SAF Arctic sea ice area", "Data: EUMETSAT OSI SAF Sea Ice Index v3"),
     ("JAXA_Extent", "JAXA Extent", "JAXA Arctic sea ice extent", "Data: JAXA / ADS-NIPR VISHOP"),
