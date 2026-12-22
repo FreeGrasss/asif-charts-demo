@@ -2,12 +2,13 @@
 // Put <div class="timechart" data-chart="extent"></div> on a page; what it shows is in CHARTS below.
 // With years: 1 every year is a button and every chosen year a line, for every period up to ten years: the same stretch of days, ending on
 // the same date in that year. pick: the years shown at first.
+// regions: a row of buttons for the place, each with its own series; a file is only fetched when its region is chosen. data-region="Antarctic" starts there.
 // To add one: a file in charts/ with a date (or month) and a value on every line, and an entry here.
 //   file: under charts/ · y: column with the value (default: the last one) · wide: a line per day of the year, a column per year
 //   div: divide by this · gap: days without data after which the line breaks · normal: also the 1991-2020 normal · zero: a line at 0
 (() => {
   const D = 864e5, CHARTS = {
-    extent: { title: "Arctic sea ice: any year, any period", start: "jan", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], series: [
+    extent: { title: "Sea ice: any year, any period", start: "jan", years: 1, pick: [2025, 2020, 2016, 2012, 2007, 1980], regions: { Arctic: [
       { name: "JAXA extent", file: "JAXA_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
       { name: "NSIDC extent", file: "NSIDC_Extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
       { name: "NSIDC area", about: "5-day trailing average", file: "NSIDC_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
@@ -15,7 +16,17 @@
       { name: "OSI SAF area", file: "OSI_SAF_Area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
       { name: "Bremen extent", file: "more/bremen_extent.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "University of Bremen (ASI algorithm)" },
       { name: "Bremen area", file: "more/bremen_area.csv", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "University of Bremen (ASI algorithm)" },
-      { name: "MASIE extent", about: "since 2006", file: "more/masie.csv", div: 1e6, unit: "million km²", n: 2, source: "NSIDC / US National Ice Center, MASIE-NH (4 km)" }] },
+      { name: "MASIE extent", about: "since 2006", file: "more/masie.csv", div: 1e6, unit: "million km²", n: 2, source: "NSIDC / US National Ice Center, MASIE-NH (4 km)" }], Antarctic: [
+      { name: "JAXA extent", file: "records/antarctic_daily.csv", y: "jaxa_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
+      { name: "NSIDC extent", file: "records/antarctic_daily.csv", y: "nsidc_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "NSIDC area", about: "5-day trailing average", file: "records/antarctic_daily.csv", y: "nsidc_area_5day_average_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "OSI SAF extent", file: "records/antarctic_daily.csv", y: "osisaf_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
+      { name: "OSI SAF area", file: "records/antarctic_daily.csv", y: "osisaf_area_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }], Global: [
+      { name: "JAXA extent", file: "records/global_daily.csv", y: "jaxa_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "JAXA / ADS-NIPR VISHOP" },
+      { name: "NSIDC extent", file: "records/global_daily.csv", y: "nsidc_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "NSIDC area", about: "5-day trailing average", file: "records/global_daily.csv", y: "nsidc_area_5day_average_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "NSIDC Sea Ice Index v4" },
+      { name: "OSI SAF extent", file: "records/global_daily.csv", y: "osisaf_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
+      { name: "OSI SAF area", file: "records/global_daily.csv", y: "osisaf_area_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] } },
     volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [
       { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
       { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
@@ -45,10 +56,11 @@
   const back = (t, r) => { const d = new Date(t), k = parseInt(r); r.endsWith("m") ? d.setUTCMonth(d.getUTCMonth() - k) : d.setUTCFullYear(d.getUTCFullYear() - k); return d.getTime(); };
   const day = (t, o) => new Date(t).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }, o));
   const doy = t => { const d = new Date(t), m = d.getUTCMonth(), n = d.getUTCDate(); return m === 1 && n === 29 ? 58 : Math.round((Date.UTC(2001, m, n) - Date.UTC(2001, 0, 1)) / D); };
-  const enc = f => "charts/" + f.split("/").map(encodeURIComponent).join("/"), files = {};
+  const enc = f => "charts/" + f.split("/").map(encodeURIComponent).join("/"), files = {}, texts = {};
+  const text = f => texts[f] = texts[f] || fetch(enc(f), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f); return r.text(); });
 
-  const read = s => files[s.file + (s.y || "")] = files[s.file + (s.y || "")] || fetch(enc(s.file), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(s.file); return r.text(); }).then(text => {
-    const rows = text.trim().split("\n").map(l => l.trim().split(",")), head = rows.shift(), pts = [];
+  const read = s => files[s.file + (s.y || "")] = files[s.file + (s.y || "")] || text(s.file).then(raw => {
+    const rows = raw.trim().split("\n").map(l => l.trim().split(",")), head = rows.shift(), pts = [];
     const put = (t, v) => { if (v !== "" && v != null && isFinite(t) && isFinite(+v)) pts.push([t, +v / (s.div || 1)]); };
     if (s.wide) head.slice(1).forEach((y, c) => { const leap = new Date(Date.UTC(+y, 1, 29)).getUTCMonth() === 1; rows.forEach(r => { if (+r[0] < 366 || leap) put(Date.UTC(+y, 0, +r[0]), r[c + 1]); }); });
     else {
@@ -110,9 +122,9 @@
     });
     const mn = see.reduce((x, p) => p[1] < x[1] ? p : x, see[0]), mx = see.reduce((x, p) => p[1] > x[1] ? p : x, see[0]), last = pts[pts.length - 1];
     const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + s.unit : ""}`;
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#e10600" stroke-width="2"/></g></svg>
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#e10600" stroke-width="2"/></g></svg>
       <p class="tc-read"><b>${when(last)}: ${say(last)}</b></p>
-      <p class="tc-note"><i style="background:#e10600"></i>${s.name}${s.about ? ` (${s.about})` : ""}${band.length ? '<i style="background:#13293d"></i>normal 1991-2020<i class="band" style="background:#b9dbea"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+      <p class="tc-note"><i style="background:#e10600"></i>${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${band.length ? '<i style="background:#13293d"></i>normal 1991-2020<i class="band" style="background:#b9dbea"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-point"), out = box.querySelector(".tc-read");
     const at = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, t = from + (x - L) / (R - L) * (end - from);
       let i = 0, j = see.length - 1; while (j - i > 1) { const m = (i + j) >> 1; see[m][0] < t ? i = m : j = m; }
@@ -163,8 +175,8 @@
       const parts = [[]]; l.pts.forEach((p, i) => { if (i && p[0] - l.pts[i - 1][0] > (s.gap || 10)) parts.push([]); parts[parts.length - 1].push(p); });
       const again = l.y !== cur && held[l.y] >= COLOURS.length ? ' stroke-dasharray="7 3"' : "";
       parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${(l.y === cur ? 2.8 : 1.6) * (len > 400 ? .7 : 1)}"${again} stroke-linejoin="round" points="${thin(q).map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; }); });
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
-      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
+      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
     const tell = i => {                                     // the chosen years on this day, highest first
       const v = lines.map(l => { const q = l.at.get(i), a = l.at.get(i - 1), b = l.at.get(i + 1); return q != null ? [l.y, q] : a != null && b != null ? [l.y, (a + b) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
@@ -183,8 +195,9 @@
     const store = "tc-years-" + el.dataset.chart;           // the chosen years stay in this visitor's own browser, nowhere else
     try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
-    el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
-    const [names, periods] = el.querySelectorAll(".tc-choice"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years"), zoomBox = el.querySelector(".tc-zoom");
+    el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice tc-region" hidden></div><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
+    const places_ = c.regions ? Object.keys(c.regions) : [], loaded = {}; let place = places_.includes(el.dataset.region) ? el.dataset.region : places_[0];
+    const [regs, names, periods] = el.querySelectorAll(".tc-choice"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years"), zoomBox = el.querySelector(".tc-zoom");
     // zoom: drag over the chart with the mouse, or use the buttons; a zoom in goes to the day last pointed at, else to the newest days
     const setZoom = (a, b) => { const least = Math.min(1, ((good[now].gap || 10) > 25 ? 370 : 10) / whole); let w = Math.min(1, Math.max(least, b - a)); a = Math.max(0, Math.min(1 - w, (a + b) / 2 - w / 2)); zoom = w > .995 ? [0, 1] : [a, a + w]; show(); };
     const after = () => {
@@ -210,7 +223,8 @@
     const show = () => { paint(); after(); };
     const paint = () => {
       const s = good[now]; if (!s) return;
-      names.hidden = good.length < 2;
+      names.hidden = good.length < 2; regs.hidden = places_.length < 2;
+      regs.innerHTML = places_.map(q => `<button data-p="${q}" aria-pressed="${q === place}">${q}</button>`).join("");
       names.innerHTML = good.map((x, i) => `<button data-i="${i}" aria-pressed="${i === now}">${x.name}</button>`).join("");
       const p = s.data.pts, long = (p[p.length - 1][0] - p[0][0]) / D / 365.25, dense = p.length / long > 40;
       const have = (c.ranges || Object.keys(LABEL).filter(k => k !== "jan" && k !== "near")).filter(r => r === "all" || (r === "3m" ? dense : parseInt(r) < long));
@@ -237,7 +251,14 @@
       show(); });
     el.addEventListener("click", e => { const b = e.target.closest("button[data-i], button[data-r]"); if (!b) return; if (b.dataset.i) { now = +b.dataset.i; if (range === "picture") range = c.start; } else range = b.dataset.r; zoom = [0, 1]; focus = null; show(); });
     // only what has its file; nothing at all: the chart is left out, the pictures around it stay
-    const load = () => Promise.all(c.series.map(s => read(s).then(data => data.pts.length > 1 ? Object.assign(s, { data }) : null).catch(() => null))).then(all => { good = all.filter(Boolean); good.length ? show() : el.remove(); });
+    const get = list => Promise.all(list.map(s => read(s).then(data => data.pts.length > 1 ? Object.assign(s, { data, place }) : null).catch(() => null))).then(all => all.filter(Boolean));
+    const load = () => get(c.regions ? c.regions[place] : c.series).then(all => { good = loaded[place] = all; good.length ? show() : el.remove(); });
+    // another region: the same source and period stay chosen where that region has them
+    el.addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (!b || b.dataset.p === place) return;
+      const was = good[now] && good[now].name; place = b.dataset.p; regs.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", q === b)); box.style.opacity = .4;
+      const mine = place; (loaded[mine] ? Promise.resolve(loaded[mine]) : get(c.regions[mine])).then(all => { if (mine !== place) return; box.style.opacity = "";
+        if (!all.length) { good = []; box.innerHTML = '<p class="tc-note">These numbers could not be loaded. Try again later.</p>'; return; }
+        loaded[mine] = good = all; now = Math.max(0, all.findIndex(s => s.name === was)); zoom = [0, 1]; focus = null; show(); }); });
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(x => { if (x.some(q => q.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "400px" }); o.observe(el); } else load();
     let w = window.innerWidth; window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - w) > 60) { w = window.innerWidth; show(); } });
   });

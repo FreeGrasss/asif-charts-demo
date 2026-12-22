@@ -3,6 +3,16 @@
   "date": "2026-12-22",
   "items": [
    {
+    "what": "Any year, any period: the Antarctic and both poles together",
+    "note": "Choose Arctic, Antarctic or Global above the chart. Also on the Antarctica and Global sea ice pages.",
+    "page": "./"
+   },
+   {
+    "what": "The leads animation on the front page",
+    "note": "A link to the forum favourite at seaice.de, until we may show it here.",
+    "page": "./#leads"
+   },
+   {
     "what": "Download the data: look inside a file first",
     "note": "Click a row for a chart, the newest lines and what every column means.",
     "page": "data.html"

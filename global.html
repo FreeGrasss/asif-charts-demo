@@ -30,6 +30,8 @@
   </section>
   <p class="intro">All the sea ice on Earth, Arctic and Antarctic added up. It peaks around early November and is smallest in February. For decades a small gain in the Antarctic hid part of the Arctic's loss; since 2016 both poles are below normal. Discuss it on the forum: <a href="https://forum.arctic-sea-ice.net/index.php/topic,2136.0.html">Global sea ice area and extent data</a>. See also <a href="charts.html">the Arctic</a> and <a href="antarctica.html">Antarctica</a>.</p>
 
+  <div class="timechart" data-chart="extent" data-region="Global" style="margin:1.2rem 0"></div>
+
   <div class="grid" style="margin-top:1.2rem">
     <figure class="card" style="margin:0"><img src="charts/global/Global%20extent.png" alt="Global sea ice extent, every year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Extent: this year against every year since 1979</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/global/Global%20anomaly.png" alt="Global sea ice extent compared with normal" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Compared with normal since 1979, and which pole it comes from</figcaption></figure>
@@ -58,6 +60,7 @@
     document.getElementById("glob-status").classList.toggle("cold", s.rank_low > 3);
   }).catch(() => document.getElementById("glob-status").remove());
 </script>
+<script src="timechart.js?v=9"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>

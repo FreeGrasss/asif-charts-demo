@@ -31,6 +31,8 @@
   <p class="intro">The other pole runs on the opposite calendar: the ice melts from October to February and grows back until September. Until 2015 Antarctic sea ice slowly increased; since 2016 it has mostly been far below normal. Discuss it on the forum: <a href="https://forum.arctic-sea-ice.net/index.php/topic,1759.0.html">Antarctic sea ice extent and area</a> · <a href="https://forum.arctic-sea-ice.net/index.php/topic,1760.0.html">Thwaites Glacier</a> · <a href="https://forum.arctic-sea-ice.net/index.php/topic,429.0.html">Pine Island Glacier</a>.</p>
 
   <div class="panel-head" style="margin-top:1.5rem"><h2>Extent and area</h2><span class="src">Source: NSIDC Sea Ice Index v4, EUMETSAT OSI SAF</span></div>
+  <div class="timechart" data-chart="extent" data-region="Antarctic" style="margin:1.2rem 0"></div>
+
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/antarctic/Antarctic%20extent.png" alt="Antarctic sea ice extent, every year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Extent: this year against every year since 1979</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/antarctic/Antarctic%20anomaly.png" alt="Antarctic sea ice extent compared with normal" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Compared with normal, every day since 1979</figcaption></figure>
@@ -102,6 +104,7 @@
     }).catch(() => {});
   })();
 </script>
+<script src="timechart.js?v=9"></script>
 <script src="lightbox.js?v=4"></script>
 </body>
 </html>
