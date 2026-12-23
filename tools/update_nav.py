@@ -33,6 +33,7 @@ MENU = [
         ("Antarctica", "antarctica.html"),
         ("Glaciers &amp; ice sheets", "glaciers.html"),
         ("El Niño &amp; La Niña", "enso.html"),
+        ("Drought, fire &amp; floods", "drought.html"),
         ("Tara Polar Station", "tara.html"),
         ("Webcams", "webcams.html"),
     ]),

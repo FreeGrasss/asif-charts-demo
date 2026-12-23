@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drought, fire &amp; floods | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The water of the great Arctic rivers, wildfires seen from space, burnt area per country, drought maps and flood warnings, updated every day.">
+<link rel="stylesheet" href="style.css?v=20261224m">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Drought, fire &amp; floods</h1>
+  <p>Too little water, too much water, and what burns. And what it means for the Arctic.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group active"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="drought.html" class="active">Drought, fire &amp; floods</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <p class="intro" id="earth-wait">What happens on land reaches the ice. The great rivers bring warm, fresh water to the Arctic Ocean every spring. Smoke and soot from the northern fires land on snow and ice, and dark snow melts faster.</p>
+
+  <section class="earth-part" id="rivers-box">
+  <div class="panel-head"><h2 id="rivers">The great Arctic rivers</h2><span class="src" id="rv-date"></span></div>
+  <p class="intro" id="rv-sum"></p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="rv-table"><thead><tr><th>River</th><th class="num">Today<span class="sub">m³ a second</span></th><th class="num">Normal<span class="sub">for today</span></th><th class="num">Difference</th><th class="num">This year<span class="sub">so far</span></th></tr></thead><tbody></tbody></table></div><p class="note">Click a river for the whole year, the forecast for the next month, and every year since 1997. These numbers come from a model that is fed with the weather, not from a gauge in the river. The real amount can differ, but the ups and downs are what counts here. In winter the rivers are small and frozen over; the flood comes in May and June.</p></div>
+  </section>
+
+  <section class="earth-part" id="fires-box">
+  <div class="panel-head" style="margin-top:2rem"><h2 id="fires">Fire report</h2><span class="src">Source: NASA FIRMS</span></div>
+  <div class="card fire-report" id="fire-report" hidden></div>
+  <p class="intro" id="fires-text"></p>
+  <div class="grid" id="fires-maps"></div>
+  </section>
+
+  <section class="earth-part" id="burnt-box">
+  <div class="panel-head" style="margin-top:2rem"><h2 id="burnt">How much burned this year?</h2><span class="src" id="fr-date"></span></div>
+  <p class="intro" id="fr-sum"></p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="fr-table"><thead><tr><th>Where</th><th class="num">So far<span class="sub">hectares</span></th><th class="num">Mean<span class="sub">same weeks</span></th><th class="num">Difference</th><th class="num">Place<span class="sub">1 is the most</span></th></tr></thead><tbody></tbody></table></div><p class="note">Click a row for the weeks and the years. Counted from space by the Global Wildfire Information System since 2012. Small fires are missed, and burning fields count too. The newest weeks can still change.</p></div>
+  </section>
+
+  <section class="earth-part" id="drought-box">
+  <div class="panel-head" style="margin-top:2rem"><h2 id="drought">Where is it too dry?</h2><span class="src">Source: Copernicus drought observatories</span></div>
+  <p class="intro">Drought is not the same as little rain. It is less than normal for that place and that time of the year. So the Sahara is not always in drought, and a wet country can be.</p>
+  <nav class="tabs" id="dr-tabs"></nav>
+  <div id="dr-map"></div>
+  </section>
+
+  <section class="earth-part" id="warn-box">
+  <div class="panel-head" style="margin-top:2rem"><h2 id="warnings">Floods and disasters now</h2><span class="src" id="wn-date"></span></div>
+  <p class="intro">From the disaster warning system of the European Union and the United Nations: all floods, and the droughts and fires that are serious.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="wn-table"><thead><tr><th>What</th><th>Where</th><th>Since</th></tr></thead><tbody></tbody></table></div></div>
+  </section>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Read more</h2></div>
+  <div class="links">
+    <section class="card"><h2>Live maps</h2><ul>
+      <li><a href="https://firms.modaps.eosdis.nasa.gov/map/">NASA FIRMS</a> <span>every fire, a few hours old</span></li>
+      <li><a href="https://gwis.jrc.ec.europa.eu/">GWIS</a> <span>fires and fire danger, whole world</span></li>
+      <li><a href="https://global-flood.emergency.copernicus.eu/">GloFAS</a> <span>floods, forecast for the whole world</span></li>
+      <li><a href="https://drought.emergency.copernicus.eu/">European and Global Drought Observatory</a> <span>all drought maps</span></li>
+      <li><a href="https://atmosphere.copernicus.eu/">CAMS</a> <span>smoke in the air</span></li></ul></section>
+    <section class="card"><h2>About the numbers</h2><ul>
+      <li>Rivers: Copernicus GloFAS, through <a href="https://open-meteo.com/en/docs/flood-api">Open-Meteo</a> (CC BY 4.0)</li>
+      <li>Burnt area: GWIS, through <a href="https://ourworldindata.org/grapher/weekly-area-burnt-by-wildfires">Our World in Data</a> (CC BY 4.0)</li>
+      <li>Drought: © European Union, Copernicus Emergency Management Service (CC BY 4.0)</li>
+      <li>Warnings: <a href="https://www.gdacs.org/">GDACS</a>, for information only: follow your own authorities</li>
+      <li><a href="https://github.com/FreeGrasss/asif-earth">The script that makes it all</a></li></ul></section>
+  </div>
+  <section class="card cta" style="margin-top:1rem">
+    <div><h2>Talk about it on the forum</h2><p>Every subject has its own thread.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1368.0.html">Wildfires</a><a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/topic,1232.0.html">Arctic wildfires</a><a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/topic,3395.0.html">Drought</a><a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/topic,1951.0.html">Floods</a><a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/topic,3034.0.html">River ice and discharge</a></div>
+  </section>
+</main>
+
+<footer>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script src="rows.js?v=1"></script>
+<script src="earth.js?v=1"></script>
+<script src="lightbox.js?v=9"></script>
+</body>
+</html>

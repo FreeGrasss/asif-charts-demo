@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "New page: Drought, fire & floods",
+    "note": "The great Arctic rivers, a fire report every day, burnt area per country, drought maps and flood warnings.",
+    "page": "drought.html",
+    "more": "Under Topics. The rivers come with their normal for the date, every year since 1997 and a forecast for a month. The fire report counts NASA's hot spots of the last whole day, and can be copied for the forum. The drought maps are from Copernicus. Click a row in a table for the years behind it."
+   },
+   {
+    "what": "Extra sunlight per sea",
+    "note": "How much more sun every Arctic sea took in because it had less ice than normal.",
+    "page": "regional.html#sunlight-head",
+    "more": "A sea that loses its ice in June, when the sun is high, takes in much more warmth than one that opens in August. The chart shows that for every sea, for every year since 2005, and every summer since 1979 behind a click. It is our own simple version of the albedo-warming potential of Nico Sun."
+   },
+   {
     "what": "Million by million",
     "note": "How many days the ice needs for every million km², for every year since 1979. For the freezing season and the melting season.",
     "page": "charts.html#million",
