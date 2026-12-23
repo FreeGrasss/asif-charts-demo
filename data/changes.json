@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "The old HYCOM colours are back",
+    "note": "For the ice thickness there is a ready set called Old HYCOM: thin ice red, thick ice blue and purple.",
+    "page": "./#hycom-head",
+    "more": "They are the colours of the HYCOM maps that were on the Ice maps page. They take the place of Rainbow for the thickness. In the standard colours it is the other way round: there, thick ice is red."
+   },
+   {
     "what": "HYCOM: one box for all the colour settings",
     "note": "The ready colours never change any more. Change something, and you get a set of your own, with steps of any size.",
     "page": "./#hycom-head",
