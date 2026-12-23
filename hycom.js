@@ -185,7 +185,12 @@
     put("hy-z", near); if ($("hy-zt")) $("hy-zt").textContent = nice(m.z); put("hy-lo", m.r[0] * 100); put("hy-hi", m.r[1] * 100); if ($("hy-rt")) $("hy-rt").textContent = `${nice(value(S, m.r[0]))} to ${nice(value(S, m.r[1]))}`; put("hy-hue", m.h); put("hy-sat", m.s); $("hy-dark").checked = darkLand();
     el.querySelectorAll("[data-i]").forEach(e => { if (document.activeElement !== e) e.value = m.cols[+e.dataset.i]; }); };
   const box2 = $("hy-set"), open = on => { opened = on; const sets = $("hy-sets"); if (on) box2.insertBefore(sets, $("hy-body")); else document.querySelector(".hy-colours").append(sets); $("hy-open").hidden = on; settings(); if (on && innerWidth <= 960) box2.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
-  $("hy-open").onclick = () => open(!opened);
+  $("hy-open").onclick = () => open(true);
+  // a click next to the box closes it. Dragging the map and its own buttons (play, zoom) don't, so you can look around while you choose; the click on the map that closes the box doesn't also play
+  let down = null; addEventListener("pointerdown", e => { down = opened ? { x: e.clientX, y: e.clientY, in: e.composedPath().includes(box2) } : null; }, true);
+  addEventListener("click", e => { if (!opened || !down || down.in || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return; const path = e.composedPath(); if (path.includes(box2) || path.some(n => /^(BUTTON|INPUT)$/.test(n.tagName) && stage.contains(n))) return;
+    open(false); if (e.target === canvas) e.stopPropagation(); }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape" && opened && !document.fullscreenElement) open(false); });
   box2.addEventListener("input", e => { const x = e.target, v = +x.value; if (x.id === "hy-name") { const m = saved(palette(key)); m.name = x.value.trim() || "My colours"; keep(); const b = $("hy-pals").querySelector('[aria-pressed="true"]'); if (b) b.lastChild.textContent = m.name; return; }
     if (x.id === "hy-dark") { look.dark = x.checked; return recolour(); }
     if (x.dataset.i) return change(m => m.cols[+x.dataset.i] = x.value); if (x.id === "hy-z") return change((m, q) => q.z = sizes(key)[v]); if (x.id === "hy-hue") return change(m => m.h = v); if (x.id === "hy-sat") return change(m => m.s = v);
