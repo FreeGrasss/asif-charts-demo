@@ -24,7 +24,7 @@
   <div class="glance" id="glance"></div>
   <div class="card glance-new" id="glance-new" hidden></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
+  <div class="panel-head" style="margin-top:2rem" id="season"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <section id="panel" role="tabpanel"></section>
 
@@ -161,6 +161,16 @@
     tabs.appendChild(b); freshness.tab(b, enc((ds.report || ds.data) + "_Report.txt"));
   });
   show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
+
+  // a link to a part of this page (./#season, from the short daily version on the forum): parts above it fill in later and push
+  // it down, so keep it in place until the visitor does something, for five seconds at most
+  const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (goal) {
+    const stay = new ResizeObserver(() => goal.scrollIntoView({ behavior: "instant" })), stop = () => stay.disconnect();
+    stay.observe(document.body);
+    for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, stop, { once: true, passive: true });
+    setTimeout(stop, 5000);
+  }
 
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())

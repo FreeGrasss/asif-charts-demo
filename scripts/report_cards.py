@@ -325,7 +325,7 @@ def summary(done):
     n = first[2].get("shift")
     if n and abs(n) >= 2:
         out += ["", f"The {'melting' if first[1]['melting'] else 'freezing'} season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} the average of the 2010s."]
-    return "\n".join(out + ["", f"[url={SITE}]All charts, tables and the full report[/url]", ""])
+    return "\n".join(out + ["", f"[url={SITE}#season]All charts, tables and the full report[/url]", ""])
 
 
 def paragraph(fig, text, x, y, chars, size, color=INK, weight="normal"):
