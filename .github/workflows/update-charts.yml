@@ -42,7 +42,7 @@ jobs:
 
       - name: Install packages
         run: |
-          pip install pandas numpy matplotlib openpyxl xarray netCDF4 pillow tifffile
+          pip install pandas numpy matplotlib openpyxl xarray netCDF4 scipy pillow tifffile
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
 
       - name: Run chart scripts
@@ -69,6 +69,7 @@ jobs:
           python ../scripts/regional.py || echo "::warning::Regional script failed"
           python ../scripts/sunlight.py || echo "::warning::Extra sunlight failed"
           python ../scripts/masks.py || echo "::warning::Extra masks failed"
+          python ../scripts/masks_more.py || echo "::warning::All seas at a glance failed"
           python ../scripts/snow_ocean.py || echo "::warning::Snow/ocean script failed"
           python ../scripts/greenland.py || echo "::warning::Greenland script failed"
           python ../scripts/glaciers.py || echo "::warning::Glaciers script failed"

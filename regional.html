@@ -6,7 +6,7 @@
 <title>Regional seas | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC and OSI SAF.">
-<link rel="stylesheet" href="style.css?v=20261224s">
+<link rel="stylesheet" href="style.css?v=20261224u">
 </head>
 <body>
 
@@ -20,14 +20,13 @@
 </header>
 
 <main>
-  <div class="panel-head"><h2>All seas at a glance</h2><span class="src" id="src-label">Source: NSIDC Sea Ice Index v4, regional data</span></div>
-  <nav class="tabs" id="src-tabs" style="margin-bottom:.75rem"><button class="tab" data-src="nsidc" aria-selected="true">NSIDC</button><button class="tab" data-src="osi">OSI SAF</button></nav>
-  <p class="intro">NSIDC and OSI SAF measure the same seas with different methods and <a href="#masks">different borders between the seas</a>, so their numbers differ (<a href="differences.html">why?</a>). NSIDC's regional numbers, extent as well as area, are averages of the last five days; its extent of the whole Arctic, on the other pages, is a value per single day. Each small chart is one sea. Red is this year, blue the 2010s average, and the shaded band the lowest and highest values since 1979. Pick a sea below for the full charts.</p>
-  <div class="grid">
-    <figure class="card wide" style="margin:0"><img id="overview" src="charts/regional/Regional%20overview.png" alt="Sea ice extent for every Arctic sea" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Sea ice extent per sea</figcaption></figure>
-  </div>
+  <div class="panel-head"><h2>All seas at a glance</h2><span class="src">Click a sea for a large chart</span></div>
+  <div id="seas-box"></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Pick a sea</h2><span class="src" id="region-status"></span></div>
+  <div class="panel-head" style="margin-top:2.2rem"><h2>The numbers of the institutes themselves</h2><span class="src" id="src-label">Source: NSIDC Sea Ice Index v4, regional data</span></div>
+  <p class="intro">NSIDC and OSI SAF publish numbers per sea too, each with its own method and <a href="#masks">its own borders</a>, so they differ from each other (<a href="differences.html">why?</a>) and a little from the charts above. NSIDC's are averages of the last five days.</p>
+  <nav class="tabs" id="src-tabs" style="margin-bottom:.75rem"><button class="tab" data-src="nsidc" aria-selected="true">NSIDC</button><button class="tab" data-src="osi">OSI SAF</button></nav>
+<span id="region-status" hidden></span>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <div class="grid" id="region"></div>
   <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Regional data from NSIDC</a> <a href="https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/">Regional data from OSI SAF</a></div>
@@ -53,9 +52,10 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="rows.js?v=2"></script>
+<script src="rows.js?v=3"></script>
 <script src="sunlight.js?v=1"></script>
 <script src="masks.js?v=2"></script>
+<script src="seas.js?v=1"></script>
 <script>
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())

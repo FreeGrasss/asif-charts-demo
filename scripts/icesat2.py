@@ -20,6 +20,8 @@ import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+import navy
 import xarray as xr
 
 OUT = Path("volume")
@@ -112,17 +114,17 @@ def main():
     # map of the latest month
     h = latest_h
     fig, ax = plt.subplots(figsize=(8.6, 10.4))
-    ax.set_facecolor(OCEAN)
+    ax.set_facecolor(navy.SEA)
     land = nsidc_land(h.shape)
     if land is not None:
-        ax.imshow(np.where(land, 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest")
-    im = ax.imshow(np.where(h > 0, h, np.nan), cmap="nipy_spectral_r", vmin=0, vmax=5, interpolation="nearest")
+        ax.imshow(np.where(land, 1, np.nan), cmap=mcolors.ListedColormap([navy.LAND]), interpolation="nearest")
+    im = ax.imshow(np.where(h > 0, h, np.nan), cmap=navy.CMAP, norm=navy.NORM, interpolation="nearest")
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():
         s.set_visible(False)
     m = pd.Timestamp(latest[0] + "-01")
     ax.set_title(f"Sea ice thickness measured by ICESat-2 | {m:%B %Y}", fontsize=12.5, fontweight="bold", color=INK, pad=10)
-    fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="max").set_label("Ice thickness (m)", color=INK)
+    fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7, ticks=navy.TICKS).set_label("Ice thickness (m)", color=INK)
     fig.text(0.98, 0.008, CREDIT, ha="right", fontsize=7, style="italic", color=INK)
     fig.text(0.02, 0.035, "Monthly average, measured by laser from space. September to April only: no data in the melt season.",
              ha="left", fontsize=8.5, color=INK)

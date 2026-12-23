@@ -20,10 +20,10 @@ window.openRows = (table, html) => {
 // lines: [{ name, points: [[year, value]], colour, dash, dots }]; options: unit, zero (draw the zero line), trend (a straight line through the first), now (year in red), label
 window.yearChart = (lines, o = {}) => {
   const phone = innerWidth < 700, W = phone ? 400 : 620, H = phone ? 250 : 270, L = 44, R = W - (lines.length > 1 ? o.right || 82 : 12), T = 22, B = H - 24;
-  const all = lines.flatMap(l => l.points).filter(p => p[1] != null), xs = all.map(p => p[0]), ys = all.map(p => p[1]).concat(o.zero ? [0] : []);
+  const all = lines.flatMap(l => l.points).filter(p => p[1] != null), xs = all.map(p => p[0]), ys = all.map(p => p[1]).concat(o.zero || o.floor ? [0] : []);
   if (!all.length) return "";
   const x0 = Math.min(...xs), x1 = Math.max(...xs), span = Math.max(...ys) - Math.min(...ys) || 1, step = [.05, .1, .2, .25, .5, 1, 2, 5, 10, 20, 50, 100].find(s => span / s <= 6) || 200;
-  const y0 = Math.floor((Math.min(...ys) - span * .04) / step) * step, y1 = Math.ceil((Math.max(...ys) + span * .04) / step) * step, x = v => L + 8 + (v - x0) / (x1 - x0 || 1) * (R - L - 16), y = v => B - (v - y0) / (y1 - y0) * (B - T), dec = step < .1 || step === .25 ? 2 : step < 1 ? 1 : 0;
+  const y0 = o.floor ? 0 : Math.floor((Math.min(...ys) - span * .04) / step) * step, y1 = Math.ceil((Math.max(...ys) + span * .04) / step) * step, x = v => L + 8 + (v - x0) / (x1 - x0 || 1) * (R - L - 16), y = v => B - (v - y0) / (y1 - y0) * (B - T), dec = step < .1 || step === .25 ? 2 : step < 1 ? 1 : 0;
   let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>${o.unit ? `<text x="${L}" y="14">${o.unit}</text>` : ""}`;
   for (let v = y0; v <= y1 + step / 9; v += step) { const zero = o.zero && Math.abs(v) < step / 9; g += `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="${zero ? "#13293d" : "#9fb7c6"}"${zero ? ' stroke-width="1.5"' : ' stroke-dasharray="3 4" opacity=".7"'}/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${zero ? "0" : (o.zero && v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(dec)}</text>`; }
   const every = [1, 2, 5, 10, 20].find(s => (x1 - x0) / s <= (phone ? 5 : 9)) || 50;

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Daily Arctic sea ice volume and a thickness map from the US Navy's global
+"""Daily Arctic sea ice volume from the US Navy's global
 ocean and sea ice model (ESPC-D V02: HYCOM + CICE), read over OPeNDAP.
 
 Based on Freegrass's HYCOM map generator.
 
-Keeps a growing table in volume/hycom_volume.csv (one row per day, 12:00 UTC) and
-writes (run from the charts folder):
-  volume/HYCOM volume.png         - daily volume, every year on top of each other
-  volume/HYCOM thickness map.png  - ice thickness on the latest day
+Keeps a growing table in volume/hycom_volume.csv (one row per day, 12:00 UTC); volume/hycom_volume_all.csv
+is that table with the backfill. Run from the charts folder. The chart is drawn in the page (volume.html), the map is hycom.js.
 
 Volume = sum over grid cells north of 40N of thickness x concentration x cell area.
 Each run adds at most MAX_NEW_DAYS missing days (set HYCOM_BACKFILL to a larger number
@@ -18,7 +16,6 @@ import os
 import pathlib
 import time
 
-import matplotlib.colors as mcolors
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
@@ -31,7 +28,6 @@ BACKFILL = "HYCOM_BACKFILL" in os.environ
 CSV = OUT / ("hycom_backfill.csv" if BACKFILL else "hycom_volume.csv")
 OTHER = OUT / ("hycom_volume.csv" if BACKFILL else "hycom_backfill.csv")
 STRIDE = 4            # use every 4th grid point for the volume sum (0.16 deg): plenty for a total
-MAP_STRIDE = 2        # finer grid for the map
 MAX_NEW_DAYS = int(os.environ.get("HYCOM_BACKFILL", "5"))
 INK = "#13293d"
 CURRENT = "#e10600"
@@ -118,77 +114,12 @@ def update_table(ds):
     return table, latest_i, i0
 
 
-def volume_chart(table):
-    table = table.copy()
-    table["date"] = pd.to_datetime(table["date"])
-    table = table[table["volume"] > 0]
-    base = datetime.datetime(2001, 1, 1)
-    fig, ax = plt.subplots(figsize=(12, 6.5))
-    years = sorted(table["date"].dt.year.unique())
-    for i, y in enumerate(years):
-        d = table[table["date"].dt.year == y]
-        x = [base + datetime.timedelta(days=int(t.dayofyear) - 1) for t in d["date"]]
-        last = y == years[-1]
-        ax.plot(x, d["volume"], color=CURRENT if last else COLORS[i % len(COLORS)], lw=2.8 if last else 1.8, label=str(y))
-    lastrow = table.iloc[-1]
-    ax.set_title(f"Arctic sea ice volume, US Navy HYCOM/CICE model (1000 km³) | {lastrow['date']:%d-%b-%Y}: {lastrow['volume']:.2f}",
-                 fontsize=12, fontweight="bold", color=INK, pad=12)
-    ax.set_facecolor("#eaf3f8"); ax.grid(True, linestyle="--", alpha=0.5)
-    for s in ax.spines.values():
-        s.set_color("#9bbfd4")
-    ax.set_ylabel("Volume (1000 km³)", color=INK)
-    ax.xaxis.set_major_locator(mdates.MonthLocator()); ax.xaxis.set_major_formatter(mdates.DateFormatter("%b"))
-    ax.set_xlim(base, base + datetime.timedelta(days=364)); ax.set_ylim(bottom=0)
-    ax.legend(loc="upper right", frameon=False)
-    ax.annotate(CREDIT, xy=(1, 0), xycoords="axes fraction", xytext=(0, -52), textcoords="offset points", ha="right", va="top", annotation_clip=False, fontsize=8, style="italic", color=INK)
-    ax.annotate("Model data, available since August 2024. Daily values at 12:00 UTC.", xy=(0, 0), xycoords="axes fraction", xytext=(0, -36), textcoords="offset points", ha="left", va="top", annotation_clip=False, fontsize=8, color=INK)
-    fig.savefig(OUT / "HYCOM volume.png", dpi=150, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-
-
-def thickness_map(ds, ti):
-    lat, lon = ds.lat.values, ds.lon.values
-    i0 = int(np.searchsorted(lat, 55))
-    la, lo = lat[i0::MAP_STRIDE], lon[::MAP_STRIDE]
-    h = ds["sih"].isel(time=ti, lat=slice(i0, None, MAP_STRIDE), lon=slice(None, None, MAP_STRIDE)).values
-    c = ds["sic"].isel(time=ti, lat=slice(i0, None, MAP_STRIDE), lon=slice(None, None, MAP_STRIDE)).values
-    LON, LAT = np.meshgrid(lo, la)
-    r = 2 * R * np.tan(np.deg2rad(90 - LAT) / 2)
-    a = np.deg2rad(LON + 45)  # rotate so Greenland/Canada sit at the bottom left, Siberia top right
-    x, y = r * np.sin(a), -r * np.cos(a)
-    land = np.isnan(c)  # the model has no concentration over land; open water is 0
-    hv = np.where((np.nan_to_num(c) >= 0.15) & ~land, np.nan_to_num(h), np.nan)
-    fig, ax = plt.subplots(figsize=(9, 9))
-    ax.set_facecolor("#1d3d5c")
-    ax.pcolormesh(x, y, np.where(land, 1, np.nan), cmap=mcolors.ListedColormap(["#c9c2b4"]), shading="auto")
-    im = ax.pcolormesh(x, y, hv, cmap="viridis", vmin=0, vmax=4, shading="auto")
-    lim = 3600
-    ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect("equal")
-    ax.set_xticks([]); ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02, extend="max"); cb.set_label("Ice thickness (m)", color=INK)
-    when = to_time(ds["time"].values[ti])
-    ax.set_title(f"Arctic sea ice thickness, US Navy HYCOM/CICE model | {when:%d %b %Y %H:%M} UTC",
-                 fontsize=12, fontweight="bold", color=INK, pad=10)
-    fig.text(0.98, 0.02, CREDIT, ha="right", fontsize=7, style="italic", color=INK)
-    fig.text(0.02, 0.02, "Dark blue: open water. Grey: land.", ha="left", fontsize=8, color=INK)
-    fig.savefig(OUT / "HYCOM thickness map.png", dpi=130, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-
-
 def main():
     OUT.mkdir(exist_ok=True)
     ds = open_ds()
     table, latest_i, _ = update_table(ds)
     if len(table):
-        volume_chart(table)
         table.to_csv(OUT / "hycom_volume_all.csv", index=False)
-    try:
-        thickness_map(ds, latest_i)
-        print("[HYCOM] thickness map saved")
-    except Exception as e:
-        print(f"[HYCOM] map failed: {e}")
 
 
 if __name__ == "__main__":

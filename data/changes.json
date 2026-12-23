@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "The volume page is new",
+    "note": "How much ice there is in four numbers, one chart for all sources, and the same colours on every map of thickness.",
+    "page": "volume.html",
+    "more": "The page was a pile of charts from four sources. Now it starts with the answer, then the large chart, the map of the US Navy that you can play, the measurements from space, and what is gone since 1979. A colour means the same thickness on every map now, so a model and a measurement can be laid side by side."
+   },
+   {
+    "what": "All seas at a glance, with your own choice of borders",
+    "note": "Choose who measured the ice and who drew the borders between the seas.",
+    "page": "regional.html",
+    "more": "The fourteen small charts are drawn in the page now, from the ice maps themselves. Pick one of five masks, extent or area, and click a sea for a large chart. The maps of Bremen and MASIE will join as soon as all their days have been counted."
+   },
+   {
     "what": "A new look",
     "note": "The wind of today behind the title, and a dark stage for the films and HYCOM.",
     "page": "index.html",

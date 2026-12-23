@@ -673,6 +673,7 @@ header { text-align: left; padding-bottom: 2.6rem; border-bottom: 3px solid var(
   background: linear-gradient(90deg, rgba(5,16,28,.93) 0%, rgba(5,16,28,.72) 45%, rgba(5,16,28,.12) 85%), linear-gradient(0deg, rgba(5,16,28,.7) 0, rgba(5,16,28,0) 45%),
     url("https://freegrasss.github.io/asif-gifs/header.jpg") 60% 42% / cover no-repeat, url("assets/banner.jpg") center 40% / cover no-repeat, #05101c; }
 header::after { display: none; }
+header > div:has(> .site-nav) { text-align: center; }
 header > .eyebrow, header > h1, header > p, header > .updated { display: block; width: 100%; max-width: 1060px; margin-left: auto; margin-right: auto; }
 header h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.04; }
 header > .eyebrow { color: #ffa477; letter-spacing: .18em; margin-bottom: .5rem; }
@@ -697,3 +698,11 @@ main { margin-top: 2.2rem; }
 .night .hy-set { --ink: #0e2233; --ink-soft: #52667a; --card: #fff; --line: #dbe5ec; --accent: #0b6e99; --accent-dark: #084d6c; --ice: #f6f9fb; background: #fff; color: var(--ink); }   /* the box with the settings stays light */
 .night .hy-set button, .night .hy-set .hy-pals button, .night .hy-set .hy-seas button { background: #fff; color: var(--ink); } .night .hy-set .hy-seas button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
 @media (max-width: 879px) { header { padding-top: 8rem; } } @media (max-width: 600px) { header { padding-top: 10.6rem; padding-bottom: 2.4rem; } header .credit { bottom: .4rem; } .panel-head h2 { font-size: 1.45rem; } .night { padding-top: 1.6rem; padding-bottom: 1.8rem; } }
+
+/* all seas at a glance (seas.js) */
+.se-pick { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; margin-bottom: .9rem; } .se-pick b { display: block; font-size: .85rem; margin-bottom: .3rem; } .se-pick .tabs { margin: 0; gap: .35rem; } .se-pick .tab { padding: .42rem .8rem; font-size: .92rem; } .tab:disabled { opacity: .38; cursor: default; }
+.se-key { white-space: nowrap; margin-left: .5rem; } .se-key i { display: inline-block; width: 1.2rem; height: 3px; border-radius: 2px; vertical-align: 4px; margin-right: .3rem; } .se-key i.wide { height: .7rem; background: #bcdcea; vertical-align: -1px; }
+.se-grid + .feed-src { margin-top: .8rem; } .se-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; grid-auto-flow: dense; } .se-grid .card { font: inherit; text-align: left; color: var(--ink); cursor: pointer; padding: .65rem .7rem .4rem; min-width: 0; display: flex; flex-direction: column; justify-content: flex-start; } .se-grid svg { margin-top: auto; } .se-grid .card:hover { border-color: var(--accent); } .se-grid .big { grid-column: 1 / -1; }
+.se-grid b { display: block; font-size: .95rem; line-height: 1.25; } .se-grid span { display: block; font-size: .78rem; color: var(--ink-soft); margin: .1rem 0 .35rem; } .se-grid svg { display: block; width: 100%; } .se-grid svg text { font: 500 10px system-ui, sans-serif; fill: #52667a; } .se-grid .big svg text { font-size: 13px; } .se-grid .big b { font-size: 1.2rem; }
+@media (max-width: 960px) { .se-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 460px) { .se-grid { grid-template-columns: minmax(0, 1fr); } .se-key { margin-left: 0; margin-right: .6rem; } }
+.vol-four { grid-template-columns: repeat(4, 1fr) !important; } @media (max-width: 900px) { .vol-four { grid-template-columns: 1fr 1fr !important; } }

@@ -27,6 +27,8 @@ import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+
+import navy
 import xarray as xr
 
 OUT = "thickness"
@@ -148,18 +150,18 @@ def history():
     log("mean map:", count.max((1, 2)))
 
 
-def draw(field, land, title, name, cmap, norm, label, note, grey):
+def draw(field, land, title, name, cmap, norm, label, note, grey):          # grey: the map of the difference; otherwise thickness, in the colours of navy.py
     fig, ax = plt.subplots(figsize=(8.6, 9.0))
     fig.subplots_adjust(top=0.94, bottom=0.12, left=0.02, right=0.98)
-    ax.set_facecolor("#eaf3f8")
-    ax.imshow(np.where(land, 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest", extent=(0, 1, 0, 1))
+    ax.set_facecolor("#eaf3f8" if grey else navy.SEA)
+    ax.imshow(np.where(land, 1, np.nan), cmap=mcolors.ListedColormap([LAND if grey else navy.LAND]), interpolation="nearest", extent=(0, 1, 0, 1))
     im = ax.imshow(np.ma.masked_invalid(field), cmap=cmap, norm=norm, interpolation="nearest", extent=(0, 1, 0, 1))
     ax.set_xticks([]); ax.set_yticks([])
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_title(title, fontsize=12.5, fontweight="bold", color=INK, pad=10)
     bar = fig.add_axes([0.2, 0.085, 0.6, 0.016])
-    ticks = norm.boundaries if grey else norm.boundaries[::2]
+    ticks = norm.boundaries if grey else navy.TICKS
     c = fig.colorbar(im, cax=bar, orientation="horizontal", ticks=ticks)
     c.set_ticklabels([f"{x:+g}".replace("-", "\u2212") if grey else f"{x:g}" if x > .1 else "0" for x in ticks])
     c.set_label(label, fontsize=9, color=INK)
@@ -187,15 +189,18 @@ def main():
             rows.append((d.isoformat(), last[1]["volume"], last[1]["thickness"], last[1]["area"]))
         except Exception as e:
             log(files[d], e)
+    if last is None and files:                               # nothing new: draw the newest map again, so that a change in the drawing shows at once
+        try:
+            last = (max(files), read(files[max(files)]))
+        except Exception as e:
+            log("the newest map could not be read again:", e)
     t = write(rows, old)
     log(f"{len(new)} new days; {len(t)} in the table, to {t['date'].max()}: {t.iloc[-1].to_dict()}")
     if last is None:
         return
     day, r = last
     when = f"{day - dt.timedelta(days=3):%-d %b} to {day + dt.timedelta(days=3):%-d %b %Y}"
-    n = 14
-    levels = [.02, .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 3, 3.5, 4]
-    draw(np.where(r["sit"] > .02, r["sit"], np.nan), r["land"], f"Sea ice thickness measured from space | {when}", "Thickness.png", plt.get_cmap("viridis", n), mcolors.BoundaryNorm(levels, n, extend="max"),
+    draw(np.where(r["sit"] > .02, r["sit"], np.nan), r["land"], f"Sea ice thickness measured from space | {when}", "Thickness.png", navy.CMAP, navy.NORM,
          "Thickness of the ice, m", f"Mean {r['thickness']:.2f} m, volume {r['volume']:.1f} thousand km³", False)
     mean = usual(day)
     if mean is not None:

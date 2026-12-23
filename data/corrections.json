@@ -1,6 +1,40 @@
 [
  {
   "date": "2026-12-23",
+  "where": "Sea ice volume, the thickness map of the US Navy model",
+  "what": "The date in the title of the map was wrong: 1 January 2000.",
+  "found": "While the page was being rebuilt.",
+  "why": "The script took the last moment in the Navy's file. The time of that last moment was still zero, and zero is the first day of the model's calendar.",
+  "effect": "Only that one map. The chart and the numbers of the volume use the values of noon with their own date, and were right.",
+  "fix": "The map is gone. In its place stands the HYCOM map that can be played, which reads the date of every day.",
+  "page": [
+   "Sea ice volume",
+   "volume.html"
+  ],
+  "code": [
+   "scripts/hycom.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/hycom.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "where": "Regional seas, All seas at a glance",
+  "what": "Small spikes on 29 February in the blue line of the 2010s and in the shaded band.",
+  "found": "While the charts were being rebuilt.",
+  "why": "29 February exists only in leap years, so the average of that one day came from two years instead of ten.",
+  "effect": "One day a year, only in the overview of all seas. Every other day was right.",
+  "fix": "In years without a 29 February the middle of the days before and after is used.",
+  "page": [
+   "Regional seas",
+   "regional.html"
+  ],
+  "code": [
+   "scripts/masks_more.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/masks_more.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
   "where": "Daily charts and Why the numbers differ, Bremen's satellite",
   "what": "The text said that Bremen's series now comes from the new satellite AMSR3 too. We have no proof of that: Bremen makes AMSR3 maps beside its AMSR2 maps, and its long series names AMSR2.",
   "found": "A forum member pointed out that the page said nothing about the new satellite. Then every source was looked up again, in its own notices and data files.",

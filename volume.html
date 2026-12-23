@@ -6,7 +6,7 @@
 <title>Sea ice volume | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice volume and thickness: daily model volume, thickness maps and PIOMAS, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261224s">
+<link rel="stylesheet" href="style.css?v=20261224u">
 </head>
 <body>
 
@@ -20,37 +20,42 @@
 </header>
 
 <main>
-  <div class="panel-head" id="measured"><h2>Measured from space, every day</h2><span class="src">Source: CryoSat-2, Sentinel-3 and SMOS, <a href="https://spaces.awi.de/confluence/x/DwVmEQ">Alfred Wegener Institute</a> / ESA</span></div>
-  <p class="intro">The radar of CryoSat-2 and Sentinel-3 feels how high the ice floats, which tells how thick it is. SMOS sees the thin ice that the radar misses. The Alfred Wegener Institute joins them into one map a day, each made of seven days of measurements. It is only possible from mid October to mid April: on melting ice the method does not work. The numbers of volume and mean thickness are added up by this site from the maps.</p>
+  <div class="panel-head"><h2>How much ice is there?</h2><span class="src">Click a number for its chart</span></div>
+  <div class="glance vol-four" id="vol-now"></div>
+  <p class="intro" style="margin-top:1rem">Nobody can weigh the ice. A satellite can feel how high it floats, and a model can work out how it grows and melts. The two never give the same number, so <b>compare a source with itself</b>, year against year.</p>
+  <div class="timechart" data-chart="volume" id="chart"></div>
+
+  <div class="night">
+  <div class="panel-head" id="hycom-head"><h2>Where the thick ice is, every day</h2><a class="src" href="hycom.html">More about this model of the US Navy →</a></div>
+  <div id="hycom" data-front></div>
+  </div>
+
+  <div class="panel-head" id="measured"><h2>Measured from space this week</h2><span class="src">Source: CryoSat-2, Sentinel-3 and SMOS, <a href="https://spaces.awi.de/confluence/x/DwVmEQ">Alfred Wegener Institute</a> / ESA</span></div>
+  <p class="intro">Radar feels how high the thick ice floats, SMOS sees the thin ice that the radar misses. Together they make one map a day, each from seven days of measurements, from mid October to mid April. On melting ice it does not work. The colours of the left map are the same as above, so you can lay the model beside the measurement.</p>
   <div class="grid">
     <figure class="card" style="margin:0" data-watch="cs2smos" data-watch-mode="note"><img src="charts/thickness/Thickness.png" alt="Sea ice thickness measured by CryoSat-2, Sentinel-3 and SMOS" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Ice thickness, the newest seven days</figcaption></figure>
     <figure class="card" style="margin:0" data-watch="cs2smos" data-watch-mode="note"><img src="charts/thickness/Thickness%20anomaly.png" alt="Thicker or thinner than usual" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Thicker (blue) or thinner (red) than the mean of this date over sixteen winters</figcaption></figure>
   </div>
-  <div class="timechart" data-chart="thickness"></div>
-  <p class="feed-src">The production of the merged CryoSat-SMOS sea ice thickness data was funded by the ESA project SMOS &amp; CryoSat-2 Sea Ice Data Product Processing and Dissemination Service, and data from 2010 to today were obtained from AWI. Method: <a href="https://doi.org/10.5194/tc-11-1607-2017">Ricker et al. (2017)</a>. Data: <a href="https://doi.org/10.57780/sm1-4f787c3">ESA/AWI</a>.</p>
+  <div class="timechart" data-chart="thickness" id="thickness" style="margin-top:1rem"></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Daily volume from the US Navy model</h2><span class="src">Source: ESPC-D V02 (HYCOM + CICE), via HYCOM.org</span></div>
-  <p class="intro">The US Navy runs a global ocean and sea ice model every day. We read its ice thickness and concentration and add them up into a total Arctic volume. It is a model, not a measurement, but it updates every day of the year. The chart below also has the volume measured from space and PIOMAS.</p>
-  <div class="grid">
-    <figure class="card" style="margin:0"><img src="charts/volume/HYCOM%20volume.png" alt="Daily Arctic sea ice volume from the HYCOM/CICE model" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily volume, each year on top of each other · <a href="charts/volume/hycom_volume_all.csv" download>data (CSV)</a></figcaption></figure>
-    <figure class="card" style="margin:0"><img src="charts/volume/HYCOM%20thickness%20map.png" alt="Arctic sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness on the latest day</figcaption></figure>
-  </div>
+  <div class="panel-head" style="margin-top:2.4rem" id="long"><h2>What is gone since 1979</h2><span class="src">Source: PIOMAS, University of Washington</span></div>
+  <p class="intro" id="long-say">PIOMAS combines a model with observations and goes back to 1979.</p>
+  <figure class="card" style="margin:0"><div id="long-chart"></div><figcaption>The most and the least ice of every year. Every day since 1979 is in the large chart at the top: choose PIOMAS there</figcaption></figure>
 
-  <div class="timechart" data-chart="volume"></div>
-
-  <div class="panel-head" style="margin-top:2rem"><h2>PIOMAS</h2><span class="src">Source: PIOMAS, University of Washington Polar Science Center</span></div>
-  <p class="intro">PIOMAS combines a model with observations and goes back to 1979, so it shows the long-term decline best. New data used to come about once a month. The chart title says how far they go now.</p>
-  <div class="grid" id="panel" data-watch="piomas" data-watch-mode="note">
-    <figure class="card" style="margin:0"><img src="charts/PIOMAS%20Volume%201.png" alt="PIOMAS daily sea ice volume per year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Daily volume: this year compared with past decades and recent years</figcaption></figure>
-    <figure class="card" style="margin:0"><img src="charts/PIOMAS%20Volume%202.png" alt="PIOMAS yearly maximum and minimum volume" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yearly maximum and minimum since 1979 · <a href="charts/PIOMAS_Volume.csv" download>data (CSV)</a></figcaption></figure>
-  </div>
-
-  <div class="panel-head" style="margin-top:2rem"><h2>Measured with a laser: ICESat-2</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
-  <p class="intro">NASA's ICESat-2 measures the height of the ice with a laser, from September to April. The months come out some time after the fact. More maps on the <a href="maps.html">Ice maps</a> page.</p>
+  <div class="panel-head" style="margin-top:2.4rem" id="laser"><h2>Measured with a laser: ICESat-2</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
+  <p class="intro">NASA's satellite measures the height of the ice with a laser, from September to April. The months come out some time after the fact.</p>
   <div class="grid">
     <div class="timechart" data-chart="icesat2"></div>
-    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Ice thickness, latest month available, in the same colours</figcaption></figure>
   </div>
+
+  <div class="panel-head" style="margin-top:2.4rem"><h2>Which one should I use?</h2></div>
+  <div class="card table-wrap"><table class="data"><thead><tr><th>Source</th><th>What it is</th><th>Since</th><th>Good for</th></tr></thead><tbody>
+    <tr><td><b>CryoSat-2 + SMOS</b></td><td>Measured from space, seven days together</td><td>2010, winters only</td><td>How this winter compares with other winters</td></tr>
+    <tr><td><b>US Navy (HYCOM)</b></td><td>Model, every day</td><td>August 2024</td><td>Today, the coming week, and where the thick ice drifts</td></tr>
+    <tr><td><b>PIOMAS</b></td><td>Model with observations</td><td>1979, to February 2026</td><td>The long decline</td></tr>
+    <tr><td><b>ICESat-2</b></td><td>Measured with a laser, a mean per month</td><td>2018, winters only</td><td>A second opinion on the thickness</td></tr></tbody></table></div>
+  <p class="feed-src" style="margin-top:.9rem">The production of the merged CryoSat-SMOS sea ice thickness data was funded by the ESA project SMOS &amp; CryoSat-2 Sea Ice Data Product Processing and Dissemination Service, and data from 2010 to today were obtained from AWI. Method: <a href="https://doi.org/10.5194/tc-11-1607-2017">Ricker et al. (2017)</a>. Data: <a href="https://doi.org/10.57780/sm1-4f787c3">ESA/AWI</a>. The volume and the mean thickness are added up by this site from the maps.</p>
   <div class="extras"><a href="data.html#volume-thickness-and-age">Download the data behind these charts →</a></div>
 </main>
 
@@ -66,7 +71,10 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
+<script src="rows.js?v=3"></script>
 <script src="timechart.js?v=17"></script>
+<script src="hycom.js?v=38"></script>
+<script src="volume.js?v=1"></script>
 <script src="lightbox.js?v=9"></script>
 </body>
 </html>

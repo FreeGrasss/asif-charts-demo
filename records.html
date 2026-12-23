@@ -6,7 +6,7 @@
 <title>Lows and highs | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="How many days of this year the sea ice was the lowest, or the highest, for the date since satellite measurements began: Arctic, Antarctic and global, from JAXA and NSIDC, against every earlier year.">
-<link rel="stylesheet" href="style.css?v=20261224s">
+<link rel="stylesheet" href="style.css?v=20261224u">
 </head>
 <body>
 
@@ -40,7 +40,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="rows.js?v=2"></script>
+<script src="rows.js?v=3"></script>
 <script>
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"})[n % 10] || "th");
   const place = (rank, of) => rank === 1 ? "lowest" : rank === of ? "highest" : rank <= of / 2 ? ord(rank) + " lowest" : ord(of - rank + 1) + " highest";
