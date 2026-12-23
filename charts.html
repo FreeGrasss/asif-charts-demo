@@ -6,7 +6,7 @@
 <title>Daily charts | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily updated Arctic sea ice extent and area charts from NSIDC, OSI SAF and JAXA, made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261223z">
+<link rel="stylesheet" href="style.css?v=20261224a">
 </head>
 <body>
 
@@ -47,6 +47,9 @@
     </div>
   </section>
   <div class="extras"><a href="data.html#sea-ice-extent-and-area">Download the data behind these charts →</a></div>
+  <div class="panel-head" style="margin-top:2rem" id="arrivals"><h2>When does new data come out?</h2></div>
+  <p class="intro">The numbers of a day come out on the next day. Not always at the same hour: a source can be late, or say nothing for days. In October 2026 the NSIDC files stood still for more than a week. The site looks every quarter of an hour, and makes the season charts as soon as a new day is there. The times are in your own time zone. Click a row to see the last days. For NSIDC before 23 December 2026 we only know when the files of a day were saved for the last time, so a late hour there can also be a second, corrected edition.</p>
+  <div class="card table-wrap" id="arrivals-table"></div>
 </main>
 
 <footer>
@@ -58,7 +61,7 @@
 </footer>
 
 
-<script src="fresh.js?v=1"></script>
+<script src="fresh.js?v=2"></script>
 <script>
   // Show forum codes ([b], [i], [u], [color]) as real formatting; "Copy for the forum" keeps the codes.
   const bb = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))
@@ -106,7 +109,7 @@
       <figure class="card" style="margin:0">
         <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
-        <figcaption>${captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <button class="linkbtn" id="copy-short" title="A few lines about NSIDC and OSI SAF together" hidden>Copy the short version</button><span id="short-dot" hidden> · </span><a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
+        <figcaption>${captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <button class="linkbtn" id="copy-short" title="A few lines about JAXA, NSIDC and OSI SAF together" hidden>Copy the short version</button><span id="short-dot" hidden> · </span><a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
       </figure>`).join("");
     panel.innerHTML = `
       <div class="panel-head"><h2>${ds.label}</h2><span class="src">Source: ${ds.source}</span></div>
@@ -121,8 +124,8 @@
         b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
       })
       .catch(() => { const a = panel.querySelector("#report-actions"); if (a) a.remove(); });
-    freshness.line(panel.querySelector("#fresh"), enc((ds.report || ds.data) + "_Report.txt"));
-    // a few lines about NSIDC and OSI SAF together, the same under every tab
+    freshness.line(panel.querySelector("#fresh"), enc((ds.report || ds.data) + "_Report.txt"), ds.label);
+    // a few lines about JAXA, NSIDC and OSI SAF together, the same under every tab
     fetch(enc("Daily_Summary.txt"), { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
       const b = panel.querySelector("#copy-short"); if (!b) return; b.hidden = panel.querySelector("#short-dot").hidden = false;
       b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy the short version", 2000); });
@@ -136,7 +139,9 @@
     b.onclick = () => show(ds);
     tabs.appendChild(b); if (!ds.images) freshness.tab(b, enc((ds.report || ds.data) + "_Report.txt"));
   });
+  const toTable = location.hash === "#arrivals";
   show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
+  freshness.arrivals(document.getElementById("arrivals-table")).then(() => { if (toTable) setTimeout(() => document.getElementById("arrivals").scrollIntoView(), 600); });
 
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())

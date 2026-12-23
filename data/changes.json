@@ -5,8 +5,8 @@
    {
     "what": "How fresh are the season charts?",
     "note": "Every tab shows the newest day of data, and a line below says when the charts were made.",
-    "page": "./#season-title",
-    "more": "The institutes publish the ice of a day on the next day, or a little later. The charts are now made three or four times a day instead of twice."
+    "page": "charts.html#arrivals",
+    "more": "The site looks every quarter of an hour at JAXA, NSIDC and OSI SAF, and makes the season charts as soon as a new day comes out. A table shows when each of them is usually out, and how often it is late."
    },
    {
     "what": "HYCOM in steps",

@@ -96,6 +96,8 @@ jobs:
             mv -f "$f" "${f%_*}.${f##*.}"
           done); done
           date -u +"%Y-%m-%d %H:%M UTC" > updated.txt
+          cp updated.txt season_updated.txt
+          python ../scripts/arrivals.py || echo "::warning::Release times failed"
 
       - name: Find highlights
         working-directory: charts

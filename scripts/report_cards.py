@@ -302,8 +302,9 @@ def forum(r, name, lead, parts, tab):
 
 
 def summary(done):
-    """A few lines about all sources together, to post on the forum. JAXA is not in it: a member posts that one every day."""
-    rows = [(k, *done[k]) for k in ("NSIDC_Extent", "NSIDC_Area", "OSI SAF_Extent", "OSI SAF_Area") if k in done]
+    """A few lines about all sources together, to post on the forum. JAXA is the first line, so it is easy to take out (a member
+    posts that one every day): nothing below it speaks about JAXA unless only JAXA has something special."""
+    rows = [(k, *done[k]) for k in ("JAXA_Extent", "NSIDC_Extent", "NSIDC_Area", "OSI SAF_Extent", "OSI SAF_Area") if k in done]
     if not rows:
         return ""
     newest = max(r["date"] for _, r, _ in rows)
@@ -314,10 +315,11 @@ def summary(done):
         note = ", 5-day average" if r["trailing"] else ""
         late = f", {day(r['date'])}" if r["date"] != newest else ""
         out.append(f"{k.replace('_', ' ').replace('Extent', 'extent').replace('Area', 'area')}: [b]{r['value'] / 1000:.2f} million km²[/b] ({'+' if r['day'] >= 0 else '-'}{abs(r['day']):,.0f},000 in a day{note}{late}), {rank} for the date")
-    first = rows[0]
-    special = next(((k, x["special"]) for k, r, x in rows if x.get("special")), None)
+    others = [q for q in rows if not q[0].startswith("JAXA")] or rows
+    first = others[0]
+    special = next(((k, x["special"]) for k, r, x in others + rows if x.get("special")), None)
     if special:
-        out += ["", f"Special on this day: {special[1]} ({special[0].replace('_', ' ').lower().replace('nsidc', 'NSIDC').replace('osi saf', 'OSI SAF')})"]
+        out += ["", f"Special on this day: {special[1]} ({special[0].replace('_', ' ').lower().replace('nsidc', 'NSIDC').replace('jaxa', 'JAXA').replace('osi saf', 'OSI SAF')})"]
     if first[2].get("where"):
         out += ["", first[2]["where"]]
     n = first[2].get("shift")

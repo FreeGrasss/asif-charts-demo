@@ -588,3 +588,4 @@ header .site-nav { margin-top: 0; }
 .hy-seas button[hidden] { display: none; }
 .hy-tune[hidden] { display: none; } #hy-steps .hy-seas { display: flex; gap: .35rem; flex-wrap: wrap; } #hy-steps button { font-size: .76rem; padding: .22rem .6rem; }
 .tab small { display: inline-block; margin-left: .45rem; font-size: .74rem; font-weight: 600; opacity: .7; } .fresh { margin: 0 0 .5rem; font-size: .95rem; color: var(--ink); } .fresh:empty { display: none; }
+.late { color: #c00500; } #arrivals-table tr.open { cursor: pointer; } #arrivals-table tr.open:hover { background: rgba(27,108,168,.07); } #arrivals-table ul { columns: 2 260px; margin: .3rem 0; padding-left: 1.1rem; font-size: .88rem; }
