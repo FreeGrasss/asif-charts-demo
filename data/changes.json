@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "The borders between the seas: five masks to choose from",
+    "note": "Cryosphere Today, NSIDC 2007, NSIDC 2023, MASIE and the official limits, over the same ice, every day since 1979.",
+    "page": "regional.html#masks",
+    "more": "Everybody draws the line between two seas somewhere else, so the Beaufort Sea is twice as large in one mask as in another. Pick a mask and the map, the table and the charts change with it. The mask of Cryosphere Today, the one with the large CAB, was thought lost with its website; it is recovered from an old picture. The count was checked against the numbers of NSIDC and OSI SAF themselves."
+   },
+   {
+    "what": "HYCOM always opens in the standard colours",
+    "note": "For the thickness those are the colours of the Navy. Colours of your own stay saved in the box, one click away.",
+    "page": "hycom.html",
+    "more": "Until now the page came back with the last colours you had played with, which was a surprise more often than a help. Now everybody starts with the same map. The sets that you saved are still there, under “Your own”."
+   },
+   {
     "what": "New page: Glossary",
     "note": "CAB, MYI, SSW and some 130 other short words of the forum, each in one plain sentence.",
     "page": "glossary.html",

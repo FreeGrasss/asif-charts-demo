@@ -248,7 +248,7 @@
   delete look.before; older();
   // a ready set that is no longer offered: whoever was using it keeps it, as a set of his own
   for (const k in colours) if (K[k] && PAL[colours[k]] && !ready(k).includes(colours[k])) { const p = colours[k], had = (look.own = look.own || []).find(o => o.from === p && o.kept); if (had) { had.maps[k] = { r: [...standard(k, p)] }; colours[k] = had.id; }
-    else if (look.own.length < MOST) { const o = { id: "own" + p + k, kept: 1, name: PAL[p][0], from: p, kind: "smooth", cols: few(PAL[p][1]), rep: false, h: 0, s: 100, maps: { [k]: { r: [...standard(k, p)] } } }; look.own.push(o); colours[k] = o.id; } } keep();
+    else if (look.own.length < MOST) { const o = { id: "own" + p + k, kept: 1, name: PAL[p][0], from: p, kind: "smooth", cols: few(PAL[p][1]), rep: false, h: 0, s: 100, maps: { [k]: { r: [...standard(k, p)] } } }; look.own.push(o); colours[k] = o.id; } } colours = {}; keep();      // the page always opens in the standard colours (the Navy's for the thickness); your own sets stay in the box, one click away (Freegrass, 23 Dec 2026)
   $("hy-day").oninput = () => { stop(); fresh = false; day = +$("hy-day").value; show(); };
   const SPEEDS = [1, 2, 4, .5]; let speed = SPEEDS.includes(look.speed) ? look.speed : 1; const tempo = () => { $("hy-speed").textContent = (speed === .5 ? "½" : speed) + "×"; }; tempo();
   $("hy-speed").onclick = () => { speed = look.speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; tempo(); try { localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };

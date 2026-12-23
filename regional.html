@@ -6,7 +6,7 @@
 <title>Regional seas | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC and OSI SAF.">
-<link rel="stylesheet" href="style.css?v=20261224o">
+<link rel="stylesheet" href="style.css?v=20261224p">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
 <main>
   <div class="panel-head"><h2>All seas at a glance</h2><span class="src" id="src-label">Source: NSIDC Sea Ice Index v4, regional data</span></div>
   <nav class="tabs" id="src-tabs" style="margin-bottom:.75rem"><button class="tab" data-src="nsidc" aria-selected="true">NSIDC</button><button class="tab" data-src="osi">OSI SAF</button></nav>
-  <p class="intro">NSIDC and OSI SAF measure the same seas with different methods and slightly different sea boundaries, so their numbers differ a little (<a href="differences.html">why?</a>). NSIDC's regional numbers, extent as well as area, are averages of the last five days; its extent of the whole Arctic, on the other pages, is a value per single day. Each small chart is one sea. Red is this year, blue the 2010s average, and the shaded band the lowest and highest values since 1979. Pick a sea below for the full charts.</p>
+  <p class="intro">NSIDC and OSI SAF measure the same seas with different methods and <a href="#masks">different borders between the seas</a>, so their numbers differ (<a href="differences.html">why?</a>). NSIDC's regional numbers, extent as well as area, are averages of the last five days; its extent of the whole Arctic, on the other pages, is a value per single day. Each small chart is one sea. Red is this year, blue the 2010s average, and the shaded band the lowest and highest values since 1979. Pick a sea below for the full charts.</p>
   <div class="grid">
     <figure class="card wide" style="margin:0"><img id="overview" src="charts/regional/Regional%20overview.png" alt="Sea ice extent for every Arctic sea" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Sea ice extent per sea</figcaption></figure>
   </div>
@@ -31,6 +31,15 @@
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <div class="grid" id="region"></div>
   <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Regional data from NSIDC</a> <a href="https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/">Regional data from OSI SAF</a></div>
+  <div class="panel-head" style="margin-top:2rem" id="masks"><h2>Where does one sea end?</h2><span class="src">Five masks, one ice record</span></div>
+  <p class="intro">There is no line in the water between the Beaufort Sea and the Central Arctic. Somebody has to draw it, and everybody drew it somewhere else. Such a map of borders is called a <b>mask</b>. The total of the Arctic hardly changes with it, but a single sea can become twice as large. So never compare a number of one mask with a number of another. Pick a mask, and the map, the table and the charts change with it.</p>
+  <div id="masks-box"></div>
+  <details class="card mk-more"><summary><b>How is it counted, and are there more masks?</b></summary>
+    <p>The ice is the same in all five: the climate record of NOAA and NSIDC (daily, 25 km, since 1978), the newest days from its fast version. Extent counts every cell with at least 15% ice. So every difference you see here comes from the borders alone. The numbers differ a little from the charts higher on this page, because those come from the institutes themselves, with other methods.</p>
+    <p>All masks were put on the same 25 km grid. A cell on the coast that a mask left without a sea was given to the sea next to it. Water outside the borders of a mask is not counted.</p>
+    <p>There are more. NASA's first mask, from the 1980s, had one large Arctic Ocean without coastal seas; NSIDC's mask of 2007 grew out of it. JAXA doesn't give numbers per sea on its extent page. Many scientists draw their own borders for one study.</p>
+    <p class="links">Read more: <a href="https://nsidc.org/sites/default/files/documents/technical-reference/nsidc-special-report-25.pdf">how NSIDC made the mask of 2023</a> · <a href="https://nsidc.org/data/user-resources/help-center/are-same-regions-used-sea-ice-index-and-masie-nh">NSIDC on MASIE and the Sea Ice Index</a> · <a href="https://forum.arctic-sea-ice.net/index.php/topic,417.150.html">the two CABs, on the forum</a></p>
+    <p class="note">Data: NOAA/NSIDC Climate Data Record of sea ice concentration, G02202 v6 and G10016 v4. Masks: Cryosphere Today (University of Illinois), picture adapted by Neven; NSIDC (Meier et al. 2007; NSIDC-0780, Meier and Stewart 2023; MASIE, G02186); IHO sea areas v3, Marine Regions, Flanders Marine Institute (CC BY 4.0).</p></details>
   <div class="panel-head" style="margin-top:2rem"><h2 id="sunlight-head">Extra sunlight</h2><span class="src">Our own estimate</span></div>
   <p class="intro">Ice sends most of the sunlight back; dark water takes nearly all of it in. So a sea that loses its ice early, when the sun is high, soaks up much more warmth. This shows how much more (or less) than normal, from 20 March to 22 September.</p>
   <div id="sunlight"></div>
@@ -44,8 +53,9 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="rows.js?v=1"></script>
+<script src="rows.js?v=2"></script>
 <script src="sunlight.js?v=1"></script>
+<script src="masks.js?v=1"></script>
 <script>
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())

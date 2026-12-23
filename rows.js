@@ -19,7 +19,7 @@ window.openRows = (table, html) => {
 
 // lines: [{ name, points: [[year, value]], colour, dash, dots }]; options: unit, zero (draw the zero line), trend (a straight line through the first), now (year in red), label
 window.yearChart = (lines, o = {}) => {
-  const phone = innerWidth < 700, W = phone ? 400 : 620, H = phone ? 250 : 270, L = 44, R = W - (lines.length > 1 ? 82 : 12), T = 22, B = H - 24;
+  const phone = innerWidth < 700, W = phone ? 400 : 620, H = phone ? 250 : 270, L = 44, R = W - (lines.length > 1 ? o.right || 82 : 12), T = 22, B = H - 24;
   const all = lines.flatMap(l => l.points).filter(p => p[1] != null), xs = all.map(p => p[0]), ys = all.map(p => p[1]).concat(o.zero ? [0] : []);
   if (!all.length) return "";
   const x0 = Math.min(...xs), x1 = Math.max(...xs), span = Math.max(...ys) - Math.min(...ys) || 1, step = [.05, .1, .2, .25, .5, 1, 2, 5, 10, 20, 50, 100].find(s => span / s <= 6) || 200;

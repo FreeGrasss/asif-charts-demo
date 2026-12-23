@@ -68,6 +68,7 @@ jobs:
           python ../scripts/tara.py || echo "::warning::Tara script failed"
           python ../scripts/regional.py || echo "::warning::Regional script failed"
           python ../scripts/sunlight.py || echo "::warning::Extra sunlight failed"
+          python ../scripts/masks.py || echo "::warning::Extra masks failed"
           python ../scripts/snow_ocean.py || echo "::warning::Snow/ocean script failed"
           python ../scripts/greenland.py || echo "::warning::Greenland script failed"
           python ../scripts/glaciers.py || echo "::warning::Glaciers script failed"

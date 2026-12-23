@@ -651,3 +651,10 @@ header .site-nav { margin-top: 0; }
 /* the glossary */
 .gl-find { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.2rem; padding: .8rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; margin: 0 0 1rem; background: #fff; color: var(--ink); } .gl-list { margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: .7rem; }
 .gl { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; } .gl dt { font-weight: 800; font-size: 1.1rem; color: #1c6ea8; } .gl dd { margin: .1rem 0 0; } .gl dd b { display: block; font-weight: 600; } .gl dd span { display: block; margin: .25rem 0 0; font-size: .92rem; line-height: 1.45; color: var(--ink-soft); } .gl dd a { display: inline-block; margin-top: .3rem; font-size: .88rem; }
+
+/* the masks (masks.js) */
+.mk-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem; align-items: start; } .mk-row > *, .mk-two > * { margin: 0; } .mk-map canvas { display: block; width: 100%; border-radius: 10px; cursor: pointer; } .mk-table td { padding-top: .42rem; padding-bottom: .42rem; } .mk-table tbody tr { cursor: pointer; } .mk-table tbody tr:hover, .mk-table .mk-on { background: #e4f0f8; }
+.mk-table i { display: inline-block; min-width: 1.5rem; padding: .1rem 0; border-radius: 6px; text-align: center; font-style: normal; font-weight: 700; font-size: .82rem; color: #fff; text-shadow: 0 0 3px rgba(0,0,0,.7); } .mk-table tfoot td { font-size: .82rem; color: var(--ink-soft); } .mk-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; margin: 1.3rem 0 .7rem; } .mk-head h3 { margin: 0; font-size: 1.35rem; } .mk-head .tabs { margin: 0; }
+.mk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; } .mk-two select { font: inherit; } .mk-more { margin-top: 1rem; padding: .9rem 1.2rem; } .mk-more summary { cursor: pointer; }
+@media (max-width: 900px) { .mk-row, .mk-two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .mk-table th:nth-child(3), .mk-table td:nth-child(3) { display: none; } }
