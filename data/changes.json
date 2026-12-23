@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "The new satellite: who changed in 2026?",
+    "note": "Only OSI SAF uses AMSR3 for its newest days. NSIDC stays with AMSR2, and plans AMSR3 for 2027.",
+    "page": "differences.html#amsr3",
+    "more": "The Japanese AMSR3 takes over from AMSR2, the instrument behind almost all sea ice numbers. The page says for each source which one it uses, how we know that, and what it does to the numbers. In OSI SAF's own test the new satellite gives about 0.2% less extent: a very small step."
+   },
+   {
     "what": "More tables that open with a click",
     "note": "Click a row for the story or the years behind it. A small cross closes it again.",
     "page": "differences.html",

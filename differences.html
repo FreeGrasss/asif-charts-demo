@@ -26,6 +26,11 @@
   <div class="panel-head" style="margin-top:1.8rem"><h2>The same day, six numbers</h2><span class="src" id="df-day"></span></div>
   <div class="card"><div class="table-wrap"><table class="data plain" id="df-now"><thead><tr><th>Source</th><th class="num">Arctic extent<span class="sub">million km²</span></th><th class="num">Against NSIDC<span class="sub">million km²</span></th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div><p class="note">Click a source to see how far it lies from each of the others, through the year, and why.</p></div>
 
+  <div class="panel-head" style="margin-top:1.8rem"><h2 id="amsr3">The new satellite: who changed in 2026?</h2><span class="src">Checked on 23 December 2026</span></div>
+  <p class="intro">Almost all of these numbers lean on one Japanese instrument: AMSR2, in space since 2012. Its successor AMSR3 was launched at the end of June 2025, on the satellite GOSAT-GW, and its data have been free to use since 30 June 2026. JAXA then stopped the fast delivery of its AMSR2 research data on 2 September 2026, and NOAA stopped its AMSR2 products on the same day.</p>
+  <p class="intro"><b>Not everybody has changed.</b> As far as we can see only OSI SAF has, and only for its newest 16 days. NSIDC still uses AMSR2. <b>And the step is small:</b> in OSI SAF's own test, 1 June to 15 August 2026, AMSR3 gave about 0.2% less extent than AMSR2 (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/validation_reports/osisaf_rp_prelim-validation-seaice-amsr3_1.0.pdf">OSI SAF test report</a>). That is some 20,000 km² on a day like today, about thirty times less than the gap between NSIDC and JAXA. The change of 1 January 2025, from the old American satellites to AMSR2, looks like the bigger one: see "One thing to watch" further down.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-sat"><thead><tr><th>Source</th><th>Newest days come from</th><th>AMSR3?</th></tr></thead><tbody></tbody></table></div><p class="note">Click a source for what changed, how we know it, and what it does to the numbers.</p></div>
+
   <div class="panel-head" style="margin-top:1.8rem"><h2>The difference has a season</h2></div>
   <p class="intro">NSIDC is the zero line here because most people know it, not because it is the right one. <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a> found no product that is clearly correct.</p>
   <p class="intro">OSI SAF and NSIDC almost agree in winter and lie about 0.6 million km² apart in July. A likely reason is that NSIDC's method loses more of the wet ice in summer (see 2 below). We found no study that takes that gap apart for today's versions, so take it as likely, not as proven.</p>
@@ -75,7 +80,8 @@
   <div class="links"><section class="card"><h2>Used on this page</h2><ul>
     <li>Meier, W. N. &amp; Stewart, J. S. (2019). Assessing uncertainties in sea ice extent climate indicators. <i>Environmental Research Letters</i> 14. <a href="https://doi.org/10.1088/1748-9326/aaf52c">doi:10.1088/1748-9326/aaf52c</a></li>
     <li>Kern, S. et al. (2020). Satellite passive microwave sea-ice concentration data set inter-comparison for Arctic summer conditions. <i>The Cryosphere</i> 14. <a href="https://doi.org/10.5194/tc-14-2469-2020">doi:10.5194/tc-14-2469-2020</a></li>
-    <li>The documentation of the institutes: <a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>, <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>, <a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>, <a href="https://seaice.uni-bremen.de/sea-ice-concentration/time-series">Bremen</a>, <a href="https://nsidc.org/data/masie/masie-faqs">MASIE questions and answers</a></li></ul></section>
+    <li>The documentation of the institutes: <a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>, <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>, <a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>, <a href="https://seaice.uni-bremen.de/sea-ice-concentration/time-series">Bremen</a>, <a href="https://nsidc.org/data/masie/masie-faqs">MASIE questions and answers</a></li>
+    <li>The new satellite: <a href="https://osi-saf.eumetsat.int/community/stories/implications-amsr2-being-replaced-amsr3-osi-saf-products">OSI SAF about AMSR3</a>, <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/validation_reports/osisaf_rp_prelim-validation-seaice-amsr3_1.0.pdf">OSI SAF's test of AMSR3 against AMSR2</a>, <a href="https://nsidc.org/data/user-resources/data-announcements/user-notice-amsr2-products-continued-forward-processing">NSIDC's notice about AMSR2</a>, <a href="https://www.eorc.jaxa.jp/AMSR/research/">JAXA: end of the fast AMSR2 research data</a>, <a href="https://www.ospo.noaa.gov/data/messages/2026/09/MSG_20260901_1510.html">NOAA: end of its AMSR2 products</a></li></ul></section>
     <section class="card"><h2>Read further</h2><ul>
     <li>Ivanova, N. et al. (2015). Inter-comparison and evaluation of sea ice algorithms. <a href="https://doi.org/10.5194/tc-9-1797-2015">doi:10.5194/tc-9-1797-2015</a></li>
     <li>Kern, S. et al. (2019). The same comparison for winter ice and against ships. <a href="https://doi.org/10.5194/tc-13-3261-2019">doi:10.5194/tc-13-3261-2019</a></li>
@@ -102,7 +108,7 @@
     const WHO = [
       { n: "NSIDC", v: "Sea Ice Index v4", s: "One method since 1978, made for comparing years.", m: "NASA Team", g: "25 km", more: [
         ["Who makes it", "The National Snow and Ice Data Center in Boulder, Colorado."],
-        ["The satellites", "A row of American satellites since October 1978, and the Japanese AMSR2 since 1 January 2025. The switch was made because the old instruments are failing. AMSR2 sees sharper, so its data are brought back to the sharpness of the older ones."],
+        ["The satellites", "A row of American satellites since October 1978, and the Japanese AMSR2 since 1 January 2025. The switch was made because the old instruments are failing. AMSR2 sees sharper, so its data are brought back to the sharpness of the older ones. AMSR3 is planned for 2027."],
         ["How it works", "The NASA Team method compares the microwaves of every cell with fixed examples of ice and open water. A cell with 15% ice or more counts. The daily extent is one single day. The small hole around the Pole counts as ice in the extent, and is left out of the area."],
         ["Good at", "Trends and rankings: the method stayed the same. In winter the concentration is right to within about 5 percentage points."],
         ["Not so good at", "Ice thinner than about 20 cm, and melting ice: in summer the margin is about 15 percentage points. In a test against satellite photos this method gave 5 to 10% too little ice in the Arctic summer."],
@@ -110,7 +116,7 @@
         l: [GUIDE, TEST, ["The NSIDC charts", "charts.html#nsidc-extent"]] },
       { n: "JAXA", v: "ADS / NIPR", s: "The first number of the day, with a finer view.", m: "Bootstrap", g: "10 km", more: [
         ["Who makes it", "The Japanese space agency JAXA. The National Institute of Polar Research in Japan publishes it."],
-        ["The satellites", "Several since 1978. Since 2012 it is AMSR2, JAXA's own instrument."],
+        ["The satellites", "Several since 1978. Since 2012 it is AMSR2, JAXA's own instrument. We found no page that says if its successor AMSR3 is in use yet."],
         ["How it works", "The Bootstrap method. A cell with 15% ice or more counts. The number of a day is the mean of the last two days."],
         ["Good at", "Speed: it comes out in the early morning, hours before the others. And a finer view of the ice edge, which is the likely reason that its extent is lower than NSIDC's."],
         ["Not so good at", "It may miss thin or melting ice. And because of the two-day mean it runs a little behind when the ice changes fast."],
@@ -118,7 +124,7 @@
         l: [["JAXA/NIPR notes", "https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html"], PAPER, ["When each number comes out", "charts.html#arrivals"], ["The JAXA charts", "charts.html#jaxa-extent"]] },
       { n: "OSI SAF", v: "Sea Ice Index v3", s: "The European one. Close to NSIDC in winter, above it in summer.", m: "Hybrid, tuned every day", g: "25 km", more: [
         ["Who makes it", "The Ocean and Sea Ice centre of EUMETSAT, the European weather satellites. The Norwegian and Danish weather institutes do the work."],
-        ["The satellites", "The older American ones until the end of 2024, and AMSR2 since 1 January 2025. Since 1 September 2026 the first, fast numbers come from its successor AMSR3."],
+        ["The satellites", "The older American ones until the end of 2024, and AMSR2 since 1 January 2025. Since 1 September 2026 the first, fast numbers come from its successor AMSR3, and after 16 days AMSR2 takes their place."],
         ["How it works", "A mix of methods. The examples of ice and water are renewed every day, so it moves along with the season. The hole around the Pole is filled in. For the area every bit of ice counts, also below 15%."],
         ["Good at", "Summer: in the test against satellite photos the OSI SAF family came closest, within 2 to 5%. And since AMSR2 there is much less false ice along the coasts."],
         ["Not so good at", "Thin ice, narrow leads and small bays: 25 km is too coarse for those. The mask against false ice changes every month, and that can give a small step in the numbers."],
@@ -126,7 +132,7 @@
         l: [MANUAL, TEST, ["The OSI SAF charts", "charts.html#osisaf-extent"]] },
       { n: "Bremen", v: "Combined series", s: "The sharpest satellite view, fitted to older data.", m: "ASI, at 89 GHz (since 2003)", g: "6.25 km", more: [
         ["Who makes it", "The University of Bremen, in Germany."],
-        ["The satellites", "AMSR-E from 2003 to 2011, an American satellite for nine months, and AMSR2 since July 2012."],
+        ["The satellites", "AMSR-E from 2003 to 2011, an American satellite for nine months, and AMSR2 since July 2012. The maps from AMSR3 are made beside it."],
         ["How it works", "The ASI method uses a channel, 89 GHz, that sees much finer detail than the channels the others use."],
         ["Before 2003", "Those years are not Bremen's own method. They are NASA Team numbers from NSIDC, joined on to make one long series."],
         ["Good at", "Detail: leads, and the shape of the ice edge on the daily maps."],
@@ -148,10 +154,36 @@
         ["Watch out", "The model was replaced in 2018 and in 2024, and both times the thickness changed. Compare years only within one model."],
         ["On this site", "We work out its extent ourselves, with the same 15% rule."]],
         l: [["The history of the model", "hycom.html#history"], ["The HYCOM maps", "hycom.html"], ["Ice volume", "volume.html"]] }];
+    // who uses the new satellite: read from the files themselves on 23 December 2026 (NSIDC names the file behind every day, OSI SAF gives every day a code). Check again when a source announces a change
+    const OSIFILE = "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_daily.txt", NSIDCFILE = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv";
+    const SAT = [
+      { n: "OSI SAF", s: "AMSR3, and AMSR2 after 16 days", a: "Yes, since 1 September 2026", more: [
+        ["What changed", "The number that comes out first is made with AMSR3. After 16 days it is replaced by one made with AMSR2. So the long series is still AMSR2 up to two weeks ago, and AMSR3 is only at the very end of the line."],
+        ["How we know", "OSI SAF announced it, and its data file gives every day a code. On 23 December the days since 8 December had the code of the fast version, which is the AMSR3 one. All the days before had the AMSR2 code."],
+        ["Their own test", "About 0.2% less extent on both poles, likely because AMSR3 sees a little sharper. In area there was no clear difference. OSI SAF calls the test preliminary: a full check takes about a year."],
+        ["What we see", "We kept the fast numbers of 4 to 7 December and laid the final ones beside them. The extent changed by 4,000 to 13,000 km², up and down. The area became 27,000 to 42,000 km² smaller. Four days are far too few for a conclusion, but they do say: don't make a story of a small change in the newest two weeks."]],
+        l: [["OSI SAF about the change", "https://osi-saf.eumetsat.int/community/stories/implications-amsr2-being-replaced-amsr3-osi-saf-products"], ["The test report", "https://osisaf-hl.met.no/sites/osisaf-hl/files/validation_reports/osisaf_rp_prelim-validation-seaice-amsr3_1.0.pdf"], MANUAL, ["The data file with the codes", OSIFILE]] },
+      { n: "NSIDC", s: "AMSR2", a: "No. Planned for 2027", more: [
+        ["What changed", "Nothing this year. NSIDC changed on 1 January 2025, from the American SSMIS to AMSR2. On 8 September 2026 it wrote that it goes on with AMSR2 for as long as JAXA keeps making the data, and that it plans to develop AMSR3 products in 2027."],
+        ["How we know", "The notice, and the data file itself: it names the satellite file behind every day. For 22 December 2026 that was still AMSR2."],
+        ["Good to know", "AMSR2 was built for five years and is in its fifteenth. When JAXA stops with it, NSIDC has to change too. That makes this the one to watch."]],
+        l: [["NSIDC's notice of 8 September", "https://nsidc.org/data/user-resources/data-announcements/user-notice-amsr2-products-continued-forward-processing"], ["The data file with the names", NSIDCFILE], GUIDE] },
+      { n: "JAXA", s: "Not stated", a: "We don't know", more: [
+        ["What we found", "It is JAXA's own satellite, so a change would be no surprise. But we found no page that says which of the two is behind the daily extent now. In April 2026 JAXA and NIPR wrote that they were preparing to publish AMSR3 data. The page with the extent chart doesn't name a satellite."],
+        ["What the numbers say", "No jump. JAXA minus NSIDC was −0.10 in September, −0.24 in October, −0.30 in November and −0.49 in December 2026. In every one of those months it lies inside the range of 2018 to 2025. Even if JAXA did change, it can't be seen in the extent."],
+        ["Do you know?", "Tell us in the ASIG thread, with the source. Then it goes here."]],
+        l: [["JAXA and NIPR, April 2026", "https://global.jaxa.jp/press/2026/04/20260417-1_e.html"], ["The ASIG thread", "https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html"]] },
+      { n: "Bremen", s: "AMSR2, as far as we can see", a: "Beside it, in a folder of its own", more: [
+        ["What changed", "Bremen makes its daily maps twice now: one with AMSR2 and one with AMSR3. On 23 December both had a map of the day before."],
+        ["And the long series?", "It stands in the AMSR2 folder, and Bremen's page about it names AMSR2 as the newest satellite. We found nothing that says it changed."],
+        ["Also new", "In 2026 Bremen published a series with one method from 1991 to 2024, in which the older satellites are fitted to AMSR2 instead of the other way round. It ends in 2024, so it is not in our charts."]],
+        l: [["The AMSR3 maps", "https://data.seaice.uni-bremen.de/amsr3/"], ["How the long series is made", "https://seaice.uni-bremen.de/sea-ice-concentration/time-series"], ["The new series, 1991-2024", "https://data.seaice.uni-bremen.de/SeaIceConcentration/ASI_CDR/"]] }];
+    const row = (w, i, cells) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td><b>${w.n}</b></td>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`;
+    const tell = w => `<dl class="ck-story df-story">${w.more.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl><p class="ck-links">${w.l.map(([n, u]) => `<a href="${u}">${n.replace("&", "&amp;")} →</a>`).join(" ")}</p>`;
+    document.querySelector("#df-sat tbody").innerHTML = SAT.map((w, i) => row(w, i, [w.s, w.a])).join(""); openRows(document.getElementById("df-sat"), r => tell(SAT[r.dataset.i]));
     const body = document.querySelector("#df-who tbody");
     body.innerHTML = WHO.map((w, i) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td><b>${w.n}</b><span class="sub">${w.v}</span></td><td>${w.s}</td><td>${w.m}</td><td>${w.g}</td></tr>`).join("");
-    openRows(document.getElementById("df-who"), r => { const w = WHO[r.dataset.i];
-      return `<dl class="ck-story df-story">${w.more.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl><p class="ck-links">${w.l.map(([n, u]) => `<a href="${u}">${n.replace("&", "&amp;")} →</a>`).join(" ")}</p>`; });
+    openRows(document.getElementById("df-who"), r => tell(WHO[r.dataset.i]));
   })();
 </script>
 <script>

@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-23",
+  "where": "Daily charts and Why the numbers differ, Bremen's satellite",
+  "what": "The text said that Bremen's series now comes from the new satellite AMSR3 too. We have no proof of that: Bremen makes AMSR3 maps beside its AMSR2 maps, and its long series names AMSR2.",
+  "found": "A forum member pointed out that the page said nothing about the new satellite. Then every source was looked up again, in its own notices and data files.",
+  "why": "There is a folder with AMSR3 maps on Bremen's server, and from that it was concluded that the long series had changed as well.",
+  "effect": "Only the text. The numbers were Bremen's own and were right.",
+  "fix": "The text names AMSR2 now, and Why the numbers differ has a part about who changed to the new satellite, with the proof for each source.",
+  "page": [
+   "The new satellite",
+   "differences.html#amsr3"
+  ],
+  "code": [
+   "charts.html",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/charts.html"
+  ]
+ },
+ {
+  "date": "2026-12-23",
   "where": "Daily charts, text about Bremen",
   "what": "The text said that Bremen's extent is lower than the others because its sharp sensor sees more open water between the floes. That is not the main reason.",
   "found": "While writing the page about why the numbers differ, by laying Bremen's long series beside a published comparison.",
