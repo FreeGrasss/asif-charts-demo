@@ -15,6 +15,9 @@
     speed: ["Slow to fast", ["#0d1b3d", "#1f4e8c", "#2b8fb5", "#6fd0b0", "#f4f0a2", "#fda33b", "#e2361f", "#7a0016"]],
     two: ["Blue and red", ["#053061", "#2166ac", "#67a9cf", "#d1e5f0", "#f7f7f7", "#fddbc7", "#ef8a62", "#b2182b", "#67001f"]],
     lead: ["Leads light up", ["#3b0f70", "#5a2a86", "#40406a", "#1c2c40", "#101f30", "#4a4a20", "#c08a1c", "#ffd23c", "#ffffff"]],
+    rainbow: ["Rainbow", ["#30123b", "#4145ab", "#4675ed", "#39a2fc", "#1bcfd4", "#24eca6", "#61fc6c", "#a4fc3b", "#d1e834", "#f3c63a", "#fe9b2d", "#f36315", "#d93806", "#b11901", "#7a0402"]],
+    strong: ["Strong contrast", ["#000000", "#0018a8", "#00a2ff", "#c8fbff", "#ffffff", "#ffee00", "#ff7a00", "#e00000", "#5a0000"]],
+    stripes: ["Stripes", ["#06123a", "#8fd0ff", "#0b4fa8", "#d6f5ff", "#0c7a5b", "#d9f7a1", "#b88a00", "#fff3a0", "#c23a00", "#ffc4a0", "#8a0014", "#ffb3c8", "#3a0010"]],
     fire: ["Fire", ["#050000", "#5a0a00", "#b32000", "#f06000", "#ffb000", "#fff6c0"]],
     lava: ["Lava", ["#000004", "#3b0f6f", "#8c2981", "#de4968", "#fe9f6d", "#fcfdbf"]],
     sunset: ["Sunset", ["#0d0887", "#7e03a8", "#cc4778", "#f89540", "#f0f921"]],
@@ -125,7 +128,10 @@
   ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, () => { drag = null; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; })); canvas.addEventListener("pointerleave", () => { if (!drag) $("hy-read").textContent = ""; });
   const fingers = new Map(); let pinch = null; canvas.addEventListener("pointerdown", e => { if (e.pointerType === "touch") { fingers.set(e.pointerId, e); if (fingers.size === 2) { const [a, b] = [...fingers.values()]; pinch = { d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), z: view.z }; drag = null; } } });
   canvas.addEventListener("pointermove", e => { if (!fingers.has(e.pointerId)) return; fingers.set(e.pointerId, e); if (pinch && fingers.size === 2) { const [a, b] = [...fingers.values()]; view.z = Math.max(1, Math.min(16, pinch.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / pinch.d)); drag = null; draw(); } }); ["pointerup", "pointercancel"].forEach(n => canvas.addEventListener(n, e => { fingers.delete(e.pointerId); if (fingers.size < 2) pinch = null; }));
-  canvas.addEventListener("dblclick", () => { if (view.z > 1) go(0); else full(); });
+  // one click plays or pauses (after a moment, because it can still become a double click); dragging the map is not a click
+  let clicked = null, from = null; canvas.addEventListener("pointerdown", e => { from = [e.clientX, e.clientY]; });
+  canvas.addEventListener("click", e => { clearTimeout(clicked); if (e.detail > 1 || list.length < 2 || from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 4) return; clicked = setTimeout(() => $("hy-play").click(), 230); });
+  canvas.addEventListener("dblclick", () => { clearTimeout(clicked); if (view.z > 1) go(0); else full(); });
   canvas.addEventListener("wheel", e => { if (!document.fullscreenElement && !e.ctrlKey && !live) return; e.preventDefault(); const q = canvas.getBoundingClientRect(), f = frame(), mx = (e.clientX - q.left) * f.W / q.width, my = (e.clientY - q.top) * f.H / q.height, X = mx / f.s + f.x0, Y = my / f.s + f.y0; view.z = Math.max(1, Math.min(16, view.z * Math.exp(-e.deltaY * .0015))); const g = frame(); view.x = X - (mx - f.W / 2) / g.s; view.y = Y - (my - f.H / 2) / g.s; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); }, { passive: false });
   addEventListener("resize", () => D && size()); document.addEventListener("fullscreenchange", () => { wake(); if (D) setTimeout(size, 60); });
   addEventListener("keydown", e => { if (!D || /input|textarea/i.test(e.target.tagName) && e.target.id !== "hy-day") return; if (e.key === "ArrowLeft" && day > 0 && e.target.id !== "hy-day") { stop(); day--; show(); } if (e.key === "ArrowRight" && day < list.length - 1 && e.target.id !== "hy-day") { stop(); day++; show(); } });
