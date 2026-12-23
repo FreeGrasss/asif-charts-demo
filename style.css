@@ -669,8 +669,8 @@ header .site-nav { margin-top: 0; }
 /* The look of 23 Dec 2026 (Freegrass: more pop, more science): today's own wind film behind the title, an almost white page, and a dark band across the page
    for everything that moves. A band only gives the colours above other values, so what stands in it follows by itself. */
 body { overflow-x: clip; font-variant-numeric: tabular-nums; }
-header { text-align: center; padding-bottom: 2.8rem; border-bottom: 3px solid var(--warm);
-  background: radial-gradient(ellipse 62% 95% at 50% 58%, rgba(5,16,28,.86) 0%, rgba(5,16,28,.66) 55%, rgba(5,16,28,.16) 100%), linear-gradient(0deg, rgba(5,16,28,.6) 0, rgba(5,16,28,0) 40%),
+header { text-align: left; padding-bottom: 2.6rem; border-bottom: 3px solid var(--warm);
+  background: linear-gradient(90deg, rgba(5,16,28,.92) 0%, rgba(5,16,28,.66) 42%, rgba(5,16,28,.06) 80%), linear-gradient(0deg, rgba(5,16,28,.6) 0, rgba(5,16,28,0) 40%),
     url("https://freegrasss.github.io/asif-gifs/header.jpg") 50% 42% / cover no-repeat, url("assets/banner.jpg") center 40% / cover no-repeat, #05101c; }
 header::after { display: none; }
 header > div:has(> .site-nav) { text-align: center; }
