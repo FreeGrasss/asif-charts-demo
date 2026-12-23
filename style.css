@@ -587,7 +587,7 @@ header .site-nav { margin-top: 0; }
 .hy-speed { font: inherit; font-size: .82rem; font-weight: 700; color: #fff; background: rgba(255,255,255,.14); border: 0; border-radius: 7px; min-width: 2.3rem; height: 1.8rem; cursor: pointer; flex: none; } .hy-speed:hover { background: var(--accent); }
 .hy-seas button[hidden] { display: none; }
 .hy-tune[hidden] { display: none; } #hy-steps .hy-seas { display: flex; gap: .35rem; flex-wrap: wrap; } #hy-steps button { font-size: .76rem; padding: .22rem .6rem; }
-.tab small { display: inline-block; margin-left: .45rem; font-size: .74rem; font-weight: 600; opacity: .7; } .fresh { margin: 0 0 .5rem; font-size: .95rem; color: var(--ink); } .fresh:empty { display: none; }
+.tab small { display: inline-block; margin-left: .45rem; font-size: .74rem; font-weight: 600; opacity: .7; }
 .late { color: #c00500; } #arrivals-table tr.open { cursor: pointer; } #arrivals-table tr.open:hover { background: rgba(27,108,168,.07); } #arrivals-table ul { columns: 2 260px; margin: .3rem 0; padding-left: 1.1rem; font-size: .88rem; }
 
 /* HYCOM: the colour settings (one box, over the small maps so that the large map stays in view) */
@@ -617,3 +617,10 @@ header .site-nav { margin-top: 0; }
 @media (max-width: 760px) { .hy-stage > .hy-set { left: .5rem; right: .5rem; top: auto; bottom: 6.6rem; width: auto; max-width: none; max-height: 42vh; } }
 .hy-colours .hy-pals button[aria-pressed="true"] { position: relative; } .hy-colours .hy-pals button[aria-pressed="true"]::after { content: "⚙"; position: absolute; right: .2rem; top: .1rem; font: .8rem/1 system-ui, sans-serif; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; }
 .df-name { white-space: nowrap; } @media (max-width: 760px) { table.data.df-in { font-size: .76rem; } table.data.df-in th, table.data.df-in td { padding: .35rem .22rem; white-space: normal; } table.data.df-in td.df-name { white-space: nowrap; } table.data.df-in .sub { font-size: .66rem; } .df-more .table-wrap { padding: 0; margin: 0; } }
+
+/* the head of a series of season charts: name, source, and how fresh it is */
+.tabs-hint { margin: -.3rem 0 .8rem; } .fresh:empty { display: none; } .fresh { display: grid; grid-template-columns: minmax(190px, 1fr) 3.4fr; gap: .2rem 1.6rem; align-items: center; padding: 1rem 1.3rem .8rem; margin: 0 0 1.1rem; }
+.fresh h3 { margin: 0; font-size: 1.35rem; color: var(--ink); } .fresh-name p { margin: .15rem 0 0; font-size: .85rem; line-height: 1.35; color: var(--ink-soft); }
+.fresh dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; } .fresh dl div { border-left: 1px solid var(--line); padding: .1rem .5rem .1rem 1rem; } .fresh dt { font-size: .74rem; font-weight: 600; color: var(--ink-soft); } .fresh dd { margin: 0; } .fresh dd b { display: block; font-size: 1.08rem; color: var(--ink); } .fresh dd span { display: block; font-size: .8rem; line-height: 1.35; color: var(--ink-soft); }
+.fresh .late dd b, .fresh .late dd span { color: #b3261e; } .fresh-foot { grid-column: 1 / -1; margin: .6rem 0 0; padding-top: .5rem; border-top: 1px solid var(--line); font-size: .82rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .fresh { grid-template-columns: minmax(0, 1fr); padding: .9rem 1rem .7rem; } .fresh dl { margin-top: .7rem; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem .4rem; } .fresh dl div { padding-left: .7rem; } }

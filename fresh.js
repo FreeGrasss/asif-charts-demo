@@ -16,13 +16,15 @@ window.freshness = (() => {
   const read = url => newest[url] = newest[url] || get(url).then(t => { const m = t.match(/(\d{1,2} [A-Z][a-z]+ \d{4})/), d = m && new Date(m[1] + " UTC"); return d && !isNaN(d) ? d : null; }).catch(() => null);
   return {
     tab: (button, url) => read(url).then(d => { if (d) button.insertAdjacentHTML("beforeend", `<small>${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</small>`); }),
-    line: (el, url, name) => Promise.all([read(url), made, log]).then(([d, u, a]) => { if (!el) return; const out = [];
-      if (d) out.push(`Newest data: <b>${day(d)}</b>`);
-      if (u && !isNaN(u)) { const m = (Date.now() - u) / 6e4, same = u.toDateString() === new Date().toDateString(); out.push(`charts made ${same ? "today" : "on " + u.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} at ${u.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })} your time, ${ago(m)}`); }
-      const src = a && Object.keys(a).find(k => name.startsWith(k)), m = src && usual(a[src]);
-      if (d && m) { const next = +d + 864e5, due = next + 864e5 + m * 6e4, late = Date.now() - due > 3 * 36e5, what = new Date(next).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-        out.push(late ? `<b class="late">${what} is not here yet</b>, it usually comes out around ${clock(due)}` : `${what} is expected ${new Date(due).toDateString() === new Date().toDateString() ? "today" : "tomorrow"} around ${clock(due)}`); }
-      el.innerHTML = out.join(" · ") + ` · <a href="charts.html#arrivals">When does new data come out?</a>`; }),
+    // the head of the open series: which source it is, its newest day, when the charts were made, the next day, and how punctual it is
+    line: (el, url, name, source) => Promise.all([read(url), made, log]).then(([d, u, a]) => { if (!el) return; const facts = [], fact = (n, v, s, late) => facts.push(`<div${late ? ' class="late"' : ""}><dt>${n}</dt><dd><b>${v}</b><span>${s}</span></dd></div>`);
+      const when = t => { const x = new Date(t), now = new Date(), away = Math.round((new Date(x.toDateString()) - new Date(now.toDateString())) / 864e5); return away === 0 ? "today" : away === -1 ? "yesterday" : away === 1 ? "tomorrow" : "on " + short(t); };
+      const src = a && Object.keys(a).find(k => name.startsWith(k)), v = src && a[src], m = v && usual(v), wd = x => new Date(x).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+      if (d) { const e = v && v.find(x => x.day === new Date(d).toISOString().slice(0, 10)); fact("Newest day", wd(d), e ? `came out ${when(e.out)} at ${clock(e.out)}` : "in these charts"); }
+      if (u && !isNaN(u)) fact("Charts made", `${when(u).replace(/^on /, "").replace(/^./, c => c.toUpperCase())}, ${clock(u)}`, ago((Date.now() - u) / 6e4));
+      if (d && m) { const next = +d + 864e5, due = next + 864e5 + m * 6e4, late = Date.now() - due > 3 * 36e5; fact("Next day", wd(next), late ? `is late: usually out around ${clock(due)}` : `expected ${when(due)} around ${clock(due)}`, late);
+        const l = v.slice(-45), n = l.filter(x => (Date.parse(x.out) - Date.parse(x.day)) / 6e4 - 1440 > m + 60).length; fact("On time?", l.length < 7 ? "Not known yet" : n ? `${l.length - n} of ${l.length} days` : "Always", l.length < 7 ? `we watch ${src} since ${short(v[0].out).replace(/^\w+,? /, "")}` : n ? `${n} more than an hour late` : `the last ${l.length} days`); }
+      el.innerHTML = `<div class="fresh-name"><h3>${name}</h3><p>${source || ""}</p></div><dl>${facts.join("")}</dl><p class="fresh-foot">Times are in your own time zone. <a href="charts.html#arrivals">When does new data come out?</a></p>`; }),
     arrivals: el => log.then(a => { if (!a || !el) return;
       const rows = Object.entries(a).map(([k, v]) => { const m = usual(v), last = v[v.length - 1], day = Date.parse(last.day), v45 = v.slice(-45), late = v45.filter(x => (Date.parse(x.out) - Date.parse(x.day)) / 6e4 - 1440 > m + 60);
         return `<tr class="open" data-k="${k}"><td><b>${k}</b></td><td>around ${clock(day + 864e5 + m * 6e4)}</td><td>${short(day)}</td><td>${short(last.out)}, ${clock(last.out)}</td><td>${v45.length < 7 ? `watched since ${short(v[0].out)}` : `${late.length} of the last ${v45.length} days`}</td></tr>
