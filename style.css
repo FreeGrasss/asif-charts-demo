@@ -1,11 +1,13 @@
-:root {
-  --ink: #13293d;
-  --ink-soft: #4a6075;
-  --ice: #eaf3f8;
-  --line: #d5e3ec;
-  --accent: #1b6ca8;
-  --accent-dark: #0f4c7a;
-  --card: #ffffff;
+:root {                /* the colours of the whole site (the charts have their own, in the scripts) */
+  --ink: #0e2233;      /* text */
+  --ink-soft: #52667a; /* softer text */
+  --ice: #f6f9fb;      /* background of the page */
+  --line: #dbe5ec;     /* thin lines and borders */
+  --accent: #0b6e99;   /* links and buttons */
+  --accent-dark: #084d6c;
+  --card: #ffffff;     /* the cards */
+  --warm: #ff7a3d;     /* the warm touch: line under the header, chosen film */
+  --night: #07131f;    /* the dark band behind films and HYCOM */
 }
 * { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--ice); line-height: 1.55; }
@@ -663,3 +665,35 @@ header .site-nav { margin-top: 0; }
 .er-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem 2rem; align-items: start; } .er-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; } .er-graphs figure { margin: 0; } .er-graphs figcaption { font-weight: 700; color: var(--ink); margin: 0 0 .3rem; padding: 0; font-size: .95rem; } .er-wide { grid-column: 1 / -1; }
 #fires-maps { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: center; } .er-week { grid-column: 1 / -1; } .er-story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem 1.4rem; align-items: start; } .er-map { border-radius: 10px; max-height: 340px; }
 @media (max-width: 900px) { .er-split, #fires-maps { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .er-graphs { grid-template-columns: minmax(0, 1fr); } }
+
+/* The look of 23 Dec 2026 (Freegrass: more pop, more science): today's own wind film behind the title, an almost white page, and a dark band across the page
+   for everything that moves. A band only gives the colours above other values, so what stands in it follows by itself. */
+body { overflow-x: clip; font-variant-numeric: tabular-nums; }
+header { text-align: left; padding-bottom: 2.6rem; border-bottom: 3px solid var(--warm);
+  background: linear-gradient(90deg, rgba(5,16,28,.93) 0%, rgba(5,16,28,.72) 45%, rgba(5,16,28,.12) 85%), linear-gradient(0deg, rgba(5,16,28,.7) 0, rgba(5,16,28,0) 45%),
+    url("https://freegrasss.github.io/asif-gifs/header.jpg") 60% 42% / cover no-repeat, url("assets/banner.jpg") center 40% / cover no-repeat, #05101c; }
+header::after { display: none; }
+header > .eyebrow, header > h1, header > p, header > .updated { display: block; width: 100%; max-width: 1060px; margin-left: auto; margin-right: auto; }
+header h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.04; }
+header > .eyebrow { color: #ffa477; letter-spacing: .18em; margin-bottom: .5rem; }
+header p { font-size: 1.12rem; color: #dbe7ef; opacity: 1; }
+header .updated { background: none; padding: 0; margin-top: .9rem; color: #a9bfd0; }
+header .credit { bottom: .7rem; }
+main { margin-top: 2.2rem; }
+.panel-head h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.025em; }
+.card { border-color: var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(14,34,51,.05), 0 4px 14px rgba(14,34,51,.05); }
+.tab { border-radius: 8px; } .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.glance .card { border-top: 3px solid var(--accent); } .glance strong { font-size: 1.9rem; font-weight: 800; letter-spacing: -.03em; }
+.cta { background: linear-gradient(135deg, #fff 0%, #e8f2f8 100%); }
+.night { --ink: #e6eff5; --ink-soft: #a6bccd; --card: #0d1f30; --line: #213c54; --accent: #58b7e2; --accent-dark: #8fd0ee; --ice: #132a3f;
+  color: var(--ink); background: var(--night); margin: 2.6rem calc(50% - 50vw); padding: 2.2rem calc(50vw - 50%) 2.6rem; }
+.night .panel-head { margin-top: 0 !important; } .night .panel-head h2 { color: #fff; } .night > * + .panel-head { margin-top: 2.4rem !important; }
+.night .card { box-shadow: none; } .night strong { color: #fff; }
+.night .anim-group, .night .hy-kinds h3 { color: #ffa477; text-transform: uppercase; letter-spacing: .1em; font-size: .72rem; font-weight: 700; }
+.night .wx-small button[aria-pressed="true"], .night .hy-small button[aria-pressed="true"], .night .hy-colours .hy-pals button[aria-pressed="true"] { border-color: var(--warm); box-shadow: 0 0 0 1px var(--warm); }
+.night .hy-tools button, .night .hy-seas button, .night .hy-pals button, .night .hy-colours .hy-pals button, .night .hy-colours .hy-pals button[aria-pressed="true"] { background: var(--card); color: var(--ink); }
+.night .hy-seas button[aria-pressed="true"], .night .hy-tools button[aria-pressed="true"], .night .tab[aria-selected="true"] { background: #e6eff5; border-color: #e6eff5; color: #0e2233; }
+.night .hy-head .ahead { color: var(--warm); }
+.night .hy-set { --ink: #0e2233; --ink-soft: #52667a; --card: #fff; --line: #dbe5ec; --accent: #0b6e99; --accent-dark: #084d6c; --ice: #f6f9fb; background: #fff; color: var(--ink); }   /* the box with the settings stays light */
+.night .hy-set button, .night .hy-set .hy-pals button, .night .hy-set .hy-seas button { background: #fff; color: var(--ink); } .night .hy-set .hy-seas button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (max-width: 879px) { header { padding-top: 8rem; } } @media (max-width: 600px) { header { padding-top: 10.6rem; padding-bottom: 2.4rem; } header .credit { bottom: .4rem; } .panel-head h2 { font-size: 1.45rem; } .night { padding-top: 1.6rem; padding-bottom: 1.8rem; } }
