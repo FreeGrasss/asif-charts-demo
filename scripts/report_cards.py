@@ -121,7 +121,7 @@ def where(folder, r, metric):
             t += f" Compared with the 2010s most is missing in {name(gap.index[0])}: {km(gap.iloc[0])}."
         elif gap.iloc[-1] > 60:
             t += f" Compared with the 2010s {name(gap.index[-1])} has the most extra ice: {km(gap.iloc[-1])}."
-    return t + (" (NSIDC, five-day averages)" if r["title"].startswith("JAXA") else "")
+    return t + (" (JAXA gives no numbers per sea, so these are from NSIDC.)" if r["title"].startswith("JAXA") else "")
 
 
 def events(s, r):
