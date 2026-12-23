@@ -25,6 +25,8 @@
     <div id="hy-kinds" class="hy-kinds"></div></aside>
   <div class="hy-colours"><h3>Colours</h3><div class="hy-pals" id="hy-pals"></div>
       <div class="hy-tune"><b>Contrast</b><label>from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label></div>
+      <div class="hy-tune"><b>Colour</b><label class="hy-wide"><input type="range" id="hy-hue" min="0" max="360" value="0" aria-label="Turn the colours"></label></div>
+      <div class="hy-tune"><b>Strength</b><label class="hy-wide"><input type="range" id="hy-sat" min="0" max="200" value="100" aria-label="How strong the colours are"></label></div>
       <div class="hy-tune" id="hy-opts"><label><input type="checkbox" data-o="dark"> Dark land</label><button class="linkbtn" id="hy-reset">Reset</button></div></div>
   </div>`;
   const canvas = $("hy-map"), ctx = canvas.getContext("2d"), box = $("hy-box"), stage = $("hy-stage"), R = 6371;
@@ -75,7 +77,10 @@
   const choices = k => [...new Set([...K[k][3], "strong", "rainbow", "stripes", "fire", "ice", "navy", "neon", "sunset", "gold", "safe", "grey"])].slice(0, 12);   // its own colours first; twelve fill the space (Freegrass)
   const palette = k => choices(k).includes(colours[k]) ? colours[k] : K[k][3][0];
   // the place on the scale (0 to 1) to a colour; the visitor can put all the colours on a part of the scale, for more contrast
-  const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1]; return ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a)))); };
+  const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1]; return tint(k, ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a))))); };
+  // the colour sliders: every colour turned round the colour wheel (0 to 360 degrees), and stronger or weaker (100 = as it is); dark stays dark
+  const tint = (k, c) => { const h = ((look.hue || {})[k] || 0) * Math.PI / 180, s = ((look.sat || {})[k] ?? 100) / 100; if (!h && s === 1) return c; const [R0, G, B] = c, y = .299 * R0 + .587 * G + .114 * B, u = R0 - y, v = B - y, co = Math.cos(h) * s, si = Math.sin(h) * s;
+    const u2 = u * co - v * si, v2 = u * si + v * co; return [y + u2, y - (.299 * u2 + .114 * v2) / .587, y + v2].map(q => Math.max(0, Math.min(255, q))); };
   const load = (d, k, small) => { const id = `${d}/${k}${small ? "_s" : ""}`; if (cache.has(id)) return cache.get(id);
     const p = new Promise((ok, no) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = no; im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); ok({ n: c.width, px: x.getImageData(0, 0, c.width, c.height).data }); }; im.src = `${home}${id}.webp?v=${encodeURIComponent(D.updated)}`; });
     p.catch(() => cache.delete(id)); cache.set(id, p); const big = [...cache.keys()].filter(q => !q.endsWith("_s")); if (big.length > 48) cache.delete(big[0]); return p; };
@@ -106,7 +111,7 @@
   const scale = () => { const S = K[key][2], F = D.fields[key], g = []; for (let i = 0; i < 200; i++) g.push(`rgb(${tone(key, (i + .5) / 200).map(Math.round)}) ${i / 2}% ${(i + 1) / 2}%`);
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g.join(",")})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
   const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").hidden = !D.fields[key].year; $("hy-modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode)); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
-    $("hy-pals").innerHTML = choices(key).map(p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${PAL[p][1].join(",")})"></i>${p === "red" && !key.endsWith("thick") ? "Blue to red" : PAL[p][0]}</button>`).join(""); $("hy-opts").querySelector("input").checked = !!look.dark; const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
+    $("hy-pals").innerHTML = choices(key).map(p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${PAL[p][1].join(",")})"></i>${p === "red" && !key.endsWith("thick") ? "Blue to red" : PAL[p][0]}</button>`).join(""); $("hy-opts").querySelector("input").checked = !!look.dark; const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; $("hy-hue").value = (look.hue || {})[key] || 0; $("hy-sat").value = (look.sat || {})[key] ?? 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
   const lastReal = () => list.some(d => d > (D.run || D.now)) ? list.filter(d => d <= (D.run || D.now)).pop() : "";   // empty without a forecast
   // the mark on the slider where the forecast begins
   const mark = () => { const n = list.indexOf(lastReal()), el = $("hy-mark"); el.hidden = n < 0; if (n < 0) return; const x = (n + 1) / (list.length - 1); el.style.left = `calc(${x * 100}% + ${8 - x * 16}px)`; el.classList.toggle("left", x > .55);
@@ -135,7 +140,8 @@
   $("hy-opts").querySelector("input").onchange = e => { look.dark = e.target.checked; recolour(); thumbs(); };
   const reach = e => { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (e.target.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); look.range[key] = [a / 100, b / 100]; recolour(); };
   $("hy-lo").oninput = $("hy-hi").oninput = reach; $("hy-lo").onchange = $("hy-hi").onchange = () => thumbs();
-  $("hy-reset").onclick = () => { delete colours[key]; look = { range: { ...look.range } }; delete look.range[key]; recolour(); thumbs(); };
+  for (const [id, n] of [["hy-hue", "hue"], ["hy-sat", "sat"]]) { $(id).oninput = e => { (look[n] = look[n] || {})[key] = +e.target.value; recolour(); }; $(id).onchange = () => thumbs(); }
+  $("hy-reset").onclick = () => { delete colours[key]; look = { ...look, dark: false }; for (const n of ["range", "hue", "sat"]) if (look[n]) delete look[n][key]; recolour(); thumbs(); };
   $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
   // playing: a short stop on the last real day, where the forecast begins, and a longer one at the end
   $("hy-play").onclick = () => { if (timer) return stop(); $("hy-play").textContent = "❚❚";

@@ -543,7 +543,7 @@ header .site-nav { margin-top: 0; }
 .hy-colours .hy-pals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; } .hy-colours .hy-pals button { display: flex; flex-direction: column; border-radius: 9px; padding: 0 0 .3rem; overflow: hidden; font-size: .66rem; line-height: 1.2; text-align: center; background: #fff; color: var(--ink); } .hy-colours .hy-pals i { width: 100%; height: 1.1rem; margin: 0 0 .3rem; border-radius: 0; }
 .hy-colours .hy-pals button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #e10600; box-shadow: 0 0 0 1px #e10600; }
 .hy-colours h3 { margin: 0 0 .4rem; font-size: .95rem; }
-.hy-tune { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .7rem; font-size: .82rem; } .hy-tune label { display: flex; align-items: center; gap: .4rem; } .hy-tune input[type=range] { width: 92px; accent-color: var(--accent); }
+.hy-tune { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .7rem; font-size: .82rem; } .hy-tune label { display: flex; align-items: center; gap: .4rem; } .hy-tune input[type=range] { width: 78px; accent-color: var(--accent); }
 @media (max-width: 960px) { .hy-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .hy-pair > .hy-box { grid-row: auto; } .hy-side { order: -1; } }
 /* zoom in the animations */
 .anim-view { position: relative; overflow: hidden; border-radius: 10px; background: #0e2238; } .anim-view.zoomed video { cursor: grab; touch-action: none; } .anim-view.zoomed video:active { cursor: grabbing; } .anim-view video { user-select: none; }
@@ -584,3 +584,5 @@ header .site-nav { margin-top: 0; }
 @media (max-width: 760px) { .hy-date { display: none; } .hy-stage:fullscreen .hy-zoom { top: 4.2rem; } .hy-under { position: static; grid-template-columns: 1fr; border-radius: 0; } .hy-stage:fullscreen .hy-under { position: absolute; } .hy-zoom { top: .5rem; transform: none; } }
 .hy-head .ahead { color: #e10600; font-weight: 700; }
 #leads { margin-top: 2rem; }
+.hy-tune > b { width: 3.9rem; } .hy-tune .hy-wide { flex: 1; } .hy-tune .hy-wide input[type=range] { width: 100%; }
+#hy-hue { appearance: none; -webkit-appearance: none; height: .55rem; border-radius: 5px; background: linear-gradient(90deg, #e33, #dd3, #3c3, #3cc, #33e, #c3c, #e33); } #hy-hue::-webkit-slider-thumb { -webkit-appearance: none; width: 1rem; height: 1rem; border-radius: 50%; background: #fff; border: 3px solid var(--accent); cursor: pointer; } #hy-hue::-moz-range-thumb { width: .7rem; height: .7rem; border-radius: 50%; background: #fff; border: 3px solid var(--accent); cursor: pointer; }
