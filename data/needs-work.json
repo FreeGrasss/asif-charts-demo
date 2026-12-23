@@ -50,7 +50,7 @@
     {
      "name": "HYCOM thickness map",
      "was": "US Navy (offline)",
-     "now": "maps.html",
+     "now": "hycom.html",
      "note": "Rebuilt from the Navy model data, with the classic colours and a 30-day animation."
     },
     {

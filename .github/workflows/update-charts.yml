@@ -35,13 +35,6 @@ jobs:
           pip install pandas numpy matplotlib openpyxl xarray netCDF4 pillow tifffile
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
 
-      - name: Restore the HYCOM days (kept between runs, not in git)
-        uses: actions/cache@v4
-        with:
-          path: charts/hycom/days
-          key: hycom-days-${{ github.run_id }}
-          restore-keys: hycom-days-
-
       - name: Run chart scripts
         working-directory: charts
         env:
@@ -82,7 +75,6 @@ jobs:
           timeout 15m python ../scripts/stations.py || echo "::warning::Station temperatures failed"
           timeout 20m python ../scripts/thickness.py || echo "::warning::CryoSat-2 + SMOS failed"
           python ../scripts/icesat2.py || echo "::warning::ICESat-2 failed"
-          timeout 20m python ../scripts/hycom_maps.py || echo "::warning::HYCOM maps failed"
           timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"
           mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed")
 
