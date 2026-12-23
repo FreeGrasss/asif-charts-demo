@@ -141,6 +141,6 @@
       (d.volume || []).slice(-14).map(v => `<tr><td>${M[+v.month.slice(5) - 1]} ${v.month.slice(0, 4)}</td><td class="num">${v.satellite.toFixed(1)}</td><td class="num">${v.hycom.toFixed(1)}</td><td class="num">${sign(v.hycom - v.satellite, 1)}</td></tr>`).join("") + "</tbody>";
   }).catch(() => { document.querySelector("#df-now tbody").innerHTML = '<tr><td colspan="3">The numbers are being made. Check back soon.</td></tr>'; });
 </script>
-<script src="lightbox.js?v=8"></script>
+<script src="lightbox.js?v=9"></script>
 </body>
 </html>

@@ -107,7 +107,7 @@
     }
     const cards = order.map(n => `
       <figure class="card" style="margin:0">
-        <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"
+        <img src="${enc(ds.file + " " + n + ".png")}" alt="${ds.label}: ${captions[n]}" loading="lazy"${n === 6 ? ` data-full="${enc(ds.file + " 6.svg")}"` : ""}
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
         <figcaption>${n === 6 ? `Daily report of ${ds.label}` : / Area$/.test(ds.label) ? captions[n].replace(/^Extent/, "Area") : captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <button class="linkbtn" id="copy-short" title="A few lines about JAXA, NSIDC and OSI SAF together" hidden>Copy the short version</button><span id="short-dot" hidden> · </span><a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
       </figure>`).join("");
@@ -148,6 +148,6 @@
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
 <script src="timechart.js?v=17"></script>
-<script src="lightbox.js?v=8"></script>
+<script src="lightbox.js?v=9"></script>
 </body>
 </html>

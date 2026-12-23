@@ -35,6 +35,6 @@
       <div class="card changes">${g.items.map(i => `<details><summary><b>${i.what}</b><span>${i.note}</span></summary><p>${i.more || ""}</p>${i.page ? `<p><a class="btn" href="${i.page}">Show me</a></p>` : ""}</details>`).join("")}</div>`).join("");
   }).catch(e => { console.error(e); document.getElementById("ch-list").innerHTML = '<p class="intro">The list could not be loaded.</p>'; });
 </script>
-<script src="lightbox.js?v=8"></script>
+<script src="lightbox.js?v=9"></script>
 </body>
 </html>

@@ -20,11 +20,12 @@
     const g = t.dataset.gallery && window.galleries && window.galleries[t.dataset.gallery];
     if (g && g.length) return g;
     return [...document.querySelectorAll("main .card img")].filter(i => i.offsetParent !== null || i === t)
-      .map(i => ({ src: i.dataset.full || i.currentSrc || i.src,
+      .map(i => ({ src: i.dataset.full || i.currentSrc || i.src, small: i.currentSrc || i.src,
                    caption: words(i.closest("figure") && i.closest("figure").querySelector("figcaption")) || i.alt }));
   }
   function render() {
     const it = list[pos];
+    img.onerror = () => { if (it.small && img.src !== it.small) { img.onerror = null; img.src = open.href = it.small; } };      // no large version yet: the small one
     img.src = it.src; open.href = it.src;
     hint.textContent = (list.length > 1 ? `${pos + 1} / ${list.length} · ` : "") + (it.caption || "").trim();
     zoom(0);
@@ -52,7 +53,7 @@
   function place() {
     if (!img.naturalWidth) return;
     // never larger than the file itself, on whole pixels and without a transform: that keeps the letters crisp (Freegrass)
-    const w = stage.clientWidth, h = stage.clientHeight, edge = document.fullscreenElement === box ? 0 : w > 600 ? 144 : 16, f = Math.min((w - edge) / img.naturalWidth, (h - 16) / img.naturalHeight, 1);
+    const w = stage.clientWidth, h = stage.clientHeight, edge = document.fullscreenElement === box ? 0 : w > 600 ? 144 : 16, f = Math.min((w - edge) / img.naturalWidth, (h - 16) / img.naturalHeight, /\.svg(\?|$)/.test(img.src) ? 99 : 1);      // a drawing made of shapes (svg) has no size of its own: always as large as fits
     const iw = Math.round(img.naturalWidth * f * z), ih = Math.round(img.naturalHeight * f * z), mx = Math.max(0, (iw - w) / 2), my = Math.max(0, (ih - h) / 2);
     x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
     img.style.width = iw + "px"; img.style.height = ih + "px"; img.style.left = Math.round((w - iw) / 2 + x) + "px"; img.style.top = Math.round((h - ih) / 2 + y) + "px"; box.classList.toggle("zoomed", z > 1);

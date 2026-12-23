@@ -383,6 +383,9 @@ def card(r, name, lead, parts, out):
     src = {"NSIDC": "NSIDC Sea Ice Index", "JAXA": "JAXA / NIPR ViSHOP", "OSI": "EUMETSAT OSI SAF"}.get(r["title"].split()[0], "")
     fig.text((W - 50) / W, 28 / H, f"Data: {src} · ASIF Charts", fontsize=9, style="italic", color=MUTED, ha="right")
     fig.savefig(out, dpi=DPI, facecolor="white")
+    # the same card as shapes instead of pixels, for the image viewer: its letters stay sharp however far you zoom in (Freegrass)
+    with plt.rc_context({"svg.hashsalt": "asif", "svg.fonttype": "path"}):
+        fig.savefig(str(out).removesuffix(".png") + ".svg", facecolor="white", metadata={"Date": None})
     plt.close(fig)
 
 

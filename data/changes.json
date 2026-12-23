@@ -42,7 +42,7 @@
     "what": "Charts and pictures fit your screen",
     "note": "Click a chart, map or daily report: it fits the screen, and you zoom in with the wheel of the mouse.",
     "page": "./",
-    "more": "The controls are the same as those of the animations. Drag to move around, and double-click to go back to the whole picture. Another double click fills the screen."
+    "more": "The controls are the same as those of the animations. Drag to move around, and double-click to go back to the whole picture. Another double click fills the screen. The daily report is drawn as shapes in this view, so its letters stay sharp however far you zoom in."
    },
    {
     "what": "New page: HYCOM",
