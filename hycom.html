@@ -6,7 +6,7 @@
 <title>HYCOM | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The Arctic Ocean in the ice and ocean model of the US Navy: ice thickness, leads, drift, salinity, temperature and currents, every day, full screen.">
-<link rel="stylesheet" href="style.css?v=20261223e">
+<link rel="stylesheet" href="style.css?v=20261223g">
 </head>
 <body>
 
@@ -19,18 +19,22 @@
 </header>
 
 <main>
-  <p class="intro">For years the Navy's HYCOM maps were a favourite on the forum. That page stopped in September 2024, but the model lives on, so the maps are made here now, at the full resolution of the model. Pick a map, click a sea to go closer, and double-click for full screen.</p>
+  <p class="intro">For years the Navy's HYCOM maps were a favourite on the forum. That page stopped in September 2024, but the model lives on, so the maps are made here now, at the full resolution of the model. Pick a map and click it: the wheel of your mouse zooms, and you can drag the map, also while it plays. Double-click for full screen.</p>
+  <nav class="tabs" id="hy-poles" hidden style="margin:0 0 .8rem"><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
   <div id="hy-kinds" class="hy-kinds"></div>
   <section class="card hy-box" id="hy-box">
-    <div id="hy-over">
-      <div class="hy-head"><h2 id="hy-title">HYCOM</h2><div class="hy-tools"><button id="hy-arrows" aria-pressed="true" hidden>Arrows</button><button id="hy-in" aria-label="Zoom in">+</button><button id="hy-out" aria-label="Zoom out">−</button><button id="hy-save">Save the picture</button><button id="hy-full">Full screen</button></div></div>
-      <div class="hy-seas" id="hy-seas"></div>
+    <div class="hy-head"><h2 id="hy-title">HYCOM</h2><div class="hy-tools"><button id="hy-arrows" aria-pressed="true" hidden>Arrows</button><button id="hy-save">Save the picture</button></div></div>
+    <div class="hy-stage" id="hy-stage">
+      <canvas id="hy-map" role="img" aria-label="Map in the HYCOM model"></canvas>
+      <div class="hy-date" id="hy-date"></div>
+      <div class="hy-zoom"><button id="hy-in" aria-label="Zoom in">+</button><button id="hy-out" aria-label="Zoom out">−</button><button id="hy-all" aria-label="The whole map" title="The whole map">⌂</button><button id="hy-full" aria-label="Full screen" title="Full screen">⛶</button></div>
+      <div class="hy-read" id="hy-read"></div>
+      <div class="hy-under" id="hy-under">
+        <div class="hy-time" id="hy-time" hidden><button class="anim-play" id="hy-play" aria-label="Play or pause">▶</button><input type="range" id="hy-day" min="0" max="0" value="0" aria-label="Day"></div>
+        <div class="hy-legend"><div id="hy-scale"></div><b id="hy-unit"></b></div>
+      </div>
     </div>
-    <div class="hy-stage"><canvas id="hy-map" role="img" aria-label="Map of the Arctic Ocean in the HYCOM model"></canvas><div class="hy-read" id="hy-read"></div></div>
-    <div id="hy-under">
-      <div class="hy-time" id="hy-time" hidden><button class="anim-play" id="hy-play" aria-label="Play or pause">▶</button><input type="range" id="hy-day" min="0" max="0" value="0" aria-label="Day"></div>
-      <div class="hy-legend"><div id="hy-scale"></div><b id="hy-unit"></b><div class="hy-pals" id="hy-pals"></div></div>
-    </div>
+    <div class="hy-below"><div class="hy-seas" id="hy-modes" hidden><button data-m="days">Last 30 days and forecast</button><button data-m="year">A year, week by week</button></div><div class="hy-pals" id="hy-pals"></div></div>
   </section>
   <p class="intro" id="hy-text" style="margin-top:.9rem"></p>
   <p class="feed-src"><span id="hy-note">Loading…</span> <span id="hy-updated"></span></p>
@@ -48,7 +52,7 @@
   Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
-<script src="hycom.js?v=1"></script>
+<script src="hycom.js?v=2"></script>
 <script src="lightbox.js?v=6"></script>
 </body>
 </html>
