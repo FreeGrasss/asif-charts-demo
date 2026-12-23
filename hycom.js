@@ -67,12 +67,9 @@
   try { colours = JSON.parse(localStorage.getItem("hycom-colours") || "{}"); look = { range: {}, ...JSON.parse(localStorage.getItem("hycom-look") || "{}") }; } catch (e) { }
   const cache = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const vector = k => /drift|current/.test(k);
-  // the periods: name, days back, every how many days, with the forecast at the end. Thickness has a map for every day of the year,
-  // concentration one a week, the others only the last month. A period is offered when there are maps for (almost) all of it.
-  const PERIODS = { "2w": ["2 weeks", 14, 1, true], "1m": ["1 month", 31, 1, true], "3m": ["3 months", 91, 1, true], "6m": ["6 months", 182, 1, false], "1y": ["1 year", 366, 2, false] };
-  const back = d => Math.round((Date.parse(D.now) - Date.parse(d)) / 864e5);
-  const period = (k, m) => { const f = D.fields[k], [, n, every, ahead] = PERIODS[m]; if (n <= 31) return f.days.filter(d => back(d) < n);
-    const all = [f.solid, f.year].find(a => a && a.length > 3 && back(a[0]) > n * .93 - 8); if (!all) return null; const past = all.filter(d => back(d) >= 0 && back(d) < n && (all !== f.solid || back(d) % every === 0)); return ahead && all === f.solid ? [...past, ...f.days.filter(d => d > D.now)] : past; };
+  // the periods. Not longer than a month (Freegrass): a year of maps is 140 MB for every visitor. The year is there, in asif-hycom, for videos on the forum
+  const PERIODS = { "2w": ["2 weeks", 14], "1m": ["1 month", 31] };
+  const back = d => Math.round((Date.parse(D.now) - Date.parse(d)) / 864e5), period = (k, m) => D.fields[k].days.filter(d => back(d) < PERIODS[m][1]);
   const daysOf = k => period(k, mode);
   const saved = p => (look.mine || []).find(m => m.id === p), base = p => (saved(p) || { p }).p;      // "My colours": sets that the visitor saved, up to four
   const ramp = (p, x) => { p = base(p); const c = PAL[p][1]; if (p === "steps") return rgb(c[Math.max(0, Math.min(c.length - 1, Math.floor(x * c.length)))]); const f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
@@ -116,7 +113,7 @@
   const num = v => { const a = Math.abs(v), s = a >= 20 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(2); return s.replace("-", "−"); };
   const scale = () => { const S = K[key][2], F = D.fields[key], g = []; for (let i = 0; i < 200; i++) g.push(`rgb(${tone(key, (i + .5) / 200).map(Math.round)}) ${i / 2}% ${(i + 1) / 2}%`);
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g.join(",")})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
-  const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").innerHTML = Object.keys(PERIODS).filter(m => period(key, m)).map(m => `<button data-m="${m}" aria-pressed="${m === mode}">${PERIODS[m][0]}</button>`).join(""); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
+  const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").innerHTML = Object.keys(PERIODS).map(m => `<button data-m="${m}" aria-pressed="${m === mode}">${PERIODS[m][0]}</button>`).join(""); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
     const button = p => { const g = [], free = patterns(key).includes(p); for (let i = 0; i < 40; i++) g.push(`rgb(${tint(own(key, p), ramp(p, (i + .5) / 40)).map(Math.round)}) ${i * 2.5}% ${i * 2.5 + 2.5}%`);
       return `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${g.join(",")})"></i>${free && p === "ice" ? "One colour" : free && p === "two" ? "Two colours" : p === "fire" ? "Dark to light" : p === "red" && !key.endsWith("thick") ? "Blue to red" : saved(p) ? "" : PAL[p][0]}</button>`; };
     $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Patterns, to colour yourself</b>" + patterns(key).map(button).join("") + ((look.mine || []).length ? "<b>My colours</b>" + look.mine.map((m, i) => button(m.id).replace("</button>", `Mine ${i + 1}<u data-del="${m.id}" title="Remove">×</u></button>`)).join("") : "");
@@ -132,14 +129,13 @@
   const go = z => { const q = view.z * z; view.z = Math.max(1, Math.min(16, q)); if (view.z === 1) view.x = view.y = .5; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); };
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => { }); };
   // another map, pole or period: stay as close as possible to the same day
-  const choose = (k, m) => { const was = list[day]; if (k) key = k; if (m) mode = m; if (!daysOf(key)) mode = "1m"; list = daysOf(key); const goal = Date.parse(was || D.run || D.now || list[list.length - 1]); day = list.reduce((b, d, i) => Math.abs(Date.parse(d) - goal) < Math.abs(Date.parse(list[b]) - goal) ? i : b, 0);  };
+  const choose = (k, m) => { const was = list[day]; if (k) key = k; if (m) mode = m; list = daysOf(key); const goal = Date.parse(was || D.run || D.now || list[list.length - 1]); day = list.reduce((b, d, i) => Math.abs(Date.parse(d) - goal) < Math.abs(Date.parse(list[b]) - goal) ? i : b, 0);  };
   const kinds = () => { const have = Object.keys(K).filter(k => D.fields[k] && k.startsWith("S_") === south), groups = [...new Set(have.map(k => K[k][0]))];
     $("hy-kinds").innerHTML = groups.map(g => `<div><h3>${g}</h3><div class="hy-small">${have.filter(k => K[k][0] === g).map(k => `<button data-k="${k}"><canvas data-c="${k}" width="10" height="10"></canvas><span>${K[k][1]}</span></button>`).join("")}</div></div>`).join("");
     $("hy-poles").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", (b.dataset.pole === "S") === south)); };
   const remember = () => { if (!front) history.replaceState(null, "", "#" + key); };
   const pole = s => { stop(); south = s; view = { x: .5, y: .5, z: 1 }; const other = (s ? "S_" : "") + key.replace("S_", ""); choose(D.fields[other] ? other : s ? "S_thick" : "thick"); kinds(); show(); thumbs(); remember(); };
-  const start = d => { D = d; const every = d.fields.thick.daily || []; let from = every.length - 1; while (from > 0 && Date.parse(every[from]) - Date.parse(every[from - 1]) <= 3 * 864e5) from--; d.fields.thick.solid = every.slice(Math.max(0, from));      // the days without a real gap (a day or two can be missing at the source): while the year is still being filled there are only weeks before that
-    const want = front ? "" : location.hash.slice(1); if (K[want]) key = want;
+  const start = d => { D = d; const want = front ? "" : location.hash.slice(1); if (K[want]) key = want;
     if (!D.fields[key]) key = "thick"; south = key.startsWith("S_"); $("hy-poles").hidden = !D.fields.S_thick; choose(); kinds();
     $("hy-updated").textContent = "Updated " + D.updated; size(); show(); thumbs(); };
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
