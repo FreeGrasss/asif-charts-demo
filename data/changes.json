@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "A map of the Arctic to click",
+    "note": "Seas, straits, islands, rivers, mountains, the sea floor and the currents, with the story behind the name.",
+    "more": "You can zoom and drag, and switch every layer on and off. The closer you come, the more names appear. Click a name in bold, or an arrow of a current, to read what it is. The map itself is made from Natural Earth data; the currents are drawn by hand and simplified.",
+    "page": "map.html"
+   },
+   {
     "what": "New page: Drought, fire & floods",
     "note": "The great Arctic rivers, a fire report every day, burnt area per country, drought maps and flood warnings.",
     "page": "drought.html",

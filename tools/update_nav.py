@@ -30,6 +30,7 @@ MENU = [
         ("Climate history", "history.html"),
     ]),
     ("Topics", [
+        ("Map of the Arctic", "map.html"),
         ("Antarctica", "antarctica.html"),
         ("Glaciers &amp; ice sheets", "glaciers.html"),
         ("El Niño &amp; La Niña", "enso.html"),

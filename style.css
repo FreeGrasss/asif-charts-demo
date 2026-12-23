@@ -640,3 +640,10 @@ header .site-nav { margin-top: 0; }
 /* extra sunlight, and the page about drought, fire and floods */
 .sun-dot { display: inline-block; width: .8rem; height: .8rem; border-radius: 50%; margin-right: .5rem; vertical-align: -.06rem; } .sun-chart text { user-select: none; } .row-more > div > .df-svg { max-width: 760px; }
 .fire-report h3 { margin: 0 0 .4rem; font-size: 1.25rem; } .fire-report p { max-width: 52rem; margin: .5rem 0; } .fire-report { border-left: 6px solid #e8590c; margin-bottom: 1rem; }
+
+/* the map of the Arctic (atlas.js) */
+.at-row { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 1rem; align-items: start; } .at-stage { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 22px rgba(6,24,42,.18); background: #dcecf4; } .at-stage svg { display: block; width: 100%; height: 100%; user-select: none; -webkit-user-select: none; cursor: grab; font-family: system-ui, sans-serif; }
+.at-buttons { position: absolute; right: .7rem; top: .7rem; display: grid; gap: .35rem; } .at-buttons button { width: 2.3rem; height: 2.3rem; border: 0; border-radius: 10px; background: rgba(255,255,255,.92); color: #13293d; font-size: 1.15rem; font-weight: 700; cursor: pointer; box-shadow: 0 1px 6px rgba(6,24,42,.25); } .at-buttons button:hover { background: #13293d; color: #fff; }
+.at-info { margin: 0; position: sticky; top: 1rem; } .at-info h3 { margin: 0 0 .2rem; font-size: 1.2rem; } .at-key { font-size: .78rem; gap: .25rem .7rem; }
+.at-row:fullscreen { background: #13293d; padding: 1rem; grid-template-columns: min(calc(100vh - 2rem), calc(100vw - 340px)) 290px; justify-content: center; } .at-row:fullscreen .at-stage { width: 100%; }
+@media (max-width: 900px) { .at-row { grid-template-columns: minmax(0, 1fr); } .at-info { position: static; } }

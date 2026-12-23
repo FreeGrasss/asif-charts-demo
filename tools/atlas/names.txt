@@ -1,0 +1,167 @@
+# group | rank (1 shows first) | name | lat | lon | the story behind a click
+sea|1|Arctic Ocean|85.6|-150|The smallest and shallowest of the oceans: about 14 million km², on average some 1,200 metres deep. It is almost closed in by land, so what comes in and goes out through a few gates decides a lot.
+sea|1|Beaufort Sea|72.6|-140|North of Alaska and the Mackenzie. The ice turns round here in the Beaufort Gyre, clockwise, and some of it stays for years. It used to grow thick and old here. Now much of it melts in summer.
+sea|1|Chukchi Sea|70.3|-170|Shallow, about 50 metres in most places. Warm water from the Pacific comes in through the Bering Strait, so the ice goes early here.
+sea|1|East Siberian Sea|72.6|163|One of the shallowest seas of the world, 20 to 50 metres over a huge area. Frozen for most of the year. Under the sea floor lies permafrost from the ice age, when this was land.
+sea|1|Laptev Sea|76.3|126|The ice factory. In winter the wind blows the ice away from the coast, the open water freezes again, and the new ice drifts off with the Transpolar Drift. The Lena brings a flood of warm river water every June.
+sea|1|Kara Sea|76|74|Between Novaya Zemlya and Severnaya Zemlya. It gets the water of the Ob and the Yenisei, so its surface is almost fresh in summer. Novaya Zemlya keeps the warm Barents water out.
+sea|1|Barents Sea|73.2|42|Most of it stays free of ice all winter, because warm Atlantic water flows in. The ice edge has moved back here more than anywhere else in winter. People call that Atlantification.
+sea|1|Greenland Sea|75.5|-6|Where the Arctic Ocean empties. Most of the ice that leaves the Arctic comes down along the east coast of Greenland. In winter water sinks here to great depth.
+sea|2|Norwegian Sea|67.5|2|Kept warm by the Atlantic. It never freezes, and that is why the harbours of northern Norway are open all year.
+sea|1|Baffin Bay|73.2|-66|Freezes over completely every winter and melts almost completely every summer. Icebergs from the west coast of Greenland pass through it on their way south.
+sea|1|Bering Sea|60|-178|Freezes in the north in winter, never in the deep south-west. The ice edge can move hundreds of kilometres in a few weeks when the wind turns.
+sea|2|Hudson Bay|60.3|-86|An inland sea that freezes completely every winter and is free of ice in summer. Its polar bears have to wait on land until the ice comes back in November.
+sea|3|Lincoln Sea|83.5|-57|North of Greenland and Ellesmere. The ice is pushed against the coast here, and the thickest ice of the Arctic is found from here to the west.
+sea|3|White Sea|65.6|37.5|Almost closed in by Russia. It freezes every winter.
+sea|3|Wandel Sea|82.3|-14|North-east of Greenland. Part of the Last Ice Area, but in August 2020 a lot of open water appeared even here.
+sea|3|Pechora Sea|69.9|54|The shallow south-east of the Barents Sea.
+sea|3|Labrador Sea|59|-54|In winter the water sinks here to more than a thousand metres. It is one of the places that keep the ocean circulation of the Atlantic going.
+sea|3|Sea of Okhotsk|57.5|149|Lies as far south as Scotland, and freezes all the same, because of the ice-cold wind from Siberia.
+sea|4|Foxe Basin|67.5|-79|Shallow and full of brown ice: the strong tides stir up mud from the bottom.
+sea|4|Kane Basin|79.5|-69|The wide part in the middle of Nares Strait. In many winters the ice jams south of here and makes an arch.
+sea|4|Irminger Sea|62.8|-34|Between Greenland and Iceland.
+strait|1|Bering Strait|65.9|-168.9|The only gate to the Pacific: 85 km wide and about 50 metres deep. Not much water, but it is relatively warm and it eats away the ice of the Chukchi Sea every spring.
+strait|1|Fram Strait|79.3|-3|The main gate of the Arctic, between Greenland and Svalbard, and the only deep one. Warm Atlantic water goes in on the east side; ice and cold water go out on the west side. Named after the ship of Nansen.
+strait|2|Nares Strait|80.6|-66|The narrow gate between Greenland and Ellesmere. When an ice arch forms in winter the door is shut. In years without one, thick old ice from the Lincoln Sea slips out all winter.
+strait|2|Davis Strait|66|-57.5|Between Greenland and Baffin Island. Water from the Arctic leaves here for the Labrador Sea.
+strait|3|Denmark Strait|66.6|-27.5|Between Greenland and Iceland. Under water is the greatest waterfall of the world: cold water from the north falls some three kilometres down into the Atlantic.
+strait|3|Hudson Strait|62.3|-72|The way in and out of Hudson Bay.
+strait|3|Vilkitsky Strait|77.9|103.5|The hardest part of the Northern Sea Route: between the northernmost point of Siberia and Severnaya Zemlya.
+strait|4|Kara Strait|70.5|58.3|South of Novaya Zemlya, the usual way into the Kara Sea.
+strait|4|Sannikov Strait|74.4|140.5|Through the New Siberian Islands. Shallow, about 13 metres on the shallowest part.
+strait|4|Dmitry Laptev Strait|73|142|Between the New Siberian Islands and the mainland. Even shallower.
+strait|4|Long Strait|70.2|178.5|South of Wrangel Island. Ice often stays here when the rest of the route is open.
+strait|3|Lancaster Sound|74.2|-84|The eastern gate of the Northwest Passage, and full of life: narwhals, belugas, bowhead whales.
+strait|4|M'Clure Strait|74.8|-118|The western end of the straight Northwest Passage. Almost always blocked by thick ice from the ocean. It opened in 2007, for the first time in the satellite years.
+strait|4|Viscount Melville Sound|74.3|-108|The middle of the Northwest Passage. Old ice from the north drifts in here and stays.
+strait|4|Amundsen Gulf|70.7|-121.5|The way in to the southern Northwest Passage, the one that Amundsen used.
+strait|5|Robeson Channel|82|-61|The north end of Nares Strait.
+strait|5|Hinlopen Strait|79.5|19|Between Spitsbergen and Nordaustlandet.
+land|1|Greenland|73|-41|The largest island in the world. The ice sheet is up to three kilometres thick and holds enough water to raise the sea by about seven metres.
+land|1|Siberia|64.5|112|The coldest winters of the northern half of the world. The cold air that forms here freezes the shallow seas along the coast.
+land|1|Alaska|65.8|-153|North of the Brooks Range it is flat tundra, right up to the Beaufort Sea.
+land|1|Canada|64.5|-107|
+land|2|Scandinavia|63.8|15.5|Warm for how far north it is, thanks to the Atlantic.
+land|3|Iceland|64.9|-18.5|In cold years, last in 1968, the sea ice of East Greenland reached the coast.
+land|4|Lapland|67.7|24|
+land|4|Taymyr Peninsula|74.8|99|The northernmost part of the mainland of Asia, with Cape Chelyuskin at the top.
+land|4|Yamal Peninsula|70.5|69.8|Between the Kara Sea and the Gulf of Ob. The name means end of the land. Huge gas fields, and craters that blew open in the permafrost.
+land|4|Kola Peninsula|67.6|36.5|
+land|4|Chukotka|66.8|176|The far north-east corner of Russia.
+land|4|Nunavik|60|-74|The north of Quebec.
+land|4|Peary Land|82.7|-33|The northernmost land with a coast: Cape Morris Jesup lies only about 700 km from the Pole.
+land|5|Boothia Peninsula|70.5|-94.7|The northernmost point of the mainland of America.
+island|1|Svalbard|78.7|17.5|Norwegian islands halfway to the Pole. The west coast is mostly free of ice, even in winter: the end of the Gulf Stream passes there. The largest island is Spitsbergen.
+island|1|Franz Josef Land|80.7|54|Nearly 200 islands, mostly under ice. The most northern land of Eurasia. Nansen spent the winter of 1895 here in a hut of stones and walrus skins.
+island|1|Novaya Zemlya|74|57.3|Two long islands, a continuation of the Urals. A wall between the warm Barents Sea and the cold Kara Sea. Willem Barentsz spent the winter of 1596 here.
+island|1|Severnaya Zemlya|79.4|97|The last large islands to be found on earth: in 1913. Between the Kara Sea and the Laptev Sea.
+island|1|New Siberian Islands|75.3|145.5|Full of mammoth tusks. Parts are made of ice and earth from the ice age, and the coast is falling into the sea.
+island|1|Wrangel Island|71.2|-179.5|The last mammoths lived here, until about 4,000 years ago. Many polar bears come here to have their young.
+island|1|Baffin Island|68.8|-71.5|The fifth largest island in the world, with high cliffs and fjords on the east side.
+island|1|Ellesmere Island|80.2|-79|The most northern land of Canada. On its north coast lay ice shelves of thousands of years old. Most of them have broken up since 2000.
+island|2|Victoria Island|70.8|-110|
+island|2|Banks Island|73.1|-121.5|
+island|2|Devon Island|75.2|-87|The largest island in the world where nobody lives. Used to practise for Mars.
+island|2|Axel Heiberg Island|79.6|-91.5|With tree stumps of 45 million years old, from the time that a forest grew here.
+island|3|Melville Island|75.5|-111|
+island|3|Queen Elizabeth Islands|77.8|-103|The northernmost islands of Canada. The oldest and thickest ice lies against their coast: the Last Ice Area.
+island|3|Prince Patrick Island|76.7|-119.5|
+island|3|Somerset Island|73.2|-93.3|
+island|3|Prince of Wales Island|72.6|-99|
+island|3|King William Island|69.1|-97.3|Here Franklin's ships were lost in 1848. The wrecks were found in 2014 and 2016.
+island|3|Southampton Island|64.5|-84.5|
+island|4|Bathurst Island|75.8|-99.5|
+island|4|Ellef Ringnes Island|78.6|-102|
+island|4|Bylot Island|73.3|-78.8|
+island|2|Jan Mayen|71|-8.3|A volcano in the sea: Beerenberg, 2,277 metres. The ice edge often lay here in winter.
+island|3|Bear Island|74.4|19|Halfway between Norway and Svalbard. Bjørnøya in Norwegian. The ice still reaches it in some winters.
+island|3|Kvitøya|80.15|32.5|White Island. The men of Andrée's balloon died here in 1897. Their camp, with the photos, was found in 1930.
+island|3|Hopen|76.6|25.2|
+island|4|Nordaustlandet|79.9|22.5|With Austfonna, one of the largest ice caps of Europe.
+island|4|Spitsbergen|78.2|15.3|
+island|4|Kolguyev|69|49.2|
+island|4|Vaygach|70|59.6|
+island|4|Bely Island|73.2|70.8|
+island|4|Vize Island|79.5|77|
+island|4|Ushakov Island|80.8|79.5|
+island|4|Kotelny|75.5|138.7|
+island|4|Bennett Island|76.7|149|Part of the De Long Islands, found by the crew of the Jeannette, whose ship had been crushed by the ice in 1881.
+island|4|St. Lawrence Island|63.4|-170.3|
+island|4|Disko Island|69.8|-53.5|Beside the bay where the Jakobshavn glacier sends its icebergs into the sea.
+island|5|Ayon Island|69.8|168.6|
+island|4|Diomede Islands|65.55|-168.3|Two islands in the Bering Strait, one Russian and one American, less than 4 km apart. The date line runs between them.
+river|1|Ob|65.2|66|About 400 km³ of water a year, into the long Gulf of Ob.|
+river|1|Yenisei|65|88|The largest river of the Arctic: about 600 km³ a year.
+river|1|Lena|66.5|123.5|Some 550 km³ a year, a third of it in one month. Its delta is the largest of the Arctic.
+river|2|Kolyma|67.3|154|
+river|1|Mackenzie|65.3|-127.5|The largest river of the American Arctic: about 300 km³ a year. Its warm water opens the Beaufort Sea in May.
+river|2|Yukon|64.8|-158|Ends in the Bering Sea. Every spring people bet on the day that the ice breaks up.
+river|3|Pechora|66.3|52.3|
+river|3|Northern Dvina|63|43|
+river|3|Khatanga|72.3|103|
+river|3|Indigirka|68.5|147|
+river|3|Yana|69|135|
+river|4|Olenyok|70.5|121|
+river|4|Colville|69.4|-153|
+river|4|Coppermine|66.5|-114.5|
+river|4|Anadyr|64.8|172|
+river|4|Pyasina|72|89.5|
+mountain|1|Ural Mountains|64.5|59.8|The border between Europe and Asia.
+mountain|1|Brooks Range|68.2|-150|
+mountain|1|Verkhoyansk Range|67|130|South of the coldest inhabited places of the north: Verkhoyansk and Oymyakon, both close to −68 °C.
+mountain|2|Chersky Range|66|144.5|
+mountain|2|Putorana Plateau|69|94|Black lava of 250 million years old, from the eruptions that killed most of life on earth.
+mountain|2|Scandinavian Mountains|66.2|14.6|
+mountain|2|Mackenzie Mountains|63.8|-130.5|
+mountain|2|Alaska Range|62.7|-150.5|With Denali, 6,190 metres, the highest mountain of North America.
+mountain|3|Gunnbjørn Fjeld|68.9|-29.9|3,694 metres, the highest mountain north of the Arctic Circle.
+mountain|3|Barbeau Peak|81.9|-75|2,616 metres, the highest of Arctic Canada.
+mountain|3|Koryak Mountains|62|172|
+mountain|3|Byrranga Mountains|75|105|
+mountain|4|Chukotka Mountains|68|177.5|
+floor|1|Lomonosov Ridge|87|-40|An undersea mountain range of 1,800 km, from Siberia to Greenland, right under the Pole. It rises more than 3,000 metres from the sea floor and cuts the ocean in two. Russia, Denmark and Canada all claim it.
+floor|1|Canada Basin|76.5|-146|The largest basin, about 3,800 metres deep. Above it turns the Beaufort Gyre, full of fresh water.
+floor|2|Gakkel Ridge|85.5|48|Here Europe and America drift apart, about one centimetre a year, the slowest of all such ridges. There are volcanoes on it, under four kilometres of water.
+floor|2|Nansen Basin|83.8|62|About 4,000 metres deep, on the side of Siberia and Europe.
+floor|2|Amundsen Basin|88|90|The deepest basin of the Arctic Ocean, some 4,400 metres. The North Pole lies above its edge.
+floor|2|Makarov Basin|86.2|-172|
+floor|2|Mendeleev Ridge|80.5|178|
+floor|2|Alpha Ridge|85|-110|
+floor|3|Chukchi Plateau|77.8|-165|A shallow piece in the deep ocean. Ice stays longer over it.
+floor|3|Molloy Deep|79.15|-4|The deepest point of the Arctic: about 5,550 metres, in the Fram Strait.
+floor|3|Yermak Plateau|81|7|Shallow, and warm water passes over it. Often the first place north of Svalbard to open.
+floor|3|St. Anna Trough|80.5|70|A deep valley through which the water of the Barents Sea sinks into the Arctic Ocean.
+floor|4|Franz Victoria Trough|81|42|
+floor|4|Barents Shelf|77|42|
+floor|4|Siberian Shelf|77|151|The widest shelf in the world: shallow sea for hundreds of kilometres.
+place|1|North Pole|90|0|No land, only ice on 4,200 metres of water. One long day and one long night a year. A camp here drifts away.
+place|2|Longyearbyen|78.22|15.65|The main town of Svalbard, about 2,500 people.
+place|2|Utqiaġvik|71.29|-156.79|The northernmost town of the United States, called Barrow until 2016. Its weather station has measured since 1901. Two webcams look at the sea.
+place|2|Tiksi|71.64|128.87|The harbour near the mouth of the Lena.
+place|2|Murmansk|68.97|33.08|The largest town north of the Arctic Circle, with some 270,000 people. The harbour never freezes.
+place|2|Tromsø|69.65|18.96|
+place|2|Nuuk|64.18|-51.72|The capital of Greenland.
+place|2|Resolute|74.7|-94.83|One of the coldest villages of Canada, on the Northwest Passage.
+place|3|Alert|82.5|-62.35|The northernmost place where people live all year, 817 km from the Pole.
+place|3|Eureka|79.98|-85.93|
+place|3|Pituffik|76.53|-68.7|The American base in Greenland, called Thule until 2023.
+place|3|Station Nord|81.6|-16.66|A small Danish station in the far north-east of Greenland.
+place|3|Ittoqqortoormiit|70.48|-21.97|The most lonely village of Greenland.
+place|3|Ilulissat|69.22|-51.1|At the mouth of the icefjord. The glacier behind it is one of the fastest in the world.
+place|3|Summit|72.58|-38.46|A research station on top of the ice sheet, 3,200 metres high.
+place|3|Dikson|73.5|80.5|
+place|3|Norilsk|69.35|88.2|Nickel town, one of the largest places in the Arctic.
+place|3|Pevek|69.7|170.3|With a floating nuclear power station in the harbour.
+place|3|Yakutsk|62.03|129.73|The coldest large city in the world.
+place|3|Reykjavík|64.15|-21.94|
+place|3|Iqaluit|63.75|-68.52|
+place|3|Cambridge Bay|69.12|-105.05|
+place|3|Tuktoyaktuk|69.45|-133.04|
+place|3|Prudhoe Bay|70.25|-148.4|
+place|3|Nome|64.5|-165.4|
+place|3|Arkhangelsk|64.54|40.54|
+place|3|Ny-Ålesund|78.92|11.93|A village of scientists, with one of the most important stations for the air of the Arctic.
+place|4|Cape Chelyuskin|77.72|104.25|The northernmost point of the mainland of Asia.
+place|4|Verkhoyansk|67.55|133.38|From −67.8 °C to +38 °C: the largest difference in temperature on earth.
+place|4|Anadyr|64.73|177.5|
+place|4|Kirkenes|69.73|30.05|
