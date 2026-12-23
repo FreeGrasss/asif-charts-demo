@@ -43,6 +43,10 @@
     strong: ["Strong contrast", ["#000000", "#0018a8", "#00a2ff", "#c8fbff", "#ffffff", "#ffee00", "#ff7a00", "#e00000", "#5a0000"]],
     stripes: ["Stripes", ["#06123a", "#8fd0ff", "#0b4fa8", "#d6f5ff", "#0c7a5b", "#d9f7a1", "#b88a00", "#fff3a0", "#c23a00", "#ffc4a0", "#8a0014", "#ffb3c8", "#3a0010"]],
     fire: ["Fire", ["#050000", "#5a0a00", "#b32000", "#f06000", "#ffb000", "#fff6c0"]],
+    navy: ["Old Navy colours", ["#7d00c0", "#3b22e6", "#0080f7", "#00cde0", "#00bf55", "#a4e000", "#ffe500", "#ff9c00", "#ff3200", "#9c0000"]],
+    neon: ["Neon", ["#000000", "#3a00ff", "#00c8ff", "#00ff77", "#f6ff00", "#ff7b00", "#ff0099", "#ffffff"]],
+    sunset: ["Sunset", ["#0d0887", "#7e03a8", "#cc4778", "#f89540", "#f0f921"]],
+    gold: ["Green and gold", ["#2b0040", "#3b528b", "#21918c", "#5ec962", "#fde725"]],
     grey: ["Black and white", ["#0a0a0a", "#ffffff"]] };
   const K = {   // the maps: group, short name, the values on the scale (they sit at equal distances), colours to choose from, text
     thick: ["Ice", "Thickness", [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5], ["red"], "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The old thick ice lies against Greenland and the Canadian islands."],
@@ -68,7 +72,7 @@
   const daysOf = k => mode === "year" && D.fields[k].year ? D.fields[k].year : D.fields[k].days || D.days;
   const ramp = (p, x) => { const c = PAL[p][1], f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
-  const choices = k => [...new Set([...K[k][3], "strong", "rainbow", "stripes", "fire", "ice", "safe", "grey"])].slice(0, 8);   // its own colours first; eight is enough (Freegrass)
+  const choices = k => [...new Set([...K[k][3], "strong", "rainbow", "stripes", "fire", "ice", "navy", "neon", "sunset", "gold", "safe", "grey"])].slice(0, 12);   // its own colours first; twelve fill the space (Freegrass)
   const palette = k => choices(k).includes(colours[k]) ? colours[k] : K[k][3][0];
   // the place on the scale (0 to 1) to a colour; the visitor can put all the colours on a part of the scale, for more contrast
   const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1]; return ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a)))); };
