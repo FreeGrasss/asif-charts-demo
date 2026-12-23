@@ -9,6 +9,12 @@
     "more": "The old maps on the Navy's page stopped in September 2024. Zoom with the wheel after a click on the map, drag it with the mouse, also while it plays, and double-click for full screen. Choose from twelve sets of colours, and move the contrast sliders to see more detail in thin or in thick ice. The mark on the slider shows where the forecast begins. The older HYCOM maps on the Ice maps page are gone: this takes their place. The map of the leads is worked out from the drift of the ice."
    },
    {
+    "what": "Why old and new HYCOM maps can't be compared",
+    "note": "The Navy replaced its model in 2018 and in 2024. We measured what the last change did to the ice.",
+    "page": "hycom.html#history",
+    "more": "In August 2024 the old and the new model ran side by side. The volume was almost the same, but the new model has less ice north of Greenland and more in the Beaufort Sea. So compare years only within one model."
+   },
+   {
     "what": "Zoom in on the animations",
     "note": "The weather animations and forecast maps can be zoomed and dragged, also while they play.",
     "page": "./#weather-head",

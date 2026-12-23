@@ -19,19 +19,46 @@
 </header>
 
 <main>
-  <p class="intro">For years the Navy's HYCOM maps were a favourite on the forum. That page stopped in September 2024, but the model lives on, so the maps are made here now, at the full resolution of the model. Click the map to play or pause. After a click the wheel of your mouse zooms, and you can drag the map, also while it plays. Double-click for full screen.</p>
+  <p class="intro">For years the Navy's HYCOM maps were a favourite on the forum. That page stopped in September 2024, but the model lives on, so the maps are made here now, as sharp as the data allow. <a href="#history">The model changed twice</a> in those years. Click the map to play or pause. After a click the wheel of your mouse zooms, and you can drag the map, also while it plays. Double-click for full screen.</p>
   <div id="hycom"></div>
+
+  <section id="history">
+  <div class="panel-head" style="margin-top:2.2rem"><h2>Before and after: the model changed twice</h2></div>
+  <p class="intro">Why does the ice in today's HYCOM look different from the maps of ten years ago? A part of the answer is the ice. The other part is the model: the Navy replaced it in 2018 and again in 2024. Both times the thickness changed from one model to the next, and not because of the weather.</p>
+  <div class="links">
+    <section class="card"><h2>Until 2018</h2><p><b>Arctic Cap (ACNFS)</b></p><p>Only the north, with its own ice. It was started with much thicker ice than the model that came after it, and it kept that thick ice for years. The Navy's own report names this as the main reason for the difference.</p></section>
+    <section class="card"><h2>November 2018 to September 2024</h2><p><b>GOFS 3.1</b></p><p>The whole world, with ice and ocean working on each other. In the Navy's test against measurements from aircraft in spring 2015 it was closer than the old model on six of nine flights. Ice north of Greenland was too thin in both.</p></section>
+    <section class="card"><h2>Since August 2024</h2><p><b>ESPC-D V02 (the maps on this page)</b></p><p>Twice as fine, joined to a weather model, with tides, and with ice that stays fast to the coast. The fine leads in today's maps come from that.</p></section>
+  </div>
+
+  <h3 style="margin:1.6rem 0 .3rem">What we measured</h3>
+  <p class="intro">The last two models ran side by side for almost four weeks in August and September 2024. So we could lay the same four days next to each other: 12, 20 and 28 August and 3 September.</p>
+  <figure class="card" style="margin:0 0 1rem"><img src="assets/hycom-old-new-2024.png" alt="Ice thickness on 20 August 2024 in the old and in the new Navy model" loading="lazy"><figcaption>One day, two models. Click to enlarge.</figcaption></figure>
+  <div class="card"><div class="table-wrap"><table class="data">
+    <thead><tr><th>Mean of the same four days</th><th class="num">Old model<span class="sub">GOFS 3.1</span></th><th class="num">New model<span class="sub">ESPC-D V02</span></th></tr></thead>
+    <tbody>
+      <tr><td>Volume of all the ice, 1000 km³</td><td class="num">3.0</td><td class="num">2.9</td></tr>
+      <tr><td>Thickness north of Greenland</td><td class="num">1.4 m</td><td class="num">0.9 m</td></tr>
+      <tr><td>Thickness around the Pole</td><td class="num">0.9 m</td><td class="num">0.6 m</td></tr>
+      <tr><td>Thickness in the Beaufort Sea</td><td class="num">0.3 m</td><td class="num">0.7 m</td></tr>
+      <tr><td>Thickness in the Laptev and East Siberian Seas</td><td class="num">0.5 m</td><td class="num">0.6 m</td></tr>
+    </tbody></table></div></div>
+  <p class="intro" style="margin-top:.9rem"><b>Almost the same amount of ice, but in other places.</b> The new model has less ice north of Greenland and more in the Beaufort Sea. It is the same in winter: on 15 March the ice north of Greenland was 1.8 to 2.6 metres thick in the old model (2019 to 2024), and 1.3 to 1.4 metres in the new one (2025 and 2026).</p>
+  <p class="intro"><b>Which one is right?</b> We don't know. The satellites (CryoSat-2, Sentinel-3 and SMOS) see more ice than the new model: 11.4 against 9.1 thousand km³ on 15 December 2026. The <a href="volume.html#measured">measured thickness</a> is on the volume page.</p>
+  <p class="intro"><b>So: compare years only within one model.</b> 2019 to 2024 can be compared with each other, and so can everything since August 2024. Two maps from before and after a change can't. The year on this page is all from the new model.</p>
+  <p class="feed-src">Read more: <a href="https://www7320.nrlssc.navy.mil/pubs/2017/metzger-2017.pdf">the Navy's report on the change of 2018</a> · <a href="https://files.cesm.ucar.edu/events/2020/cice-icepack/files/Lecture4.pdf">the date it began</a> · <a href="https://epic.noaa.gov/wp-content/uploads/2025/09/65.-2025_09_11_Stephanie-Rushley.pdf">what is new since 2024</a> · <a href="https://groups.google.com/a/hycom.org/g/forum/c/OTeblchDH9s">the makers about the last change</a></p>
+  </section>
 
   <div class="panel-head" style="margin-top:1.8rem"><h2>Good to know</h2></div>
   <div class="links">
     <section class="card"><h2>It is a model</h2><p>Every day the Navy feeds it with satellite data and buoys, and it works out the rest. The big lines are usually right. A single lead or ridge on the map does not have to be there in reality.</p></section>
-    <section class="card"><h2>How sharp is it?</h2><p>The model has a value about every four kilometres. These maps use all of them. The old maps on the Navy's page were small pictures.</p></section>
+    <section class="card"><h2>How sharp is it?</h2><p>These maps have a value about every four kilometres: everything that HYCOM.org gives out. The model itself works twice as fine.</p></section>
     <section class="card"><h2>Talk about it</h2><p>The forum has followed these maps for years.</p><p><a href="https://forum.arctic-sea-ice.net/index.php/topic,3150.0.html">The HYCOM thread →</a><br><a href="https://forum.arctic-sea-ice.net/index.php/topic,298.0.html">Fram Export →</a></p></section>
   </div>
 </main>
 
 <footer>
-  Model: US Navy, ESPC-D V02 (HYCOM + CICE), through <a href="https://www.hycom.org/">HYCOM.org</a><br>
+  Model: US Navy, ESPC-D V02 (HYCOM + CICE), through <a href="https://www.hycom.org/">HYCOM.org</a>. Approved for public release, distribution unlimited.<br>
   Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
