@@ -14,7 +14,7 @@
       <div class="hy-zoom"><button id="hy-in" aria-label="Zoom in">+</button><button id="hy-out" aria-label="Zoom out">−</button><button id="hy-all" aria-label="The whole map" title="The whole map">⌂</button><button id="hy-full" aria-label="Full screen" title="Full screen">⛶</button></div>
       <div class="hy-read" id="hy-read"></div>
       <div class="hy-under" id="hy-under">
-        <div class="hy-time" id="hy-time" hidden><button class="anim-play" id="hy-play" aria-label="Play or pause">▶</button><div class="hy-track"><input type="range" id="hy-day" min="0" max="0" value="0" aria-label="Day"><span class="hy-mark" id="hy-mark" hidden></span></div></div>
+        <div class="hy-time" id="hy-time" hidden><button class="anim-play" id="hy-play" aria-label="Play or pause">▶</button><button class="hy-speed" id="hy-speed" title="Speed" aria-label="Speed of the animation">1×</button><div class="hy-track"><input type="range" id="hy-day" min="0" max="0" value="0" aria-label="Day"><span class="hy-mark" id="hy-mark" hidden></span></div></div>
         <div class="hy-legend"><div id="hy-scale"></div><b id="hy-unit"></b></div>
       </div>
     </div>
@@ -82,12 +82,12 @@
   const tint = (p, c) => { const h = ((look.hue || {})[p] || 0) * Math.PI / 180, s = ((look.sat || {})[p] ?? 100) / 100; if (!h && s === 1) return c; const [R0, G, B] = c, y = .299 * R0 + .587 * G + .114 * B, u = R0 - y, v = B - y, co = Math.cos(h) * s, si = Math.sin(h) * s;
     const u2 = u * co - v * si, v2 = u * si + v * co; return [y + u2, y - (.299 * u2 + .114 * v2) / .587, y + v2].map(q => Math.max(0, Math.min(255, q))); };
   const load = (d, k, small) => { const id = `${d}/${k}${small ? "_s" : ""}`; if (cache.has(id)) return cache.get(id);
-    const p = new Promise((ok, no) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = no; im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); ok({ n: c.width, px: x.getImageData(0, 0, c.width, c.height).data }); }; im.src = `${home}${id}.webp?v=${encodeURIComponent(D.updated)}`; });
-    p.catch(() => cache.delete(id)); cache.set(id, p); const big = [...cache.keys()].filter(q => !q.endsWith("_s")); if (big.length > 48) cache.delete(big[0]); return p; };
+    const p = new Promise((ok, no) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = no; im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data; if (vector(k)) return ok({ n: c.width, px, step: 4 }); const one = new Uint8Array(px.length / 4); for (let i = 0; i < one.length; i++) one[i] = px[i * 4]; ok({ n: c.width, px: one, step: 1 }); }; im.src = `${home}${id}.webp?v=${encodeURIComponent(D.updated)}`; });
+    p.catch(() => cache.delete(id)); cache.set(id, p); const big = [...cache.keys()].filter(q => !q.endsWith("_s")); if (big.length > (vector(k) ? 20 : 60)) cache.delete(big[0]); return p; };
   // numbers to colours
   const paint = (k, p) => { const F = D.fields[k], S = K[k][2], out = document.createElement("canvas"); out.width = out.height = p.n; const c = out.getContext("2d"), im = c.createImageData(p.n, p.n), o = im.data, a = p.px, step = (F.hi - F.lo) / 253;
     const land = LANDS[look.dark ? 1 : 0], none = K[k][0] === "Under water" ? DEEP : SEA;
-    if (!vector(k)) { const lut = new Uint8ClampedArray(768); for (let b = 0; b < 256; b++) lut.set(b === 0 ? land : b === 1 ? none : tone(k, place(S, F.lo + (b - 2) * step)), b * 3); for (let i = 0; i < a.length; i += 4) { const b = a[i] * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; o[i + 3] = 255; } }
+    if (!vector(k)) { const lut = new Uint8ClampedArray(768); for (let b = 0; b < 256; b++) lut.set(b === 0 ? land : b === 1 ? none : tone(k, place(S, F.lo + (b - 2) * step)), b * 3); for (let j = 0, i = 0; j < a.length; j++, i += 4) { const b = a[j] * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; o[i + 3] = 255; } }
     else { const top = S[S.length - 1], lut = new Uint8ClampedArray(1024 * 3); for (let b = 0; b < 1024; b++) lut.set(tone(k, place(S, b / 1023 * top)), b * 3);
       for (let i = 0; i < a.length; i += 4) { let q; if (a[i + 2] < 128) { q = a[i + 2] < 1 ? land : none; o[i] = q[0]; o[i + 1] = q[1]; o[i + 2] = q[2]; } else { const u = F.lo + (a[i] - 2) * step, v = F.lo + (a[i + 1] - 2) * step, b = Math.min(1023, Math.round(Math.sqrt(u * u + v * v) / top * 1023)) * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; } o[i + 3] = 255; } }
     c.putImageData(im, 0, 0); return out; };
@@ -149,10 +149,12 @@
   for (const [id, n] of [["hy-hue", "hue"], ["hy-sat", "sat"]]) { $(id).oninput = e => { (look[n] = look[n] || {})[own(key)] = +e.target.value; recolour(); }; $(id).onchange = () => thumbs(); }
   $("hy-reset").onclick = () => { if (saved(palette(key))) { use(saved(palette(key))); recolour(); return thumbs(); } for (const n of ["hue", "sat"]) if (look[n]) delete look[n][own(key)]; delete look.range[key]; look.dark = false; recolour(); thumbs(); };
   $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
+  const SPEEDS = [1, 2, 4, .5]; let speed = SPEEDS.includes(look.speed) ? look.speed : 1; const tempo = () => { $("hy-speed").textContent = (speed === .5 ? "½" : speed) + "×"; }; tempo();
+  $("hy-speed").onclick = () => { speed = look.speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; tempo(); try { localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };
   // playing: a short stop on the last real day, where the forecast begins, and a longer one at the end
   $("hy-play").onclick = () => { if (timer) return stop(); $("hy-play").textContent = "❚❚";
-    const next = async () => { const mine = timer; day = (day + 1) % list.length; load(list[(day + 1) % list.length], key).catch(() => { }); await show(); if (timer !== mine) return;
-      timer = setTimeout(next, day === list.length - 1 ? 1900 : list[day] === lastReal() ? 1000 : 450); };
+    const next = async () => { const mine = timer; day = (day + 1) % list.length; const t0 = performance.now(); for (let i = 1; i <= (speed > 1 ? 5 : 2); i++) load(list[(day + i) % list.length], key).catch(() => { }); await show(); if (timer !== mine) return;
+      timer = setTimeout(next, Math.max(15, (day === list.length - 1 ? 1900 : list[day] === lastReal() ? 1000 : 450 / speed) - (performance.now() - t0))); };
     timer = setTimeout(next, 0); };
   $("hy-in").onclick = () => go(1.6); $("hy-out").onclick = () => go(1 / 1.6); $("hy-full").onclick = full; $("hy-all").onclick = () => go(0); $("hy-arrows").onclick = () => { arrows = !arrows; tell(); draw(); };
   $("hy-save").onclick = () => { const c = document.createElement("canvas"), h = Math.round(canvas.width * .11); c.width = canvas.width; c.height = canvas.height + h; const x = c.getContext("2d"), u = canvas.width / 1000; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(canvas, 0, 0); x.fillStyle = "#13293d"; x.font = `700 ${24 * u}px system-ui, sans-serif`; x.fillText(`${D.fields[key].name}, ${long(list[day])}${D.now && list[day] > (D.run || D.now) ? " (forecast)" : ""}`, 16 * u, canvas.height + 32 * u);
@@ -161,7 +163,7 @@
   // the value under the pointer, dragging, and the double click: out of the zoom first, then full screen
   let live = false, idle = null; const wake = () => { stage.classList.remove("idle"); clearTimeout(idle); if (document.fullscreenElement === stage) idle = setTimeout(() => stage.classList.add("idle"), 2600); };
   ["pointermove", "pointerdown", "keydown"].forEach(n => stage.addEventListener(n, wake, { passive: true })); stage.addEventListener("pointerleave", () => live = false);
-  let drag = null; const read = e => { if (!pic) return; const q = canvas.getBoundingClientRect(), f = frame(), x = (e.clientX - q.left) * f.W / q.width / f.s + f.x0, y = (e.clientY - q.top) * f.H / q.height / f.s + f.y0, el = $("hy-read"); if (x < 0 || y < 0 || x >= 1 || y >= 1) return el.textContent = ""; const i = (Math.floor(y * pic.n) * pic.n + Math.floor(x * pic.n)) * 4, F = D.fields[key], st = (F.hi - F.lo) / 253, [la, lo] = where(x, y), a = pic.px; let v;
+  let drag = null; const read = e => { if (!pic) return; const q = canvas.getBoundingClientRect(), f = frame(), x = (e.clientX - q.left) * f.W / q.width / f.s + f.x0, y = (e.clientY - q.top) * f.H / q.height / f.s + f.y0, el = $("hy-read"); if (x < 0 || y < 0 || x >= 1 || y >= 1) return el.textContent = ""; const i = (Math.floor(y * pic.n) * pic.n + Math.floor(x * pic.n)) * pic.step, F = D.fields[key], st = (F.hi - F.lo) / 253, [la, lo] = where(x, y), a = pic.px; let v;
     if (vector(key)) v = a[i + 2] < 1 ? "land" : a[i + 2] < 128 ? "no ice" : num(Math.hypot(F.lo + (a[i] - 2) * st, F.lo + (a[i + 1] - 2) * st)) + " " + F.unit; else v = a[i] === 0 ? "land" : a[i] === 1 ? (K[key][0] === "Ice" ? "no ice" : "not so deep") : (a[i] === 255 ? "more than " : "") + num(F.lo + (a[i] - 2) * st) + " " + F.unit;
     el.innerHTML = `<b>${v}</b> ${la.toFixed(1)}° ${south ? "S" : "N"}, ${Math.abs(lo).toFixed(1)}° ${lo < 0 ? "W" : "E"}`; };
   canvas.addEventListener("pointermove", e => { read(e); if (!drag || view.z === 1 && !document.fullscreenElement) return; const f = frame(), q = f.W / canvas.clientWidth; view.x = drag.x - (e.clientX - drag.px) * q / f.s; view.y = drag.y - (e.clientY - drag.py) * q / f.s; draw(); });
