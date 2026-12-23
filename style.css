@@ -647,3 +647,7 @@ header .site-nav { margin-top: 0; }
 .at-info { margin: 0; position: sticky; top: 1rem; } .at-info h3 { margin: 0 0 .2rem; font-size: 1.2rem; } .at-key { font-size: .78rem; gap: .25rem .7rem; }
 .at-row:fullscreen { background: #13293d; padding: 1rem; grid-template-columns: min(calc(100vh - 2rem), calc(100vw - 340px)) 290px; justify-content: center; } .at-row:fullscreen .at-stage { width: 100%; }
 @media (max-width: 900px) { .at-row { grid-template-columns: minmax(0, 1fr); } .at-info { position: static; } }
+
+/* the glossary */
+.gl-find { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.2rem; padding: .8rem 1.1rem; border: 1px solid var(--line); border-radius: 14px; margin: 0 0 1rem; background: #fff; color: var(--ink); } .gl-list { margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: .7rem; }
+.gl { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; } .gl dt { font-weight: 800; font-size: 1.1rem; color: #1c6ea8; } .gl dd { margin: .1rem 0 0; } .gl dd b { display: block; font-weight: 600; } .gl dd span { display: block; margin: .25rem 0 0; font-size: .92rem; line-height: 1.45; color: var(--ink-soft); } .gl dd a { display: inline-block; margin-top: .3rem; font-size: .88rem; }

@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "New page: Glossary",
+    "note": "CAB, MYI, SSW and some 130 other short words of the forum, each in one plain sentence.",
+    "page": "glossary.html",
+    "more": "Under About. Type a word and it comes up, or pick a subject. Most of them have a link to the page where you can see the thing itself. Made after the glossary thread on the forum, which exists since 2013."
+   },
+   {
     "what": "A map of the Arctic to click",
     "note": "Seas, straits, islands, rivers, mountains, the sea floor and the currents, with the story behind the name.",
     "more": "You can zoom and drag, and switch every layer on and off. The closer you come, the more names appear. Click a name in bold, or an arrow of a current, to read what it is. The map itself is made from Natural Earth data; the currents are drawn by hand and simplified.",

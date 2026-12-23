@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What does it mean? | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The abbreviations and words of the Arctic Sea Ice Forum, explained in one plain sentence each.">
+<link rel="stylesheet" href="style.css?v=20261224o">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>What does it mean?</h1>
+  <p>CAB, MYI, SSW… the short words of the forum, in plain English.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="map.html">Map of the Arctic</a><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="drought.html">Drought, fire &amp; floods</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="glossary.html" class="active">Glossary</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <input id="gl-find" class="gl-find" type="search" placeholder="Type a word: CAB, polynya, SSW…" aria-label="Find a word" autocomplete="off">
+  <nav class="tabs" id="gl-tabs"></nav>
+  <dl id="gl-list" class="gl-list"></dl>
+  <section class="card cta" style="margin-top:1.4rem">
+    <div><h2>A word missing?</h2><p>The forum has kept a list of these words since 2013. Ask there, and we add it here.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,153.0.html">The glossary thread →</a></div>
+  </section>
+</main>
+
+<footer>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+(() => {
+  const list = document.getElementById("gl-list"), box = document.getElementById("gl-find"), tabs = document.getElementById("gl-tabs"), G = { all: "All", ice: "Ice", place: "Places", source: "Institutes & satellites", weather: "Weather", ocean: "Ocean", land: "Glaciers & snow", climate: "Climate" };
+  const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), id = t => t.replace(/[^\w-]+/g, "-"); let group = "all";
+  fetch("data/glossary.json").then(r => r.json()).then(g => {
+    g.sort((a, b) => a[1].localeCompare(b[1], "en", { sensitivity: "base" }));
+    const show = () => { const q = box.value.trim().toLowerCase(), first = w => w[1].toLowerCase().split(", ").some(x => x.startsWith(q)) ? 0 : 1;
+      const hit = g.filter(w => (q || group === "all" || w[0] === group) && (!q || w.slice(1, 4).join(" ").toLowerCase().includes(q))); if (q) hit.sort((a, b) => first(a) - first(b));
+      list.innerHTML = hit.map(w => `<div class="gl" id="${id(w[1])}"><dt>${esc(w[1])}</dt><dd><b>${esc(w[2])}</b>${w[3] ? `<span>${esc(w[3])}</span>` : ""}${w[4] ? `<a href="${w[4]}">See it →</a>` : ""}</dd></div>`).join("") || `<p class="intro">Not in the list yet. Ask in the glossary thread on the forum.</p>`; };
+    tabs.innerHTML = Object.entries(G).map(([k, n]) => `<button class="tab" data-g="${k}" aria-selected="${k === "all"}">${n}</button>`).join("");
+    tabs.onclick = e => { const b = e.target.closest("button"); if (!b) return; group = b.dataset.g; box.value = ""; tabs.querySelectorAll("button").forEach(x => x.setAttribute("aria-selected", x === b)); show(); };
+    box.oninput = show; const h = decodeURIComponent(location.hash.slice(1)); if (h) box.value = h; show();
+  });
+})();
+</script>
+<script src="lightbox.js?v=9"></script>
+</body>
+</html>
