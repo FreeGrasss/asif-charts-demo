@@ -673,6 +673,9 @@ body { overflow-x: clip; font-variant-numeric: tabular-nums; }
 header { background:
     linear-gradient(180deg, rgba(6,24,42,.42) 0%, rgba(8,32,56,.52) 55%, rgba(10,40,68,.78) 100%),
     url("https://freegrasss.github.io/asif-gifs/header.jpg") 50% 42% / cover no-repeat, url("assets/banner.jpg") center 40% / cover no-repeat, #0b2a45; }
+/* the text under a heading: a little darker and larger than plain text, with a small warm bar (Freegrass) */
+.intro { color: var(--ink); font-size: 1.05rem; font-weight: 500; line-height: 1.55; border-left: 3px solid var(--warm); padding-left: 1rem; max-width: 800px; } main > .intro:first-child { margin-top: .8rem; }
+.hy-box .intro, #se-say, .tabs-hint { border-left: 0; padding-left: 0; font-size: .97rem; font-weight: 400; color: var(--ink-soft); }
 .panel-head h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -.025em; }
 .card { border-color: var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(14,34,51,.05), 0 4px 14px rgba(14,34,51,.05); }
 .tab { border-radius: 8px; } .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }

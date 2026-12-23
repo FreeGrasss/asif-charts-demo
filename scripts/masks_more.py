@@ -225,18 +225,19 @@ def glance(src):
     """Lowest, highest and the average of the 2010s for every day of the year, all seas of a mask in one file. Written again only when it changes."""
     own = osi() if src == "osi" else None
     for k in ["nsidc2023"] if own else KEYS:
-        out = {}
+        out, span = {}, None
         for q in "ea":
             rows = []
             for s in SEAS:
                 h = {y: {q: own[y][q][s - 1]} for y in own} if own else json.loads((OUT / ("history" if src == "cdr" else src) / k / f"{s}.json").read_text()); ys = [y for y in h if "1978" < y < str(dt.date.today().year) and q in h[y]]
                 if not ys: continue
+                span = [min(ys), max(ys)]
                 a = np.array([h[y][q] for y in ys], float); a[:, 59] = np.where(np.isnan(a[:, 59]), (a[:, 58] + a[:, 60]) / 2, a[:, 59])                  # 29 February: in other years the middle of its neighbours
                 few = np.isfinite(a).sum(0) < 3; ten = a[[("2010" <= y <= "2019") for y in ys]]
                 with np.errstate(all="ignore"):
                     import warnings; warnings.simplefilter("ignore"); rows.append([[None if few[i] or np.isnan(v[i]) else int(round(v[i])) for i in range(366)] for v in (np.nanmin(a, 0), np.nanmax(a, 0), np.nanmean(ten, 0))])
             if rows: out[q] = rows
-        text = json.dumps({"years": [min(ys), max(ys)] if ys else None, **out}, separators=(",", ":")); f = OUT / "glance" / f"{src}-{k}.json"; f.parent.mkdir(exist_ok=True)
+        text = json.dumps({"years": span, **out}, separators=(",", ":")); f = OUT / "glance" / f"{src}-{k}.json"; f.parent.mkdir(exist_ok=True)
         if not f.exists() or f.read_text() != text: f.write_text(text)
 
 
