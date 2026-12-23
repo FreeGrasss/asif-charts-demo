@@ -138,7 +138,7 @@
     $("hy-poles").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", (b.dataset.pole === "S") === south)); };
   const remember = () => { if (!front) history.replaceState(null, "", "#" + key); };
   const pole = s => { stop(); south = s; view = { x: .5, y: .5, z: 1 }; const other = (s ? "S_" : "") + key.replace("S_", ""); choose(D.fields[other] ? other : s ? "S_thick" : "thick"); kinds(); show(); thumbs(); remember(); };
-  const start = d => { D = d; const every = d.fields.thick.daily || []; let from = every.length - 1; while (from > 0 && Date.parse(every[from]) - Date.parse(every[from - 1]) === 864e5) from--; d.fields.thick.solid = every.slice(Math.max(0, from));      // the days without a gap: while the year is still being filled there are only weeks before that
+  const start = d => { D = d; const every = d.fields.thick.daily || []; let from = every.length - 1; while (from > 0 && Date.parse(every[from]) - Date.parse(every[from - 1]) <= 3 * 864e5) from--; d.fields.thick.solid = every.slice(Math.max(0, from));      // the days without a real gap (a day or two can be missing at the source): while the year is still being filled there are only weeks before that
     const want = front ? "" : location.hash.slice(1); if (K[want]) key = want;
     if (!D.fields[key]) key = "thick"; south = key.startsWith("S_"); $("hy-poles").hidden = !D.fields.S_thick; choose(); kinds();
     $("hy-updated").textContent = "Updated " + D.updated; size(); show(); thumbs(); };
