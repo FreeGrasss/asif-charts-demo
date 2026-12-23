@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261223u">
+<link rel="stylesheet" href="style.css?v=20261223v">
 </head>
 <body>
 
@@ -270,12 +270,12 @@
       const short = a => a.name.replace(/^Antarctica: /, "").replace(/, about .*/, "").replace(/^./, c => c.toUpperCase());
       const large = (a, play) => { box.innerHTML = `
         <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
-          <video src="${src(a.video)}" poster="${src(a.still)}" width="1040" height="640" muted playsinline preload="none"></video>
+          <video src="${src(a.video)}" poster="${src(a.still)}" width="2276" height="1280" muted playsinline preload="none"></video>
           <figcaption><strong>${esc(a.name)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
             <button class="linkbtn" data-speed>speed 1×</button> · <a href="${src(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>`;
         const fig = box.firstElementChild; animPlayer(fig); if (play) fig.querySelector("video").play().catch(() => {});
         list.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", items[b.dataset.n] === a)); };
-      list.innerHTML = [["Arctic", a => a.group !== "Antarctica"], ["Antarctica", a => a.group === "Antarctica"]].map(([name, fits]) => !items.some(fits) ? "" : `<h3 class="anim-group">${name}</h3><div class="wx-small">${items.map((a, n) => fits(a) ? `<button data-n="${n}" title="${esc(a.name)}"><img src="${src(a.thumb || a.still)}" alt="" loading="lazy" width="320" height="197"><span>${esc(short(a))}</span></button>` : "").join("")}</div>`).join("");
+      list.innerHTML = [["Arctic", a => a.group !== "Antarctica"], ["Antarctica", a => a.group === "Antarctica"]].map(([name, fits]) => !items.some(fits) ? "" : `<h3 class="anim-group">${name}</h3><div class="wx-small">${items.map((a, n) => fits(a) ? `<button data-n="${n}" title="${esc(a.name)}"><img src="${src(a.thumb || a.still)}" alt="" loading="lazy" width="320" height="180"><span>${esc(short(a))}</span></button>` : "").join("")}</div>`).join("");
       list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; large(items[b.dataset.n], true); const q = box.getBoundingClientRect(); if (q.top < 0) box.scrollIntoView({ behavior: "smooth" }); });
       large(items.find(a => a.name === "Temperature and wind") || items[0], false);
       document.getElementById("weather-head").hidden = false;
