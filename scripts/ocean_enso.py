@@ -29,6 +29,9 @@ HEAT = "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/ocean/index/h
 SOI = "https://www.cpc.ncep.noaa.gov/data/indices/soi"
 MEI = "https://psl.noaa.gov/enso/mei/data/meiv2.data"
 ONI = "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt"
+RONI = "https://www.cpc.ncep.noaa.gov/data/indices/RONI.ascii.txt"      # the relative index: NOAA's official one since 1 February 2026
+TRADE = "https://www.cpc.ncep.noaa.gov/data/indices/{}850"               # wpac, cpac, epac: wind at 850 hPa along the equator, monthly
+OLR = "https://www.cpc.ncep.noaa.gov/data/indices/olr"
 WEEKLY = "https://www.cpc.ncep.noaa.gov/data/indices/wksst9120.for"
 BASE = dt.date(2000, 1, 1)
 
@@ -188,10 +191,10 @@ def strength(v):
     return ("very strong " if a >= 2 else "strong " if a >= 1.5 else "moderate " if a >= 1 else "weak ") + kind
 
 
-def oni_series():
+def oni_series(url=None):
     seasons = ["DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "SON", "OND", "NDJ"]
-    rows = [l.split() for l in fetch(ONI).decode().splitlines()[1:] if l.strip()]
-    return pd.Series({pd.Timestamp(int(r[1]), seasons.index(r[0]) + 1, 15): float(r[3]) for r in rows if r[0] in seasons}).sort_index()
+    rows = [l.split() for l in fetch(url or ONI).decode().splitlines()[1:] if l.strip()]
+    return pd.Series({pd.Timestamp(int(r[1]), seasons.index(r[0]) + 1, 15): float(r[-1]) for r in rows if r[0] in seasons}).sort_index()
 
 
 def weekly_regions():
@@ -204,39 +207,97 @@ def weekly_regions():
     return pd.DataFrame(rows, columns=["date", "Niño 1+2", "Niño 3", "Niño 3.4", "Niño 4"]).set_index("date")
 
 
+EVENTS, SHADES = [1972, 1982, 1997, 2015, 2023], ["#9fb3c2", "#7a5c99", "#d98c1f", "#2f7ca3", "#3e7c5a"]
+
+
+def two_years(ax, names=True):
+    ax.axhline(0, color=INK, lw=.8)
+    ax.set_xlim(-.3, 23.3)
+    ax.set_xticks(range(0, 24, 3))
+    ax.set_xticklabels([f"{pd.Timestamp(2000, i % 12 + 1, 1):%b}\n{'year 1' if i < 12 else 'year 2'}" for i in range(0, 24, 3)])
+
+
 def enso_events(status):
-    """This El Niño against the strongest ones since 1950, lined up by month."""
-    oni = oni_series()
-    cur_year = oni.index[-1].year if oni.index[-1].month >= 4 else oni.index[-1].year - 1
-    events = [1972, 1982, 1997, 2015, 2023]
-    colors = ["#9fb3c2", "#7a5c99", "#d98c1f", "#2f7ca3", "#3e7c5a"]
+    """This El Niño against the strongest ones: week by week (to last week), and by the two indices of three months."""
+    weekly = weekly_regions()["Niño 3.4"]
+    now = weekly.index[-1].year if weekly.index[-1].month >= 4 else weekly.index[-1].year - 1
     fig, ax = plt.subplots(figsize=(12, 6.8))
     style(ax)
-    months = pd.date_range("2000-01-01", periods=24, freq="MS")
-    for y, c in zip(events + [cur_year], colors + [RED]):
-        part = oni[(oni.index >= f"{y}-01-01") & (oni.index < f"{y + 2}-01-01")]
-        if part.empty:
-            continue
-        xs = [(d.year - y) * 12 + d.month - 1 for d in part.index]
-        cur = y == cur_year
-        ax.plot(xs, part.values, color=c, lw=3.2 if cur else 1.8, marker="o" if cur else None, ms=4,
-                label=f"{y}-{str(y + 1)[-2:]}" + (" (now)" if cur else f", peak {part.max():+.1f}"))
-    for v, lab in ((0.5, "El Niño"), (1.5, "strong"), (2.0, "very strong")):
-        ax.axhline(v, color=INK, lw=.6, ls="--")
-        ax.text(23.4, v + .04, lab, fontsize=8, color=INK, ha="right")
-    ax.axhline(0, color=INK, lw=.8)
-    ax.set_xticks(range(0, 24, 2))
-    ax.set_xticklabels([f"{m:%b}\n{'year 1' if i < 12 else 'year 2'}" for i, m in enumerate(months)][::2])
-    ax.set_ylabel("Oceanic Niño Index (°C)", color=INK)
-    ax.set_title(f"This El Niño against the strongest since 1950 | {oni.index[-1]:%b %Y}: {oni.iloc[-1]:+.2f} °C",
-                 fontsize=12, fontweight="bold", color=INK, pad=12)
-    ax.legend(loc="upper left", fontsize=9, frameon=False)
-    credit(ax, "Data: NOAA Climate Prediction Center, Oceanic Niño Index (3-month running mean, ERSSTv5) · Chart: ASIF Charts", -48)
+    for y, c in zip(EVENTS[1:] + [now], SHADES[1:] + [RED]):
+        part = weekly[(weekly.index >= f"{y}-01-01") & (weekly.index < f"{y + 2}-01-01")]
+        xs = [(d.year - y) * 12 + d.month - 1 + (d.day - 1) / d.days_in_month for d in part.index]
+        ax.plot(xs, part.values, color=c, lw=3.4 if y == now else 1.8, zorder=5 if y == now else 3, label=f"{y}-{str(y + 1)[-2:]}" + (" (now)" if y == now else f", highest week {part.max():+.1f}"))
+    two_years(ax)
+    ax.set_ylabel("Niño 3.4, difference from 1991-2020 (°C)", color=INK)
+    ax.set_title(f"This El Niño against the strongest since 1981, week by week | week of {weekly.index[-1]:%d %b %Y}: {weekly.iloc[-1]:+.1f} °C", fontsize=12, fontweight="bold", color=INK, pad=12)
+    ax.legend(loc="upper right", fontsize=9, frameon=False)
+    credit(ax, "Data: NOAA Climate Prediction Center, weekly Niño 3.4 (OISST), since September 1981 · Chart: ASIF Charts", -48)
     fig.savefig(OUT / "ENSO events.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    peak = oni[oni.index >= f"{cur_year}-01-01"].max()
-    stronger = [y for y in sorted(set(oni.index.year)) if y < cur_year and oni[(oni.index >= f"{y}-01-01") & (oni.index < f"{y + 2}-01-01")].max() > peak]
-    status["enso_event"] = {"peak_so_far": round(float(peak), 2), "stronger_since_1950": len(set(stronger))}
+
+    oni, roni = oni_series(), oni_series(RONI)
+    roni.rename("roni").rename_axis("date").to_csv(OUT / "roni.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 6), sharey=True)
+    for ax, s, name in ((axes[0], roni, "Relative index (RONI), official since February 2026"), (axes[1], oni, "The old index (ONI)")):
+        style(ax)
+        for y, c in zip(EVENTS + [now], SHADES + [RED]):
+            part = s[(s.index >= f"{y}-01-01") & (s.index < f"{y + 2}-01-01")]
+            ax.plot([(d.year - y) * 12 + d.month - 1 for d in part.index], part.values, color=c, lw=3.2 if y == now else 1.8, marker="o" if y == now else None, ms=4, zorder=5 if y == now else 3,
+                    label=f"{y}-{str(y + 1)[-2:]}: {part.max():+.1f}" + (" so far" if y == now else ""))
+        for v in (.5, 1.5, 2):
+            ax.axhline(v, color=INK, lw=.6, ls="--")
+        two_years(ax)
+        ax.set_title(f"{name}\n{(s.index[-1] - pd.DateOffset(months=1)):%b} to {(s.index[-1] + pd.DateOffset(months=1)):%b %Y}: {s.iloc[-1]:+.2f} °C", fontsize=11, fontweight="bold", color=INK, pad=8)
+        ax.legend(loc="upper right", fontsize=8.5, frameon=False)
+    axes[0].set_ylabel("Mean of three months (°C)", color=INK)
+    credit(axes[1], "Data: NOAA Climate Prediction Center (ERSSTv5). Dashed: El Niño, strong, very strong · Chart: ASIF Charts", -48)
+    fig.tight_layout()
+    fig.savefig(OUT / "ENSO two indices.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+    def stronger(s):
+        peak, best = s[s.index >= f"{now}-01-01"].max(), {}
+        for d, v in s[s.index < f"{now}-01-01"].items():
+            y = d.year if d.month >= 6 else d.year - 1                       # an event runs from June to May
+            best[y] = max(best.get(y, -9), v)
+        return sorted(y for y in best if best[y] > peak)
+    status["enso_event"] = {"peak_so_far": round(float(roni[roni.index >= f"{now}-01-01"].max()), 2), "stronger_since_1950": len(stronger(roni)), "stronger_years": stronger(roni), "stronger_oni": len(stronger(oni))}
+    status.setdefault("enso", {}).update({"roni": float(roni.iloc[-1]), "roni_season": f"{roni.index[-1]:%Y-%m}", "phase": strength(roni.iloc[-1])})
+
+
+def monthly_table(url, part):
+    """One of NOAA's monthly tables: a year and twelve numbers of six characters; part 0 is the original, 1 the anomaly, 2 the standardised one."""
+    out, n, last = {}, -1, 9999
+    for l in fetch(url).decode(errors="replace").splitlines():
+        if not re.match(r"\d{4}[ -]", l): continue
+        y = int(l[:4])
+        if y <= last and (last == 9999 or y < last): n += 1
+        last = y
+        if n != part: continue
+        for m in range(12):
+            try: v = float(l[4 + 6 * m:10 + 6 * m])
+            except ValueError: continue
+            if v > -900: out[pd.Timestamp(y, m + 1, 15)] = v
+    return pd.Series(out).sort_index()
+
+
+def enso_wind(status):
+    """The air above the warm water: the trade winds over the middle of the ocean, and the clouds at the date line."""
+    wind, cloud = monthly_table(TRADE.format("cpac"), 1), monthly_table(OLR, 1)
+    pd.DataFrame({"trade_wind_central_pacific": wind, "outgoing_longwave_radiation": cloud}).rename_axis("date").to_csv(OUT / "enso_wind_clouds.csv")
+    fig, axes = plt.subplots(2, 1, figsize=(12, 8.4), sharex=True)
+    for ax, s, unit, title, up, down in ((axes[0], wind, "m/s", "Trade winds over the middle of the Pacific", BLUE, RED), (axes[1], cloud, "W/m²", "Heat that escapes to space at the date line: low means many high clouds and rain", BLUE, RED)):
+        style(ax)
+        ax.bar(s.index, s.values, width=31, color=np.where(s.values >= 0, up, down))
+        ax.axhline(0, color=INK, lw=.8)
+        ax.set_ylabel(f"Difference from normal ({unit})", color=INK)
+        ax.set_title(f"{title} | {s.index[-1]:%b %Y}: {s.iloc[-1]:+.1f} {unit}", fontsize=11.5, fontweight="bold", color=INK, pad=8)
+    axes[0].text(.005, .04, "Red: weaker than normal, as in El Niño", transform=axes[0].transAxes, fontsize=9, color=INK)
+    credit(axes[1], "Data: NOAA Climate Prediction Center (850 hPa trade wind index 175°W-140°W; OLR 160°E-160°W) · Chart: ASIF Charts")
+    fig.tight_layout()
+    fig.savefig(OUT / "ENSO wind and clouds.png", dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+    status["enso_wind"] = {"month": f"{wind.index[-1]:%Y-%m}", "trade": round(float(wind.iloc[-1]), 1), "olr_month": f"{cloud.index[-1]:%Y-%m}", "olr": round(float(cloud.iloc[-1]), 1)}
 
 
 def enso_regions(status):
@@ -358,7 +419,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     status = {}
     for name, fn in [("North Atlantic", north_atlantic), ("ENSO", enso), ("ENSO events", enso_events),
-                     ("ENSO regions", enso_regions), ("ENSO ocean and air", enso_heat_soi_mei), ("ENSO and global temperature", enso_global)]:
+                     ("ENSO regions", enso_regions), ("ENSO wind and clouds", enso_wind), ("ENSO ocean and air", enso_heat_soi_mei), ("ENSO and global temperature", enso_global)]:
         try:
             fn(status)
         except Exception as e:

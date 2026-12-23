@@ -55,6 +55,8 @@ CATALOGUE = [
         ("other/snow_weekly.csv", "Snow cover, Northern Hemisphere", "Per week in million km².", [["Rutgers Global Snow Lab", "https://climate.rutgers.edu/snowcover/"]]),
         ("other/ao.csv", "Arctic Oscillation", "Index per day.", [["NOAA CPC", "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml"]]),
         ("climate/oni.csv", "Oceanic Niño Index", "Three-month mean in °C, dated in the middle month.", [["NOAA CPC", "https://www.cpc.ncep.noaa.gov/"]]),
+        ("climate/roni.csv", "Relative Oceanic Niño Index", "NOAA's official El Niño index since February 2026. Three-month mean in °C, dated in the middle month.", [["NOAA CPC", "https://www.cpc.ncep.noaa.gov/"]]),
+        ("climate/enso_wind_clouds.csv", "Trade winds and clouds over the Pacific", "Monthly difference from normal: wind at 850 hPa (175°W-140°W, m/s) and outgoing longwave radiation at the date line (W/m²).", [["NOAA CPC", "https://www.cpc.ncep.noaa.gov/"]]),
         ("climate/nino34_weekly.csv", "Niño 3.4, week by week", "Difference from normal in °C.", [["NOAA CPC", "https://www.cpc.ncep.noaa.gov/"]]),
     ]),
 ]

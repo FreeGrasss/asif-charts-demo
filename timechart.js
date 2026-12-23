@@ -53,7 +53,9 @@
       { name: "Daily index", file: "other/ao.csv", unit: "", n: 1, zero: 1, source: "NOAA Climate Prediction Center" }] },
     enso: { title: "El Niño and La Niña, any period", start: "10y", series: [
       { name: "Niño 3.4, weekly", file: "climate/nino34_weekly.csv", unit: "°C", n: 1, gap: 20, zero: 1, source: "NOAA Climate Prediction Center" },
-      { name: "Oceanic Niño Index since 1950", file: "climate/oni.csv", unit: "°C", n: 1, gap: 45, zero: 1, source: "NOAA Climate Prediction Center" }] },
+      { name: "Relative index (RONI), official", file: "climate/roni.csv", unit: "°C", n: 1, gap: 45, zero: 1, source: "NOAA Climate Prediction Center" },
+      { name: "Trade winds, central Pacific", file: "climate/enso_wind_clouds.csv", y: "trade_wind_central_pacific", unit: "m/s", n: 1, gap: 45, zero: 1, about: "difference from normal", source: "NOAA Climate Prediction Center" },
+      { name: "Old index (ONI)", file: "climate/oni.csv", unit: "°C", n: 1, gap: 45, zero: 1, source: "NOAA Climate Prediction Center" }] },
     snow: { title: "Snow cover of the Northern Hemisphere, any period", start: "3y", series: [
       { name: "Weekly, on land", file: "other/snow_weekly.csv", unit: "million km²", n: 1, gap: 20, source: "Rutgers University Global Snow Lab" }] } };
   const LABEL = { jan: "January to December", near: "60 days either side", "3m": "3 months", "1y": "1 year", "3y": "3 years", "5y": "5 years", "10y": "10 years", "30y": "30 years", all: "All" };

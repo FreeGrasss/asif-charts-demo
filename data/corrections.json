@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-23",
+  "where": "El Niño page and Highlights",
+  "what": "We called the Oceanic Niño Index (ONI) NOAA's official measure, and this El Niño the strongest since 1950. The official one is the relative index (RONI) since 1 February 2026, and by that index three events were stronger.",
+  "found": "A forum member asked why the curve stopped in October. While looking for more data, NOAA's notice about the new index turned up.",
+  "why": "The page was made with the index everybody knew, and nobody checked whether it was still the official one.",
+  "effect": "The numbers of the ONI were right, and by that index this event is the highest. The word official and the place among all events were not.",
+  "fix": "The page leads with the relative index, shows both side by side and says what the difference is.",
+  "page": [
+   "El Niño & La Niña",
+   "enso.html"
+  ],
+  "code": [
+   "scripts/ocean_enso.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/ocean_enso.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
   "where": "Sea ice volume, the thickness map of the US Navy model",
   "what": "The date in the title of the map was wrong: 1 January 2000.",
   "found": "While the page was being rebuilt.",

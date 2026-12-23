@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "Much more about El Niño",
+    "note": "Week by week up to last week, the official index, the trade winds, the clouds and NOAA's forecast.",
+    "page": "enso.html",
+    "more": "The old chart seemed to stop in October, because each of its points is the mean of three months. The new one shows every week. Beside it stands the relative index, which NOAA made official in February 2026: it takes the warming of the whole tropics off first. By that ruler three older events were stronger so far; by the bare temperature none was."
+   },
+   {
     "what": "The volume page is new",
     "note": "How much ice there is in four numbers, one chart for all sources, and the same colours on every map of thickness.",
     "page": "volume.html",
