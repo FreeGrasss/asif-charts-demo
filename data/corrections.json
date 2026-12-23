@@ -2,10 +2,10 @@
  {
   "date": "2026-12-23",
   "where": "El Niño page and Highlights",
-  "what": "We called the Oceanic Niño Index (ONI) NOAA's official measure, and this El Niño the strongest since 1950. The official one is the relative index (RONI) since 1 February 2026, and by that index three events were stronger.",
+  "what": "We called the Oceanic Niño Index (ONI) NOAA's official measure. Since 1 February 2026 that is the relative index (RONI). By the ONI this El Niño is the strongest since 1950; by the RONI it is second for the time of year, after 1997.",
   "found": "A forum member asked why the curve stopped in October. While looking for more data, NOAA's notice about the new index turned up.",
   "why": "The page was made with the index everybody knew, and nobody checked whether it was still the official one.",
-  "effect": "The numbers of the ONI were right, and by that index this event is the highest. The word official and the place among all events were not.",
+  "effect": "The numbers were right. Only the word official was not, and the other index was missing.",
   "fix": "The page leads with the relative index, shows both side by side and says what the difference is.",
   "page": [
    "El Niño & La Niña",

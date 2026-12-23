@@ -261,7 +261,11 @@ def enso_events(status):
             y = d.year if d.month >= 6 else d.year - 1                       # an event runs from June to May
             best[y] = max(best.get(y, -9), v)
         return sorted(y for y in best if best[y] > peak)
-    status["enso_event"] = {"peak_so_far": round(float(roni[roni.index >= f"{now}-01-01"].max()), 2), "stronger_since_1950": len(stronger(roni)), "stronger_years": stronger(roni), "stronger_oni": len(stronger(oni))}
+    def same(s):                                                                # the place among all years for the same three months: an event that still runs is not laid beside finished ones
+        x = s[s.index.month == s.index[-1].month]
+        return {"place": int((x > x.iloc[-1]).sum()) + 1, "ahead": [int(d.year) for d, v in x.items() if v > x.iloc[-1]], "years": len(x)}
+    status["enso_event"] = {"peak_so_far": round(float(roni[roni.index >= f"{now}-01-01"].max()), 2), "stronger_since_1950": len(stronger(roni)), "stronger_years": stronger(roni), "stronger_oni": len(stronger(oni)), "same_months": same(roni), "same_months_oni": same(oni),
+                            "weekly_record": bool(weekly.iloc[-60:].max() > weekly.iloc[:-60].max())}
     status.setdefault("enso", {}).update({"roni": float(roni.iloc[-1]), "roni_season": f"{roni.index[-1]:%Y-%m}", "phase": strength(roni.iloc[-1])})
 
 

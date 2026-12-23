@@ -203,12 +203,12 @@ def ocean_enso():
     e, ev, na = st.get("enso") or {}, st.get("enso_event") or {}, st.get("north_atlantic") or {}
     v = e.get("roni", e.get("oni"))                             # the relative index is NOAA's official one since February 2026
     if v is not None and abs(v) >= 1.5:
-        more = ev.get("stronger_since_1950")
-        out.append(hl(90 if more == 0 else 75, "Ocean",
-                      f"{e['phase'][0].upper() + e['phase'][1:]}" + (": the strongest since measurements began in 1950" if more == 0 else ""),
-                      f"Official relative index {v:+.2f} °C for the three months around {words_date(e.get('roni_season', e.get('oni_season')))}"
-                      + (f", {more} earlier events were stronger" if more else "")
-                      + f"; the water of Niño 3.4 was {e['nino34']:+.1f} °C above normal in the week of {words_date(e['nino34_week'])} (NOAA CPC).",
+        water, rel = ev.get("same_months_oni") or {}, ev.get("same_months") or {}
+        first = water.get("place") == 1 and v > 0
+        out.append(hl(90 if first else 75, "Ocean",
+                      f"{e['phase'][0].upper() + e['phase'][1:]}" + (": the middle of the Pacific was never this warm at this time of year" if first else ""),
+                      f"{e['nino34']:+.1f} °C above normal in the week of {words_date(e['nino34_week'])}. Mean of three months around {words_date(e['oni_season'])}: {e['oni']:+.2f} °C, "
+                      f"place {water.get('place', '?')} of {water.get('years', '?')} years. Against the rest of the tropics (NOAA's official relative index): {v:+.2f} °C, place {rel.get('place', '?')} (NOAA CPC).",
                       "enso.html", e["nino34_week"], "charts/climate/ENSO%20events.png"))
     if na.get("rank_warm") == 1:
         out.append(hl(80, "Ocean", f"North Atlantic: the warmest sea surface for this date{SINCE}",

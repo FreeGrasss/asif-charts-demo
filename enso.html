@@ -6,7 +6,7 @@
 <title>El Niño and La Niña | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="El Niño and La Niña right now: the Oceanic Niño Index, the four Niño regions, ocean heat content, the Southern Oscillation, and how this event compares with the strongest since 1950.">
-<link rel="stylesheet" href="style.css?v=20261224y">
+<link rel="stylesheet" href="style.css?v=20261224z">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
     <div class="enso-big"><span class="hl-cat">El Niño / La Niña right now</span><strong id="enso-phase">…</strong></div>
     <div class="enso-nums">
       <div><b id="enso-oni">…</b><span id="enso-oni-say">Official index, mean of three months</span></div>
-      <div><b id="enso-week">…</b><span>Niño 3.4 this week</span></div>
+      <div><b id="enso-week">…</b><span id="enso-week-say">Niño 3.4 this week</span></div>
       <div><b id="enso-heat">…</b><span>Ocean heat under the surface</span></div>
       <div><b id="enso-rank">…</b><span id="enso-rank-say">Events since 1950 that were stronger</span></div>
     </div>
@@ -33,7 +33,7 @@
   <div class="panel-head" style="margin-top:1.5rem"><h2>How strong is this one?</h2><span class="src">Source: NOAA Climate Prediction Center</span></div>
   <div class="grid">
     <figure class="card wide" style="margin:0"><img src="charts/climate/ENSO%20events.png" alt="This El Niño against the strongest since 1981, week by week" loading="lazy"><figcaption>Week by week, up to last week: the water in the middle of the Pacific</figcaption></figure>
-    <figure class="card wide" style="margin:0"><img src="charts/climate/ENSO%20two%20indices.png" alt="The relative index and the old index side by side" loading="lazy"><figcaption>The same event, measured with two rulers. Each point is the mean of three months, so “October” is September to November, and the next one comes out in early January</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/climate/ENSO%20two%20indices.png" alt="The relative index and the old index side by side" loading="lazy"><figcaption>The same event, measured with two rulers. On the right the water itself: never so warm. On the left the same water against the rest of the tropics, which became warmer too. The red line still runs, the others are complete. Each point is the mean of three months, so “October” is September to November, and the next one comes out in early January</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/climate/ENSO%20regions.png" alt="The four Niño regions, weekly" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The four Niño regions, weekly: where in the Pacific the heat is</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/climate/ENSO.png" alt="El Niño and La Niña since 1950" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Every El Niño and La Niña since 1950, and Niño 3.4 week by week</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/climate/ENSO%20ocean%20and%20air.png" alt="Heat content, Southern Oscillation and MEI" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Under the surface and in the air: ocean heat, the Southern Oscillation and the Multivariate ENSO Index</figcaption></figure>
@@ -89,7 +89,10 @@
     document.getElementById("enso-heat").textContent = m.heat != null ? f(m.heat) : "–";
     document.getElementById("enso-rank").textContent = ev.stronger_since_1950 === 0 ? "None" :
       ev.stronger_since_1950 != null ? ev.stronger_since_1950 : "–";
-    if (ev.stronger_years && ev.stronger_years.length) document.getElementById("enso-rank-say").textContent = `stronger since 1950: ${ev.stronger_years.slice(-4).map(y => `${y}-${String(y + 1).slice(-2)}`).join(", ")}` + (ev.stronger_oni === 0 ? ". None by the old index" : "");
+    const q = ev.same_months, th = n => n + (["th", "st", "nd", "rd"][n] || "th"), warm = ev.same_months_oni;
+    if (q) document.getElementById("enso-oni-say").textContent = `Relative index, mean of three months: ${q.place === 1 ? "the highest" : th(q.place) + " highest"} for these months since 1950${q.ahead.length && q.ahead.length < 4 ? ", after " + q.ahead.join(", ") : ""}. So far: it still runs`;
+    if (warm) { document.getElementById("enso-rank").textContent = th(warm.place); document.getElementById("enso-rank-say").textContent = "warmest water in the middle of the Pacific for these months, since 1950"; }
+    if (ev.weekly_record) document.getElementById("enso-week-say").textContent = "Niño 3.4 this week. The highest weeks since the weekly record began in 1981";
     document.getElementById("enso-status").classList.toggle("warm", (e.oni || 0) >= 0.5);
     document.getElementById("enso-status").classList.toggle("cold", (e.oni || 0) <= -0.5);
   }).catch(() => document.getElementById("enso-status").remove());
