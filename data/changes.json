@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "HYCOM: more periods",
+    "note": "1 day, 5 days, 2 months and only the forecast, next to 2 weeks and 1 month.",
+    "page": "./#hycom-head",
+    "more": "1 day goes back and forth between yesterday and today, so you see what changed. Two months are there for the thickness first; the other maps follow when their older days have come in from the Navy's server. A map that is not made every day, or has no forecast, doesn't show the periods that it can't fill."
+   },
+   {
     "what": "The old HYCOM colours are back",
     "note": "For the ice thickness there is a ready set called Old HYCOM: thin ice red, thick ice blue and purple.",
     "page": "./#hycom-head",
