@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-23",
+  "where": "Daily charts, text about Bremen",
+  "what": "The text said that Bremen's extent is lower than the others because its sharp sensor sees more open water between the floes. That is not the main reason.",
+  "found": "While writing the page about why the numbers differ, by laying Bremen's long series beside a published comparison.",
+  "why": "The explanation sounded logical and was never checked. In a study of 2015 to 2017 Bremen's own AMSR2 data gave a winter maximum of 14.64 million km² in 2015, as high as the others. In the long series that we show it is 13.66.",
+  "effect": "Only the explanation. The numbers in the charts are Bremen's own and were right.",
+  "fix": "The text now says what Bremen itself writes: newer data are fitted to the older data to make one long series, and that sets the level.",
+  "page": [
+   "Why the numbers differ",
+   "differences.html"
+  ],
+  "code": [
+   "charts.html",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/charts.html"
+  ]
+ },
+ {
   "date": "2026-12-22",
   "where": "News, top stories",
   "what": "The number of outlets was too high for some stories: articles about different things were counted as one. The words of the headlines are compared more strictly now.",

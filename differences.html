@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the numbers differ | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
+<link rel="stylesheet" href="style.css?v=20261224a">
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Why the numbers differ</h1>
+  <p>Five sources follow the same ice and give five different numbers. None of that is a mistake. Here is where the differences come from, how large they are, and what you can safely compare.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html" class="active">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
+  <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>In short</h2></div>
+  <p class="intro">No satellite measures the extent of the ice directly. It measures microwaves, a method turns those into a percentage of ice for every grid cell, and a rule turns the percentages into one number. Every institute makes its own choices on the way. The published spread between products is 0.5 to 1 million km², depending on the season and the hemisphere (<a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a>). That sounds like a lot, but around the whole Arctic a million km² is only an ice edge that lies 25 to 75 km further out.</p>
+  <p class="intro"><b>The rule to remember: compare a source with itself, never one source with another.</b> The level differs from source to source. The ups and downs hardly do.</p>
+
+  <div class="panel-head" style="margin-top:1.8rem"><h2>The same day, six numbers</h2><span class="src" id="df-day"></span></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-now"><thead><tr><th>Source</th><th class="num">Arctic extent<span class="sub">million km²</span></th><th class="num">Against NSIDC<span class="sub">million km²</span></th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div>
+
+  <div class="panel-head" style="margin-top:1.8rem"><h2>The difference has a season</h2></div>
+  <p class="intro">NSIDC is the zero line here because most people know it, not because it is the right one. <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a> found no product that is clearly correct.</p>
+  <p class="intro">OSI SAF and NSIDC almost agree in winter and lie about 0.6 million km² apart in July. A likely reason is that NSIDC's method loses more of the wet ice in summer (see 2 below). We found no study that takes that gap apart for today's versions, so take it as likely, not as proven.</p>
+  <figure class="card" style="margin:0 0 1rem"><img src="charts/differences/By%20season.png" alt="Arctic extent of OSI SAF, MASIE, JAXA and Bremen minus NSIDC through the year" loading="lazy"><figcaption>Our own calculation from the daily values. Click to enlarge.</figcaption></figure>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-ext"></table></div><p class="note">Mean difference in <b>extent</b> from NSIDC, million km², all days of 2016-2025. The last row is the mean distance between the highest and the lowest of the five.</p></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Where the differences come from</h2></div>
+  <div class="links">
+    <section class="card"><h2>1. The method</h2><p>Each method compares the microwaves with fixed or daily examples of "all ice" and "open water". NSIDC uses the NASA Team method, JAXA Bootstrap, OSI SAF a hybrid with examples that are renewed every day, Bremen ASI. In winter NSIDC gives its concentrations an accuracy of 5 percentage points; in summer, with melt ponds, 15 (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>).</p></section>
+    <section class="card"><h2>2. Melting ice</h2><p>To a microwave sensor a pond of meltwater on the ice looks the same as open water, and wet snow looks different from dry snow. In a test of ten products against optical satellite images, NASA Team gave 5 to 10% too little ice in the Arctic summer and Bootstrap 5 to 10% too much. The OSI SAF family was within 2 to 5%. This is about the percentage of ice; extent suffers less, because a cell with 60% or 80% counts in full either way. The authors still call all ten "highly inaccurate during summer melt" (<a href="https://doi.org/10.5194/tc-14-2469-2020">Kern et al. 2020</a>).</p></section>
+    <section class="card"><h2>3. How sharp the sensor sees</h2><p>One measurement covers many kilometres; at 19 GHz it was 72 by 44 km on the older sensors (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). At the ice edge such a spot is partly ice and partly sea, so the edge is smeared outward and the extent grows. JAXA works on a 10 km grid, NSIDC and OSI SAF on 25 km. <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a> think the finer view is the likely reason that JAXA is the lowest, though it may also miss thin or melting ice.</p></section>
+    <section class="card"><h2>4. Coasts, false ice and the Pole</h2><p>Land next to water can look like ice, and so can wind and clouds over open sea. Every institute has its own land map and its own filters for that. The satellites also don't see a small circle around the Pole. For extent NSIDC counts it as ice; for area NSIDC leaves it out (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). OSI SAF fills it in (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>).</p></section>
+    <section class="card"><h2>5. The rule for counting</h2><p><b>Extent:</b> every cell with at least 15% ice counts in full. <b>Area:</b> a cell with 60% ice counts for 60%. NSIDC leaves cells below 15% out of the area too (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>); OSI SAF counts every bit of ice (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>). That pushes OSI SAF's area up.</p></section>
+    <section class="card"><h2>6. One day, two days, five days</h2><p>NSIDC's daily extent is one day (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). JAXA's is the mean of the last two (<a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>). The NSIDC area on this site is a mean of five days, because that is how NSIDC gives its regional numbers. In a week of fast growth or melt that alone moves a number.</p></section>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>What each source is</h2></div>
+  <div class="card"><div class="table-wrap"><table class="data plain">
+    <thead><tr><th>Source</th><th>Measured by</th><th>Method</th><th>Grid</th><th>Good to know</th></tr></thead>
+    <tbody>
+      <tr><td><b>NSIDC</b><span class="sub">Sea Ice Index v4</span></td><td>Microwave satellites since 1978; AMSR2 since 1 January 2025</td><td>NASA Team</td><td>25 km</td><td>The AMSR2 data are brought back to the sharpness of the older sensors. <a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a></td></tr>
+      <tr><td><b>JAXA</b><span class="sub">ADS / NIPR</span></td><td>Microwave satellites since 1978; AMSR2 since 2012</td><td>Bootstrap</td><td>10 km</td><td>Mean of the last two days. <a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>, <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a></td></tr>
+      <tr><td><b>OSI SAF</b><span class="sub">Sea Ice Index v3</span></td><td>Microwave satellites since 1978; AMSR2 since 1 January 2025</td><td>Hybrid, tuned every day</td><td>25 km</td><td>The last 15 days are provisional and can still change. <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a></td></tr>
+      <tr><td><b>Bremen</b><span class="sub">Combined series</span></td><td>Microwave satellites since 1978; now AMSR2 and AMSR3</td><td>ASI, at 89 GHz</td><td>6.25 km</td><td>Newer data are shifted and stretched to fit the older data, so the level of this series is partly a choice. <a href="https://seaice.uni-bremen.de/sea-ice-concentration/time-series">Bremen</a></td></tr>
+      <tr><td><b>MASIE</b><span class="sub">US National Ice Center</span></td><td>Ice analysts, with all the images they have</td><td>Drawn by people</td><td>4 km</td><td>Best for where the ice edge is today. NSIDC itself advises its Sea Ice Index, not MASIE, for trends. <a href="https://nsidc.org/data/masie/masie-faqs">MASIE questions and answers</a></td></tr>
+      <tr><td><b>HYCOM</b><span class="sub">ESPC-D V02, US Navy</span></td><td>Nobody: it is a model that is fed with measurements</td><td>Ocean and ice model</td><td>about 4 km as we get it</td><td>We work out its extent ourselves, with the same 15% rule. <a href="hycom.html#history">The history of the model</a></td></tr>
+    </tbody></table></div></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Different levels, the same story</h2></div>
+  <figure class="card" style="margin:0 0 1rem"><img src="charts/differences/September.png" alt="Mean September extent since 1979 from five sources" loading="lazy"><figcaption>The lines lie apart, but they go up and down together.</figcaption></figure>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-sep"></table></div><p class="note">Mean extent of September. The trend is a straight line through all years.</p></div>
+  <p class="intro" style="margin-top:.9rem">Take the straight line out, and the Septembers of NSIDC, JAXA, OSI SAF and Bremen still move together: the correlation between any two of them is about 0.98 or higher (1979-2026). For NSIDC the uncertainty from one year to another is about 30,000 to 70,000 km² (<a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a>), far smaller than the spread between the institutes. So a ranking within one source means something. When two years are closer together than that, call it a tie.</p>
+  <p class="intro"><b>One thing to watch.</b> Even within a source, a new satellite can move the level a little. In September JAXA was on average 0.19 million km² <i>above</i> NSIDC in 1979-1987, 0.04 above in 1988-2001, and 0.16 <i>below</i> it in 2013-2024. So a part of JAXA's steeper trend is not ice, but a change between the two series. Sharper sensors since 2002 would fit, but we have not tested that. NSIDC and OSI SAF both changed to AMSR2 on 1 January 2025. Since then OSI SAF has been further above NSIDC in May and June than before (0.24 and 0.42 million km², against 0.09 and 0.23 in 2016-2024). Two summers are too few to say if that is the sensor or the ice, but OSI SAF itself asks for caution when comparing before and after that day (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">user manual</a>).</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Area differs in another way</h2></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-area"></table></div><p class="note">Mean difference in <b>area</b> from NSIDC, million km², all days of 2016-2025. The NSIDC area on this site has the hole around the Pole added (63,779 km² since 2025) and is a mean of five days.</p></div>
+  <p class="intro" style="margin-top:.9rem">Area depends on the percentage in every single cell, so melt ponds and the method count much more than for extent. For July to September, methods like OSI SAF's give about 0.4 million km² more area than NASA Team, and Bootstrap gives about 0.6 million km² more again (<a href="https://doi.org/10.5194/tc-14-2469-2020">Kern et al. 2020</a>, who tested earlier editions of these products). Bremen is the lowest in extent, but not in area.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>And the older numbers you may remember?</h2></div>
+  <p class="intro">Institutes improve their methods and then recalculate the past. In the version of OSI SAF that was tested over 2015-2017, summer extent was up to 1.5 million km² above NSIDC. The authors point to false ice over open sea that was not filtered out (<a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a>). In today's version 3 the same summers are much closer: the minimum of 2016 went from 5.01 to 4.57 million km². So an old post or an old chart can be right and still not fit today's file.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>HYCOM and thickness: a model is something else</h2></div>
+  <p class="intro">For volume the gap can be wider, up to a third of all the ice in November. The satellites (CryoSat-2, Sentinel-3 and SMOS) work out the thickness from what they see at the surface. HYCOM calculates how the ice grows, melts and moves, and is corrected with measurements. In the two winters that we can compare, HYCOM starts the winter with less ice than the satellites see. It catches up towards spring, and in February and March 2026 it even had more.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-vol"></table></div><p class="note">Mean of the days that both have a value. The satellites can't measure thickness in summer. The two do not cover exactly the same area.</p></div>
+  <p class="intro" style="margin-top:.9rem">Neither of the two is the truth. For HYCOM the same rule holds, and more strictly: <a href="hycom.html#history">the model was replaced in 2018 and in 2024</a>, so compare years only within one model.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Which one should I use?</h2></div>
+  <div class="links">
+    <section class="card"><h2>For trends and rankings</h2><p>NSIDC or OSI SAF: long series, made to stay the same over time. Use one from beginning to end.</p></section>
+    <section class="card"><h2>For the ice edge today</h2><p>MASIE, drawn by people. For its history, one of the others.</p></section>
+    <section class="card"><h2>In a post or a paper</h2><p>Name the source, the version and the date you took the file. "Extent was 4.57" says little. "OSI SAF Sea Ice Index v3" says it all.</p></section>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem" id="sources"><h2>Sources</h2></div>
+  <div class="links"><section class="card"><h2>Used on this page</h2><ul>
+    <li>Meier, W. N. &amp; Stewart, J. S. (2019). Assessing uncertainties in sea ice extent climate indicators. <i>Environmental Research Letters</i> 14. <a href="https://doi.org/10.1088/1748-9326/aaf52c">doi:10.1088/1748-9326/aaf52c</a></li>
+    <li>Kern, S. et al. (2020). Satellite passive microwave sea-ice concentration data set inter-comparison for Arctic summer conditions. <i>The Cryosphere</i> 14. <a href="https://doi.org/10.5194/tc-14-2469-2020">doi:10.5194/tc-14-2469-2020</a></li>
+    <li>The documentation of the institutes: <a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>, <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>, <a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>, <a href="https://seaice.uni-bremen.de/sea-ice-concentration/time-series">Bremen</a>, <a href="https://nsidc.org/data/masie/masie-faqs">MASIE questions and answers</a></li></ul></section>
+    <section class="card"><h2>Read further</h2><ul>
+    <li>Ivanova, N. et al. (2015). Inter-comparison and evaluation of sea ice algorithms. <a href="https://doi.org/10.5194/tc-9-1797-2015">doi:10.5194/tc-9-1797-2015</a></li>
+    <li>Kern, S. et al. (2019). The same comparison for winter ice and against ships. <a href="https://doi.org/10.5194/tc-13-3261-2019">doi:10.5194/tc-13-3261-2019</a></li>
+    <li>Notz, D. (2014). Sea-ice extent and its trend provide limited metrics of model performance. <a href="https://doi.org/10.5194/tc-8-229-2014">doi:10.5194/tc-8-229-2014</a></li>
+    <li>Spreen, G. et al. (2008). The method behind Bremen's series. <a href="https://doi.org/10.1029/2005JC003384">doi:10.1029/2005JC003384</a></li></ul></section></div>
+  <p class="intro" style="margin-top:1rem">The numbers and charts of our own come from <a href="https://github.com/FreeGrasss/asif-charts-demo/blob/main/scripts/differences.py">one public script</a>, and the <a href="data.html#sea-ice-extent-and-area">daily values</a> are free to download, so you can do it again yourself.</p>
+
+  <section class="card cta" style="margin-top:2rem">
+    <div><h2>Do you work with these data?</h2><p>If something here is wrong or could be said better, tell us on the forum. It gets corrected, and it gets listed.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">The ASIG thread →</a></div>
+  </section>
+</main>
+
+<footer>
+  Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/differences/differences.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], id = x => document.getElementById(x);
+    const sign = (v, n = 2) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(n);
+    id("df-day").textContent = "The newest day that all of them have: " + new Date(d.day + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    id("df-now").tBodies[0].innerHTML = Object.entries(d.now).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td><b>${k}</b>${k === "HYCOM" ? " (model)" : ""}</td><td class="num">${v.toFixed(2)}</td><td class="num">${k === "NSIDC" ? "0" : sign(v - d.now.NSIDC)}</td></tr>`).join("");
+    const grid = (el, t, extra) => id(el).innerHTML = `<thead><tr><th>Source</th>${M.map(m => `<th class="num">${m}</th>`).join("")}</tr></thead><tbody>` +
+      Object.entries(t).filter(([k]) => k !== "NSIDC").map(([k, v]) => `<tr><td><b>${k}</b></td>${v.map(x => `<td class="num">${sign(x)}</td>`).join("")}</tr>`).join("") + (extra || "") + "</tbody>";
+    grid("df-ext", d.extent, `<tr><td>Highest to lowest</td>${d.spread.map(x => `<td class="num">${x.toFixed(2)}</td>`).join("")}</tr>`); grid("df-area", d.area);
+    id("df-sep").innerHTML = `<thead><tr><th>Source</th><th class="num">Mean ${d.years.join("-")}<span class="sub">million km²</span></th><th class="num">Trend since 1979<span class="sub">million km² in ten years</span></th><th>Lowest three</th></tr></thead><tbody>` +
+      d.september.map(s => `<tr><td><b>${s.name}</b></td><td class="num">${s.mean.toFixed(2)}</td><td class="num">${sign(s.trend)}</td><td>${s.lowest.join(", ")}</td></tr>`).join("") + "</tbody>";
+    id("df-vol").innerHTML = `<thead><tr><th>Month</th><th class="num">Satellites<span class="sub">1000 km³</span></th><th class="num">HYCOM<span class="sub">1000 km³</span></th><th class="num">HYCOM minus satellites</th></tr></thead><tbody>` +
+      (d.volume || []).slice(-14).map(v => `<tr><td>${M[+v.month.slice(5) - 1]} ${v.month.slice(0, 4)}</td><td class="num">${v.satellite.toFixed(1)}</td><td class="num">${v.hycom.toFixed(1)}</td><td class="num">${sign(v.hycom - v.satellite, 1)}</td></tr>`).join("") + "</tbody>";
+  }).catch(() => { document.querySelector("#df-now tbody").innerHTML = '<tr><td colspan="3">The numbers are being made. Check back soon.</td></tr>'; });
+</script>
+<script src="lightbox.js?v=8"></script>
+</body>
+</html>

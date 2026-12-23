@@ -40,6 +40,7 @@ MENU = [
     ("About", [
         ("Recent changes", "changes.html"),
         ("Checks &amp; corrections", "check.html"),
+        ("Why the numbers differ", "differences.html"),
         ("Help out &amp; requests", "contribute.html"),
         ("Download the data", "data.html"),
         ("Links &amp; sources", "links.html"),

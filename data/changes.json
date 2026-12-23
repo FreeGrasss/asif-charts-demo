@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "Why the numbers differ",
+    "note": "A new page explains why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for the same ice.",
+    "page": "differences.html",
+    "more": "With the size of the differences for every month, the methods of each source, what you can safely compare, and links to the scientific papers and the manuals behind it. The tables and charts are renewed with the data."
+   },
+   {
     "what": "How fresh are the season charts?",
     "note": "Every tab shows the newest day of data, and a line below says when the charts were made.",
     "page": "charts.html#arrivals",
