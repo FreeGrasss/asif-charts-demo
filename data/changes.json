@@ -9,10 +9,10 @@
     "more": "1 day goes back and forth between yesterday and today, so you see what changed. Two months are there for the thickness first; the other maps follow when their older days have come in from the Navy's server. A map that is not made every day, or has no forecast, doesn't show the periods that it can't fill."
    },
    {
-    "what": "The old HYCOM colours are back",
-    "note": "For the ice thickness there is a ready set called Old HYCOM: thin ice red, thick ice blue and purple.",
+    "what": "The Navy's own colours are back",
+    "note": "For the ice thickness: the colours of the Navy's maps from 2018 to 2024, and those from before 2018.",
     "page": "./#hycom-head",
-    "more": "They are the colours of the HYCOM maps that were on the Ice maps page. They take the place of Rainbow for the thickness. In the standard colours it is the other way round: there, thick ice is red."
+    "more": "The set of 2018 to 2024 is read straight off the scale of one of the Navy's own maps: thin ice white and purple, a dark edge at about 1.4 metres, very thick ice yellow and red. In the set from before 2018 thin ice is red and thick ice purple. They take the place of Rainbow and Strong contrast for the thickness."
    },
    {
     "what": "HYCOM: one box for all the colour settings",
