@@ -1,8 +1,9 @@
 // The HYCOM block, on hycom.html and on the front page: <div id="hycom"></div> (with data-front on the front page: it starts
 // only when it is almost in view, and leaves the address of the page alone). One large map that the page colours itself. The maps are pictures of numbers, made by hycom.py
-// (asif-gifs): byte 0 = land, 1 = nothing here, 2 to 255 = lo to hi; drift and currents have two numbers, right (red) and up (green).
+// (the repository asif-hycom): byte 0 = land, 1 = nothing here, 2 to 255 = lo to hi; drift and currents have two numbers, right (red) and up (green).
 (() => {
-  const $ = id => document.getElementById(id), home = "https://freegrasss.github.io/asif-gifs/hycom/";
+  const $ = id => document.getElementById(id), HOMES = ["https://freegrasss.github.io/asif-hycom/", "https://freegrasss.github.io/asif-gifs/hycom/"];      // the second one is where they were made until 23 December 2026
+  let home = HOMES[0];
   const root = $("hycom"), front = "front" in root.dataset;
   root.innerHTML = `
   <div class="hy-pair">
@@ -18,7 +19,7 @@
         <div class="hy-legend"><div id="hy-scale"></div><b id="hy-unit"></b></div>
       </div>
     </div>
-    <div class="hy-below"><div class="hy-seas" id="hy-modes" hidden><button data-m="days">Last 30 days and forecast</button><button data-m="year">A year, week by week</button></div></div>
+    <div class="hy-below"><div class="hy-seas" id="hy-modes" hidden><button data-m="days">Last 30 days and forecast</button><button data-m="year">A year, week by week</button><button data-m="daily">A year, day by day</button></div></div>
     <p class="intro" id="hy-text"></p><p class="feed-src"><span id="hy-note">Loading…</span> <span id="hy-updated"></span></p>
   </section>
   <aside class="hy-side"><nav class="tabs" id="hy-poles" hidden><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
@@ -67,7 +68,8 @@
   try { colours = JSON.parse(localStorage.getItem("hycom-colours") || "{}"); look = { range: {}, ...JSON.parse(localStorage.getItem("hycom-look") || "{}") }; } catch (e) { }
   const cache = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const vector = k => /drift|current/.test(k);
-  const daysOf = k => mode === "year" && D.fields[k].year ? D.fields[k].year : D.fields[k].days || D.days;
+  const manyDays = k => (D.fields[k].daily || []).length > 60;
+  const daysOf = k => mode === "year" && D.fields[k].year ? D.fields[k].year : mode === "daily" && manyDays(k) ? D.fields[k].daily : D.fields[k].days || D.days;
   const saved = p => (look.mine || []).find(m => m.id === p), base = p => (saved(p) || { p }).p;      // "My colours": sets that the visitor saved, up to four
   const ramp = (p, x) => { p = base(p); const c = PAL[p][1]; if (p === "steps") return rgb(c[Math.max(0, Math.min(c.length - 1, Math.floor(x * c.length)))]); const f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
@@ -110,7 +112,7 @@
   const num = v => { const a = Math.abs(v), s = a >= 20 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(2); return s.replace("-", "−"); };
   const scale = () => { const S = K[key][2], F = D.fields[key], g = []; for (let i = 0; i < 200; i++) g.push(`rgb(${tone(key, (i + .5) / 200).map(Math.round)}) ${i / 2}% ${(i + 1) / 2}%`);
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g.join(",")})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
-  const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").hidden = !D.fields[key].year; $("hy-modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode)); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
+  const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").hidden = !D.fields[key].year; $("hy-modes").querySelector("[data-m=daily]").hidden = !manyDays(key); $("hy-modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode)); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
     const button = p => { const g = [], free = patterns(key).includes(p); for (let i = 0; i < 40; i++) g.push(`rgb(${tint(own(key, p), ramp(p, (i + .5) / 40)).map(Math.round)}) ${i * 2.5}% ${i * 2.5 + 2.5}%`);
       return `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${g.join(",")})"></i>${free && p === "ice" ? "One colour" : free && p === "two" ? "Two colours" : p === "fire" ? "Dark to light" : p === "red" && !key.endsWith("thick") ? "Blue to red" : saved(p) ? "" : PAL[p][0]}</button>`; };
     $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Patterns, to colour yourself</b>" + patterns(key).map(button).join("") + ((look.mine || []).length ? "<b>My colours</b>" + look.mine.map((m, i) => button(m.id).replace("</button>", `Mine ${i + 1}<u data-del="${m.id}" title="Remove">×</u></button>`)).join("") : "");
@@ -126,7 +128,7 @@
   const go = z => { const q = view.z * z; view.z = Math.max(1, Math.min(16, q)); if (view.z === 1) view.x = view.y = .5; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); };
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => { }); };
   // another map, pole or period: stay as close as possible to the same day
-  const choose = (k, m) => { const was = list[day]; if (k) key = k; if (m) mode = m; if (mode === "year" && !D.fields[key].year) mode = "days"; list = daysOf(key); const goal = Date.parse(was || D.run || D.now || list[list.length - 1]); day = list.reduce((b, d, i) => Math.abs(Date.parse(d) - goal) < Math.abs(Date.parse(list[b]) - goal) ? i : b, 0); if (m === "year") day = list.length - 1; };
+  const choose = (k, m) => { const was = list[day]; if (k) key = k; if (m) mode = m; if (mode === "daily" && !manyDays(key)) mode = "year"; if (mode === "year" && !D.fields[key].year) mode = "days"; list = daysOf(key); const goal = Date.parse(was || D.run || D.now || list[list.length - 1]); day = list.reduce((b, d, i) => Math.abs(Date.parse(d) - goal) < Math.abs(Date.parse(list[b]) - goal) ? i : b, 0); if (m === "year" || m === "daily") day = list.length - 1; };
   const kinds = () => { const have = Object.keys(K).filter(k => D.fields[k] && k.startsWith("S_") === south), groups = [...new Set(have.map(k => K[k][0]))];
     $("hy-kinds").innerHTML = groups.map(g => `<div><h3>${g}</h3><div class="hy-small">${have.filter(k => K[k][0] === g).map(k => `<button data-k="${k}"><canvas data-c="${k}" width="10" height="10"></canvas><span>${K[k][1]}</span></button>`).join("")}</div></div>`).join("");
     $("hy-poles").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", (b.dataset.pole === "S") === south)); };
@@ -179,6 +181,6 @@
   canvas.addEventListener("wheel", e => { if (!document.fullscreenElement && !e.ctrlKey && !live) return; e.preventDefault(); const q = canvas.getBoundingClientRect(), f = frame(), mx = (e.clientX - q.left) * f.W / q.width, my = (e.clientY - q.top) * f.H / q.height, X = mx / f.s + f.x0, Y = my / f.s + f.y0; view.z = Math.max(1, Math.min(16, view.z * Math.exp(-e.deltaY * .0015))); const g = frame(); view.x = X - (mx - f.W / 2) / g.s; view.y = Y - (my - f.H / 2) / g.s; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); }, { passive: false });
   addEventListener("resize", () => D && size()); document.addEventListener("fullscreenchange", () => { wake(); if (D) setTimeout(size, 60); });
   addEventListener("keydown", e => { if (!D || front && !live || /input|textarea/i.test(e.target.tagName) && e.target.id !== "hy-day") return; if (e.key === "ArrowLeft" && day > 0 && e.target.id !== "hy-day") { stop(); day--; show(); } if (e.key === "ArrowRight" && day < list.length - 1 && e.target.id !== "hy-day") { stop(); day++; show(); } });
-  const begin = () => fetch(home + "hycom.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(start).catch(() => { $("hy-note").textContent = "The maps could not be loaded. Try again in a few minutes."; });
+  const begin = async () => { for (const h of HOMES) { try { const q = await fetch(h + "hycom.json", { cache: "no-store" }); if (!q.ok) continue; const d = await q.json(); home = h; return start(d); } catch (e) { } } $("hy-note").textContent = "The maps could not be loaded. Try again in a few minutes."; };
   if (front && "IntersectionObserver" in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); begin(); } }, { rootMargin: "500px" }).observe(root); else begin();
 })();
