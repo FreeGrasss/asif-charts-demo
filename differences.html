@@ -6,7 +6,7 @@
 <title>Why the numbers differ | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
-<link rel="stylesheet" href="style.css?v=20261224i">
+<link rel="stylesheet" href="style.css?v=20261224j">
 </head>
 <body>
 
@@ -42,17 +42,9 @@
     <section class="card"><h2>6. One day, two days, five days</h2><p>NSIDC's daily extent is one day (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). JAXA's is the mean of the last two (<a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>). The NSIDC area on this site is a mean of five days, because that is how NSIDC gives its regional numbers. In a week of fast growth or melt that alone moves a number.</p></section>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>What each source is</h2></div>
-  <div class="card"><div class="table-wrap"><table class="data plain">
-    <thead><tr><th>Source</th><th>Measured by</th><th>Method</th><th>Grid</th><th>Good to know</th></tr></thead>
-    <tbody>
-      <tr><td><b>NSIDC</b><span class="sub">Sea Ice Index v4</span></td><td>Microwave satellites since 1978; AMSR2 since 1 January 2025</td><td>NASA Team</td><td>25 km</td><td>The AMSR2 data are brought back to the sharpness of the older sensors. <a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a></td></tr>
-      <tr><td><b>JAXA</b><span class="sub">ADS / NIPR</span></td><td>Microwave satellites since 1978; AMSR2 since 2012</td><td>Bootstrap</td><td>10 km</td><td>Mean of the last two days. <a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>, <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a></td></tr>
-      <tr><td><b>OSI SAF</b><span class="sub">Sea Ice Index v3</span></td><td>Microwave satellites since 1978; AMSR2 since 1 January 2025</td><td>Hybrid, tuned every day</td><td>25 km</td><td>The last 15 days are provisional and can still change. <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a></td></tr>
-      <tr><td><b>Bremen</b><span class="sub">Combined series</span></td><td>Microwave satellites since 1978; now AMSR2 and AMSR3</td><td>ASI, at 89 GHz</td><td>6.25 km</td><td>Newer data are shifted and stretched to fit the older data, so the level of this series is partly a choice. <a href="https://seaice.uni-bremen.de/sea-ice-concentration/time-series">Bremen</a></td></tr>
-      <tr><td><b>MASIE</b><span class="sub">US National Ice Center</span></td><td>Ice analysts, with all the images they have</td><td>Drawn by people</td><td>4 km</td><td>Best for where the ice edge is today. NSIDC itself advises its Sea Ice Index, not MASIE, for trends. <a href="https://nsidc.org/data/masie/masie-faqs">MASIE questions and answers</a></td></tr>
-      <tr><td><b>HYCOM</b><span class="sub">ESPC-D V02, US Navy</span></td><td>Nobody: it is a model that is fed with measurements</td><td>Ocean and ice model</td><td>about 4 km as we get it</td><td>We work out its extent ourselves, with the same 15% rule. <a href="hycom.html#history">The history of the model</a></td></tr>
-    </tbody></table></div></div>
+  <div class="panel-head" style="margin-top:2rem"><h2 id="who">What each source is</h2></div>
+  <p class="intro">Click a source for the whole story: who makes it, how it works, what it is good at, and what it is not.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-who"><thead><tr><th>Source</th><th>In short</th><th>Method</th><th>Grid</th></tr></thead><tbody></tbody></table></div></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Different levels, the same story</h2></div>
   <figure class="card" style="margin:0 0 1rem"><img src="charts/differences/September.png" alt="Mean September extent since 1979 from five sources" loading="lazy"><figcaption>The lines lie apart, but they go up and down together.</figcaption></figure>
@@ -102,6 +94,73 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
+<script>
+  // What each source is: a row that opens. Every sentence comes from the links under it, from the sources lower on this page, or from our own numbers
+  (() => {
+    const GUIDE = ["NSIDC user guide", "https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf"], MANUAL = ["OSI SAF user manual", "https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf"], PAPER = ["Meier & Stewart 2019", "https://doi.org/10.1088/1748-9326/aaf52c"], TEST = ["Kern et al. 2020", "https://doi.org/10.5194/tc-14-2469-2020"];
+    const WHO = [
+      { n: "NSIDC", v: "Sea Ice Index v4", s: "One method since 1978, made for comparing years.", m: "NASA Team", g: "25 km", more: [
+        ["Who makes it", "The National Snow and Ice Data Center in Boulder, Colorado."],
+        ["The satellites", "A row of American satellites since October 1978, and the Japanese AMSR2 since 1 January 2025. The switch was made because the old instruments are failing. AMSR2 sees sharper, so its data are brought back to the sharpness of the older ones."],
+        ["How it works", "The NASA Team method compares the microwaves of every cell with fixed examples of ice and open water. A cell with 15% ice or more counts. The daily extent is one single day. The small hole around the Pole counts as ice in the extent, and is left out of the area."],
+        ["Good at", "Trends and rankings: the method stayed the same. In winter the concentration is right to within about 5 percentage points."],
+        ["Not so good at", "Ice thinner than about 20 cm, and melting ice: in summer the margin is about 15 percentage points. In a test against satellite photos this method gave 5 to 10% too little ice in the Arctic summer."],
+        ["On this site", "The extent is per day. The area is a mean of five days, and we add the hole around the Pole."]],
+        l: [GUIDE, TEST, ["The NSIDC charts", "charts.html#nsidc-extent"]] },
+      { n: "JAXA", v: "ADS / NIPR", s: "The first number of the day, with a finer view.", m: "Bootstrap", g: "10 km", more: [
+        ["Who makes it", "The Japanese space agency JAXA. The National Institute of Polar Research in Japan publishes it."],
+        ["The satellites", "Several since 1978. Since 2012 it is AMSR2, JAXA's own instrument."],
+        ["How it works", "The Bootstrap method. A cell with 15% ice or more counts. The number of a day is the mean of the last two days."],
+        ["Good at", "Speed: it comes out in the early morning, hours before the others. And a finer view of the ice edge, which is the likely reason that its extent is lower than NSIDC's."],
+        ["Not so good at", "It may miss thin or melting ice. And because of the two-day mean it runs a little behind when the ice changes fast."],
+        ["Watch out", "In September it was above NSIDC in the 1980s, and is below it now. So a part of its steeper trend is not ice."]],
+        l: [["JAXA/NIPR notes", "https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html"], PAPER, ["When each number comes out", "charts.html#arrivals"], ["The JAXA charts", "charts.html#jaxa-extent"]] },
+      { n: "OSI SAF", v: "Sea Ice Index v3", s: "The European one. Close to NSIDC in winter, above it in summer.", m: "Hybrid, tuned every day", g: "25 km", more: [
+        ["Who makes it", "The Ocean and Sea Ice centre of EUMETSAT, the European weather satellites. The Norwegian and Danish weather institutes do the work."],
+        ["The satellites", "The older American ones until the end of 2024, and AMSR2 since 1 January 2025. Since 1 September 2026 the first, fast numbers come from its successor AMSR3."],
+        ["How it works", "A mix of methods. The examples of ice and water are renewed every day, so it moves along with the season. The hole around the Pole is filled in. For the area every bit of ice counts, also below 15%."],
+        ["Good at", "Summer: in the test against satellite photos the OSI SAF family came closest, within 2 to 5%. And since AMSR2 there is much less false ice along the coasts."],
+        ["Not so good at", "Thin ice, narrow leads and small bays: 25 km is too coarse for those. The mask against false ice changes every month, and that can give a small step in the numbers."],
+        ["Watch out", "The last 15 days are provisional and can still change. OSI SAF itself asks for caution when you compare before and after 1 January 2025."]],
+        l: [MANUAL, TEST, ["The OSI SAF charts", "charts.html#osisaf-extent"]] },
+      { n: "Bremen", v: "Combined series", s: "The sharpest satellite view, fitted to older data.", m: "ASI, at 89 GHz (since 2003)", g: "6.25 km", more: [
+        ["Who makes it", "The University of Bremen, in Germany."],
+        ["The satellites", "AMSR-E from 2003 to 2011, an American satellite for nine months, and AMSR2 since July 2012."],
+        ["How it works", "The ASI method uses a channel, 89 GHz, that sees much finer detail than the channels the others use."],
+        ["Before 2003", "Those years are not Bremen's own method. They are NASA Team numbers from NSIDC, joined on to make one long series."],
+        ["Good at", "Detail: leads, and the shape of the ice edge on the daily maps."],
+        ["Watch out", "The newer data are shifted and stretched until they fit the older ones, and that sets the level. For AMSR2 Bremen uses the fit made for AMSR-E, and asks for caution with it. So compare this series only with itself, and take a small difference between now and before 2003 with care."],
+        ["Smoothed", "The numbers are a mean of five days, so the newest one or two can still change a little."]],
+        l: [["Bremen: how the series is made", "https://seaice.uni-bremen.de/sea-ice-concentration/time-series"], ["The Bremen charts", "charts.html#bremen"]] },
+      { n: "MASIE", v: "US National Ice Center", s: "Drawn by people: where is the ice today?", m: "Ice analysts", g: "4 km", more: [
+        ["Who makes it", "The analysts of the US National Ice Center. NSIDC turns their maps into MASIE."],
+        ["How it works", "They look at everything they have, from satellite pictures to microwaves, and draw the ice edge themselves."],
+        ["Good at", "The real ice edge. NSIDC calls it the most accurate view of the Arctic for a given day or week."],
+        ["Not so good at", "Trends: for those NSIDC advises its Sea Ice Index. The images and the people change from day to day. In our numbers its distance to NSIDC moves almost twice as much from one day to the next as that of the satellite series."],
+        ["Since when", "October 2006, too short for a long ranking."]],
+        l: [["MASIE questions and answers", "https://nsidc.org/data/masie/masie-faqs"], ["The MASIE chart", "charts.html#masie"]] },
+      { n: "HYCOM", v: "ESPC-D V02, US Navy", s: "Not a measurement but a model, with thickness and a forecast.", m: "Ocean and ice model", g: "about 4 km as we get it", more: [
+        ["Who makes it", "The US Navy."],
+        ["How it works", "It calculates how the water moves, and how the ice grows, melts and drifts. It is corrected with measurements all the time."],
+        ["Good at", "What nobody can measure everywhere, every day: thickness, drift and the water below. And it looks ahead."],
+        ["Not so good at", "Being exactly right in one place: a lead on the map does not have to be there. In the two winters we could compare, it started the winter with less ice than the satellites see, up to a third less in November."],
+        ["Watch out", "The model was replaced in 2018 and in 2024, and both times the thickness changed. Compare years only within one model."],
+        ["On this site", "We work out its extent ourselves, with the same 15% rule."]],
+        l: [["The history of the model", "hycom.html#history"], ["The HYCOM maps", "hycom.html"], ["Ice volume", "volume.html"]] }];
+    const body = document.querySelector("#df-who tbody");
+    body.innerHTML = WHO.map((w, i) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td><b>${w.n}</b><span class="sub">${w.v}</span></td><td>${w.s}</td><td>${w.m}</td><td>${w.g}</td></tr>`).join("");
+    const toggle = r => {
+      const was = r.classList.contains("open");
+      body.querySelectorAll("tr.detail").forEach(x => x.remove());
+      body.querySelectorAll("tr.open").forEach(x => { x.classList.remove("open"); x.setAttribute("aria-expanded", "false"); });
+      if (was) return;
+      const w = WHO[r.dataset.i]; r.classList.add("open"); r.setAttribute("aria-expanded", "true");
+      r.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="4"><dl class="ck-story df-story">${w.more.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl><p class="ck-links">${w.l.map(([n, u]) => `<a href="${u}">${n.replace("&", "&amp;")} →</a>`).join(" ")}</p></td></tr>`);
+    };
+    body.addEventListener("click", e => { const r = e.target.closest("tr.pick"); if (r) toggle(r); });
+    body.addEventListener("keydown", e => { const r = e.target.closest("tr.pick"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(r); } });
+  })();
+</script>
 <script>
   fetch("charts/differences/differences.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], id = x => document.getElementById(x);

@@ -182,6 +182,9 @@ def events(s, r):
     return " ".join(x for _, x in sorted(out, key=lambda q: -q[0])[:2])
 
 
+BIG = (2020, 2016, 2012)        # 2012 and 2020: the two lowest minimums; 2016: a very low winter and a low summer
+
+
 def extras(csv, r):
     """What the text does not say, from the daily values. Left out when it does not agree with the text."""
     d = pd.read_csv(csv, parse_dates=["date"]).dropna()
@@ -194,6 +197,11 @@ def extras(csv, r):
     at = lambda y, dt: s.get(pd.Timestamp(year=y, month=dt.month, day=min(dt.day, 28) if dt.month == 2 else dt.day))
     val = {y: at(y, date) for y in range(1978, date.year)}
     val = {y: v for y, v in val.items() if v is not None and pd.notna(v)}
+    # "On the same date": last year, the three big years, the lowest other year for this date, and the averages of the season script (Freegrass, 23 Dec 2026; 2007 is too long ago)
+    years = [y for y in (date.year - 1, *BIG) if y in val]; also = min((v, y) for y, v in val.items() if y not in years)[1]
+    old = dict(r["compare"])
+    if all(abs((now - val[int(n)]) - k) <= 1.5 for n, k in old.items() if n.isdigit() and int(n) in val):
+        x["compare"] = [(f"{y} (also low)" if y == also else str(y), now - val[y]) for y in sorted({*years, also}, reverse=True)] + [(n, k) for n, k in old.items() if not n.isdigit()]
     lower = sorted((v, y) for y, v in val.items() if v < now)
     if len(lower) + 1 == r["rank"]:
         x["lower"] = [(y, now - v) for v, y in lower]
@@ -409,6 +417,7 @@ def main():
                     x["where"] = where(Path("regional"), r, "area" if key.endswith("Area") else "extent")
                 except Exception as e:
                     print(f"[report_cards] {key}: seas left out: {e!r}")
+                r["compare"] = x.get("compare") or r["compare"]
                 done[key] = (r, x)
                 name, metric, lead, parts = write(r, x)
                 card(r, name, lead, parts, folder / f"{chart} 6.png")

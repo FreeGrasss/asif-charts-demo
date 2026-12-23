@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "What each source is: click for the whole story",
+    "note": "Who makes the numbers, how, what each source is good at, and what it is not.",
+    "page": "differences.html#who",
+    "more": "The table had room for one line a source. Now every row opens: NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM, with links to their own manuals. New there: the years before 2003 in the Bremen series are not Bremen's own method but numbers from NSIDC."
+   },
+   {
+    "what": "Daily report: the same years every day",
+    "note": "\"On the same date\" now always shows last year, 2020, 2016 and 2012, and one more year that was low on that date.",
+    "page": "./#season",
+    "more": "2012 and 2020 had the two lowest minimums in extent, and 2016 had a very low winter as well as a low summer. The extra year is the lowest of all the others for the date, so it can change from day to day. Before this, the years were chosen by their maximum in winter and by their minimum in summer."
+   },
+   {
     "what": "Lighter pictures",
     "note": "The charts are about 65% lighter, so the pages load faster. You shouldn't see any difference.",
     "page": "./",
