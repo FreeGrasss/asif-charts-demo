@@ -6,7 +6,7 @@
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The weather over the Arctic and Antarctica: films of the last two days and the next five, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261224w">
+<link rel="stylesheet" href="style.css?v=20261224x">
 </head>
 <body>
 
@@ -31,14 +31,9 @@
     <div id="fc-body"></div>
   </section>
 
-  <section id="place" style="margin-top:2.5rem" hidden>
-    <div class="panel-head"><h2>The next ten days at a weather station</h2><span class="src">Source: ECMWF, NOAA GFS</span></div>
-    <div class="card" id="fc-station"><div class="tc-chips" id="fc-pick"></div><div class="tc-box"></div><p class="tc-note" id="fc-more"></p></div>
-  </section>
-
   <section id="stations" style="margin-top:2.5rem">
   <div class="panel-head"><h2>The temperature now, at the weather stations</h2><span class="src st-updated">Source: NOAA</span></div>
-  <p class="intro">Real thermometers, <span id="st-many">70</span> of them, each beside its own normal for the date (1991-2020). <b>Click a station</b> for its last days, its last twelve months, its whole record, any year beside any other, and its forecast. A red light <span class="dot off" style="margin-right:0"></span> means silent for more than a day. Click a column to sort. All the records can be <a href="data.html#stations">downloaded</a>.</p>
+  <p class="intro">Real thermometers, <span id="st-many">70</span> of them, each beside its own normal for the date (1991-2020). <b>Click a station</b> for its last days, its last twelve months, its whole record, any year beside any other, and its forecast for ten days. A red light <span class="dot off" style="margin-right:0"></span> means silent for more than a day. Click a column to sort. All the records can be <a href="data.html#stations">downloaded</a>.</p>
   <section class="card enso-status cold" id="st-status">
     <div class="enso-big"><span class="hl-cat">Right now</span><strong id="st-phase">…</strong></div>
     <div class="enso-nums">
@@ -155,7 +150,7 @@
 <script src="player.js?v=5"></script>
 <script src="films.js?v=2"></script>
 <script>
-  // The forecast in words, and at a weather station: from forecast.py in the asif-gifs repository, with the films.
+  // The forecast in words: from forecast.py in the asif-gifs repository, with the films.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     // an old forecast is worse than none: after a day and a half without a new one it stays hidden
     if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
@@ -166,17 +161,6 @@
         body.innerHTML = `<section class="card fc-words"><p class="feed-src">For ${esc(w.area)}. European model, run of ${esc(d.runs.ECMWF)}.</p><dl>${w.lines.map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl><p class="feed-src">Written by a script straight from the numbers of the models. Nobody edits it, and it is no official forecast: don't use it for travel or safety.</p></section>`; };
       tabs.innerHTML = keys.map(k => `<button class="tab" role="tab" data-k="${k}">${short[k]}</button>`).join(""); tabs.onclick = e => { const b = e.target.closest("[data-k]"); if (b) show(b.dataset.k); };
       const old = location.hash.match(/^#fc-(\w+)/); show(old && W[old[1]] ? old[1] : keys[0]); document.getElementById("words").hidden = false; if (old || location.hash === "#words") document.getElementById("words").scrollIntoView(); }
-    // the forecast at one weather station, beside its normal; pick a station with the buttons
-    let station = "ENSB"; const card = document.getElementById("fc-station"), get = f => fetch("charts/stations/" + f, { cache: "no-store" }).then(r => r.ok ? r : Promise.reject(new Error(f)));
-    Promise.all([get("stations.json").then(r => r.json()), get("normals.csv").then(r => r.text()), placeForecast.load()]).then(([list, normals, fc]) => {
-      const all = list.stations.filter(s => fc.places[s.icao]); if (!all.length) return;
-      const norm = {}; normals.trim().split("\n").slice(1).forEach(l => { const p = l.trim().split(","); (norm[p[0]] = norm[p[0]] || {})[+p[1]] = [+p[2], +p[3], +p[4]]; });
-      const put = () => { const s = all.find(x => x.icao === station) || all[0]; station = s.icao;
-        document.getElementById("fc-pick").innerHTML = ["Arctic", "Antarctic"].map(r => all.filter(x => x.region === r).map(x => `<button data-st="${x.icao}" aria-pressed="${x === s}"${x === s ? ' style="background:#1b6ca8"' : ""}>${esc(x.name)}</button>`).join("")).join('<span class="tc-break"></span>');
-        document.getElementById("fc-more").innerHTML = `<b>${esc(s.name)}</b>, ${esc(s.place)}${s.now != null ? `. Measured now: ${s.now <= -.05 ? "−" : ""}${Math.abs(s.now).toFixed(1)} °C` : ""}. Model values for the nearest grid cell, not measurements. <a href="#${s.icao}">Its measurements and its whole record →</a>`;
-        placeForecast.draw(card.querySelector(".tc-box"), s.icao, norm[s.icao]); };
-      document.getElementById("place").hidden = false; put(); document.getElementById("fc-pick").onclick = e => { const b = e.target.closest("[data-st]"); if (b) { station = b.dataset.st; put(); } };
-    }).catch(e => console.error(e));
     document.getElementById("fc-runs").textContent = "ECMWF and NOAA GFS";
   }).catch(() => {});
 </script>
