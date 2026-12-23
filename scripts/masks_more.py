@@ -11,6 +11,7 @@ JAXA: its server for the maps (G-Portal) does not answer GitHub's machines.
 Run from inside charts/, after masks.py. Writes masks/now-<source>.json (this year, every day) and masks/glance/<source>-<mask>.json (lowest, highest and the
 average of the 2010s for every day of the year; changes once a year). `--history bremen` or `--history masie` reads all earlier years once, in the test lane
 (4 GB each), and writes masks/<source>/<mask>/<sea>.json, like masks/history/ for the climate record; in January `--history bremen 2026` for one year."""
+import base64
 import concurrent.futures as cf
 import datetime as dt
 import json
@@ -23,7 +24,9 @@ import netCDF4
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-from masks import KEYS, MASKS, OUT, SEAS, TMP, get
+from masks import KEYS, MASKS as FILE, OUT, SEAS, TMP, get
+
+MASKS = {k: FILE[k] for k in FILE.files}          # read it once, before the work is shared out over several hands: they cannot read one file together
 
 BREMEN = "https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/netcdf/"
 MASIE = "https://noaadata.apps.nsidc.org/NOAA/G02186/netcdf/4km/"
@@ -74,12 +77,23 @@ class Grid:
             else: q = d["sea_ice_extent"]; q.set_auto_maskandscale(False); v = (np.asarray(q[0, self.i, self.j] if q.ndim == 3 else q[self.i, self.j]) == 3).astype(np.float32)
         return v.ravel()[self.pick]
 
+    def cells(self):
+        """Bremen's files come with two different coastlines (seen in 2026: some days count a strip along the coast as ice). So always the same cells: those that
+        have a value in the files of 20 to 22 December 2026, the narrow version. Kept in masks/bremen/cells.json."""
+        f = OUT / "bremen" / "cells.json"
+        if not f.exists():
+            on = np.zeros(len(self.pick), bool)
+            for d in (20, 21, 22): q = get(f"{BREMEN}2026/asi-AMSR2-n6250-202612{d}-v5.4.nc", f"cells{d}.nc"); on |= np.isfinite(self.read(q))
+            f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps({"n": len(on), "bits": base64.b64encode(np.packbits(on)).decode()}))
+        j = json.loads(f.read_text()); return np.unpackbits(np.frombuffer(base64.b64decode(j["bits"]), np.uint8))[:j["n"]].astype(bool)
+
     def count(self, file):
         v = self.read(file)
         if self.src == "bremen":
+            if not hasattr(self, "on"): self.on = self.cells() | self.top
             v = np.where((v >= 0) & (v <= 1.001), v, np.nan); v[self.top & np.isnan(v)] = 1                 # the satellite does not see the last half degree
-            if np.isfinite(v).mean() < (self.usual if hasattr(self, "usual") else 0) - .02: return None      # a day with holes in it
-            if not hasattr(self, "usual"): self.usual = np.isfinite(v).mean()
+            if np.isfinite(v[self.on]).mean() < .97: return None                                           # a day with holes in it
+            v[~self.on] = np.nan
         v = np.nan_to_num(v); a = np.where(v >= .1495, self.size, 0); b = a * v
         if a.sum() < 2000: return None
         out = {}
@@ -121,6 +135,7 @@ def many(src, jobs, hands):
 
 def history(src, only=None):
     days = {}; now = dt.date.today().year
+    if src == "bremen": one(src, get(BREMEN + "2026/asi-AMSR2-n6250-20261222-v5.4.nc", "first.nc"))          # finds the cells before the work is shared out
     for y in range(FIRST[src], now) if not only else [int(only)]:
         if src == "bremen" and y < 2025:
             f = get(BREMEN + f"asi-AMSR2-n6250-{y}.zip", "year.zip")
@@ -135,6 +150,7 @@ def history(src, only=None):
             f.unlink()
         else: days.update(many(src, listing(src, y), 3 if src == "bremen" else 4))
         print(src, y, len(days), flush=True)
+    days = clean(days)
     for k in KEYS:
         for i, s in enumerate(SEAS):
             f = OUT / src / k / f"{s}.json"; f.parent.mkdir(parents=True, exist_ok=True); old = json.loads(f.read_text()) if only and f.exists() else {}
@@ -142,6 +158,16 @@ def history(src, only=None):
                 y = old.setdefault(d[:4], {"e": [None] * 366, **({"a": [None] * 366} if src == "bremen" else {})}); n = nth(d); y["e"][n] = v[k][2 * i]
                 if src == "bremen": y["a"][n] = v[k][2 * i + 1]
             f.write_text(json.dumps(old, separators=(",", ":")))
+
+
+def clean(days):
+    """Leaves out a day on which a strip of the satellite map is missing: the total then jumps by more than a quarter of a million km2 away from the days around it."""
+    ds = sorted(days); sums = [sum(days[d]["nsidc2007"][::2]) for d in ds]; out = {}
+    for i, d in enumerate(ds):
+        near = sorted(sums[max(0, i - 3):i + 4])
+        if len(near) < 4 or abs(sums[i] - near[len(near) // 2]) < 250: out[d] = days[d]
+        else: print(f"[masks] {d} left out: {sums[i]} against {near[len(near) // 2]}")
+    return out
 
 
 def nth(d):
@@ -156,6 +182,7 @@ def recent(src, all_=False):
         except OSError as e: print("[masks]", e)
     new = [d for d in sorted(have) if d not in days or d == max(days)]                                          # the newest day once more: it is sometimes improved
     new = new if all_ else new[-40:]; days.update(many(src, {d: have[d] for d in new}, 3)); days = {d: days[d] for d in sorted(days) if d >= start}
+    days = clean(days)
     if not days: raise OSError("no days")
     day, n, place = max(days), nth(max(days)), {}
     for k in KEYS:
