@@ -51,10 +51,11 @@
   let z = 1, x = 0, y = 0, moved = false; const fingers = new Map();
   function place() {
     if (!img.naturalWidth) return;
-    const w = stage.clientWidth, h = stage.clientHeight, edge = document.fullscreenElement === box ? 0 : w > 600 ? 144 : 16, f = Math.min((w - edge) / img.naturalWidth, (h - 16) / img.naturalHeight, 2), iw = img.naturalWidth * f, ih = img.naturalHeight * f;
-    img.style.width = iw + "px"; img.style.height = ih + "px";
-    const mx = Math.max(0, (iw * z - w) / 2), my = Math.max(0, (ih * z - h) / 2); x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
-    img.style.transform = `translate(${x}px, ${y}px) scale(${z})`; box.classList.toggle("zoomed", z > 1);
+    // never larger than the file itself, on whole pixels and without a transform: that keeps the letters crisp (Freegrass)
+    const w = stage.clientWidth, h = stage.clientHeight, edge = document.fullscreenElement === box ? 0 : w > 600 ? 144 : 16, f = Math.min((w - edge) / img.naturalWidth, (h - 16) / img.naturalHeight, 1);
+    const iw = Math.round(img.naturalWidth * f * z), ih = Math.round(img.naturalHeight * f * z), mx = Math.max(0, (iw - w) / 2), my = Math.max(0, (ih - h) / 2);
+    x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    img.style.width = iw + "px"; img.style.height = ih + "px"; img.style.left = Math.round((w - iw) / 2 + x) + "px"; img.style.top = Math.round((h - ih) / 2 + y) + "px"; box.classList.toggle("zoomed", z > 1);
   }
   function zoom(f, cx, cy) {                                  // the point under the mouse stays where it is
     const q = stage.getBoundingClientRect(), mx = cx === undefined ? 0 : cx - q.left - q.width / 2, my = cy === undefined ? 0 : cy - q.top - q.height / 2, old = z;
