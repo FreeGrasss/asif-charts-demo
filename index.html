@@ -28,7 +28,11 @@
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <section id="panel" role="tabpanel"></section>
 
-  <div class="timechart" data-chart="extent" style="margin-top:2rem"></div>
+  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">Forecast maps and weather stations →</a></div>
+  <div class="wx-pair"><div id="weather-anim"></div><div id="weather-list"></div></div>
+
+  <div class="panel-head" style="margin-top:2rem" id="hycom-head"><h2>The ice and the ocean in HYCOM</h2><a class="src" href="hycom.html">More about this model of the US Navy →</a></div>
+  <div id="hycom" data-front></div>
 
   <section class="cta card" id="leads">
     <figure class="leads-pic"><img src="charts/maps/leads.jpg" alt="Leads in the pack ice, seen in infrared from space" loading="lazy"><figcaption><span id="leads-when">Leads in the pack ice</span>. Infrared, NASA Worldview (MODIS on Aqua), contrast raised</figcaption></figure>
@@ -42,11 +46,7 @@
     </div>
   </section>
 
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">Forecast maps and weather stations →</a></div>
-  <div class="wx-pair"><div id="weather-anim"></div><div id="weather-list"></div></div>
-
-  <div class="panel-head" style="margin-top:2rem" id="hycom-head"><h2>The ice and the ocean in HYCOM</h2><a class="src" href="hycom.html">More about this model of the US Navy →</a></div>
-  <div id="hycom" data-front></div>
+  <div class="timechart" data-chart="extent" style="margin-top:2rem"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice, climate and nature threads</span></div>
   <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
