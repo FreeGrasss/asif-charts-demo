@@ -609,3 +609,7 @@ header .site-nav { margin-top: 0; }
 .hy-mine { display: flex; gap: .7rem; align-items: center; margin: .2rem 0 0; } .hy-mine input { flex: 1; min-width: 0; font: inherit; font-weight: 600; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 8px; }
 .hy-set .hy-seas + .hy-seas { margin-top: .5rem; } .hy-cols + .hy-help + .hy-seas { margin-top: .55rem; }
 @media (max-width: 960px) { .hy-pair > .hy-side, .hy-pair > .hy-colours { grid-column: 1; grid-row: auto; } .hy-pair > .hy-set { grid-column: 1; grid-row: auto; position: static; max-height: none; } }
+
+/* Why the numbers differ: what opens behind a source */
+.df-more { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: .4rem 1.4rem; align-items: start; padding-top: .5rem; } .df-svg { display: block; width: 100%; height: auto; } .df-svg text { font: 11.5px system-ui, sans-serif; fill: #41566a; } .df-svg text[font-weight="700"] { fill: #c00500; font-size: 12.5px; } .df-svg text[font-weight="600"] { fill: #13293d; font-size: 12.5px; }
+.df-more .feed-src { margin: .1rem 0 0; } @media (max-width: 760px) { .df-more { grid-template-columns: minmax(0, 1fr); } .df-svg text, .df-svg text[font-weight] { font-size: 15.5px; } }

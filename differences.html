@@ -6,7 +6,7 @@
 <title>Why the numbers differ | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
-<link rel="stylesheet" href="style.css?v=20261224b">
+<link rel="stylesheet" href="style.css?v=20261224c">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
   <p class="intro"><b>The rule to remember: compare a source with itself, never one source with another.</b> The level differs from source to source. The ups and downs hardly do.</p>
 
   <div class="panel-head" style="margin-top:1.8rem"><h2>The same day, six numbers</h2><span class="src" id="df-day"></span></div>
-  <div class="card"><div class="table-wrap"><table class="data plain" id="df-now"><thead><tr><th>Source</th><th class="num">Arctic extent<span class="sub">million km²</span></th><th class="num">Against NSIDC<span class="sub">million km²</span></th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-now"><thead><tr><th>Source</th><th class="num">Arctic extent<span class="sub">million km²</span></th><th class="num">Against NSIDC<span class="sub">million km²</span></th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div><p class="note">Click a source for its last 60 days, its place among all years, and how the number is made.</p></div>
 
   <div class="panel-head" style="margin-top:1.8rem"><h2>The difference has a season</h2></div>
   <p class="intro">NSIDC is the zero line here because most people know it, not because it is the right one. <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a> found no product that is clearly correct.</p>
@@ -107,7 +107,29 @@
     const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], id = x => document.getElementById(x);
     const sign = (v, n = 2) => v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(n);
     id("df-day").textContent = "The newest day that all of them have: " + new Date(d.day + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-    id("df-now").tBodies[0].innerHTML = Object.entries(d.now).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<tr><td><b>${k}</b>${k === "HYCOM" ? " (model)" : ""}</td><td class="num">${v.toFixed(2)}</td><td class="num">${k === "NSIDC" ? "0" : sign(v - d.now.NSIDC)}</td></tr>`).join("");
+    const rows = Object.entries(d.now).sort((a, b) => b[1] - a[1]), body = id("df-now").tBodies[0], more = d.more || {};
+    body.innerHTML = rows.map(([k, v]) => `<tr${more[k] ? ` class="pick" data-k="${k}" tabindex="0" aria-expanded="false" title="Click for more"` : ""}><td><b>${k}</b>${k === "HYCOM" ? " (model)" : ""}</td><td class="num">${v.toFixed(2)}</td><td class="num">${k === "NSIDC" ? "0" : sign(v - d.now.NSIDC)}</td></tr>`).join("");
+    const HOW = { NSIDC: "Microwave satellite, NASA Team method, 25 km. Every cell with at least 15% ice counts. One single day.", JAXA: "Microwave satellite, Bootstrap method, 10 km. The mean of the last two days. The finer view is the likely reason for the low number.",
+      "OSI SAF": "Microwave satellite, a hybrid method that is tuned every day, 25 km. The last 15 days are provisional.", Bremen: "Microwave satellite at 89 GHz, ASI method, 6.25 km. The newer data are fitted to the older ones, and that sets the level.",
+      MASIE: "Drawn by ice analysts from all the images they have, 4 km. Good for the ice edge of today, not made for trends.", HYCOM: "Not a measurement: the ice and ocean model of the US Navy. We work out the extent ourselves, with the same 15% rule." };
+    const GO = { NSIDC: ["charts.html#nsidc-extent", "The NSIDC charts"], JAXA: ["charts.html#jaxa-extent", "The JAXA charts"], "OSI SAF": ["charts.html#osisaf-extent", "The OSI SAF charts"], Bremen: ["charts.html#bremen", "The Bremen charts"], MASIE: ["charts.html#masie", "The MASIE chart"], HYCOM: ["hycom.html", "The HYCOM maps"] };
+    const date = x => new Date(x + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }), km = v => v == null ? "not known" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(Math.round(v * 1000) * 1000).toLocaleString("en-US") + " km²";
+    const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    // the last 60 days of this source, with NSIDC beside it
+    const lines = k => { const A = more[k].line, B = k === "NSIDC" ? [] : more.NSIDC.line, all = [...A, ...B].filter(v => v != null), lo = Math.floor(Math.min(...all) * 2) / 2, hi = Math.ceil(Math.max(...all) * 2) / 2, W = 560, H = 230, x = i => 40 + i / (A.length - 1) * (W - 118), y = v => 12 + (hi - v) / (hi - lo) * (H - 44);
+      const path = (v, c, w, dash) => `<path fill="none" stroke="${c}" stroke-width="${w}"${dash ? ' stroke-dasharray="6 4"' : ""} d="${v.map((q, i) => q == null ? "" : (i && v[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(q).toFixed(1)).join("")}"/>`; let g = "";
+      const step = hi - lo > 3 ? 1 : .5; for (let v = lo; v <= hi + .01; v += step) g += `<line x1="40" x2="${W - 78}" y1="${y(v)}" y2="${y(v)}" stroke="#9fb7c6" stroke-dasharray="3 4" opacity=".7"/><text x="34" y="${y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`;
+      for (const i of [0, 15, 30, 45, 60]) g += `<text x="${x(i)}" y="${H - 10}" text-anchor="${i ? i === 60 ? "end" : "middle" : "start"}">${new Date(Date.parse(d.day) - (60 - i) * 864e5).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</text>`;
+      let ya = y(A[A.length - 1]), yb = B.length ? y(B[B.length - 1]) : 0; if (B.length && Math.abs(ya - yb) < 15) { const m = (ya + yb) / 2, s = ya <= yb ? 1 : -1; ya = m - 7.5 * s; yb = m + 7.5 * s; }
+      return `<svg class="df-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Extent of the last 60 days: ${k}${B.length ? " and NSIDC" : ""}"><rect x="40" y="12" width="${W - 118}" height="${H - 44}" fill="#eaf3f8"/>${g}${B.length ? path(B, "#13293d", 2, true) : ""}${path(A, "#e10600", 2.6)}<text x="${W - 72}" y="${ya + 4}" fill="#c00500" font-weight="700">${k}</text>${B.length ? `<text x="${W - 72}" y="${yb + 4}" fill="#13293d" font-weight="600">NSIDC</text>` : ""}</svg>`; };
+    const story = k => { const m = more[k], u = m.usual, part = (n, t) => t ? `<dt>${n}</dt><dd>${t}</dd>` : ""; let gap = "";
+      if (k !== "NSIDC" && u) gap = `${sign(m.gap)} million km². Around this date it was mostly between ${sign(u[0])} and ${sign(u[2])}, ${sign(u[1])} on average (${m.usual_years.filter((v, i, a) => a.indexOf(v) === i).join("-")}). ${m.gap < u[0] - .005 ? `So today ${k} stands lower against NSIDC than usual.` : m.gap > u[2] + .005 ? `So today ${k} stands higher against NSIDC than usual.` : "So today is normal."}`;
+      return `<div class="df-more"><div>${lines(k)}<p class="feed-src">The last 60 days, million km².</p></div><dl class="ck-story">${part("In a day, and in a week", `${km(m.day)} and ${km(m.week)}`)}
+        ${part("Place for the date", m.rank ? `${m.rank === 1 ? "Lowest" : nth(m.rank) + " lowest"} of ${m.years} years, since ${m.since}${(m.missing || []).length ? ` (no data for this date in ${m.missing.join(", ")})` : ""}. The lowest: ${m.lowest.map(([y, v]) => `${y} (${v.toFixed(2)})`).join(", ")}.` : "Too few years to say: this version of the model started in August 2024.")}
+        ${part("Is this gap normal?", gap)}${part("How it is made", HOW[k])}${m.newest > d.day ? part("Newer already", `${date(m.newest)}: ${m.value.toFixed(2)} million km²`) : ""}</dl></div><p class="ck-links"><a href="${GO[k][0]}">${GO[k][1]} →</a><a href="${k === "HYCOM" ? "data.html" : "data.html#sea-ice-extent-and-area"}">Download the data →</a></p>`; };
+    const toggle = r => { const was = r.classList.contains("open"); body.querySelectorAll("tr.detail").forEach(x => x.remove()); body.querySelectorAll("tr.open").forEach(x => { x.classList.remove("open"); x.setAttribute("aria-expanded", "false"); }); if (was) return;
+      r.classList.add("open"); r.setAttribute("aria-expanded", "true"); r.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="3">${story(r.dataset.k)}</td></tr>`); };
+    body.addEventListener("click", e => { const r = e.target.closest("tr.pick"); if (r) toggle(r); }); body.addEventListener("keydown", e => { const r = e.target.closest("tr.pick"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(r); } });
     const grid = (el, t, extra) => id(el).innerHTML = `<thead><tr><th>Source</th>${M.map(m => `<th class="num">${m}</th>`).join("")}</tr></thead><tbody>` +
       Object.entries(t).filter(([k]) => k !== "NSIDC").map(([k, v]) => `<tr><td><b>${k}</b></td>${v.map(x => `<td class="num">${sign(x)}</td>`).join("")}</tr>`).join("") + (extra || "") + "</tbody>";
     grid("df-ext", d.extent, `<tr><td>Highest to lowest</td>${d.spread.map(x => `<td class="num">${x.toFixed(2)}</td>`).join("")}</tr>`); grid("df-area", d.area);

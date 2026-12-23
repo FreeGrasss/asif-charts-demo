@@ -95,6 +95,26 @@ def september(ext):
     return rows
 
 
+def behind(ext, name, day):
+    """What opens behind a source in the table of today: its last 60 days beside NSIDC, its place for the date, and whether the gap is usual."""
+    s = ext[name].dropna(); full = s.resample("D").mean().interpolate(limit=3)              # until 1987 only every other day was measured
+    r = lambda v, n=3: None if pd.isna(v) else round(float(v), n)
+    out = {"newest": str(s.index.max().date()), "value": r(s.iloc[-1]), "day": r(full.get(day) - full.get(day - pd.Timedelta(days=1))), "week": r(full.get(day) - full.get(day - pd.Timedelta(days=7)))}
+    same = full[(full.index.month == day.month) & (full.index.day == day.day) & (full.index <= day) & (full.index.year >= 1979)].dropna()
+    if len(same) >= 10:                                          # a place among two or three years says nothing
+        low = same.nsmallest(4)
+        out.update(rank=int((same < same[day]).sum()) + 1, years=len(same), since=int(same.index.year.min()), missing=sorted(set(range(int(same.index.year.min()), day.year)) - set(same.index.year.tolist())), lowest=[[int(d.year), r(v, 2)] for d, v in low.items()])
+    if name != "NSIDC":
+        gap = (ext[name] - ext["NSIDC"]).dropna(); out["gap"] = r(gap.get(day))
+        past = gap[(gap.index.year >= FIRST) & (gap.index.year <= LAST)] if len(same) >= 10 else gap[gap.index < day - pd.Timedelta(days=60)]
+        around = past[[((pd.Timestamp(2001, d.month, 28 if d.month == 2 and d.day == 29 else d.day) - pd.Timestamp(2001, day.month, 28 if day.month == 2 and day.day == 29 else day.day)).days + 182) % 365 - 182 in range(-10, 11) for d in past.index]]
+        if len(around) >= 15:
+            out["usual"] = [r(around.quantile(.1), 2), r(around.mean(), 2), r(around.quantile(.9), 2)]; out["usual_years"] = [int(around.index.year.min()), int(around.index.year.max())]
+    line = full.loc[day - pd.Timedelta(days=60):day]
+    out["line"] = [r(v, 2) for v in line.reindex(pd.date_range(day - pd.Timedelta(days=60), day))]
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     ext, area = table(EXTENT), table(AREA)
@@ -105,10 +125,12 @@ def main():
     spread = (whole.max(axis=1) - whole.min(axis=1)).to_frame("spread")
     data = {"day": str(day.date()), "years": [FIRST, LAST], "now": {k: round(float(v), 3) for k, v in now.items()},
             "extent": months(minus(ext)), "area": months(minus(area)), "spread": months(spread)["spread"], "september": sept, "year": this}
+    data["more"] = {k: behind(ext, k, day) for k in ext}
     try:
         h = pd.read_csv("volume/hycom_volume_all.csv", parse_dates=["date"]).set_index("date")
         if day in h.index:
             data["now"]["HYCOM"] = round(float(h.loc[day, "extent"]), 3)
+            data["more"]["HYCOM"] = behind(ext.assign(HYCOM=h["extent"]), "HYCOM", day)
         v = pd.read_csv("thickness/volume.csv", parse_dates=["date"]).set_index("date")["volume"]
         both = pd.DataFrame({"satellite": v, "hycom": h["volume"]}).dropna()
         m = both.groupby(both.index.to_period("M")).agg(["mean", "count"])

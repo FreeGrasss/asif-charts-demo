@@ -12,7 +12,7 @@
     "what": "Why the numbers differ",
     "note": "A new page explains why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for the same ice.",
     "page": "differences.html",
-    "more": "With the size of the differences for every month, the methods of each source, what you can safely compare, and links to the scientific papers and the manuals behind it. The tables and charts are renewed with the data."
+    "more": "With the size of the differences for every month, the methods of each source, what you can safely compare, and links to the scientific papers and the manuals behind it. The tables and charts are renewed with the data. Click a source in the first table for its last 60 days, its place among all years, and whether the gap to NSIDC is normal today."
    },
    {
     "what": "How fresh are the season charts?",
