@@ -8,6 +8,7 @@ the ice is, and how far the projection can be off; the regional files (regional.
 Writes "<name>_Report.txt" (with forum codes) and "<chart> 6.png". The season scripts' own text stays as it is.
 Run from inside charts/.
 """
+import datetime as dt
 import re
 import textwrap
 from pathlib import Path
@@ -390,7 +391,8 @@ def card(r, name, lead, parts, out):
 
 
 def main():
-    for folder in [Path("."), Path("melt")]:
+    now = dt.date.today()
+    for folder in [Path("."), Path("melt")] if 2 <= now.month <= 9 or now.day == 1 else [Path(".")]:      # the melting season charts rest in winter
         done = {}
         for key, (chart, csv, tab) in REPORTS.items():
             src = folder / f"{key}_Text_Report.txt"

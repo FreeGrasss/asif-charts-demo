@@ -25,7 +25,8 @@
     <div id="hy-kinds" class="hy-kinds"></div></aside>
   <div class="hy-colours"><div class="hy-chead"><h3>Colours</h3><button class="linkbtn" id="hy-open" aria-expanded="false">⚙ Colour settings</button></div>
     <div id="hy-sets"><div class="hy-pals" id="hy-pals"></div><p class="hy-why" id="hy-why"></p></div></div>
-  <section class="card hy-set" id="hy-set" aria-label="Colour settings" hidden><div class="hy-chead"><h3>Colour settings</h3><button id="hy-shut" aria-label="Close" title="Close">×</button></div><div id="hy-body"></div></section>
+  <section class="card hy-set" id="hy-set" aria-label="Colour settings" hidden><div class="hy-chead"><h3>Colour settings</h3><button id="hy-shut" aria-label="Close" title="Close">×</button></div><div id="hy-body"></div>
+    <div class="hy-ask" id="hy-ask" role="alertdialog" aria-label="Save your changes?" hidden><p><b></b> If you don't, your changes are gone.</p><div><button class="main" data-ask="save">Save</button><button data-ask="as">Save as a new one</button><button data-ask="no">Don't save</button><button data-ask="back">Go on changing</button></div></div></section>
   </div>`;
   const canvas = $("hy-map"), ctx = canvas.getContext("2d"), box = $("hy-box"), stage = $("hy-stage"), R = 6371;
   const LANDS = [[186, 179, 164], [44, 47, 52]], SEA = [16, 36, 56], DEEP = [38, 56, 74];
@@ -83,9 +84,9 @@
   const ready = k => [...new Set([...K[k][3], ...(k.endsWith("thick") ? [] : ["strong"]), "steps", "ice"])].slice(0, 4);
   const saved = p => (look.own || []).find(m => m.id === p), MOST = 8;
   const palette = k => ready(k).includes(colours[k]) || saved(colours[k]) ? colours[k] : K[k][3][0];
-  const standard = (k, p) => k === "thick" && p !== "navy" && p !== "gofs" ? [0, .7] : [0, 1];
+  const standard = (k, p) => (k === "thick" || p === "steps" && k.endsWith("thick")) && p !== "navy" && p !== "gofs" ? [0, .7] : [0, 1];
   const darkLand = () => look.dark ?? true;
-  const spec = (k, p = palette(k)) => { const m = saved(p), q = m && (m.maps || {})[k] || {}; return m ? { ...m, r: q.r || standard(k), z: q.z || stepsOf(k)[2] } : { id: p, kind: p === "steps" ? "steps" : "smooth", cols: PAL[p][1], rep: p === "steps", h: 0, s: 100, r: standard(k, p), z: stepsOf(k)[2] }; };
+  const spec = (k, p = palette(k)) => { const m = saved(p), q = m && (m.maps || {})[k] || {}; return m ? { ...m, r: q.r || standard(k), z: q.z || stepsOf(k)[2] } : { id: p, kind: p === "steps" ? "steps" : "smooth", cols: p !== "steps" ? PAL[p][1] : PAL[k.endsWith("thick") ? "red" : K[k][3][0]][1], rep: false, h: 0, s: 100, r: standard(k, p), z: stepsOf(k)[p === "steps" && k.endsWith("thick") ? 1 : 2] }; };      // Steps: the colours of the map itself, cut into steps from low to high; for the thickness Freegrass's own blue to red, every 25 cm
   const mix = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
   const value = (s, x) => { const q = Math.max(0, Math.min(1, x)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(q)); return s[i] + (q - i) * (s[i + 1] - s[i]); };      // the way back: from the place on the scale to the number
@@ -129,7 +130,7 @@
   const stripe = (k, p, n) => { const tone = toner(k, p), g = []; for (let i = 0; i < n; i++) g.push(`rgb(${tone((i + .5) / n).map(Math.round)}) ${i / n * 100}% ${(i + 1) / n * 100}%`); return g.join(","); };
   const nice = (v, k = key) => { const u = D.fields[k].unit; return u === "m" && k.endsWith("thick") && Math.abs(v) < 1 && v ? Math.round(v * 100) + " cm" : `${String(+v.toFixed(2)).replace("-", "−")} ${u}`; };
   const title = p => p === "ice" && !K[key][3].includes("ice") ? "One colour" : p === "two" && !K[key][3].includes("two") ? "Two colours" : p === "fire" ? "Dark to light" : saved(p) ? saved(p).name : PAL[p][0];
-  const WHY = { gofs: "The colours of the Navy's own maps from 2018 to 2024. White and purple is thin ice, the dark edge is at about 1.4 metres, and yellow and red is very thick ice.", navy: "Colours like those of the older HYCOM maps, from before 2018. Mind the order: thin ice is red, thick ice is blue and purple.", warm: "Blue is cold, red is warm.", salt: "Purple and blue are fresh, yellow is salt.", speed: "Dark blue is slow, red is fast.", red: "Blue is low, red is high.", strong: "The colours jump from dark to bright and back, so small differences stand out.", rainbow: "Many colours: easy to tell values apart. The bright edges are in the colours, not in the ice.", neon: "Very bright colours on black, to make weak patterns visible.", stripes: "Dark and light take turns, like the height lines on a map. Every change from dark to light is a change in value.", ice: "From dark to light in one colour: quiet, and it shows the big picture without false edges.", two: "Blue on one side, red on the other, pale in the middle.", steps: "Every step has one flat colour of its own, so you can read the value from the map.", lead: "Quiet where little happens, yellow where the ice opens.", fire: "From black to pale yellow." };
+  const WHY = { gofs: "The colours of the Navy's own maps from 2018 to 2024. White and purple is thin ice, the dark edge is at about 1.4 metres, and yellow and red is very thick ice.", navy: "Colours like those of the older HYCOM maps, from before 2018. Mind the order: thin ice is red, thick ice is blue and purple.", warm: "Blue is cold, red is warm.", salt: "Purple and blue are fresh, yellow is salt.", speed: "Dark blue is slow, red is fast.", red: "Blue is low, red is high.", strong: "The colours jump from dark to bright and back, so small differences stand out.", rainbow: "Many colours: easy to tell values apart. The bright edges are in the colours, not in the ice.", neon: "Very bright colours on black, to make weak patterns visible.", stripes: "Dark and light take turns, like the height lines on a map. Every change from dark to light is a change in value.", ice: "From dark to light in one colour: quiet, and it shows the big picture without false edges.", two: "Blue on one side, red on the other, pale in the middle.", steps: "Flat colours with a sharp edge, from low to high, like the height lines on a map.", lead: "Quiet where little happens, yellow where the ice opens.", fire: "From black to pale yellow." };
   const why = () => { const m = spec(key), S = K[key][2], [a, b] = m.r.map(x => value(S, x)); let s = saved(m.id) ? (m.kind === "steps" ? "Your own steps." : "Your own colours.") : WHY[m.id] || "";
     if (m.kind === "steps") s += ` A new colour every ${nice(m.z)}.${m.rep && m.cols.length < (S[S.length - 1] - stepsOf(key)[0]) / m.z ? " When the colours run out, they start again." : ""}`; else if (m.r[0] > 0 || m.r[1] < 1) s += ` The colours run from ${nice(a)} to ${nice(b)}; outside that the last colour stays.`; return s; };
   const scale = () => { const S = K[key][2], F = D.fields[key], g = stripe(key, palette(key), 500);
@@ -168,16 +169,28 @@
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { const on = timer; stop(); choose(null, b.dataset.m); day = 0; fresh = false; show(); if (on) $("hy-play").click(); } };      // a period starts at its beginning
   // the settings box. It shows the settings of the set in use. A ready set never changes: the first change makes a copy of it, "your own"
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const keep = () => { try { localStorage.setItem("hycom-colours", JSON.stringify(colours)); localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };
+  // Changes are only kept when the visitor saves them: until then they are in the page alone, and after a reload everything is as it was (Freegrass)
+  const unsaved = {}, came = {};      // of every changed set: how it was before ("new": it did not exist), and which set was in use before a new one
+  const keep = () => { const own = (look.own || []).filter(o => unsaved[o.id] !== "new").map(o => unsaved[o.id] ? JSON.parse(unsaved[o.id]) : o), c = { ...colours }; for (const k in c) if (unsaved[c[k]] === "new") { if (came[c[k]]) c[k] = came[c[k]]; else delete c[k]; }
+    try { localStorage.setItem("hycom-colours", JSON.stringify(c)); localStorage.setItem("hycom-look", JSON.stringify({ ...look, ...(look.own ? { own } : {}) })); } catch (x) { } };
   const recolour = () => { keep(); tell(); if (pic) { painted = paint(key, pic); draw(); } };
   const few = c => c.length > 24 ? Array.from({ length: 24 }, (_, i) => c[Math.round(i * (c.length - 1) / 23)]) : [...c];      // a ready set can have more colours than there is room for in the box
   const copy = () => { const m = spec(key); look.own = look.own || []; if (look.own.length >= MOST) return null; let n = 1; while (look.own.some(q => q.name === "My colours " + n)) n++;
     const c = { id: "own" + Date.now(), name: "My colours " + n, from: m.from || m.id, kind: m.kind, cols: few(m.cols), rep: !!m.rep, h: m.h, s: m.s, maps: { [key]: { r: [...m.r], z: m.z } } }; look.own.push(c); colours[key] = c.id; return c; };
-  // look.before: how a set of his own was before the changes that are not saved yet ("new": it did not exist). The changes themselves are kept all the time, so nothing is lost when the page closes
-  const before = () => look.before = look.before || {};
-  const change = f => { const was = saved(palette(key)), m = was || copy(); if (!m) { $("hy-full8").hidden = false; return; } if (!(m.id in before())) look.before[m.id] = was ? JSON.stringify(was) : "new"; said = ""; const q = (m.maps = m.maps || {})[key] = m.maps[key] || {}; f(m, q); recolour(); };
+  const change = f => { const from = palette(key), was = saved(from), m = was || copy(); if (!m) { $("hy-full8").hidden = false; return; } if (!(m.id in unsaved)) { unsaved[m.id] = was ? JSON.stringify(was) : "new"; came[m.id] = from; } said = ""; const q = (m.maps = m.maps || {})[key] = m.maps[key] || {}; f(m, q); recolour(); };
+  // back to how it was before the changes
+  const revert = id => { if (unsaved[id] === "new") { look.own = look.own.filter(o => o.id !== id); for (const k in colours) if (colours[k] === id) { if (came[id] && came[id] !== id) colours[k] = came[id]; else delete colours[k]; } } else if (unsaved[id]) look.own[look.own.findIndex(o => o.id === id)] = JSON.parse(unsaved[id]); delete unsaved[id]; built = ""; };
+  // a set of its own for the changes; the old one stays as it was. Gives false when there is no room for one more
+  const saveAs = m => { if (look.own.length >= MOST) { $("hy-full8").hidden = false; $("hy-full8").scrollIntoView({ block: "nearest" }); return false; }
+    const c = JSON.parse(JSON.stringify(m)), old = unsaved[m.id], stem = m.name.replace(/ \d+$/, ""); let n = 2; while (look.own.some(o => o.name === `${stem} ${n}`)) n++; c.id = "own" + Date.now(); c.name = `${stem} ${n}`; delete c.kept;
+    if (old && old !== "new") look.own[look.own.findIndex(o => o.id === m.id)] = JSON.parse(old); delete unsaved[m.id]; look.own.push(c); for (const k in colours) if (colours[k] === m.id && (k === key || !(m.maps || {})[k])) colours[k] = c.id; colours[key] = colours[key] === m.id ? c.id : colours[key];
+    said = `Saved as ${c.name}.${old && old !== "new" ? ` ${m.name} is as it was.` : ""} You can change the name at the top.`; return true; };
+  // leaving a set with changes that are not saved: ask first. next: what the visitor was doing
+  let asking = null; const quiet = () => { asking = null; $("hy-ask").hidden = true; };
+  const leave = next => { const m = saved(palette(key)); if (!m || !unsaved[m.id]) return next(); if (asking) return; asking = { m, next }; $("hy-ask").querySelector("b").textContent = `Do you want to save ${m.name}?`; $("hy-ask").querySelector("[data-ask=as]").hidden = unsaved[m.id] === "new"; $("hy-ask").hidden = false; $("hy-ask").scrollIntoView({ block: "nearest", behavior: "smooth" }); $("hy-ask").querySelector("button").focus({ preventScroll: true }); };
+  addEventListener("beforeunload", e => { if (Object.keys(unsaved).length) e.preventDefault(); });
   let said = "", built = "", opened = false, held = false;      // held: a slider or a colour is being changed. Then the box is not built again, or it would vanish under the hand
-  const SETS = { "One": ["#1f6fd6"], "Two": ["#0b3c8c", "#ffd23c"], "Three": ["#1c4fb0", "#f7f7f7", "#c4161c"], "Many": PAL.steps[1].slice(0, 10) };
+  const SETS = { "One": ["#1f6fd6"], "Two": ["#0b3c8c", "#ffd23c"], "Three": ["#1c4fb0", "#f7f7f7", "#c4161c"], "Many": ["#eaf6ff", "#9fd3f5", "#4aa3df", "#1f63b5", "#1b9e77", "#66c23a", "#d9e021", "#ffc61a", "#ff8a1e", "#e8412c", "#b3125f", "#6a1b9a"] };
   const settings = () => { const el = $("hy-body"); $("hy-set").hidden = !opened; $("hy-open").setAttribute("aria-expanded", opened); if (!opened) { built = ""; return; }
     const m = { ...spec(key), cols: few(spec(key).cols) }, own = saved(m.id), S = K[key][2], Z = sizes(key), steps = m.kind === "steps", part = !(steps && m.rep), shape = [m.id, key, m.kind, m.rep, m.cols.length].join();
     if (shape !== built && pressed && built) waiting = true; else if (shape !== built && !(held && built)) { built = shape; el.innerHTML = `
@@ -198,40 +211,41 @@
       <div class="hy-savebar"><div><button data-do="save" class="main">Save</button><button data-do="saveas">Save as a new one</button><button data-do="undo">Undo</button></div><p id="hy-said" role="status"></p></div>` : ""}`; }
     const put = (id, v) => { const e = $(id); if (e && document.activeElement !== e || e && e.type === "range") e.value = v; }, near = Z.reduce((b, z, i) => Math.abs(z - m.z) < Math.abs(Z[b] - m.z) ? i : b, 0);
     put("hy-z", near); if ($("hy-zt")) $("hy-zt").textContent = nice(m.z); put("hy-lo", m.r[0] * 100); put("hy-hi", m.r[1] * 100); if ($("hy-rt")) $("hy-rt").textContent = `${nice(value(S, m.r[0]))} to ${nice(value(S, m.r[1]))}`; put("hy-hue", m.h); put("hy-sat", m.s); $("hy-dark").checked = darkLand();
-    if (own && el.querySelector(".hy-savebar")) { const b = (look.before || {})[own.id], q = n => el.querySelector(`[data-do=${n}]`); q("save").disabled = !b; q("undo").hidden = !b || b === "new"; $("hy-said").textContent = said || (b === "new" ? "Not saved yet." : b ? "Changed, not saved yet. Save as a new one leaves the old one as it was." : "Saved in this browser, on this computer."); }
+    if (own && el.querySelector(".hy-savebar")) { const b = unsaved[own.id], q = n => el.querySelector(`[data-do=${n}]`); q("save").disabled = !b; q("undo").hidden = !b || b === "new"; $("hy-said").textContent = said || (b === "new" ? "Not saved yet." : b ? "Changed, not saved yet. Save as a new one leaves the old one as it was." : "Saved in this browser, on this computer."); }
     el.querySelectorAll("[data-i]").forEach(e => { if (document.activeElement !== e) e.value = m.cols[+e.dataset.i]; }); };
   // in full screen only what is inside the stage is shown, so the box moves in there, and back
   const house = () => { const home = document.fullscreenElement === stage ? stage : root.querySelector(".hy-pair"); if (box2.parentNode !== home) home.append(box2); };
   const box2 = $("hy-set"), open = on => { opened = on; const sets = $("hy-sets"); if (on) box2.insertBefore(sets, $("hy-body")); else document.querySelector(".hy-colours").append(sets); $("hy-open").hidden = on; house(); settings(); if (on && innerWidth <= 960 && !document.fullscreenElement) box2.scrollIntoView({ behavior: "smooth", block: "nearest" }); };
-  $("hy-open").onclick = () => open(true); $("hy-paint").onclick = () => open(!opened);
+  $("hy-open").onclick = () => open(true); $("hy-paint").onclick = () => opened ? leave(() => open(false)) : open(true);
   // a click next to the box closes it. Dragging the map and its own buttons (play, zoom) don't, so you can look around while you choose; the click on the map that closes the box doesn't also play
   let down = null; addEventListener("pointerdown", e => { down = opened ? { x: e.clientX, y: e.clientY, in: e.composedPath().includes(box2) } : null; }, true);
   addEventListener("click", e => { if (!opened || !down || down.in || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return; const path = e.composedPath(); if (path.includes(box2) || path.some(n => /^(BUTTON|INPUT)$/.test(n.tagName) && stage.contains(n))) return;
-    open(false); if (e.target === canvas) e.stopPropagation(); }, true);
-  addEventListener("keydown", e => { if (e.key === "Escape" && opened && !document.fullscreenElement) open(false); });
+    leave(() => open(false)); if (e.target === canvas) e.stopPropagation(); }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape" && opened && !document.fullscreenElement) leave(() => open(false)); });
   box2.addEventListener("input", e => { const x = e.target, v = +x.value; held = /^(color|range)$/.test(x.type); if (x.id === "hy-name") { const m = saved(palette(key)); m.name = x.value.trim() || "My colours"; keep(); const b = $("hy-pals").querySelector('[aria-pressed="true"]'); if (b) b.lastChild.textContent = m.name; return; }
     if (x.id === "hy-dark") { look.dark = x.checked; return recolour(); }
     if (x.dataset.i) return change(m => m.cols[+x.dataset.i] = x.value); if (x.id === "hy-z") return change((m, q) => q.z = sizes(key)[v]); if (x.id === "hy-hue") return change(m => m.h = v); if (x.id === "hy-sat") return change(m => m.s = v);
     if (x.id === "hy-lo" || x.id === "hy-hi") { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (x.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); change((m, q) => q.r = [a / 100, b / 100]); } });
   box2.addEventListener("change", () => { held = false; settings(); thumbs(); });
-  box2.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; held = false; const d = b.dataset; if (b.id === "hy-shut") return open(false);
+  box2.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; held = false; const d = b.dataset; if (b.id === "hy-shut") return leave(() => open(false));
+    if (d.ask) { const { m, next } = asking; if (d.ask === "as" && !saveAs(m)) return; quiet(); if (d.ask === "back") return; if (d.ask === "save") delete unsaved[m.id]; if (d.ask === "no") revert(m.id); next(); recolour(); return thumbs(); }
+    if (asking && !b.closest("#hy-sets")) quiet();
     if (b.closest("#hy-sets")) return; if (d.kind) change(m => { if (m.kind !== d.kind) { m.kind = d.kind; if (d.kind === "steps") m.rep = false; } }); else if (d.set) change(m => { m.cols = [...SETS[d.set]]; m.h = 0; m.s = 100; }); else if (d.rep) change(m => m.rep = d.rep === "1");
     else if (d.off) change(m => m.cols.splice(+d.off, 1)); else if (d.z) { const Z = sizes(key), i = Math.max(0, Math.min(Z.length - 1, +$("hy-z").value + +d.z)); change((m, q) => q.z = Z[i]); }
     else if (d.do === "add") change(m => m.cols.push(PAL.steps[1].find(c => !m.cols.includes(c)) || "#888888"));
-    else if (d.do === "again") change((m, q) => { const f = PAL[m.from] ? m.from : K[key][3][0]; m.kind = f === "steps" ? "steps" : "smooth"; m.rep = f === "steps"; m.cols = few(PAL[f][1]); m.h = 0; m.s = 100; q.r = [...standard(key, f)]; q.z = stepsOf(key)[2]; });
-    else if (d.do === "save") { const m = saved(palette(key)); delete before()[m.id]; said = `Saved as ${m.name}.`; recolour(); }
-    else if (d.do === "undo") { const m = saved(palette(key)), old = JSON.parse(before()[m.id]); look.own[look.own.indexOf(m)] = old; delete look.before[m.id]; said = "Back to how it was."; built = ""; recolour(); }
-    else if (d.do === "saveas") { const m = saved(palette(key)); if (look.own.length >= MOST) { $("hy-full8").hidden = false; $("hy-full8").scrollIntoView({ block: "nearest" }); return; }
-      const c = JSON.parse(JSON.stringify(m)), old = before()[m.id], stem = m.name.replace(/ \d+$/, ""); let n = 2; while (look.own.some(o => o.name === `${stem} ${n}`)) n++; c.id = "own" + Date.now(); c.name = `${stem} ${n}`; delete c.kept;
-      if (old && old !== "new") look.own[look.own.indexOf(m)] = JSON.parse(old); delete look.before[m.id]; look.own.push(c); colours[key] = c.id; said = `Saved as ${c.name}.${old && old !== "new" ? ` ${m.name} is as it was.` : ""} You can change the name at the top.`; recolour(); }
-    else if (d.do === "remove") { const m = saved(palette(key)); look.own = look.own.filter(q => q !== m); delete before()[m.id]; for (const k in colours) if (colours[k] === m.id) delete colours[k]; recolour(); } else return; thumbs(); });
-  $("hy-pals").onclick = e => { const b = e.target.closest("button"); if (!b) return; if ("new" in b.dataset) { const c = copy(); if (c) before()[c.id] = "new"; said = ""; recolour(); thumbs(); return open(true); } if (b.dataset.p === palette(key)) return open(true); said = ""; colours[key] = b.dataset.p; held = false; recolour(); thumbs(); };      // a click on the set in use opens its settings
+    else if (d.do === "again") change((m, q) => { const f = spec(key, PAL[m.from] ? m.from : K[key][3][0]); m.kind = f.kind; m.rep = f.rep; m.cols = few(f.cols); m.h = 0; m.s = 100; q.r = [...f.r]; q.z = f.z; });
+    else if (d.do === "save") { const m = saved(palette(key)); delete unsaved[m.id]; said = `Saved as ${m.name}.`; recolour(); }
+    else if (d.do === "undo") { revert(palette(key)); said = "Back to how it was."; recolour(); }
+    else if (d.do === "saveas") { if (saveAs(saved(palette(key)))) recolour(); }
+    else if (d.do === "remove") { const m = saved(palette(key)); look.own = look.own.filter(q => q !== m); delete unsaved[m.id]; for (const k in colours) if (colours[k] === m.id) delete colours[k]; recolour(); } else return; thumbs(); });
+  $("hy-pals").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.p === palette(key)) return open(true);
+    leave(() => { held = false; said = ""; if ("new" in b.dataset) { const from = palette(key), c = copy(); if (c) { unsaved[c.id] = "new"; came[c.id] = from; } recolour(); thumbs(); return open(true); } colours[key] = b.dataset.p; recolour(); thumbs(); }); };      // a click on the set in use opens its settings
   // what visitors saved before the settings box (23 Dec 2026): their sets, and changes to a ready set, become own sets
   const older = () => { if (look.own || !(look.mine || look.hue || look.sat || Object.keys(look.range || {}).length)) return; look.own = []; const add = (id, p, h, s, k, r, z) => { if (PAL[p] && look.own.length < MOST) { look.own.push({ id, name: "My colours " + (look.own.length + 1), from: p, kind: p === "steps" ? "steps" : "smooth", cols: [...PAL[p][1]], rep: p === "steps", h: h || 0, s: s ?? 100, maps: k ? { [k]: { ...(r ? { r } : {}), ...(z ? { z } : {}) } } : {} }); return true; } };
     for (const m of look.mine || []) { const on = Object.keys(colours).filter(k => colours[k] === m.id); add(m.id, m.p, m.h, m.s, on[0], m.r, m.z); const o = look.own[look.own.length - 1]; if (o) on.slice(1).forEach(k => o.maps[k] = { ...(m.r ? { r: m.r } : {}) }); if (o && !on.length && m.r) o.maps.thick = { r: m.r }; }
     for (const k of new Set([...Object.keys(colours), ...Object.keys(look.range || {})])) { if (!K[k] || saved(colours[k])) continue; const p = PAL[colours[k]] ? colours[k] : K[k][3][0], h = (look.hue || {})[p] ?? (look.hue || {})["~" + p], s = (look.sat || {})[p] ?? (look.sat || {})["~" + p], rr = (look.range || {})[k], z = p === "steps" && (look.size || {})[k]; if ((h || (s ?? 100) !== 100 || rr || z) && add("own" + k, p, h, s, k, rr, z)) colours[k] = "own" + k; }
     for (const n of ["mine", "hue", "sat", "range", "size"]) delete look[n]; keep(); };
-  older();
+  delete look.before; older();
   // a ready set that is no longer offered: whoever was using it keeps it, as a set of his own
   for (const k in colours) if (K[k] && PAL[colours[k]] && !ready(k).includes(colours[k])) { const p = colours[k], had = (look.own = look.own || []).find(o => o.from === p && o.kept); if (had) { had.maps[k] = { r: [...standard(k, p)] }; colours[k] = had.id; }
     else if (look.own.length < MOST) { const o = { id: "own" + p + k, kept: 1, name: PAL[p][0], from: p, kind: "smooth", cols: few(PAL[p][1]), rep: false, h: 0, s: 100, maps: { [k]: { r: [...standard(k, p)] } } }; look.own.push(o); colours[k] = o.id; } } keep();
@@ -240,7 +254,8 @@
   $("hy-speed").onclick = () => { speed = look.speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; tempo(); try { localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };
   // playing, with a stop at the end (none where the forecast begins: the mark on the slider is enough, Freegrass)
   $("hy-play").onclick = () => { if (timer) return stop(); if (fresh) { fresh = false; day = -1; } $("hy-play").textContent = "❚❚";
-    const next = async () => { const mine = timer; day = (day + 1) % list.length; const t0 = performance.now(); for (let i = 1; i <= (speed > 1 ? 5 : 2); i++) load(list[(day + i) % list.length], key).catch(() => { }); await show(); if (timer !== mine) return;
+    const seen = () => { const q = stage.getBoundingClientRect(); return !document.hidden && q.bottom > 0 && q.top < innerHeight; };      // nobody is looking: wait, so an open page costs nothing
+    const next = async () => { if (!seen()) { timer = setTimeout(next, 500); return; } const mine = timer; day = (day + 1) % list.length; const t0 = performance.now(); for (let i = 1; i <= (speed > 1 ? 5 : 2); i++) load(list[(day + i) % list.length], key).catch(() => { }); await show(); if (timer !== mine) return;
       timer = setTimeout(next, Math.max(15, (day === list.length - 1 ? 1900 : 450 / speed) - (performance.now() - t0))); };
     timer = setTimeout(next, 0); };
   $("hy-in").onclick = () => go(1.6); $("hy-out").onclick = () => go(1 / 1.6); $("hy-full").onclick = full; $("hy-all").onclick = () => go(0); $("hy-arrows").onclick = () => { arrows = !arrows; tell(); draw(); };

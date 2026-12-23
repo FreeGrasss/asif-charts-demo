@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "Lighter pictures",
+    "note": "The charts are about 65% lighter, so the pages load faster. You shouldn't see any difference.",
+    "page": "./",
+    "more": "Every picture now has at most 256 colours, and the ones that are used most stay exactly the same. For all the charts together that is 21 MB instead of 60. A HYCOM map or animation that plays while nobody is looking at it now waits."
+   },
+   {
     "what": "HYCOM: more periods",
     "note": "1 day, 5 days, 2 months and only the forecast, next to 2 weeks and 1 month.",
     "page": "./#hycom-head",
@@ -18,7 +24,7 @@
     "what": "HYCOM: one box for all the colour settings",
     "note": "The ready colours never change any more. Change something, and you get a set of your own, with steps of any size.",
     "page": "./#hycom-head",
-    "more": "Click Colour settings. Choose smooth colours or steps, make the steps smaller or bigger, and pick one colour, two, three or as many as 24. Every setting is explained in the box, and a line under the colours says what you are looking at. You can keep eight sets of your own; they stay in your own browser. The palette on the map opens the same box, also in full screen. Save keeps your changes, Save as a new one puts them in a set of their own and leaves the old one as it was."
+    "more": "Click Colour settings. Choose smooth colours or steps, make the steps smaller or bigger, and pick one colour, two, three or as many as 24. Every setting is explained in the box, and a line under the colours says what you are looking at. You can keep eight sets of your own; they stay in your own browser. The palette on the map opens the same box, also in full screen. Changes are only kept when you save them; if you leave them behind, you are asked first. Save as a new one leaves the old one as it was."
    },
    {
     "what": "Why the numbers differ",
@@ -34,15 +40,15 @@
    },
    {
     "what": "HYCOM in steps",
-    "note": "A new pattern gives every step of the scale its own colour, for example every 25 cm of ice.",
+    "note": "Steps cut the colours of the map into flat bands, for example every 25 cm of ice.",
     "page": "./#hycom-head",
-    "more": "Choose Steps under Patterns, and then the size of the steps. For the thickness that is 25 cm, 50 cm or a metre. The edges between the colours are like the height lines on a map, so small differences become easy to see."
+    "more": "Choose Steps, and the colours run from low to high in clear steps. The edges between them are like the height lines on a map, so small differences become easy to see. The size of the steps is in the colour settings."
    },
    {
     "what": "Charts and pictures fit your screen",
     "note": "Click a chart, map or daily report: it fits the screen, and you zoom in with the wheel of the mouse.",
     "page": "./",
-    "more": "The controls are the same as those of the animations. Drag to move around, and double-click to go back to the whole picture. Another double click fills the screen. The daily report is drawn as shapes in this view, so its letters stay sharp however far you zoom in."
+    "more": "The controls are the same as those of the animations. Drag to move around, and double-click to go back to the whole picture. Another double click fills the screen. The season charts, their tables and the daily report are drawn as shapes in this view, so they stay sharp however far you zoom in."
    },
    {
     "what": "New page: HYCOM",

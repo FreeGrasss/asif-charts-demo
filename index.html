@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261224h">
+<link rel="stylesheet" href="style.css?v=20261224i">
 </head>
 <body>
 
@@ -129,7 +129,7 @@
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
     const cards = order.map(n => `
       <figure class="card" style="margin:0">
-        <img src="${(n === 5 ? "charts/" + encodeURIComponent(ds.file + " 5.png") : enc(ds.file + " " + n + ".png"))}" alt="${ds.label}: ${captions[n]}" loading="lazy"${n === 6 ? ` data-full="${enc(ds.file + " 6.svg")}"` : ""}
+        <img src="${(n === 5 ? "charts/" + encodeURIComponent(ds.file + " 5.png") : enc(ds.file + " " + n + ".png"))}" alt="${ds.label}: ${captions[n]}" loading="lazy" data-full="${n === 5 ? "charts/" + encodeURIComponent(ds.file + " 5.svg") : enc(ds.file + " " + n + ".svg")}"
              onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
         <figcaption>${n === 6 ? `Daily report of ${ds.label}` : / Area$/.test(ds.label) ? captions[n].replace(/^Extent/, "Area") : captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <button class="linkbtn" id="copy-short" title="A few lines about JAXA, NSIDC and OSI SAF together" hidden>Copy the short version</button><span id="short-dot" hidden> · </span><a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
       </figure>`).join("");
@@ -295,7 +295,7 @@
     }).catch(() => {});
   })();
 </script>
-<script src="hycom.js?v=36"></script>
+<script src="hycom.js?v=37"></script>
 <script src="timechart.js?v=17"></script>
 <script src="lightbox.js?v=9"></script>
 </body>

@@ -40,23 +40,24 @@ jobs:
       - name: Season charts
         working-directory: charts
         run: |
-          python ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
-          python ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
+          python ../scripts/sharp.py ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
+          python ../scripts/sharp.py ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
           month=$(date -u +%-m)
           if [ "$month" -ge 3 ] && [ "$month" -le 9 ]; then
-            mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed"); cd ..
+            mkdir -p melt && cd melt && (python ../../scripts/sharp.py ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/sharp.py ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed"); cd ..
           fi
           shopt -s nullglob
           for d in . melt; do (cd "$d" && for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
             mv -f "$f" "${f%_*}.${f##*.}"
           done); done
-          python ../scripts/yearly.py || echo "::warning::Yearly charts failed"
+          python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/report_cards.py || echo "::warning::Report cards failed"
           date -u +"%Y-%m-%d %H:%M UTC" > season_updated.txt
       - name: Save
         run: |
           git config user.name "asif-charts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/slim.py || echo "::warning::Pictures not made lighter"
           git add charts data/arrivals.json
           git diff --cached --quiet && exit 0
           git commit -qm "New data: season charts"

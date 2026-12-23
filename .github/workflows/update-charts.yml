@@ -51,9 +51,9 @@ jobs:
           EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
           EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
         run: |
-          python ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
-          python ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
-          python ../scripts/yearly.py || echo "::warning::Yearly charts failed"
+          python ../scripts/sharp.py ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
+          python ../scripts/sharp.py ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
+          python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/more_ice.py || echo "::warning::Global/Antarctic/MASIE failed"
           python ../scripts/antarctic.py || echo "::warning::Antarctic failed"
           python ../scripts/global_ice.py || echo "::warning::Global sea ice failed"
@@ -86,7 +86,11 @@ jobs:
           timeout 20m python ../scripts/thickness.py || echo "::warning::CryoSat-2 + SMOS failed"
           python ../scripts/icesat2.py || echo "::warning::ICESat-2 failed"
           timeout 25m python ../scripts/hycom.py || echo "::warning::HYCOM script failed"
-          mkdir -p melt && cd melt && (python ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed")
+          # the melting season charts are only shown from March to September: made from February on, and once a month to see that they still work
+          month=$(date -u +%-m)
+          if { [ "$month" -ge 2 ] && [ "$month" -le 9 ]; } || [ "$(date -u +%-d)" = 1 ]; then
+            mkdir -p melt && cd melt && (python ../../scripts/sharp.py ../../scripts/melting_nsidc_osisaf.py || echo "::warning::Melting season script failed") && (python ../../scripts/sharp.py ../../scripts/melting_jaxa.py || echo "::warning::JAXA melting script failed")
+          fi
 
       - name: Give data files stable names
         working-directory: charts
@@ -113,6 +117,7 @@ jobs:
         run: |
           git config user.name "asif-charts-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python scripts/slim.py || echo "::warning::Pictures not made lighter"
           git add charts data
           git diff --cached --quiet && exit 0
           git commit -m "Daily chart update"
