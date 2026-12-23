@@ -658,3 +658,8 @@ header .site-nav { margin-top: 0; }
 .mk-two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; } .mk-two select { font: inherit; } .mk-more { margin-top: 1rem; padding: .9rem 1.2rem; } .mk-more summary { cursor: pointer; }
 @media (max-width: 900px) { .mk-row, .mk-two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .mk-table th:nth-child(3), .mk-table td:nth-child(3) { display: none; } }
+
+/* graphs in the fire report (earth.js) */
+.er-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1rem 2rem; align-items: start; } .er-graphs { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; } .er-graphs figure { margin: 0; } .er-graphs figcaption { font-weight: 700; color: var(--ink); margin: 0 0 .3rem; padding: 0; font-size: .95rem; } .er-wide { grid-column: 1 / -1; }
+#fires-maps { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: center; } .er-week { grid-column: 1 / -1; } .er-story { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 1rem 1.4rem; align-items: start; } .er-map { border-radius: 10px; max-height: 340px; }
+@media (max-width: 900px) { .er-split, #fires-maps { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 560px) { .er-graphs { grid-template-columns: minmax(0, 1fr); } }

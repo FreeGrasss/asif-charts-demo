@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "Graphs in the fire report, and countries that open",
+    "note": "The fires per day, where they burned, and the year against all other years. Click a country for its own map.",
+    "page": "drought.html",
+    "more": "Behind every country of the week: a map of its fires, the days of the week, and how much burned there every year since 2012. NASA gives only the last seven days; we keep the count of every day from now on, so the graph grows longer by itself."
+   },
+   {
     "what": "The borders between the seas: five masks to choose from",
     "note": "Cryosphere Today, NSIDC 2007, NSIDC 2023, MASIE and the official limits, over the same ice, every day since 1979.",
     "page": "regional.html#masks",
