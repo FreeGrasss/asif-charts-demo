@@ -6,7 +6,13 @@
     "what": "New page: HYCOM",
     "note": "The ice and ocean model of the US Navy, at full resolution and full screen: thickness, leads, drift, salinity, temperature, currents, and the water at 100, 300 and 700 metres.",
     "page": "hycom.html",
-    "more": "The old maps on the Navy's page stopped in September 2024. Click a sea to go closer, move over the map to read the values, and choose the colours yourself. The map of the leads is worked out from the drift of the ice. This is the first version: more days and a forecast are coming."
+    "more": "The old maps on the Navy's page stopped in September 2024. Zoom with the wheel after a click on the map, drag it with the mouse, also while it plays, and double-click for full screen. There are seventeen sets of colours, and you can stretch them, turn them round or show them in steps. The map of the leads is worked out from the drift of the ice."
+   },
+   {
+    "what": "Zoom in on the animations",
+    "note": "The weather animations and forecast maps can be zoomed and dragged, also while they play.",
+    "page": "./#weather-head",
+    "more": "Use the buttons at the left of the picture, or the wheel of the mouse in full screen. A double click goes back to the whole picture. The animations are now only on the front page, so the weather page is shorter: the forecast maps, the stations and the Arctic Oscillation."
    },
    {
     "what": "All the weather animations on the front page",

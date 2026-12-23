@@ -3,7 +3,7 @@
 (() => {
   const $ = id => document.getElementById(id), HOMES = ["https://freegrasss.github.io/asif-gifs/hycom/", "charts/hycom/web/"];
   const canvas = $("hy-map"), ctx = canvas.getContext("2d"), box = $("hy-box"), stage = $("hy-stage"), R = 6371;
-  const LAND = [186, 179, 164], SEA = [16, 36, 56], DEEP = [38, 56, 74];
+  const LANDS = [[186, 179, 164], [44, 47, 52]], SEA = [16, 36, 56], DEEP = [38, 56, 74];
   // colours, from low to high
   const PAL = {
     red: ["Thick is red", ["#173a86", "#2f73c4", "#74b9e8", "#cdeef6", "#fff4b8", "#fdc85c", "#f67f33", "#da2b20", "#930a1f", "#4a0012"]],
@@ -14,7 +14,16 @@
     salt: ["Fresh to salt", ["#2a186c", "#14439c", "#206e8b", "#3c9387", "#5ab978", "#aad85c", "#fdef9a"]],
     speed: ["Slow to fast", ["#0d1b3d", "#1f4e8c", "#2b8fb5", "#6fd0b0", "#f4f0a2", "#fda33b", "#e2361f", "#7a0016"]],
     two: ["Blue and red", ["#053061", "#2166ac", "#67a9cf", "#d1e5f0", "#f7f7f7", "#fddbc7", "#ef8a62", "#b2182b", "#67001f"]],
-    lead: ["Leads light up", ["#3b0f70", "#5a2a86", "#40406a", "#1c2c40", "#101f30", "#4a4a20", "#c08a1c", "#ffd23c", "#ffffff"]] };
+    lead: ["Leads light up", ["#3b0f70", "#5a2a86", "#40406a", "#1c2c40", "#101f30", "#4a4a20", "#c08a1c", "#ffd23c", "#ffffff"]],
+    fire: ["Fire", ["#050000", "#5a0a00", "#b32000", "#f06000", "#ffb000", "#fff6c0"]],
+    lava: ["Lava", ["#000004", "#3b0f6f", "#8c2981", "#de4968", "#fe9f6d", "#fcfdbf"]],
+    sunset: ["Sunset", ["#0d0887", "#7e03a8", "#cc4778", "#f89540", "#f0f921"]],
+    gold: ["Green and gold", ["#440154", "#3b528b", "#21918c", "#5ec962", "#fde725"]],
+    night: ["Blue light", ["#05070f", "#10244d", "#1f5fa8", "#37b6d9", "#d8ffff"]],
+    copper: ["Copper", ["#1a0f0a", "#6b3a20", "#b8703f", "#f0b27a", "#fff0dd"]],
+    grey: ["Black and white", ["#0a0a0a", "#ffffff"]],
+    earth: ["Brown and green", ["#543005", "#bf812d", "#f6e8c3", "#f5f5f5", "#c7eae5", "#35978f", "#003c30"]],
+    violet: ["Purple and green", ["#40004b", "#9970ab", "#e7d4e8", "#f7f7f7", "#d9f0d3", "#5aae61", "#00441b"]] };
   const K = {   // the maps: group, short name, the values on the scale (they sit at equal distances), colours to choose from, text
     thick: ["Ice", "Thickness", [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5], ["red", "navy", "ice", "safe"], "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The old thick ice lies against Greenland and the Canadian islands."],
     open: ["Ice", "Opening: leads", [-10, -5, -2, 0, 2, 5, 10], ["two", "lead"], "Where the ice is pulled apart (red: leads open) and where it is pushed together (blue: ridges form). Worked out from the drift of the ice: how many percent the surface grows or shrinks in a day."],
@@ -32,23 +41,26 @@
   K.S_thick[4] = "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The thickest ice lies in the west of the Weddell Sea, against the Antarctic Peninsula.";
   K.S_drift[4] = "How fast the ice moves, and where to. Along the coast it drifts to the west; further out, in the belt of the west winds, to the east.";
   K.S_thick[2] = [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
-  let D, home, south = false, mode = "days", list = [], key = "thick", day = 0, pic = null, view = { x: .5, y: .5, z: 1 }, arrows = true, colours = {}, painted = null, timer = null;
-  try { colours = JSON.parse(localStorage.getItem("hycom-colours") || "{}"); } catch (e) { }
+  let D, home, south = false, mode = "days", list = [], key = "thick", day = 0, pic = null, view = { x: .5, y: .5, z: 1 }, arrows = true, colours = {}, look = { range: {} }, painted = null, timer = null;
+  try { colours = JSON.parse(localStorage.getItem("hycom-colours") || "{}"); look = { range: {}, ...JSON.parse(localStorage.getItem("hycom-look") || "{}") }; } catch (e) { }
   const cache = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const vector = k => /drift|current/.test(k);
   const daysOf = k => mode === "year" && D.fields[k].year ? D.fields[k].year : D.fields[k].days || D.days;
   const ramp = (p, x) => { const c = PAL[p][1], f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
-  const palette = k => K[k][3].includes(colours[k]) ? colours[k] : K[k][3][0];
+  const choices = k => [...K[k][3], ...Object.keys(PAL).filter(p => !K[k][3].includes(p) && p !== "lead")];   // the ones that suit this map first
+  const palette = k => choices(k).includes(colours[k]) ? colours[k] : K[k][3][0];
+  // the place on the scale (0 to 1) to a colour, with the settings of the visitor: in steps, a part of the scale, turned round
+  const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1], n = K[k][2].length - 1; if (look.steps) x = Math.min(n - 1, Math.floor(x * n + 1e-6)) / (n - 1); x = Math.max(0, Math.min(1, (x - a) / (b - a))); return ramp(palette(k), look.flip ? 1 - x : x); };
   const load = (d, k, small) => { const id = `${d}/${k}${small ? "_s" : ""}`; if (cache.has(id)) return cache.get(id);
     const p = new Promise((ok, no) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = no; im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); ok({ n: c.width, px: x.getImageData(0, 0, c.width, c.height).data }); }; im.src = `${home}${id}.webp?v=${encodeURIComponent(D.updated)}`; });
     p.catch(() => cache.delete(id)); cache.set(id, p); const big = [...cache.keys()].filter(q => !q.endsWith("_s")); if (big.length > 48) cache.delete(big[0]); return p; };
   // numbers to colours
-  const paint = (k, p) => { const F = D.fields[k], S = K[k][2], name = palette(k), out = document.createElement("canvas"); out.width = out.height = p.n; const c = out.getContext("2d"), im = c.createImageData(p.n, p.n), o = im.data, a = p.px, step = (F.hi - F.lo) / 253;
-    const none = K[k][0] === "Under water" ? DEEP : SEA;
-    if (!vector(k)) { const lut = new Uint8ClampedArray(768); for (let b = 0; b < 256; b++) lut.set(b === 0 ? LAND : b === 1 ? none : ramp(name, place(S, F.lo + (b - 2) * step)), b * 3); for (let i = 0; i < a.length; i += 4) { const b = a[i] * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; o[i + 3] = 255; } }
-    else { const top = S[S.length - 1], lut = new Uint8ClampedArray(1024 * 3); for (let b = 0; b < 1024; b++) lut.set(ramp(name, place(S, b / 1023 * top)), b * 3);
-      for (let i = 0; i < a.length; i += 4) { let q; if (a[i + 2] < 128) { q = a[i + 2] < 1 ? LAND : none; o[i] = q[0]; o[i + 1] = q[1]; o[i + 2] = q[2]; } else { const u = F.lo + (a[i] - 2) * step, v = F.lo + (a[i + 1] - 2) * step, b = Math.min(1023, Math.round(Math.sqrt(u * u + v * v) / top * 1023)) * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; } o[i + 3] = 255; } }
+  const paint = (k, p) => { const F = D.fields[k], S = K[k][2], out = document.createElement("canvas"); out.width = out.height = p.n; const c = out.getContext("2d"), im = c.createImageData(p.n, p.n), o = im.data, a = p.px, step = (F.hi - F.lo) / 253;
+    const land = LANDS[look.dark ? 1 : 0], none = K[k][0] === "Under water" ? DEEP : SEA;
+    if (!vector(k)) { const lut = new Uint8ClampedArray(768); for (let b = 0; b < 256; b++) lut.set(b === 0 ? land : b === 1 ? none : tone(k, place(S, F.lo + (b - 2) * step)), b * 3); for (let i = 0; i < a.length; i += 4) { const b = a[i] * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; o[i + 3] = 255; } }
+    else { const top = S[S.length - 1], lut = new Uint8ClampedArray(1024 * 3); for (let b = 0; b < 1024; b++) lut.set(tone(k, place(S, b / 1023 * top)), b * 3);
+      for (let i = 0; i < a.length; i += 4) { let q; if (a[i + 2] < 128) { q = a[i + 2] < 1 ? land : none; o[i] = q[0]; o[i + 1] = q[1]; o[i + 2] = q[2]; } else { const u = F.lo + (a[i] - 2) * step, v = F.lo + (a[i + 1] - 2) * step, b = Math.min(1023, Math.round(Math.sqrt(u * u + v * v) / top * 1023)) * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; } o[i + 3] = 255; } }
     c.putImageData(im, 0, 0); return out; };
   // places on the map, 0 to 1 from the left and from the top
   const at = (lat, lon) => { const q = 2 * R * Math.tan((90 - Math.abs(lat)) / 2 * Math.PI / 180), a = (lon + (south ? 0 : 45)) * Math.PI / 180; return [.5 + q * Math.sin(a) / (2 * D.lim), .5 + (south ? -1 : 1) * q * Math.cos(a) / (2 * D.lim)]; };
@@ -67,10 +79,10 @@
   const size = () => { const full = document.fullscreenElement === stage, dpr = Math.min(2, devicePixelRatio || 1), w = canvas.parentNode.clientWidth, h = full ? innerHeight : Math.min(w, Math.max(420, innerHeight * .94)); canvas.style.height = h + "px"; canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); draw(); };
   const long = d => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const num = v => { const a = Math.abs(v), s = a >= 20 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(2); return s.replace("-", "−"); };
-  const scale = () => { const S = K[key][2], F = D.fields[key], p = palette(key), g = []; for (let i = 0; i <= 40; i++) g.push(`rgb(${ramp(p, i / 40).map(Math.round)}) ${i * 2.5}%`);
+  const scale = () => { const S = K[key][2], F = D.fields[key], g = []; for (let i = 0; i < 200; i++) g.push(`rgb(${tone(key, (i + .5) / 200).map(Math.round)}) ${i / 2}% ${(i + 1) / 2}%`);
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g.join(",")})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
   const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; $("hy-time").hidden = list.length < 2; $("hy-modes").hidden = !D.fields[key].year; $("hy-modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode)); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? " · forecast" : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
-    $("hy-pals").innerHTML = K[key][3].map(p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${PAL[p][1].join(",")})"></i>${p === "red" && key !== "thick" ? "Blue to red" : PAL[p][0]}</button>`).join(""); document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
+    $("hy-pals").innerHTML = choices(key).map(p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${PAL[p][1].join(",")})"></i>${p === "red" && !key.endsWith("thick") ? "Blue to red" : PAL[p][0]}</button>`).join(""); $("hy-opts").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!look[b.dataset.o])); const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
   let turn = 0;
   const show = async () => { const t = ++turn; tell(); box.classList.add("busy"); try { const p = await load(list[day], key); if (t !== turn) return; pic = p; painted = paint(key, p); draw(); $("hy-note").textContent = ""; } catch (e) { if (t === turn) $("hy-note").textContent = "This map could not be loaded."; } if (t === turn) box.classList.remove("busy"); };
   const thumbs = async () => { for (const c of document.querySelectorAll("#hy-kinds canvas, #hy-poles canvas")) { const k = c.dataset.c; try { const p = await load(D.now || D.days[D.days.length - 1], k, true), q = paint(k, p); c.width = c.height = q.width; c.getContext("2d").drawImage(q, 0, 0); } catch (e) { } } };
@@ -89,12 +101,17 @@
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); history.replaceState(null, "", "#" + key); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
   $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole === "S"); };
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { stop(); choose(null, b.dataset.m); show(); } };
-  $("hy-pals").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; colours[key] = b.dataset.p; try { localStorage.setItem("hycom-colours", JSON.stringify(colours)); } catch (x) { } tell(); if (pic) { painted = paint(key, pic); draw(); } thumbs(); };
+  $("hy-pals").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; colours[key] = b.dataset.p; recolour(); thumbs(); };
+  const recolour = () => { try { localStorage.setItem("hycom-colours", JSON.stringify(colours)); localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } tell(); if (pic) { painted = paint(key, pic); draw(); } };
+  $("hy-opts").onclick = e => { const b = e.target.closest("[data-o]"); if (b) { look[b.dataset.o] = !look[b.dataset.o]; recolour(); thumbs(); } };
+  const reach = e => { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (e.target.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); look.range[key] = [a / 100, b / 100]; recolour(); };
+  $("hy-lo").oninput = $("hy-hi").oninput = reach; $("hy-lo").onchange = $("hy-hi").onchange = () => thumbs();
+  $("hy-reset").onclick = () => { delete colours[key]; look = { range: { ...look.range } }; delete look.range[key]; recolour(); thumbs(); };
   $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
   $("hy-play").onclick = () => { if (timer) return stop(); $("hy-play").textContent = "❚❚"; let wait = false; const next = async () => { if (wait) return; wait = true; day = (day + 1) % list.length; load(list[(day + 1) % list.length], key).catch(() => { }); await show(); wait = false; }; next(); timer = setInterval(next, 450); };
   $("hy-in").onclick = () => go(1.6); $("hy-out").onclick = () => go(1 / 1.6); $("hy-full").onclick = full; $("hy-all").onclick = () => go(0); $("hy-arrows").onclick = () => { arrows = !arrows; tell(); draw(); };
   $("hy-save").onclick = () => { const c = document.createElement("canvas"), h = Math.round(canvas.width * .11); c.width = canvas.width; c.height = canvas.height + h; const x = c.getContext("2d"), u = canvas.width / 1000; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(canvas, 0, 0); x.fillStyle = "#13293d"; x.font = `700 ${24 * u}px system-ui, sans-serif`; x.fillText(`${D.fields[key].name}, ${long(list[day])}${D.now && list[day] > (D.run || D.now) ? " (forecast)" : ""}`, 16 * u, canvas.height + 32 * u);
-    const S = K[key][2], bw = 560 * u, by = canvas.height + 48 * u; for (let i = 0; i < bw; i++) { x.fillStyle = `rgb(${ramp(palette(key), i / bw).map(Math.round)})`; x.fillRect(16 * u + i, by, 1.5, 14 * u); } x.fillStyle = "#13293d"; x.font = `600 ${13 * u}px system-ui, sans-serif`; x.textAlign = "center"; S.forEach((v, i) => x.fillText(v, 16 * u + bw * i / (S.length - 1) + (i ? i === S.length - 1 ? -8 * u : 0 : 6 * u), by + 30 * u)); x.textAlign = "left"; x.fillText(D.fields[key].unit, 24 * u + bw, by + 12 * u); x.textAlign = "right"; x.font = `italic ${13 * u}px system-ui, sans-serif`; x.fillText("Model: US Navy ESPC-D V02 (HYCOM + CICE), HYCOM.org", c.width - 16 * u, canvas.height + 28 * u); x.fillText("Map: ASIF Charts", c.width - 16 * u, canvas.height + 46 * u);
+    const S = K[key][2], bw = 560 * u, by = canvas.height + 48 * u; for (let i = 0; i < bw; i++) { x.fillStyle = `rgb(${tone(key, i / bw).map(Math.round)})`; x.fillRect(16 * u + i, by, 1.5, 14 * u); } x.fillStyle = "#13293d"; x.font = `600 ${13 * u}px system-ui, sans-serif`; x.textAlign = "center"; S.forEach((v, i) => x.fillText(v, 16 * u + bw * i / (S.length - 1) + (i ? i === S.length - 1 ? -8 * u : 0 : 6 * u), by + 30 * u)); x.textAlign = "left"; x.fillText(D.fields[key].unit, 24 * u + bw, by + 12 * u); x.textAlign = "right"; x.font = `italic ${13 * u}px system-ui, sans-serif`; x.fillText("Model: US Navy ESPC-D V02 (HYCOM + CICE), HYCOM.org", c.width - 16 * u, canvas.height + 28 * u); x.fillText("Map: ASIF Charts", c.width - 16 * u, canvas.height + 46 * u);
     const a = document.createElement("a"); a.download = `HYCOM ${D.fields[key].name} ${list[day]}.png`; a.href = c.toDataURL("image/png"); a.click(); };
   // the value under the pointer, dragging, and the double click: out of the zoom first, then full screen
   let live = false, idle = null; const wake = () => { stage.classList.remove("idle"); clearTimeout(idle); if (document.fullscreenElement === stage) idle = setTimeout(() => stage.classList.add("idle"), 2600); };

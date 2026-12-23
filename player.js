@@ -4,6 +4,8 @@
 // Double-click the picture (or the button at the right) for full screen; again, or Esc, to go back.
 // With data-start (the moment of the first picture, UTC) and data-hours (between two pictures) the slider goes picture by
 // picture and says which moment is shown; fig.goTo(n) jumps to a picture, fig.shown() tells which one it is.
+// Zoom: the buttons at the left, or the wheel in full screen; zoomed in, the mouse drags the picture, also while it plays, and the
+// first double click goes back to the whole picture.
 // In full screen the picture fills the screen and the controls slide away until the mouse moves.
 window.animPlayer = function (fig) {
   const vid = fig.querySelector("video");
@@ -14,7 +16,9 @@ window.animPlayer = function (fig) {
   const bar = document.createElement("div");
   bar.className = "anim-bar";
   bar.innerHTML = '<button class="anim-play" aria-label="Play or pause">▶</button><input type="range" min="0" max="1000" value="0" aria-label="Position in the animation"><button class="anim-full" aria-label="Full screen" title="Full screen (or double-click the picture)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5M12 3h5v5M17 12v5h-5M8 17H3v-5"/></svg></button>';
-  vid.after(bar);
+  const view = document.createElement("div"); view.className = "anim-view"; vid.before(view); view.append(vid);
+  view.insertAdjacentHTML("beforeend", '<div class="hy-zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z="0.667" aria-label="Zoom out">−</button><button data-z="0" aria-label="The whole picture" title="The whole picture">⌂</button></div>');
+  view.after(bar);
   const btn = bar.firstChild, slider = bar.querySelector("input");
   let timer = null;
   const start = fig.dataset.start ? Date.parse(fig.dataset.start) : 0, count = +fig.dataset.frames;
@@ -29,7 +33,7 @@ window.animPlayer = function (fig) {
   fig.goTo = n => { clearTimeout(timer); vid.pause(); held = Math.max(0, Math.min(count - 1, n)); tell();
     whenReady(() => { vid.currentTime = (held + 0.5) / fig.dataset.fps; }); };
   if (start) {
-    when = document.createElement("div"); when.className = "anim-when"; vid.before(when);
+    when = document.createElement("div"); when.className = "anim-when"; view.before(when);
     slider.max = count - 1; slider.step = 1;
     vid.addEventListener("seeked", () => { held = null; tell(); });
     vid.addEventListener("play", () => { held = null; const go = () => { if (!vid.paused) { tell(); requestAnimationFrame(go); } }; go(); });
@@ -50,6 +54,23 @@ window.animPlayer = function (fig) {
     if (vid.ended) vid.currentTime = 0;
     if (vid.paused) vid.play().catch(() => {}); else vid.pause();
   };
+  // zoom: z times larger, moved by x and y pixels
+  let z = 1, x = 0, y = 0, drag = null, moved = false;
+  const place = () => {
+    const w = vid.clientWidth * (z - 1) / 2, h = vid.clientHeight * (z - 1) / 2;
+    x = Math.max(-w, Math.min(w, x)); y = Math.max(-h, Math.min(h, y));
+    vid.style.transform = z > 1 ? `translate(${x}px, ${y}px) scale(${z})` : ""; view.classList.toggle("zoomed", z > 1);
+  };
+  const zoom = (f, e) => {                                    // the point under the mouse stays where it is
+    const q = view.getBoundingClientRect(), mx = e ? e.clientX - q.left - q.width / 2 : 0, my = e ? e.clientY - q.top - q.height / 2 : 0, old = z;
+    z = Math.max(1, Math.min(8, z * f)); x = mx - (mx - x) * z / old; y = my - (my - y) * z / old; place();
+  };
+  view.querySelector(".hy-zoom").addEventListener("click", e => { if (e.target.dataset.z) zoom(+e.target.dataset.z); });
+  view.addEventListener("wheel", e => { if (z === 1 && !document.fullscreenElement && !e.ctrlKey || z === 1 && e.deltaY > 0) return; e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e); }, { passive: false });
+  vid.addEventListener("pointerdown", e => { moved = false; if (z > 1) { drag = { px: e.clientX - x, py: e.clientY - y, sx: e.clientX, sy: e.clientY }; vid.setPointerCapture(e.pointerId); } });
+  vid.addEventListener("pointermove", e => { if (!drag) return; if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) moved = true; x = e.clientX - drag.px; y = e.clientY - drag.py; place(); });
+  ["pointerup", "pointercancel"].forEach(n => vid.addEventListener(n, () => { drag = null; }));
+  addEventListener("resize", place);
   const full = () => {
     if (document.fullscreenElement) return document.exitFullscreen();
     if (fig.requestFullscreen) fig.requestFullscreen().catch(() => {});
@@ -63,10 +84,10 @@ window.animPlayer = function (fig) {
     if (document.fullscreenElement === fig) idle = setTimeout(() => fig.classList.add("idle"), 2500);
   };
   ["mousemove", "mousedown", "touchstart", "keydown"].forEach(ev => fig.addEventListener(ev, wake, { passive: true }));
-  document.addEventListener("fullscreenchange", wake);
-  vid.addEventListener("dblclick", full);
+  document.addEventListener("fullscreenchange", () => { wake(); setTimeout(place, 60); });
+  vid.addEventListener("dblclick", () => { if (z > 1) zoom(0); else full(); });
   bar.querySelector(".anim-full").addEventListener("click", full);
-  vid.addEventListener("click", toggle);
+  vid.addEventListener("click", () => { if (!moved) toggle(); });
   btn.addEventListener("click", toggle);
   vid.addEventListener("play", () => { btn.textContent = "❚❚"; });
   vid.addEventListener("pause", () => { btn.textContent = "▶"; });

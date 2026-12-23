@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="The weather over the Arctic and Antarctica: animations of wind, temperature, the jet stream and the polar vortex, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261223g">
+<meta name="description" content="The weather over the Arctic and Antarctica: forecast maps for the next ten days, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
+<link rel="stylesheet" href="style.css?v=20261223j">
 </head>
 <body>
 
 <header>
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Weather</h1>
-  <p>The weather that moves the ice. The forecast for the next ten days over the Arctic, its seas and the Antarctic, then wind, temperature, the jet stream, the polar vortex and the Arctic Oscillation. Renewed automatically, three times a day.</p>
+  <p>The weather that moves the ice. The forecast for the next ten days over the Arctic, its seas and the Antarctic, the temperature at the weather stations now, and the Arctic Oscillation. Renewed automatically, three times a day.</p>
   <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html" class="active">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
@@ -100,11 +100,6 @@
   </div>
   </section>
 
-  <section id="animations" hidden>
-    <div class="panel-head" style="margin-top:2.5rem"><h2>The weather over the Arctic, animated</h2><span class="src" id="anim-updated"></span></div>
-    <p class="intro">Click a picture to play it, click again to pause. Drag the slider to move through it, or step one frame at a time. Double-click for full screen. Made three times a day straight from the weather models, with Freegrass's generator. Older ones are on YouTube below.</p>
-    <div class="grid" id="anim-grid"></div>
-  </section>
   <div class="panel-head" style="margin-top:2rem" id="ao"><h2>Arctic Oscillation</h2><span class="src">Source: NOAA Climate Prediction Center</span></div>
   <p class="intro">One number for the state of the polar atmosphere. Positive: low pressure over the Pole and the cold stays locked in the Arctic. Negative: high pressure over the Pole, cold air spills south and warmer air moves in.</p>
   <div class="grid">
@@ -114,7 +109,8 @@
 
   <div class="timechart" data-chart="ao"></div>
 
-  <div class="panel-head" id="videos-head" style="margin-top:2rem"><h2>On YouTube</h2><span class="src">Freegrass's channel</span></div>
+  <div class="panel-head" id="videos-head" style="margin-top:2rem"><h2>Weather videos on YouTube</h2><span class="src">Freegrass's channel</span></div>
+  <p class="intro">The newest animations are on the <a href="./#weather-head">front page</a>. The older ones are here.</p>
   <div id="featured"></div>
   <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
   <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
@@ -146,35 +142,10 @@
       '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
   }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
 </script>
-<script src="player.js?v=4"></script>
-<script>
-  // Full-quality GIFs live in a separate repository (FreeGrasss/asif-gifs) that keeps no history.
-  const GIFS = "https://freegrasss.github.io/asif-gifs/";
-  fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-    if (!d.items || !d.items.length) return;
-    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const card = a => a.video ? `
-      <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
-        <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" controls loop muted playsinline preload="none"></video>
-        <figcaption><strong>${esc(a.name || a.title)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
-          <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + encodeURIComponent(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>` : `
-      <figure class="card" style="margin:0"><img src="${GIFS + encodeURIComponent(a.still)}" data-full="${GIFS + encodeURIComponent(a.file)}" alt="${esc(a.title)}" loading="lazy">
-        <figcaption>${esc(a.title)} · ${a.mb} MB · <a href="${GIFS + encodeURIComponent(a.file)}">open the GIF</a></figcaption></figure>`;
-    const groups = [...new Set(d.items.map(a => a.group || ""))];
-    const notes = { "The polar vortex": "The ring of wind high above the Pole that keeps the cold locked in. When it stretches, wobbles or splits, cold air spills south a few weeks later. Ten days, in 6-hour steps.",
-                    "Higher up": "The winds and temperatures that steer the weather at the surface.",
-                    "At the surface": "The last 2 days and the forecast for the next 5. Temperature, wind and precipitation have a picture for every hour, the others for every two hours.",
-                    "Antarctica": "The other pole, with the Atlantic at the top. The last 2 days and the forecast for the next 5." };
-    document.getElementById("anim-grid").outerHTML = `<div id="anim-grid">` + groups.map(g => `
-      ${g ? `<h3 class="anim-group">${esc(g)}</h3>${notes[g] ? `<p class="intro">${notes[g]}</p>` : ""}` : ""}
-      <div class="grid">${d.items.filter(a => (a.group || "") === g).map(card).join("")}</div>`).join("") + `</div>`;
-    document.querySelectorAll("#anim-grid figure.anim").forEach(animPlayer);
-    document.getElementById("anim-updated").textContent = "Updated " + d.updated.replace(/(\d)T(\d)/, "$1 $2");
-    document.getElementById("animations").hidden = false;
-  }).catch(() => {});
-</script>
+<script src="player.js?v=5"></script>
 <script>
   // Forecast maps: made in the same repository as the animations (forecast.py), three times a day.
+  const GIFS = "https://freegrasss.github.io/asif-gifs/";
   fetch(GIFS + "forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     if (!d.items || !d.items.length) return;
     // an old forecast is worse than none: after a day and a half without a new one the section stays hidden

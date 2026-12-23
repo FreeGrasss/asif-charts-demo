@@ -6,7 +6,7 @@
 <title>HYCOM | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The Arctic Ocean in the ice and ocean model of the US Navy: ice thickness, leads, drift, salinity, temperature and currents, every day, full screen.">
-<link rel="stylesheet" href="style.css?v=20261223g">
+<link rel="stylesheet" href="style.css?v=20261223j">
 </head>
 <body>
 
@@ -20,8 +20,7 @@
 
 <main>
   <p class="intro">For years the Navy's HYCOM maps were a favourite on the forum. That page stopped in September 2024, but the model lives on, so the maps are made here now, at the full resolution of the model. Pick a map and click it: the wheel of your mouse zooms, and you can drag the map, also while it plays. Double-click for full screen.</p>
-  <nav class="tabs" id="hy-poles" hidden style="margin:0 0 .8rem"><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
-  <div id="hy-kinds" class="hy-kinds"></div>
+  <div class="hy-pair">
   <section class="card hy-box" id="hy-box">
     <div class="hy-head"><h2 id="hy-title">HYCOM</h2><div class="hy-tools"><button id="hy-arrows" aria-pressed="true" hidden>Arrows</button><button id="hy-save">Save the picture</button></div></div>
     <div class="hy-stage" id="hy-stage">
@@ -34,8 +33,14 @@
         <div class="hy-legend"><div id="hy-scale"></div><b id="hy-unit"></b></div>
       </div>
     </div>
-    <div class="hy-below"><div class="hy-seas" id="hy-modes" hidden><button data-m="days">Last 30 days and forecast</button><button data-m="year">A year, week by week</button></div><div class="hy-pals" id="hy-pals"></div></div>
+    <div class="hy-below"><div class="hy-seas" id="hy-modes" hidden><button data-m="days">Last 30 days and forecast</button><button data-m="year">A year, week by week</button></div></div>
   </section>
+  <aside class="hy-side"><nav class="tabs" id="hy-poles" hidden><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
+    <div id="hy-kinds" class="hy-kinds"></div></aside>
+  <div class="hy-colours"><h3>Colours</h3><div class="hy-pals" id="hy-pals"></div>
+      <div class="hy-tune"><div class="hy-seas" id="hy-opts"><button data-o="flip">Turn round</button><button data-o="steps">In steps</button><button data-o="dark">Dark land</button></div>
+        <label>Colours from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label><button class="linkbtn" id="hy-reset">As it was</button></div></div>
+  </div>
   <p class="intro" id="hy-text" style="margin-top:.9rem"></p>
   <p class="feed-src"><span id="hy-note">Loading…</span> <span id="hy-updated"></span></p>
 
@@ -52,7 +57,7 @@
   Made by a member of the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
-<script src="hycom.js?v=2"></script>
+<script src="hycom.js?v=3"></script>
 <script src="lightbox.js?v=6"></script>
 </body>
 </html>
