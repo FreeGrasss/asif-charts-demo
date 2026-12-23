@@ -80,7 +80,9 @@
   const own = (k, p = palette(k)) => (patterns(k).includes(p) ? "~" : "") + p;   // the name under which the sliders are remembered: a pattern never changes a ready set
   const palette = k => choices(k).includes(colours[k]) || saved(colours[k]) ? colours[k] : K[k][3][0];
   // the place on the scale (0 to 1) to a colour; the visitor can put all the colours on a part of the scale, for more contrast
-  const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1]; return tint(own(k), ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a))))); };
+  // the standard look: thick ice red with the colours on 0 to 70% of the scale, and dark land (Freegrass, 23 Dec 2026)
+  const rangeOf = k => look.range[k] || (k === "thick" ? [0, .7] : [0, 1]), darkLand = () => look.dark ?? true;
+  const tone = (k, x) => { const [a, b] = rangeOf(k); return tint(own(k), ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a))))); };
   // the colour sliders, remembered for each set of colours: every colour turned round the colour wheel (0 to 360 degrees), and stronger or weaker (100 = as it is); dark stays dark
   const tint = (p, c) => { const h = ((look.hue || {})[p] || 0) * Math.PI / 180, s = ((look.sat || {})[p] ?? 100) / 100; if (!h && s === 1) return c; const [R0, G, B] = c, y = .299 * R0 + .587 * G + .114 * B, u = R0 - y, v = B - y, co = Math.cos(h) * s, si = Math.sin(h) * s;
     const u2 = u * co - v * si, v2 = u * si + v * co; return [y + u2, y - (.299 * u2 + .114 * v2) / .587, y + v2].map(q => Math.max(0, Math.min(255, q))); };
@@ -89,7 +91,7 @@
     p.catch(() => cache.delete(id)); cache.set(id, p); const big = [...cache.keys()].filter(q => !q.endsWith("_s")); if (big.length > (vector(k) ? 20 : 60)) cache.delete(big[0]); return p; };
   // numbers to colours
   const paint = (k, p) => { const F = D.fields[k], S = K[k][2], out = document.createElement("canvas"); out.width = out.height = p.n; const c = out.getContext("2d"), im = c.createImageData(p.n, p.n), o = im.data, a = p.px, step = (F.hi - F.lo) / 253;
-    const land = LANDS[look.dark ? 1 : 0], none = K[k][0] === "Under water" ? DEEP : SEA;
+    const land = LANDS[darkLand() ? 1 : 0], none = K[k][0] === "Under water" ? DEEP : SEA;
     if (!vector(k)) { const lut = new Uint8ClampedArray(768); for (let b = 0; b < 256; b++) lut.set(b === 0 ? land : b === 1 ? none : tone(k, place(S, F.lo + (b - 2) * step)), b * 3); for (let j = 0, i = 0; j < a.length; j++, i += 4) { const b = a[j] * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; o[i + 3] = 255; } }
     else { const top = S[S.length - 1], lut = new Uint8ClampedArray(1024 * 3); for (let b = 0; b < 1024; b++) lut.set(tone(k, place(S, b / 1023 * top)), b * 3);
       for (let i = 0; i < a.length; i += 4) { let q; if (a[i + 2] < 128) { q = a[i + 2] < 1 ? land : none; o[i] = q[0]; o[i + 1] = q[1]; o[i + 2] = q[2]; } else { const u = F.lo + (a[i] - 2) * step, v = F.lo + (a[i + 1] - 2) * step, b = Math.min(1023, Math.round(Math.sqrt(u * u + v * v) / top * 1023)) * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; } o[i + 3] = 255; } }
@@ -117,7 +119,7 @@
     const button = p => { const g = [], free = patterns(key).includes(p); for (let i = 0; i < 40; i++) g.push(`rgb(${tint(own(key, p), ramp(p, (i + .5) / 40)).map(Math.round)}) ${i * 2.5}% ${i * 2.5 + 2.5}%`);
       return `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${g.join(",")})"></i>${free && p === "ice" ? "One colour" : free && p === "two" ? "Two colours" : p === "fire" ? "Dark to light" : p === "red" && !key.endsWith("thick") ? "Blue to red" : saved(p) ? "" : PAL[p][0]}</button>`; };
     $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Patterns, to colour yourself</b>" + patterns(key).map(button).join("") + ((look.mine || []).length ? "<b>My colours</b>" + look.mine.map((m, i) => button(m.id).replace("</button>", `Mine ${i + 1}<u data-del="${m.id}" title="Remove">×</u></button>`)).join("") : "");
-    $("hy-keep").hidden = (look.mine || []).length > 3; $("hy-opts").querySelector("input").checked = !!look.dark; const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; $("hy-hue").value = (look.hue || {})[own(key)] || 0; $("hy-sat").value = (look.sat || {})[own(key)] ?? 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
+    $("hy-keep").hidden = (look.mine || []).length > 3; $("hy-opts").querySelector("input").checked = darkLand(); const [lo, hi] = rangeOf(key); $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; $("hy-hue").value = (look.hue || {})[own(key)] || 0; $("hy-sat").value = (look.sat || {})[own(key)] ?? 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
   const lastReal = () => list.some(d => d > (D.run || D.now)) ? list.filter(d => d <= (D.run || D.now)).pop() : "";   // empty without a forecast
   // the mark on the slider where the forecast begins
   const mark = () => { const n = list.indexOf(lastReal()), el = $("hy-mark"); el.hidden = n < 0; if (n < 0) return; const x = (n + 1) / (list.length - 1); el.style.left = `calc(${x * 100}% + ${8 - x * 16}px)`; el.classList.toggle("left", x > .55);
@@ -150,7 +152,7 @@
   const reach = e => { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (e.target.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); look.range[key] = [a / 100, b / 100]; recolour(); };
   $("hy-lo").oninput = $("hy-hi").oninput = reach; $("hy-lo").onchange = $("hy-hi").onchange = () => thumbs();
   for (const [id, n] of [["hy-hue", "hue"], ["hy-sat", "sat"]]) { $(id).oninput = e => { (look[n] = look[n] || {})[own(key)] = +e.target.value; recolour(); }; $(id).onchange = () => thumbs(); }
-  $("hy-reset").onclick = () => { if (saved(palette(key))) { use(saved(palette(key))); recolour(); return thumbs(); } for (const n of ["hue", "sat"]) if (look[n]) delete look[n][own(key)]; delete look.range[key]; look.dark = false; recolour(); thumbs(); };
+  $("hy-reset").onclick = () => { if (saved(palette(key))) { use(saved(palette(key))); recolour(); return thumbs(); } for (const n of ["hue", "sat"]) if (look[n]) delete look[n][own(key)]; delete look.range[key]; delete look.dark; recolour(); thumbs(); };
   $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
   const SPEEDS = [1, 2, 4, .5]; let speed = SPEEDS.includes(look.speed) ? look.speed : 1; const tempo = () => { $("hy-speed").textContent = (speed === .5 ? "½" : speed) + "×"; }; tempo();
   $("hy-speed").onclick = () => { speed = look.speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; tempo(); try { localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };

@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "Charts and pictures fit your screen",
+    "note": "Click a chart, map or daily report: it fits the screen, and you zoom in with the wheel of the mouse.",
+    "page": "./",
+    "more": "The controls are the same as those of the animations. Drag to move around, and double-click to go back to the whole picture. Another double click fills the screen."
+   },
+   {
     "what": "New page: HYCOM",
     "note": "The ice and ocean model of the US Navy, at full resolution and full screen: thickness, leads, drift, salinity, temperature, currents, and the water at 100, 300 and 700 metres.",
     "page": "./#hycom-head",

@@ -1,31 +1,33 @@
 (function () {
-  // Click any chart or map to see it large. Click the image again to zoom to full size,
-  // drag or scroll to look around. Arrows (buttons, keyboard or swipe) move to the previous/next image.
+  // Click any chart or map to see it large, as large as fits the screen. The same controls as the animations (player.js): the wheel
+  // or the buttons zoom, dragging moves the picture, a double click leaves the zoom and then goes full screen. Arrows (buttons, keyboard or swipe) move to the previous/next image.
   // A page can define its own sequence: window.galleries[name] = [{src, caption}], with data-gallery="name" on the images.
   const box = document.createElement("div");
   box.className = "zoom";
   box.innerHTML = '<div class="zoom-bar"><span class="zoom-hint"></span>' +
     '<a class="zoom-open" target="_blank" rel="noopener">Open original ↗</a>' +
     '<button class="zoom-close" aria-label="Close">✕</button></div>' +
-    '<div class="zoom-stage"><img alt=""></div>' +
+    '<div class="zoom-stage"><img alt="" draggable="false"></div>' +
+    '<div class="hy-zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z="0.667" aria-label="Zoom out">−</button><button data-z="0" aria-label="The whole picture" title="The whole picture">⌂</button><button data-z="full" aria-label="Full screen" title="Full screen">⛶</button></div>' +
     '<button class="zoom-nav prev" aria-label="Previous image">‹</button><button class="zoom-nav next" aria-label="Next image">›</button>';
   document.body.appendChild(box);
   const img = box.querySelector("img"), stage = box.querySelector(".zoom-stage"), open = box.querySelector(".zoom-open");
   const hint = box.querySelector(".zoom-hint"), prev = box.querySelector(".prev"), next = box.querySelector(".next");
   let list = [], pos = 0;
 
+  const words = el => { if (!el) return ""; const c = el.cloneNode(true); c.querySelectorAll("button, a, .report-actions").forEach(x => x.remove()); return c.textContent.trim(); };      // the caption without its buttons
   function sequence(t) {
     const g = t.dataset.gallery && window.galleries && window.galleries[t.dataset.gallery];
     if (g && g.length) return g;
     return [...document.querySelectorAll("main .card img")].filter(i => i.offsetParent !== null || i === t)
       .map(i => ({ src: i.dataset.full || i.currentSrc || i.src,
-                   caption: (i.closest("figure") && i.closest("figure").querySelector("figcaption") || {}).textContent || i.alt }));
+                   caption: words(i.closest("figure") && i.closest("figure").querySelector("figcaption")) || i.alt }));
   }
   function render() {
     const it = list[pos];
     img.src = it.src; open.href = it.src;
     hint.textContent = (list.length > 1 ? `${pos + 1} / ${list.length} · ` : "") + (it.caption || "").trim();
-    box.classList.remove("full");
+    zoom(0);
     prev.hidden = next.hidden = list.length < 2;
   }
   function show(t) {
@@ -37,7 +39,7 @@
     document.body.style.overflow = "hidden";
   }
   function step(d) { if (list.length > 1) { pos = (pos + d + list.length) % list.length; render(); } }
-  function hide() { box.classList.remove("open", "full"); img.src = ""; document.body.style.overflow = ""; }
+  function hide() { if (document.fullscreenElement === box) document.exitFullscreen(); box.classList.remove("open", "zoomed"); img.src = ""; document.body.style.overflow = ""; }
 
   document.addEventListener("click", e => {
     const t = e.target;
@@ -45,35 +47,47 @@
   });
   prev.onclick = e => { e.stopPropagation(); step(-1); };
   next.onclick = e => { e.stopPropagation(); step(1); };
-  img.addEventListener("click", e => {
-    e.stopPropagation();
-    const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-    box.classList.toggle("full");
-    if (box.classList.contains("full")) requestAnimationFrame(() => {
-      stage.scrollLeft = fx * img.offsetWidth - stage.clientWidth / 2;
-      stage.scrollTop = fy * img.offsetHeight - stage.clientHeight / 2;
-    });
+  // the picture at the size that fits, z times larger, moved by x and y pixels
+  let z = 1, x = 0, y = 0, moved = false; const fingers = new Map();
+  function place() {
+    if (!img.naturalWidth) return;
+    const w = stage.clientWidth, h = stage.clientHeight, edge = document.fullscreenElement === box ? 0 : w > 600 ? 144 : 16, f = Math.min((w - edge) / img.naturalWidth, (h - 16) / img.naturalHeight, 2), iw = img.naturalWidth * f, ih = img.naturalHeight * f;
+    img.style.width = iw + "px"; img.style.height = ih + "px";
+    const mx = Math.max(0, (iw * z - w) / 2), my = Math.max(0, (ih * z - h) / 2); x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    img.style.transform = `translate(${x}px, ${y}px) scale(${z})`; box.classList.toggle("zoomed", z > 1);
+  }
+  function zoom(f, cx, cy) {                                  // the point under the mouse stays where it is
+    const q = stage.getBoundingClientRect(), mx = cx === undefined ? 0 : cx - q.left - q.width / 2, my = cy === undefined ? 0 : cy - q.top - q.height / 2, old = z;
+    z = Math.max(1, Math.min(10, z * f)); x = mx - (mx - x) * z / old; y = my - (my - y) * z / old; place();
+  }
+  const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen(); };
+  img.addEventListener("load", place); addEventListener("resize", place); document.addEventListener("fullscreenchange", () => setTimeout(place, 60));
+  box.querySelector(".hy-zoom").addEventListener("click", e => { const v = e.target.dataset.z; if (v === "full") full(); else if (v) zoom(+v); });
+  stage.addEventListener("wheel", e => { e.preventDefault(); zoom(Math.exp(-e.deltaY * .0015), e.clientX, e.clientY); }, { passive: false });
+  stage.addEventListener("dblclick", () => { if (z > 1) zoom(0); else full(); });
+  stage.addEventListener("pointerdown", e => { if (!fingers.size) moved = false; fingers.set(e.pointerId, [e.clientX, e.clientY]); if (e.target === img) stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener("pointermove", e => {
+    const was = fingers.get(e.pointerId); if (!was) return; const now = [e.clientX, e.clientY];
+    if (fingers.size === 2) { const o = [...fingers].find(f => f[0] !== e.pointerId)[1], d = p => Math.hypot(p[0] - o[0], p[1] - o[1]); zoom(d(now) / Math.max(1, d(was)), (now[0] + o[0]) / 2, (now[1] + o[1]) / 2); moved = true; }
+    else if (z > 1) { x += now[0] - was[0]; y += now[1] - was[1]; place(); moved = true; }
+    fingers.set(e.pointerId, now);
   });
-  stage.addEventListener("click", e => { if (e.target === stage) hide(); });
+  const up = e => fingers.delete(e.pointerId); stage.addEventListener("pointerup", up); stage.addEventListener("pointercancel", up);
+  stage.addEventListener("click", e => { if (e.target === stage && !moved && z === 1 && !document.elementsFromPoint(e.clientX, e.clientY).includes(img)) hide(); });
   box.querySelector(".zoom-close").onclick = hide;
   document.addEventListener("keydown", e => {
     if (!box.classList.contains("open")) return;
-    if (e.key === "Escape") hide();
+    if (e.key === "Escape" && !document.fullscreenElement) hide();
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });
   let tx = null;
-  stage.addEventListener("touchstart", e => { if (!box.classList.contains("full")) tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchstart", e => { tx = z === 1 && e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
   stage.addEventListener("touchend", e => {
     if (tx === null) return;
     const dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 50 && !moved) step(dx < 0 ? 1 : -1);
   });
-
-  let drag = null;
-  stage.addEventListener("mousedown", e => { if (box.classList.contains("full")) { drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop, moved: false }; e.preventDefault(); } });
-  window.addEventListener("mousemove", e => { if (!drag) return; stage.scrollLeft = drag.l - (e.clientX - drag.x); stage.scrollTop = drag.t - (e.clientY - drag.y); drag.moved = true; });
-  window.addEventListener("mouseup", () => { if (drag && drag.moved) img.addEventListener("click", ev => ev.stopImmediatePropagation(), { capture: true, once: true }); drag = null; });
 })();
 
 // Drop-down menus: only one open at a time, close when clicking elsewhere.
