@@ -133,7 +133,7 @@
   const scale = () => { const S = K[key][2], F = D.fields[key], g = stripe(key, palette(key), 500);
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
   const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").innerHTML = Object.keys(PERIODS).filter(m => offers(key, m)).map(m => `<button data-m="${m}" title="${PERIODS[m][3]}" aria-pressed="${m === mode}">${PERIODS[m][0]}</button>`).join(""); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
-    const button = p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${stripe(key, p, 60)})"></i>${esc(title(p))}</button>`;
+    const button = p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"${p === palette(key) ? ' title="Click again to change these colours"' : ""}><i style="background:linear-gradient(90deg,${stripe(key, p, 60)})"></i>${esc(title(p))}</button>`;
     $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Your own</b>" + (look.own || []).map(m => button(m.id)).join("") + ((look.own || []).length < MOST ? `<button data-new title="Starts as a copy of the colours you see now"><i class="hy-plus">+</i>Make one</button>` : "");
     $("hy-why").textContent = why(); document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); settings(); };
   const lastReal = () => list.some(d => d > (D.run || D.now)) ? list.filter(d => d <= (D.run || D.now)).pop() : "";   // empty without a forecast
@@ -166,11 +166,11 @@
   const copy = () => { const m = spec(key); look.own = look.own || []; if (look.own.length >= MOST) return null; let n = 1; while (look.own.some(q => q.name === "My colours " + n)) n++;
     const c = { id: "own" + Date.now(), name: "My colours " + n, from: m.from || m.id, kind: m.kind, cols: [...m.cols], rep: !!m.rep, h: m.h, s: m.s, maps: { [key]: { r: [...m.r], z: m.z } } }; look.own.push(c); colours[key] = c.id; return c; };
   const change = f => { const m = saved(palette(key)) || copy(); if (!m) { $("hy-full8").hidden = false; return; } const q = (m.maps = m.maps || {})[key] = m.maps[key] || {}; f(m, q); recolour(); };
-  let built = "", opened = false;
+  let built = "", opened = false, held = false;      // held: a slider or a colour is being changed. Then the box is not built again, or it would vanish under the hand
   const SETS = { "One": ["#1f6fd6"], "Two": ["#0b3c8c", "#ffd23c"], "Three": ["#1c4fb0", "#f7f7f7", "#c4161c"], "Many": PAL.steps[1].slice(0, 10) };
   const settings = () => { const el = $("hy-body"); $("hy-set").hidden = !opened; $("hy-open").setAttribute("aria-expanded", opened); if (!opened) { built = ""; return; }
     const m = spec(key), own = saved(m.id), S = K[key][2], Z = sizes(key), steps = m.kind === "steps", part = !(steps && m.rep), shape = [m.id, key, m.kind, m.rep, m.cols.length].join();
-    if (shape !== built) { built = shape; el.innerHTML = `
+    if (shape !== built && !(held && built)) { built = shape; el.innerHTML = `
       ${own ? `<p class="hy-mine"><input id="hy-name" maxlength="24" value="${esc(own.name)}" aria-label="Name"> <button class="linkbtn" data-do="remove">Remove</button></p><p class="hy-help">This one is yours. Every change is kept, in this browser on this computer.</p>`
         : `<p class="hy-help"><b>${esc(title(m.id))}</b> is a ready set and stays as it is. Change anything below, and you get your own copy.</p>`}
       <p class="hy-help hy-warn" id="hy-full8" hidden>You have ${MOST} sets of your own. Remove one first.</p>
@@ -197,18 +197,18 @@
   addEventListener("click", e => { if (!opened || !down || down.in || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return; const path = e.composedPath(); if (path.includes(box2) || path.some(n => /^(BUTTON|INPUT)$/.test(n.tagName) && stage.contains(n))) return;
     open(false); if (e.target === canvas) e.stopPropagation(); }, true);
   addEventListener("keydown", e => { if (e.key === "Escape" && opened && !document.fullscreenElement) open(false); });
-  box2.addEventListener("input", e => { const x = e.target, v = +x.value; if (x.id === "hy-name") { const m = saved(palette(key)); m.name = x.value.trim() || "My colours"; keep(); const b = $("hy-pals").querySelector('[aria-pressed="true"]'); if (b) b.lastChild.textContent = m.name; return; }
+  box2.addEventListener("input", e => { const x = e.target, v = +x.value; held = /^(color|range)$/.test(x.type); if (x.id === "hy-name") { const m = saved(palette(key)); m.name = x.value.trim() || "My colours"; keep(); const b = $("hy-pals").querySelector('[aria-pressed="true"]'); if (b) b.lastChild.textContent = m.name; return; }
     if (x.id === "hy-dark") { look.dark = x.checked; return recolour(); }
     if (x.dataset.i) return change(m => m.cols[+x.dataset.i] = x.value); if (x.id === "hy-z") return change((m, q) => q.z = sizes(key)[v]); if (x.id === "hy-hue") return change(m => m.h = v); if (x.id === "hy-sat") return change(m => m.s = v);
     if (x.id === "hy-lo" || x.id === "hy-hi") { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (x.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); change((m, q) => q.r = [a / 100, b / 100]); } });
-  box2.addEventListener("change", () => thumbs());
-  box2.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const d = b.dataset; if (b.id === "hy-shut") return open(false);
+  box2.addEventListener("change", () => { held = false; settings(); thumbs(); });
+  box2.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; held = false; const d = b.dataset; if (b.id === "hy-shut") return open(false);
     if (b.closest("#hy-sets")) return; if (d.kind) change(m => { if (m.kind !== d.kind) { m.kind = d.kind; if (d.kind === "steps") m.rep = false; } }); else if (d.set) change(m => { m.cols = [...SETS[d.set]]; m.h = 0; m.s = 100; }); else if (d.rep) change(m => m.rep = d.rep === "1");
     else if (d.off) change(m => m.cols.splice(+d.off, 1)); else if (d.z) { const Z = sizes(key), i = Math.max(0, Math.min(Z.length - 1, +$("hy-z").value + +d.z)); change((m, q) => q.z = Z[i]); }
     else if (d.do === "add") change(m => m.cols.push(PAL.steps[1].find(c => !m.cols.includes(c)) || "#888888"));
     else if (d.do === "again") change((m, q) => { const f = PAL[m.from] ? m.from : K[key][3][0]; m.kind = f === "steps" ? "steps" : "smooth"; m.rep = f === "steps"; m.cols = [...PAL[f][1]]; m.h = 0; m.s = 100; q.r = [...standard(key, f)]; q.z = stepsOf(key)[2]; });
     else if (d.do === "remove") { const m = saved(palette(key)); look.own = look.own.filter(q => q !== m); for (const k in colours) if (colours[k] === m.id) delete colours[k]; recolour(); } else return; thumbs(); });
-  $("hy-pals").onclick = e => { const b = e.target.closest("button"); if (!b) return; if ("new" in b.dataset) { copy(); recolour(); thumbs(); return open(true); } colours[key] = b.dataset.p; recolour(); thumbs(); };
+  $("hy-pals").onclick = e => { const b = e.target.closest("button"); if (!b) return; if ("new" in b.dataset) { copy(); recolour(); thumbs(); return open(true); } if (b.dataset.p === palette(key)) return open(true); colours[key] = b.dataset.p; held = false; recolour(); thumbs(); };      // a click on the set in use opens its settings
   // what visitors saved before the settings box (23 Dec 2026): their sets, and changes to a ready set, become own sets
   const older = () => { if (look.own || !(look.mine || look.hue || look.sat || Object.keys(look.range || {}).length)) return; look.own = []; const add = (id, p, h, s, k, r, z) => { if (PAL[p] && look.own.length < MOST) { look.own.push({ id, name: "My colours " + (look.own.length + 1), from: p, kind: p === "steps" ? "steps" : "smooth", cols: [...PAL[p][1]], rep: p === "steps", h: h || 0, s: s ?? 100, maps: k ? { [k]: { ...(r ? { r } : {}), ...(z ? { z } : {}) } } : {} }); return true; } };
     for (const m of look.mine || []) { const on = Object.keys(colours).filter(k => colours[k] === m.id); add(m.id, m.p, m.h, m.s, on[0], m.r, m.z); const o = look.own[look.own.length - 1]; if (o) on.slice(1).forEach(k => o.maps[k] = { ...(m.r ? { r: m.r } : {}) }); if (o && !on.length && m.r) o.maps.thick = { r: m.r }; }
