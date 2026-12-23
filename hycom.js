@@ -27,7 +27,7 @@
       <div class="hy-tune"><b>Contrast</b><label>from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label></div>
       <div class="hy-tune"><b>Colour</b><label class="hy-wide"><input type="range" id="hy-hue" min="0" max="360" value="0" aria-label="Turn the colours"></label></div>
       <div class="hy-tune"><b>Strength</b><label class="hy-wide"><input type="range" id="hy-sat" min="0" max="200" value="100" aria-label="How strong the colours are"></label></div>
-      <div class="hy-tune" id="hy-opts"><label><input type="checkbox" data-o="dark"> Dark land</label><button class="linkbtn" id="hy-reset">Reset</button></div></div>
+      <div class="hy-tune" id="hy-opts"><label><input type="checkbox" data-o="dark"> Dark land</label><button class="linkbtn" id="hy-reset">Reset</button><button class="linkbtn" id="hy-keep" title="Kept in this browser, on this computer">Save my colours</button></div></div>
   </div>`;
   const canvas = $("hy-map"), ctx = canvas.getContext("2d"), box = $("hy-box"), stage = $("hy-stage"), R = 6371;
   const LANDS = [[186, 179, 164], [44, 47, 52]], SEA = [16, 36, 56], DEEP = [38, 56, 74];
@@ -68,13 +68,14 @@
   const cache = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const vector = k => /drift|current/.test(k);
   const daysOf = k => mode === "year" && D.fields[k].year ? D.fields[k].year : D.fields[k].days || D.days;
-  const ramp = (p, x) => { const c = PAL[p][1]; if (p === "steps") return rgb(c[Math.max(0, Math.min(c.length - 1, Math.floor(x * c.length)))]); const f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
+  const saved = p => (look.mine || []).find(m => m.id === p), base = p => (saved(p) || { p }).p;      // "My colours": sets that the visitor saved, up to four
+  const ramp = (p, x) => { p = base(p); const c = PAL[p][1]; if (p === "steps") return rgb(c[Math.max(0, Math.min(c.length - 1, Math.floor(x * c.length)))]); const f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
   // four ready to use (its own colours first), and four patterns to colour with the sliders (Freegrass: that is what the sliders are for)
   const ready = k => [...new Set([...K[k][3], "strong", "rainbow", "neon"])].slice(0, 4), patterns = k => ["stripes", "ice", "two", "steps", "fire"].filter(p => !ready(k).includes(p)).slice(0, 4);
   const choices = k => [...ready(k), ...patterns(k)];
   const own = (k, p = palette(k)) => (patterns(k).includes(p) ? "~" : "") + p;   // the name under which the sliders are remembered: a pattern never changes a ready set
-  const palette = k => choices(k).includes(colours[k]) ? colours[k] : K[k][3][0];
+  const palette = k => choices(k).includes(colours[k]) || saved(colours[k]) ? colours[k] : K[k][3][0];
   // the place on the scale (0 to 1) to a colour; the visitor can put all the colours on a part of the scale, for more contrast
   const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1]; return tint(own(k), ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a))))); };
   // the colour sliders, remembered for each set of colours: every colour turned round the colour wheel (0 to 360 degrees), and stronger or weaker (100 = as it is); dark stays dark
@@ -111,8 +112,9 @@
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g.join(",")})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
   const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; mark(); $("hy-time").hidden = list.length < 2; $("hy-modes").hidden = !D.fields[key].year; $("hy-modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode)); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? ` <i>forecast</i>` : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
     const button = p => { const g = [], free = patterns(key).includes(p); for (let i = 0; i < 40; i++) g.push(`rgb(${tint(own(key, p), ramp(p, (i + .5) / 40)).map(Math.round)}) ${i * 2.5}% ${i * 2.5 + 2.5}%`);
-      return `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${g.join(",")})"></i>${free && p === "ice" ? "One colour" : free && p === "two" ? "Two colours" : p === "fire" ? "Dark to light" : p === "red" && !key.endsWith("thick") ? "Blue to red" : PAL[p][0]}</button>`; };
-    $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Patterns, to colour yourself</b>" + patterns(key).map(button).join(""); $("hy-opts").querySelector("input").checked = !!look.dark; const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; $("hy-hue").value = (look.hue || {})[own(key)] || 0; $("hy-sat").value = (look.sat || {})[own(key)] ?? 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
+      return `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${g.join(",")})"></i>${free && p === "ice" ? "One colour" : free && p === "two" ? "Two colours" : p === "fire" ? "Dark to light" : p === "red" && !key.endsWith("thick") ? "Blue to red" : saved(p) ? "" : PAL[p][0]}</button>`; };
+    $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Patterns, to colour yourself</b>" + patterns(key).map(button).join("") + ((look.mine || []).length ? "<b>My colours</b>" + look.mine.map((m, i) => button(m.id).replace("</button>", `Mine ${i + 1}<u data-del="${m.id}" title="Remove">×</u></button>`)).join("") : "");
+    $("hy-keep").hidden = (look.mine || []).length > 3; $("hy-opts").querySelector("input").checked = !!look.dark; const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; $("hy-hue").value = (look.hue || {})[own(key)] || 0; $("hy-sat").value = (look.sat || {})[own(key)] ?? 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
   const lastReal = () => list.some(d => d > (D.run || D.now)) ? list.filter(d => d <= (D.run || D.now)).pop() : "";   // empty without a forecast
   // the mark on the slider where the forecast begins
   const mark = () => { const n = list.indexOf(lastReal()), el = $("hy-mark"); el.hidden = n < 0; if (n < 0) return; const x = (n + 1) / (list.length - 1); el.style.left = `calc(${x * 100}% + ${8 - x * 16}px)`; el.classList.toggle("left", x > .55);
@@ -136,13 +138,16 @@
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
   $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole === "S"); };
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { stop(); choose(null, b.dataset.m); show(); } };
-  $("hy-pals").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; colours[key] = b.dataset.p; recolour(); thumbs(); };
+  $("hy-keep").onclick = () => { const p = palette(key), m = { id: "mine" + Date.now(), p: base(p), h: (look.hue || {})[own(key)] || 0, s: (look.sat || {})[own(key)] ?? 100, r: look.range[key] || null }; look.mine = [...(look.mine || []), m].slice(0, 4); use(m); recolour(); thumbs(); };
+  const use = m => { colours[key] = m.id; (look.hue = look.hue || {})[m.id] = m.h; (look.sat = look.sat || {})[m.id] = m.s; if (m.r) look.range[key] = m.r; else delete look.range[key]; };
+  $("hy-pals").onclick = e => { const del = e.target.closest("[data-del]"); if (del) { const id = del.dataset.del; look.mine = look.mine.filter(m => m.id !== id); for (const k in colours) if (colours[k] === id) delete colours[k]; recolour(); return thumbs(); }
+    const b = e.target.closest("[data-p]"); if (!b) return; if (saved(b.dataset.p)) { use(saved(b.dataset.p)); recolour(); return thumbs(); } colours[key] = b.dataset.p; recolour(); thumbs(); };
   const recolour = () => { try { localStorage.setItem("hycom-colours", JSON.stringify(colours)); localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } tell(); if (pic) { painted = paint(key, pic); draw(); } };
   $("hy-opts").querySelector("input").onchange = e => { look.dark = e.target.checked; recolour(); thumbs(); };
   const reach = e => { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (e.target.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); look.range[key] = [a / 100, b / 100]; recolour(); };
   $("hy-lo").oninput = $("hy-hi").oninput = reach; $("hy-lo").onchange = $("hy-hi").onchange = () => thumbs();
   for (const [id, n] of [["hy-hue", "hue"], ["hy-sat", "sat"]]) { $(id).oninput = e => { (look[n] = look[n] || {})[own(key)] = +e.target.value; recolour(); }; $(id).onchange = () => thumbs(); }
-  $("hy-reset").onclick = () => { for (const n of ["hue", "sat"]) if (look[n]) delete look[n][own(key)]; delete look.range[key]; look.dark = false; recolour(); thumbs(); };
+  $("hy-reset").onclick = () => { if (saved(palette(key))) { use(saved(palette(key))); recolour(); return thumbs(); } for (const n of ["hue", "sat"]) if (look[n]) delete look[n][own(key)]; delete look.range[key]; look.dark = false; recolour(); thumbs(); };
   $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
   // playing: a short stop on the last real day, where the forecast begins, and a longer one at the end
   $("hy-play").onclick = () => { if (timer) return stop(); $("hy-play").textContent = "❚❚";
