@@ -108,6 +108,7 @@ jobs:
         run: |
           python ../scripts/report_cards.py || echo "::warning::Report cards failed"
           python ../scripts/source_watch.py || echo "::warning::Source check failed"
+          python ../scripts/milestones.py || echo "::warning::Million by million failed"
           python ../scripts/differences.py || echo "::warning::Why the numbers differ failed"
           python ../scripts/downloads.py || echo "::warning::List of downloads failed"
           python ../scripts/check.py || echo "::warning::Self-check failed"

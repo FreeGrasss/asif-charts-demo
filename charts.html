@@ -6,7 +6,7 @@
 <title>Daily charts | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily updated Arctic sea ice extent and area charts from NSIDC, OSI SAF and JAXA, made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261224k">
+<link rel="stylesheet" href="style.css?v=20261224l">
 </head>
 <body>
 
@@ -24,6 +24,10 @@
   <section id="panel" role="tabpanel"></section>
 
   <div class="timechart" data-chart="extent"></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2 id="million">Million by million</h2><span class="src">How many days it takes</span></div>
+  <p class="intro">Every year is a bar, and every colour is one million km². So you see when the ice passed each million, and how fast it went. Click a year for the dates.</p>
+  <div id="milestones"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Global and Antarctic</h2><span class="src">Source: NSIDC Sea Ice Index v4</span></div>
   <div class="grid">
@@ -62,6 +66,7 @@
 
 
 <script src="rows.js?v=1"></script>
+<script src="milestones.js?v=1"></script>
 <script src="fresh.js?v=4"></script>
 <script>
   // Show forum codes ([b], [i], [u], [color]) as real formatting; "Copy for the forum" keeps the codes.

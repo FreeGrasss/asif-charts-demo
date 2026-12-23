@@ -50,6 +50,7 @@ jobs:
           for d in . melt; do (cd "$d" && for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
             mv -f "$f" "${f%_*}.${f##*.}"
           done); done
+          python ../scripts/milestones.py || echo "::warning::Million by million failed"
           python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/report_cards.py || echo "::warning::Report cards failed"
           date -u +"%Y-%m-%d %H:%M UTC" > season_updated.txt

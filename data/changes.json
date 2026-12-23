@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "Million by million",
+    "note": "How many days the ice needs for every million km², for every year since 1979. For the freezing season and the melting season.",
+    "page": "charts.html#million",
+    "more": "Every year is a bar and every colour is one million km². Click a year for the dates, how it compares with the 2010s, and its place among all years. With NSIDC, JAXA or OSI SAF, and as a picture for the forum. After a chart that Jim Pettit made in 2017."
+   },
+   {
     "what": "The new satellite: who changed in 2026?",
     "note": "Only OSI SAF uses AMSR3 for its newest days. NSIDC stays with AMSR2, and plans AMSR3 for 2027.",
     "page": "differences.html#amsr3",
