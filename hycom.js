@@ -63,7 +63,7 @@
   K.S_thick[4] = "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The thickest ice lies in the west of the Weddell Sea, against the Antarctic Peninsula.";
   K.S_drift[4] = "How fast the ice moves, and where to. Along the coast it drifts to the west; further out, in the belt of the west winds, to the east.";
   K.S_thick[2] = [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
-  let D, south = false, mode = "1m", list = [], key = "thick", day = 0, pic = null, view = { x: .5, y: .5, z: 1 }, arrows = true, colours = {}, look = { range: {} }, painted = null, timer = null;
+  let D, south = false, mode = "1m", list = [], key = "thick", day = 0, pic = null, view = { x: .5, y: .5, z: 1 }, arrows = true, colours = {}, look = { range: {} }, painted = null, timer = null, fresh = true;      // fresh: the page opens on today, but the first play starts at the first day (Freegrass)
   try { colours = JSON.parse(localStorage.getItem("hycom-colours") || "{}"); look = { range: {}, ...JSON.parse(localStorage.getItem("hycom-look") || "{}") }; } catch (e) { }
   const cache = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const vector = k => /drift|current/.test(k);
@@ -142,7 +142,7 @@
     $("hy-updated").textContent = "Updated " + D.updated; size(); show(); thumbs(); };
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
   $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole === "S"); };
-  $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { const on = timer; stop(); choose(null, b.dataset.m); day = 0; show(); if (on) $("hy-play").click(); } };      // a period starts at its beginning
+  $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { const on = timer; stop(); choose(null, b.dataset.m); day = 0; fresh = false; show(); if (on) $("hy-play").click(); } };      // a period starts at its beginning
   $("hy-keep").onclick = () => { const p = palette(key), m = { id: "mine" + Date.now(), p: base(p), h: (look.hue || {})[own(key)] || 0, s: (look.sat || {})[own(key)] ?? 100, r: look.range[key] || null }; look.mine = [...(look.mine || []), m].slice(0, 4); use(m); recolour(); thumbs(); };
   const use = m => { colours[key] = m.id; (look.hue = look.hue || {})[m.id] = m.h; (look.sat = look.sat || {})[m.id] = m.s; if (m.r) look.range[key] = m.r; else delete look.range[key]; };
   $("hy-pals").onclick = e => { const del = e.target.closest("[data-del]"); if (del) { const id = del.dataset.del; look.mine = look.mine.filter(m => m.id !== id); for (const k in colours) if (colours[k] === id) delete colours[k]; recolour(); return thumbs(); }
@@ -153,11 +153,11 @@
   $("hy-lo").oninput = $("hy-hi").oninput = reach; $("hy-lo").onchange = $("hy-hi").onchange = () => thumbs();
   for (const [id, n] of [["hy-hue", "hue"], ["hy-sat", "sat"]]) { $(id).oninput = e => { (look[n] = look[n] || {})[own(key)] = +e.target.value; recolour(); }; $(id).onchange = () => thumbs(); }
   $("hy-reset").onclick = () => { if (saved(palette(key))) { use(saved(palette(key))); recolour(); return thumbs(); } for (const n of ["hue", "sat"]) if (look[n]) delete look[n][own(key)]; delete look.range[key]; delete look.dark; recolour(); thumbs(); };
-  $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
+  $("hy-day").oninput = () => { stop(); fresh = false; day = +$("hy-day").value; show(); };
   const SPEEDS = [1, 2, 4, .5]; let speed = SPEEDS.includes(look.speed) ? look.speed : 1; const tempo = () => { $("hy-speed").textContent = (speed === .5 ? "½" : speed) + "×"; }; tempo();
   $("hy-speed").onclick = () => { speed = look.speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; tempo(); try { localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };
   // playing, with a stop at the end (none where the forecast begins: the mark on the slider is enough, Freegrass)
-  $("hy-play").onclick = () => { if (timer) return stop(); $("hy-play").textContent = "❚❚";
+  $("hy-play").onclick = () => { if (timer) return stop(); if (fresh) { fresh = false; day = -1; } $("hy-play").textContent = "❚❚";
     const next = async () => { const mine = timer; day = (day + 1) % list.length; const t0 = performance.now(); for (let i = 1; i <= (speed > 1 ? 5 : 2); i++) load(list[(day + i) % list.length], key).catch(() => { }); await show(); if (timer !== mine) return;
       timer = setTimeout(next, Math.max(15, (day === list.length - 1 ? 1900 : 450 / speed) - (performance.now() - t0))); };
     timer = setTimeout(next, 0); };
@@ -183,7 +183,7 @@
   canvas.addEventListener("dblclick", () => { clearTimeout(clicked); if (view.z > 1) go(0); else full(); });
   canvas.addEventListener("wheel", e => { if (!document.fullscreenElement && !e.ctrlKey && !live) return; e.preventDefault(); const q = canvas.getBoundingClientRect(), f = frame(), mx = (e.clientX - q.left) * f.W / q.width, my = (e.clientY - q.top) * f.H / q.height, X = mx / f.s + f.x0, Y = my / f.s + f.y0; view.z = Math.max(1, Math.min(16, view.z * Math.exp(-e.deltaY * .0015))); const g = frame(); view.x = X - (mx - f.W / 2) / g.s; view.y = Y - (my - f.H / 2) / g.s; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); }, { passive: false });
   addEventListener("resize", () => D && size()); document.addEventListener("fullscreenchange", () => { wake(); if (D) setTimeout(size, 60); });
-  addEventListener("keydown", e => { if (!D || front && !live || /input|textarea/i.test(e.target.tagName) && e.target.id !== "hy-day") return; if (e.key === "ArrowLeft" && day > 0 && e.target.id !== "hy-day") { stop(); day--; show(); } if (e.key === "ArrowRight" && day < list.length - 1 && e.target.id !== "hy-day") { stop(); day++; show(); } });
+  addEventListener("keydown", e => { if (!D || front && !live || /input|textarea/i.test(e.target.tagName) && e.target.id !== "hy-day") return; if (e.key === "ArrowLeft" && day > 0 && e.target.id !== "hy-day") { stop(); fresh = false; day--; show(); } if (e.key === "ArrowRight" && day < list.length - 1 && e.target.id !== "hy-day") { stop(); fresh = false; day++; show(); } });
   const begin = () => fetch(home + "hycom.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(start).catch(() => { $("hy-note").textContent = "The maps could not be loaded. Try again in a few minutes."; });
   if (front && "IntersectionObserver" in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); begin(); } }, { rootMargin: "500px" }).observe(root); else begin();
 })();
