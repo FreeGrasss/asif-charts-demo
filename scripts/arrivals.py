@@ -16,15 +16,15 @@ KEEP = 400                                                    # days in the list
 
 
 def jaxa(text):
-    rows = list(csv.reader(io.StringIO(text))); years = [int(y) for y in rows[0][2:] if y.strip().isdigit()]; last = None
+    rows = list(csv.reader(io.StringIO(text))); years = [(n, int(y)) for n, y in enumerate(rows[0]) if n > 1 and y.strip().isdigit()]; last = None      # the other columns are averages
     for r in rows[1:]:
         if not (r and r[0].strip().isdigit()):
             continue
-        for y, v in zip(years, r[2:]):
+        for n, y in years:
             try:
-                if float(v) > 0:
+                if float(r[n]) > 0:
                     d = dt.date(y, int(r[0]), int(r[1])); last = max(last or d, d)
-            except ValueError:
+            except (ValueError, IndexError):
                 pass
     return last
 
@@ -68,6 +68,8 @@ def main():
         except Exception as e:
             print(f"[arrivals] {name}: no answer ({e!r})", file=sys.stderr)
             continue
+        if last and last > now.date():                        # never believe a day that is still to come
+            last = None
         if not last:
             print(f"[arrivals] {name}: no day found in the file", file=sys.stderr)
             continue
