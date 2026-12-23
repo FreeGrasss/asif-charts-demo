@@ -24,15 +24,14 @@
   <aside class="hy-side"><nav class="tabs" id="hy-poles" hidden><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
     <div id="hy-kinds" class="hy-kinds"></div></aside>
   <div class="hy-colours"><h3>Colours</h3><div class="hy-pals" id="hy-pals"></div>
-      <div class="hy-tune"><div class="hy-seas" id="hy-opts"><button data-o="flip">Turn round</button><button data-o="steps">In steps</button><button data-o="dark">Dark land</button></div>
-        <label>Colours from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label><button class="linkbtn" id="hy-reset">As it was</button></div></div>
+      <div class="hy-tune"><b>Contrast</b><label>from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label></div>
+      <div class="hy-tune" id="hy-opts"><label><input type="checkbox" data-o="dark"> Dark land</label><button class="linkbtn" id="hy-reset">Reset</button></div></div>
   </div>`;
   const canvas = $("hy-map"), ctx = canvas.getContext("2d"), box = $("hy-box"), stage = $("hy-stage"), R = 6371;
   const LANDS = [[186, 179, 164], [44, 47, 52]], SEA = [16, 36, 56], DEEP = [38, 56, 74];
   // colours, from low to high
   const PAL = {
     red: ["Thick is red", ["#173a86", "#2f73c4", "#74b9e8", "#cdeef6", "#fff4b8", "#fdc85c", "#f67f33", "#da2b20", "#930a1f", "#4a0012"]],
-    navy: ["Old Navy colours", ["#7d00c0", "#3b22e6", "#0080f7", "#00cde0", "#00bf55", "#a4e000", "#ffe500", "#ff9c00", "#ff3200", "#9c0000"]],
     ice: ["Ice blue", ["#0a2a5e", "#1c4f8f", "#3577b5", "#5d9dcd", "#8fc0df", "#bcdcec", "#dcedf5", "#ffffff"]],
     safe: ["For the colour-blind", ["#00224e", "#1f3b6d", "#4a536b", "#6c6d71", "#8e8978", "#b3a772", "#d9c85d", "#fee838"]],
     warm: ["Cold to warm", ["#1b2f7d", "#2f6fc4", "#79bbe8", "#d4eef4", "#fff2b5", "#fdb84f", "#ee6a2c", "#c21b1f", "#6b0016"]],
@@ -44,27 +43,20 @@
     strong: ["Strong contrast", ["#000000", "#0018a8", "#00a2ff", "#c8fbff", "#ffffff", "#ffee00", "#ff7a00", "#e00000", "#5a0000"]],
     stripes: ["Stripes", ["#06123a", "#8fd0ff", "#0b4fa8", "#d6f5ff", "#0c7a5b", "#d9f7a1", "#b88a00", "#fff3a0", "#c23a00", "#ffc4a0", "#8a0014", "#ffb3c8", "#3a0010"]],
     fire: ["Fire", ["#050000", "#5a0a00", "#b32000", "#f06000", "#ffb000", "#fff6c0"]],
-    lava: ["Lava", ["#000004", "#3b0f6f", "#8c2981", "#de4968", "#fe9f6d", "#fcfdbf"]],
-    sunset: ["Sunset", ["#0d0887", "#7e03a8", "#cc4778", "#f89540", "#f0f921"]],
-    gold: ["Green and gold", ["#440154", "#3b528b", "#21918c", "#5ec962", "#fde725"]],
-    night: ["Blue light", ["#05070f", "#10244d", "#1f5fa8", "#37b6d9", "#d8ffff"]],
-    copper: ["Copper", ["#1a0f0a", "#6b3a20", "#b8703f", "#f0b27a", "#fff0dd"]],
-    grey: ["Black and white", ["#0a0a0a", "#ffffff"]],
-    earth: ["Brown and green", ["#543005", "#bf812d", "#f6e8c3", "#f5f5f5", "#c7eae5", "#35978f", "#003c30"]],
-    violet: ["Purple and green", ["#40004b", "#9970ab", "#e7d4e8", "#f7f7f7", "#d9f0d3", "#5aae61", "#00441b"]] };
+    grey: ["Black and white", ["#0a0a0a", "#ffffff"]] };
   const K = {   // the maps: group, short name, the values on the scale (they sit at equal distances), colours to choose from, text
-    thick: ["Ice", "Thickness", [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5], ["red", "navy", "ice", "safe"], "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The old thick ice lies against Greenland and the Canadian islands."],
+    thick: ["Ice", "Thickness", [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5], ["red"], "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The old thick ice lies against Greenland and the Canadian islands."],
     open: ["Ice", "Opening: leads", [-10, -5, -2, 0, 2, 5, 10], ["two", "lead"], "Where the ice is pulled apart (red: leads open) and where it is pushed together (blue: ridges form). Worked out from the drift of the ice: how many percent the surface grows or shrinks in a day."],
-    drift: ["Ice", "Drift", [0, 5, 10, 15, 20, 30, 40, 60], ["speed", "red", "safe"], "How fast the ice moves, and where to. Winds do most of the work. The ice that goes out through Fram Strait, between Greenland and Svalbard, melts in the Atlantic."],
-    conc: ["Ice", "Concentration", [15, 30, 45, 60, 70, 80, 90, 95, 100], ["ice", "red", "safe"], "How much of the surface is covered with ice. Below 15% it doesn't count as ice."],
-    sss: ["The sea surface", "Salinity", [10, 20, 25, 28, 30, 31, 32, 33, 34, 35], ["salt", "warm", "safe"], "How salty the water at the surface is. The Siberian rivers make the shelves almost fresh; the Atlantic water that comes in is salt. Fresh water freezes more easily, and it keeps the warm salt water below."],
-    sst: ["The sea surface", "Temperature", [-1.8, -1, 0, 1, 2, 4, 6, 8, 10, 12], ["warm", "navy", "safe"], "The temperature of the water at the surface. Under the ice it is at the freezing point, about -1.8 °C."],
-    current: ["The sea surface", "Currents", [0, 5, 10, 15, 20, 30, 45, 60, 90], ["speed", "red", "safe"], "How fast the water at the surface flows, and where to. Look for the warm current along Norway and the cold one along East Greenland. This is the mean of a day, so the tides are out of it."],
-    ssh: ["The sea surface", "Sea level", [-1.2, -.8, -.6, -.4, -.2, 0, .2, .5, 1], ["two", "warm", "safe"], "How high the sea stands. The Beaufort Gyre is a low dome: the turning current gathers fresh water in the middle. This is the mean of a day; a storm still pushes the water up."],
-    t100: ["Under water", "Temperature, 100 m", [-1.8, -1.5, -1, 0, 1, 2, 4, 6, 8], ["warm", "navy", "safe"], "Just below the cold layer under the ice. In most of the Arctic it is still close to freezing here."],
-    t300: ["Under water", "Temperature, 300 m", [-1, -.5, 0, .5, 1, 1.5, 2, 3, 5, 7], ["warm", "navy", "safe"], "The Atlantic water: it comes in between Svalbard and Norway, sinks under the fresh cold water and flows around the whole Arctic Ocean. There is enough heat in it to melt all the ice, if it could reach it."],
-    t700: ["Under water", "Temperature, 700 m", [-1, -.5, 0, .25, .5, 1, 2, 4, 6], ["warm", "navy", "safe"], "The lower side of the Atlantic water."],
-    s100: ["Under water", "Salinity, 100 m", [31, 31.5, 32, 32.5, 33, 33.5, 34, 34.5, 35], ["salt", "warm", "safe"], "The fresh water of the Beaufort Gyre reaches deep; on the side of the Atlantic it is salt all the way up."] };
+    drift: ["Ice", "Drift", [0, 5, 10, 15, 20, 30, 40, 60], ["speed"], "How fast the ice moves, and where to. Winds do most of the work. The ice that goes out through Fram Strait, between Greenland and Svalbard, melts in the Atlantic."],
+    conc: ["Ice", "Concentration", [15, 30, 45, 60, 70, 80, 90, 95, 100], ["ice", "red"], "How much of the surface is covered with ice. Below 15% it doesn't count as ice."],
+    sss: ["The sea surface", "Salinity", [10, 20, 25, 28, 30, 31, 32, 33, 34, 35], ["salt"], "How salty the water at the surface is. The Siberian rivers make the shelves almost fresh; the Atlantic water that comes in is salt. Fresh water freezes more easily, and it keeps the warm salt water below."],
+    sst: ["The sea surface", "Temperature", [-1.8, -1, 0, 1, 2, 4, 6, 8, 10, 12], ["warm"], "The temperature of the water at the surface. Under the ice it is at the freezing point, about -1.8 °C."],
+    current: ["The sea surface", "Currents", [0, 5, 10, 15, 20, 30, 45, 60, 90], ["speed"], "How fast the water at the surface flows, and where to. Look for the warm current along Norway and the cold one along East Greenland. This is the mean of a day, so the tides are out of it."],
+    ssh: ["The sea surface", "Sea level", [-1.2, -.8, -.6, -.4, -.2, 0, .2, .5, 1], ["two"], "How high the sea stands. The Beaufort Gyre is a low dome: the turning current gathers fresh water in the middle. This is the mean of a day; a storm still pushes the water up."],
+    t100: ["Under water", "Temperature, 100 m", [-1.8, -1.5, -1, 0, 1, 2, 4, 6, 8], ["warm"], "Just below the cold layer under the ice. In most of the Arctic it is still close to freezing here."],
+    t300: ["Under water", "Temperature, 300 m", [-1, -.5, 0, .5, 1, 1.5, 2, 3, 5, 7], ["warm"], "The Atlantic water: it comes in between Svalbard and Norway, sinks under the fresh cold water and flows around the whole Arctic Ocean. There is enough heat in it to melt all the ice, if it could reach it."],
+    t700: ["Under water", "Temperature, 700 m", [-1, -.5, 0, .25, .5, 1, 2, 4, 6], ["warm"], "The lower side of the Atlantic water."],
+    s100: ["Under water", "Salinity, 100 m", [31, 31.5, 32, 32.5, 33, 33.5, 34, 34.5, 35], ["salt"], "The fresh water of the Beaufort Gyre reaches deep; on the side of the Atlantic it is salt all the way up."] };
   for (const k of ["thick", "open", "drift", "conc"]) K["S_" + k] = [K[k][0], K[k][1], K[k][2], K[k][3], K[k][4]];
   K.S_thick[4] = "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The thickest ice lies in the west of the Weddell Sea, against the Antarctic Peninsula.";
   K.S_drift[4] = "How fast the ice moves, and where to. Along the coast it drifts to the west; further out, in the belt of the west winds, to the east.";
@@ -76,10 +68,10 @@
   const daysOf = k => mode === "year" && D.fields[k].year ? D.fields[k].year : D.fields[k].days || D.days;
   const ramp = (p, x) => { const c = PAL[p][1], f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
-  const choices = k => [...K[k][3], ...Object.keys(PAL).filter(p => !K[k][3].includes(p) && p !== "lead")];   // the ones that suit this map first
+  const choices = k => [...new Set([...K[k][3], "strong", "rainbow", "stripes", "fire", "ice", "safe", "grey"])].slice(0, 8);   // its own colours first; eight is enough (Freegrass)
   const palette = k => choices(k).includes(colours[k]) ? colours[k] : K[k][3][0];
-  // the place on the scale (0 to 1) to a colour, with the settings of the visitor: in steps, a part of the scale, turned round
-  const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1], n = K[k][2].length - 1; if (look.steps) x = Math.min(n - 1, Math.floor(x * n + 1e-6)) / (n - 1); x = Math.max(0, Math.min(1, (x - a) / (b - a))); return ramp(palette(k), look.flip ? 1 - x : x); };
+  // the place on the scale (0 to 1) to a colour; the visitor can put all the colours on a part of the scale, for more contrast
+  const tone = (k, x) => { const [a, b] = look.range[k] || [0, 1]; return ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a)))); };
   const load = (d, k, small) => { const id = `${d}/${k}${small ? "_s" : ""}`; if (cache.has(id)) return cache.get(id);
     const p = new Promise((ok, no) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = no; im.onload = () => { const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0); ok({ n: c.width, px: x.getImageData(0, 0, c.width, c.height).data }); }; im.src = `${home}${id}.webp?v=${encodeURIComponent(D.updated)}`; });
     p.catch(() => cache.delete(id)); cache.set(id, p); const big = [...cache.keys()].filter(q => !q.endsWith("_s")); if (big.length > 48) cache.delete(big[0]); return p; };
@@ -110,7 +102,7 @@
   const scale = () => { const S = K[key][2], F = D.fields[key], g = []; for (let i = 0; i < 200; i++) g.push(`rgb(${tone(key, (i + .5) / 200).map(Math.round)}) ${i / 2}% ${(i + 1) / 2}%`);
     $("hy-scale").innerHTML = `<div class="hy-bar" style="background:linear-gradient(90deg,${g.join(",")})"></div><div class="hy-ticks">${S.map(v => `<span>${String(v).replace("-", "−")}</span>`).join("")}</div>`; $("hy-unit").textContent = F.unit; };
   const tell = () => { const d = list[day], late = D.now && d > (D.run || D.now); $("hy-title").innerHTML = `${D.fields[key].name}<span${late ? ' class="ahead"' : ""}>${long(d)}${late ? " · forecast" : ""}</span>`; $("hy-day").max = list.length - 1; $("hy-time").hidden = list.length < 2; $("hy-modes").hidden = !D.fields[key].year; $("hy-modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === mode)); $("hy-date").innerHTML = `<b>${long(d)}</b>${late ? " · forecast" : ""}<span>${D.fields[key].name}</span>`; $("hy-text").textContent = K[key][4]; $("hy-day").value = day; $("hy-arrows").hidden = !vector(key); $("hy-arrows").setAttribute("aria-pressed", arrows);
-    $("hy-pals").innerHTML = choices(key).map(p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${PAL[p][1].join(",")})"></i>${p === "red" && !key.endsWith("thick") ? "Blue to red" : PAL[p][0]}</button>`).join(""); $("hy-opts").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", !!look[b.dataset.o])); const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
+    $("hy-pals").innerHTML = choices(key).map(p => `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${PAL[p][1].join(",")})"></i>${p === "red" && !key.endsWith("thick") ? "Blue to red" : PAL[p][0]}</button>`).join(""); $("hy-opts").querySelector("input").checked = !!look.dark; const [lo, hi] = look.range[key] || [0, 1]; $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
   let turn = 0;
   const show = async () => { const t = ++turn; tell(); box.classList.add("busy"); try { const p = await load(list[day], key); if (t !== turn) return; pic = p; painted = paint(key, p); draw(); $("hy-note").textContent = ""; } catch (e) { if (t === turn) $("hy-note").textContent = "This map could not be loaded."; } if (t === turn) box.classList.remove("busy"); };
   const thumbs = async () => { for (const c of document.querySelectorAll("#hy-kinds canvas, #hy-poles canvas")) { const k = c.dataset.c; try { const p = await load(D.now || D.days[D.days.length - 1], k, true), q = paint(k, p); c.width = c.height = q.width; c.getContext("2d").drawImage(q, 0, 0); } catch (e) { } } };
@@ -132,7 +124,7 @@
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { stop(); choose(null, b.dataset.m); show(); } };
   $("hy-pals").onclick = e => { const b = e.target.closest("[data-p]"); if (!b) return; colours[key] = b.dataset.p; recolour(); thumbs(); };
   const recolour = () => { try { localStorage.setItem("hycom-colours", JSON.stringify(colours)); localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } tell(); if (pic) { painted = paint(key, pic); draw(); } };
-  $("hy-opts").onclick = e => { const b = e.target.closest("[data-o]"); if (b) { look[b.dataset.o] = !look[b.dataset.o]; recolour(); thumbs(); } };
+  $("hy-opts").querySelector("input").onchange = e => { look.dark = e.target.checked; recolour(); thumbs(); };
   const reach = e => { let a = +$("hy-lo").value, b = +$("hy-hi").value; if (b - a < 5) { if (e.target.id === "hy-lo") a = b - 5; else b = a + 5; } a = Math.max(0, Math.min(95, a)); b = Math.max(a + 5, b); look.range[key] = [a / 100, b / 100]; recolour(); };
   $("hy-lo").oninput = $("hy-hi").oninput = reach; $("hy-lo").onchange = $("hy-hi").onchange = () => thumbs();
   $("hy-reset").onclick = () => { delete colours[key]; look = { range: { ...look.range } }; delete look.range[key]; recolour(); thumbs(); };
