@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Calmer buttons",
+    "note": "All buttons on the site are smaller and quieter: a row of choices is one soft bar in which only the chosen one lights up.",
+    "page": "globe.html",
+    "more": "Every choice used to be a box of its own, all equally loud. On the globe there is now a list with the colours of each map beside its name, and a button for the speed of the film."
+   },
+   {
     "what": "The globe",
     "note": "The whole Earth to spin, zoom and play: wind, temperature, jet stream, rain, moisture, pressure and snow, and also methane, CO2, carbon monoxide, ozone, smoke and dust.",
     "page": "globe.html",
