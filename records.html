@@ -6,7 +6,7 @@
 <title>Lows and highs | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="How many days of this year the sea ice was the lowest, or the highest, for the date since satellite measurements began: Arctic, Antarctic and global, from JAXA and NSIDC, against every earlier year.">
-<link rel="stylesheet" href="style.css?v=20261224j">
+<link rel="stylesheet" href="style.css?v=20261224k">
 </head>
 <body>
 
@@ -40,6 +40,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
+<script src="rows.js?v=1"></script>
 <script>
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"})[n % 10] || "th");
   const place = (rank, of) => rank === 1 ? "lowest" : rank === of ? "highest" : rank <= of / 2 ? ord(rank) + " lowest" : ord(of - rank + 1) + " highest";
@@ -49,8 +50,8 @@
     const y = d.year, cur = s.per_year[s.per_year.length - 1];
     const best = [...s.per_year].sort((a, b) => b.low_ytd - a.low_ytd).slice(0, 8);
     if (!best.includes(cur)) best.push(cur);
-    const rows = best.map(r => `<tr${r.year === y ? ' class="now"' : ""}><td>${r.year}</td><td class="num">${r.low_ytd}</td><td class="num">${r.year === y ? "…" : r.low}</td><td class="num">${r.high_ytd}</td><td class="num">${r.year === y ? "…" : r.high}</td></tr>`).join("");
-    const months = s.months.map(m => `<tr><td>${m.month}${m.so_far ? ` <span class="sub">so far, ${m.days} days</span>` : ""}</td><td class="num">${fmt(m.mean)}</td><td>${place(m.rank, m.of)} of ${m.of}</td><td class="num">${fmt(m.low)} <span class="sub">${m.low_year}</span></td><td class="num">${fmt(m.high)} <span class="sub">${m.high_year}</span></td></tr>`).join("");
+    const rows = best.map(r => `<tr${r.low_m ? ` class="pick${r.year === y ? " now" : ""}" data-y="${r.year}" tabindex="0" title="Click: in which months"` : r.year === y ? ' class="now"' : ""}><td>${r.year}</td><td class="num">${r.low_ytd}</td><td class="num">${r.year === y ? "…" : r.low}</td><td class="num">${r.high_ytd}</td><td class="num">${r.year === y ? "…" : r.high}</td></tr>`).join("");
+    const months = s.months.map(m => `<tr${m.all ? ` class="pick" data-m="${m.month}" tabindex="0" title="Click: this month in every year"` : ""}><td>${m.month}${m.so_far ? ` <span class="sub">so far, ${m.days} days</span>` : ""}</td><td class="num">${fmt(m.mean)}</td><td>${place(m.rank, m.of)} of ${m.of}</td><td class="num">${fmt(m.low)} <span class="sub">${m.low_year}</span></td><td class="num">${fmt(m.high)} <span class="sub">${m.high_year}</span></td></tr>`).join("");
     const hold = list => list.map(h => `<li><b>${h[0]}</b> <span>${h[1]} days</span></li>`).join("");
     const mlow = s.monthly_lows.find(m => m[0] === y);
     const when = new Date(s.last_date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
@@ -74,11 +75,11 @@
         <caption>Against earlier years, up to the same date</caption>
         <thead><tr><th>Year</th><th class="num">Days lowest<span class="sub">to this date</span></th><th class="num">Days lowest<span class="sub">whole year</span></th><th class="num">Days highest<span class="sub">to this date</span></th><th class="num">Days highest<span class="sub">whole year</span></th></tr></thead>
         <tbody>${rows}</tbody></table>
-        <p class="note">The eight years with the most days lowest for the date up to ${when}, and ${y}. A day counts when it was lower than the same date in every year before it.</p></div></div>
+        <p class="note">The eight years with the most days lowest for the date up to ${when}, and ${y}. Click a year to see in which months. A day counts when it was lower than the same date in every year before it.</p></div></div>
       <div class="card"><div class="table-wrap"><table class="data plain">
         <caption>Month by month in ${y}, million km²</caption>
         <thead><tr><th>Month</th><th class="num">Average</th><th>Place</th><th class="num">Lowest<span class="sub">other year</span></th><th class="num">Highest<span class="sub">other year</span></th></tr></thead>
-        <tbody>${months}</tbody></table></div></div>
+        <tbody>${months}</tbody></table><p class="note">Click a month to see it in every year.</p></div></div>
       <div class="card"><div class="table-wrap">
         <p class="cap">Who holds each date now</p>
         <p class="note">Of the 365 dates of the year, how many have their lowest value in which year.</p>
@@ -100,6 +101,12 @@
       pick.querySelectorAll("button").forEach(b => b.addEventListener("click", () => show(r.key, b.dataset.k)));
       body.innerHTML = series(s, d, r.name)
         + (r.strip ? `<div class="panel-head" style="margin-top:2rem"><h2>All sources side by side</h2><span class="src">${r.name}, ${d.year}</span></div><div class="grid">${img(r.strip, r.name + " sea ice this year, day by day: its place among all years")}</div>` : "");
+      const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      body.querySelectorAll("table.data").forEach(t => openRows(t, row => {
+        if (row.dataset.y) { const q = s.per_year.find(x => x.year === +row.dataset.y), n = q.low_m.reduce((a, b) => a + b, 0), top = q.low_m.indexOf(Math.max(...q.low_m)), any = q.high_m.some(v => v);
+          return `<p class="df-lead"><b>${q.year}: the months of those days.</b> ${n ? `Most of them were in ${LONG[top]}: ${q.low_m[top]} days.` : "It had no day that was the lowest for its date."}</p>${[["Lowest", q.low_m, "225,6,0"], ...(any ? [["Highest", q.high_m, "47,111,168"]] : [])].map(([w, v, c]) => `${any ? `<p class="rc-w">${w} for the date</p>` : ""}<div class="rc-months">${v.map((x, i) => `<span style="background:rgba(${c},${(x / 31 * .55 + .04).toFixed(2)})">${M[i]}<b>${x || "·"}</b></span>`).join("")}</div>`).join("")}<p class="note">Days in every month that were ${any ? "lower or higher" : "lower"} than the same date in all the years before ${q.year}. ${q.year === d.year ? "This year up to now." : "The whole year."}</p>`; }
+        const m = s.months.find(x => x.month === row.dataset.m), order = [...m.all].sort((a, b) => a[1] - b[1]), name = LONG[M.indexOf(m.month)];
+        return `<p class="df-lead"><b>${name}${m.so_far ? `, the first ${m.days} days` : ""}, in every year.</b> The five lowest: ${order.slice(0, 5).map(q => `${q[0]} (${q[1].toFixed(2)})`).join(", ")}.</p>${yearChart([{ name: "", points: m.all }], { unit: "million km²", trend: 1, now: d.year, label: name + " in every year" })}<p class="note">Mean ${s.metric} of the month. Red: ${d.year}. The broken line is the straight line through all years.</p>`; }));
       history.replaceState(null, "", "#" + r.key + "/" + slug(s.key));
     };
     tabs.innerHTML = d.regions.map(r => `<button class="tab" role="tab" data-k="${r.key}">${r.name}</button>`).join("");

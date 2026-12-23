@@ -218,12 +218,13 @@ def analyse(s, year):
     n_years = t.notna().sum(axis=1)
     lows, highs = at_the_time(t, True), at_the_time(t, False)
     upto = t.index <= last_d
-    per_year = []
+    per_year, month_of = [], (pd.Timestamp("2023-01-01") + pd.to_timedelta(t.index - 1, unit="D")).month
     for y in t.columns:
         if y < SHOW_FROM:
             continue
         per_year.append({"year": int(y), "low_ytd": int(lows.loc[upto, y].sum()), "low": int(lows[y].sum()),
-                         "high_ytd": int(highs.loc[upto, y].sum()), "high": int(highs[y].sum())})
+                         "high_ytd": int(highs.loc[upto, y].sum()), "high": int(highs[y].sum()),
+                         "low_m": [int(lows[y].values[month_of == m].sum()) for m in range(1, 13)], "high_m": [int(highs[y].values[month_of == m].sum()) for m in range(1, 13)]})
     # who holds each date now
     hold_low = t.idxmin(axis=1).dropna().astype(int).value_counts()
     hold_high = t.idxmax(axis=1).dropna().astype(int).value_counts()
@@ -265,7 +266,8 @@ def analyse(s, year):
         months.append({"month": MONTHS[m - 1], "so_far": bool(running), "days": int(last.day) if running else None,
                        "mean": round(float(mean[year]) / 1e6, 3), "rank": r_low, "of": int(len(mean)),
                        "low_year": int(others.idxmin()), "low": round(float(others.min()) / 1e6, 3),
-                       "high_year": int(others.idxmax()), "high": round(float(others.max()) / 1e6, 3)})
+                       "high_year": int(others.idxmax()), "high": round(float(others.max()) / 1e6, 3),
+                       "all": [[int(y), round(float(v) / 1e6, 2)] for y, v in mean.items()]})
     # new monthly lows per year, whole months only
     full = sd.groupby([sd.index.year, sd.index.month]).agg(["mean", "count"])
     full = full[full["count"] >= 25]["mean"].unstack()
@@ -413,7 +415,7 @@ def main():
         print("[records] nothing could be made; keeping the previous output")
         return
     with open(os.path.join(OUT, "records.json"), "w") as f:
-        json.dump(result, f, indent=1)
+        json.dump(result, f, separators=(",", ":"))
     print("[records] done")
 
 

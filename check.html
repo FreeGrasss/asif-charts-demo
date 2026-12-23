@@ -6,7 +6,7 @@
 <title>How the site is checked | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Every day the site lays its own numbers beside the numbers the institutes publish, and lists the mistakes that were found and fixed.">
-<link rel="stylesheet" href="style.css?v=20261224j">
+<link rel="stylesheet" href="style.css?v=20261224k">
 </head>
 <body>
 
@@ -53,6 +53,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
+<script src="rows.js?v=1"></script>
 <script>
   const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   fetch("charts/check/check.json", { cache: "no-store" }).then(r => r.json()).then(d => {
@@ -64,26 +65,26 @@
     set("ck-updated", "Checked " + d.updated);
     const f = v => v == null ? "–" : (Number.isInteger(v) ? v : v.toFixed(3));
     let group = "";
-    document.querySelector("#ck-table tbody").innerHTML = d.checks.map(c => {
+    document.querySelector("#ck-table tbody").innerHTML = d.checks.map((c, i) => {
       const head = c.group !== group ? `<tr><td colspan="5"><b>${esc(group = c.group)}</b></td></tr>` : "";
-      return head + `<tr><td><span class="dot ${c.diff == null ? "" : c.ok ? "on" : "off"}"${c.diff == null ? ' style="background:#b8c4cf"' : ""}></span>${esc(c.what)}${c.note ? `<span class="sub">${esc(c.note)}</span>` : ""}</td>
+      return head + `<tr class="pick" data-i="${i}" tabindex="0" title="Click: how this is checked"><td><span class="dot ${c.diff == null ? "" : c.ok ? "on" : "off"}"${c.diff == null ? ' style="background:#b8c4cf"' : ""}></span>${esc(c.what)}${c.note ? `<span class="sub">${esc(c.note)}</span>` : ""}</td>
         <td class="num">${f(c.ours)}</td><td class="num">${f(c.theirs)}</td><td class="num">${c.diff == null ? "–" : (c.diff > 0 ? "+" : "") + f(c.diff)}</td><td>${c.tolerance ? "±" + c.tolerance : "none"} <span class="sub">${esc(c.unit)}</span></td></tr>`; }).join("");
-    set("ck-note", "Green: within what is allowed. Red: not. Grey: could not be compared today. A small difference is allowed where the site rounds or where NSIDC works out its monthly value a little differently." + ((d.not_checked || []).length ? " Not reached today: " + d.not_checked.join("; ") + "." : ""));
+    const DAY = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv", SOUTH = DAY.replace("north", "south").replace("N_", "S_"), OSI = q => `https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_${q}_nh_sii-v3p0_daily.txt`;
+    const HOW = { "Daily values": ["The newest day in the file behind our charts.", "The same day in the institute's own file, fetched again.", "Only the last digit may differ, from rounding."],
+      "Monthly means": ["The mean of all the daily values of the month in our file.", "The value for the month that NSIDC publishes itself, in another file.", "NSIDC works out its month a little differently, so a small difference is normal. A missing day or a wrong unit would be far outside this."],
+      "Place among all years": ["The place that the page Lows & highs gives.", "Counted again from the institute's file: how many years since 1979 had less ice on this date.", "Nothing is allowed here: a place is right or wrong."],
+      "Global": ["The number on the page Global sea ice.", "NSIDC's Arctic file and Antarctic file, added up again.", "Only the last digit may differ, from rounding."] };
+    openRows(document.getElementById("ck-table"), row => { const c = d.checks[row.dataset.i], h = HOW[c.group], w = c.what, m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].findIndex(x => w.includes(x)) + 1;
+      const files = c.group === "Global" ? [["NSIDC, Arctic", DAY], ["NSIDC, Antarctic", SOUTH]] : c.group === "Monthly means" ? [["NSIDC, by month", `https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_${String(m).padStart(2, "0")}_extent_v4.0.csv`]] : w.startsWith("JAXA") ? [["JAXA", "https://ads.nipr.ac.jp/vishop/data/SeaIceExtentGraph/seasonal_n.csv"]] : w.startsWith("OSI") ? [["OSI SAF", OSI(/area/.test(w) ? "area" : "extent")]] : [["NSIDC", DAY]];
+      return `<dl class="ck-story">${h ? `<dt>On this site</dt><dd>${esc(h[0])}</dd><dt>In the source</dt><dd>${esc(h[1])}</dd><dt>What is allowed</dt><dd>${esc(h[2])}</dd>` : ""}</dl><p class="ck-links">${files.map(f => `<a href="${f[1]}">The file itself: ${f[0]} →</a>`).join("")}<a href="https://github.com/FreeGrasss/asif-charts-demo/blob/main/scripts/check.py">The code of the check →</a></p>`; });
+    set("ck-note", "Click a row to see how it is checked, and to open the source file yourself. Green: within what is allowed. Red: not. Grey: could not be compared today. A small difference is allowed where the site rounds or where NSIDC works out its monthly value a little differently." + ((d.not_checked || []).length ? " Not reached today: " + d.not_checked.join("; ") + "." : ""));
   }).catch(() => { document.getElementById("ck-status").remove(); document.querySelector("#ck-table tbody").innerHTML = '<tr><td colspan="5">The first check is being made. Check back soon.</td></tr>'; });
   fetch("data/corrections.json", { cache: "no-store" }).then(r => r.json()).then(list => {
     const body = document.querySelector("#ck-fixed tbody"), day = x => new Date(x + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
     body.innerHTML = list.map((x, i) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td class="ck-day">${day(x.date)}</td><td><b>${esc(x.where)}</b><br>${esc(x.what)}</td></tr>`).join("");
-    const toggle = row => {
-      const was = row.classList.contains("open"), x = list[row.dataset.i];
-      body.querySelectorAll("tr.detail").forEach(r => r.remove()); body.querySelectorAll("tr.open").forEach(r => { r.classList.remove("open"); r.setAttribute("aria-expanded", "false"); });
-      if (was) return;
-      row.classList.add("open"); row.setAttribute("aria-expanded", "true");
-      const part = (name, t) => t ? `<dt>${name}</dt><dd>${esc(t)}</dd>` : "";
-      row.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="2"><dl class="ck-story">${part("Why it went wrong", x.why)}${part("What was affected", x.effect)}${part("How it was found", x.found)}${part("How it was fixed", x.fix)}</dl>
-        <p class="ck-links">${x.page ? `<a href="${esc(x.page[1])}">See it now: ${esc(x.page[0])} →</a>` : ""}${x.code ? `<a href="${esc(x.code[1])}">The change in the code (${esc(x.code[0])}) →</a>` : ""}</p></td></tr>`);
-    };
-    body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
-    body.addEventListener("keydown", e => { const row = e.target.closest("tr.pick"); if (row && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(row); } });
+    openRows(document.getElementById("ck-fixed"), row => { const x = list[row.dataset.i], part = (name, t) => t ? `<dt>${name}</dt><dd>${esc(t)}</dd>` : "";
+      return `<dl class="ck-story">${part("Why it went wrong", x.why)}${part("What was affected", x.effect)}${part("How it was found", x.found)}${part("How it was fixed", x.fix)}</dl>
+        <p class="ck-links">${x.page ? `<a href="${esc(x.page[1])}">See it now: ${esc(x.page[0])} →</a>` : ""}${x.code ? `<a href="${esc(x.code[1])}">The change in the code (${esc(x.code[0])}) →</a>` : ""}</p>`; });
   }).catch(() => {});
 </script>
 <script src="lightbox.js?v=9"></script>

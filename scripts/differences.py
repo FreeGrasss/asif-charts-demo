@@ -91,8 +91,20 @@ def september(ext):
     for name in ["NSIDC", "JAXA", "OSI SAF", "Bremen"]:
         v = mean[name].dropna(); slope = np.polyfit(v.index, v, 1)[0]
         rows.append({"name": name, "from": int(v.index.min()), "to": int(v.index.max()), "mean": round(float(v.loc[FIRST:LAST].mean()), 2),
-                     "trend": round(float(slope * 10), 2), "lowest": [int(y) for y in v.nsmallest(3).index]})
+                     "trend": round(float(slope * 10), 2), "lowest": [int(y) for y in v.nsmallest(3).index],
+                     "years": [[int(y), round(float(q), 2)] for y, q in v.items()]})
     return rows
+
+
+def by_year(minus):
+    """What opens behind a row of the two tables: the mean distance in March and in September, for every year."""
+    out = {}
+    for name in minus:
+        s = minus[name].dropna(); out[name] = {}
+        for word, m in (("march", 3), ("september", 9)):
+            g = s[s.index.month == m]; g = g.groupby(g.index.year).agg(["mean", "count"])
+            out[name][word] = [[int(y), round(float(r["mean"]), 2)] for y, r in g.iterrows() if r["count"] >= 12 and y >= 1979]
+    return out
 
 
 def pairs(ext, day):
@@ -124,6 +136,9 @@ def main():
     spread = (whole.max(axis=1) - whole.min(axis=1)).to_frame("spread")
     data = {"day": str(day.date()), "years": [FIRST, LAST], "now": {k: round(float(v), 3) for k, v in now.items()},
             "extent": months(minus(ext)), "area": months(minus(area)), "spread": months(spread)["spread"], "september": sept, "year": this}
+    gap = lambda t: t.sub(t["NSIDC"], axis=0).drop(columns="NSIDC")
+    full = ext.dropna()
+    data["extent_years"] = by_year(gap(ext).assign(spread=full.max(axis=1) - full.min(axis=1))); data["area_years"] = by_year(gap(area))
     try:
         h = pd.read_csv("volume/hycom_volume_all.csv", parse_dates=["date"]).set_index("date")
         if day in h.index:
@@ -132,7 +147,8 @@ def main():
         v = pd.read_csv("thickness/volume.csv", parse_dates=["date"]).set_index("date")["volume"]
         both = pd.DataFrame({"satellite": v, "hycom": h["volume"]}).dropna()
         m = both.groupby(both.index.to_period("M")).agg(["mean", "count"])
-        data["volume"] = [{"month": str(p), "satellite": round(float(r[("satellite", "mean")]), 1), "hycom": round(float(r[("hycom", "mean")]), 1), "days": int(r[("hycom", "count")])}
+        data["volume"] = [{"month": str(p), "satellite": round(float(r[("satellite", "mean")]), 1), "hycom": round(float(r[("hycom", "mean")]), 1), "days": int(r[("hycom", "count")]),
+                           "list": [[str(d.date()), round(float(q["satellite"]), 1), round(float(q["hycom"]), 1)] for d, q in both[both.index.to_period("M") == p].iterrows()]}
                           for p, r in m.iterrows() if r[("hycom", "count")] >= 3]
     except Exception as e:
         print(f"[differences] the model: {e}")

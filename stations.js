@@ -58,9 +58,16 @@
       const holes = s => s.year.missing > 8, sure = placed.filter(s => s.year.place === 1 && gap(s) >= .3 && !holes(s)), close = placed.filter(s => Math.abs(gap(s)) < .3 && !holes(s)), lead = close.filter(s => s.year.place === 1), chase = close.filter(s => s.year.place > 1), names = l => l.map(s => "<b>" + s.name + "</b>").join(", ").replace(/, ([^,]*)$/, " and $1");
       const whole = y.to > 364, till = new Date(Date.UTC(2001, 0, y.to)).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
       document.getElementById("st-yearhead").textContent = whole ? `Was ${y.year} the warmest year?` : `Is ${y.year} the warmest year?`;
-      document.getElementById("st-yearline").innerHTML = `${whole ? "The whole of" : "Up to " + till + ","} ${y.year} ${sure.length ? `is the warmest of all measured years at ${names(sure)}` : "is not clearly the warmest at any station"}. ${lead.length ? `At ${names(lead)} it is in front, but too close to call. ` : ""}${chase.length ? `At ${names(chase)} it is within 0.3 degrees of the warmest. ` : ""}It was warmer than normal at ${placed.filter(s => s.year.anomaly > 0).length} of the ${placed.length} stations that can be compared.`;
+      document.getElementById("st-yearline").innerHTML = `${whole ? "The whole of" : "Up to " + till + ","} ${y.year} ${sure.length ? `is the warmest of all measured years at ${names(sure)}` : "is not clearly the warmest at any station"}. ${lead.length ? `At ${names(lead)} it is in front, but too close to call. ` : ""}${chase.length ? `At ${names(chase)} it is within 0.3 degrees of the warmest. ` : ""}It was warmer than normal at ${placed.filter(s => s.year.anomaly > 0).length} of the ${placed.length} stations that can be compared. <b>Click a station</b> for every year.`;
       document.querySelector("#st-year tbody").innerHTML = placed.map(s => { const q = s.year, near = Math.abs(gap(s)) < .3, odd = holes(s);
-        return `<tr><td><b>${s.name}</b><span class="sub">${s.region}</span></td><td>${q.place === 1 ? (odd ? "warmest" : "<b>warmest</b>") : th(q.place) + " warmest"}<span class="sub">of ${q.of} years since ${q.since}${near && !odd ? " · too close to call" : ""}${odd ? `<br>not a fair place: ${q.missing} of the ${q.recent} years since 1991 are missing` : ""}</span></td><td class="num">${t(q.mean)}</td><td class="num"${colour(q.anomaly)}>${sign(q.anomaly)}</td><td>${q.warmest}<span class="sub">${sign(q.warmest_anomaly)}</span></td></tr>`; }).join("");
+        return `<tr class="pick" data-w="${s.icao}" tabindex="0" title="Click for every year"><td><b>${s.name}</b><span class="sub">${s.region}</span></td><td>${q.place === 1 ? (odd ? "warmest" : "<b>warmest</b>") : th(q.place) + " warmest"}<span class="sub">of ${q.of} years since ${q.since}${near && !odd ? " · too close to call" : ""}${odd ? `<br>not a fair place: ${q.missing} of the ${q.recent} years since 1991 are missing` : ""}</span></td><td class="num">${t(q.mean)}</td><td class="num"${colour(q.anomaly)}>${sign(q.anomaly)}</td><td>${q.warmest}<span class="sub">${sign(q.warmest_anomaly)}</span></td></tr>`; }).join("");
+      let table; const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      openRows(document.getElementById("st-year"), r => (table = table || fetch("charts/stations/monthly.csv", { cache: "no-store" }).then(x => { if (!x.ok) throw new Error("monthly"); return x.text(); }).then(x => x.trim().split("\n").slice(1).map(l => l.split(",")))).then(all_ => {
+        const s = all.find(x => x.icao === r.dataset.w), mine = all_.filter(l => l[0] === s.icao).map(l => [+l[1], l.slice(2, 14).map(v => v === "" || v == null ? null : +v)]), now = mine.find(l => l[0] === y.year); let k = 0; if (now) while (k < 12 && now[1][k] != null) k++;
+        if (k < 1) return '<p class="note">The months of this year are not complete here yet.</p><p class="ck-links"><a href="#' + s.icao + '">Everything about ' + s.name + ' →</a></p>';
+        const pts = mine.filter(l => l[1].slice(0, k).every(v => v != null)).map(l => [l[0], Math.round(l[1].slice(0, k).reduce((a, b) => a + b, 0) / k * 10) / 10]), full = []; for (let v = pts[0][0]; v <= pts[pts.length - 1][0]; v++) full.push(pts.find(p => p[0] === v) || [v, null]);
+        const top = [...pts].sort((a, b) => b[1] - a[1]).slice(0, 5), ten = (a, b) => { const v = pts.filter(p => p[0] >= a && p[0] <= b); return v.length > 6 ? v.reduce((q, p) => q + p[1], 0) / v.length : null; }, e = ten(1961, 1990), l = ten(y.year - 9, y.year);
+        return `<p class="df-lead"><b>${s.name}: ${k === 12 ? "every whole year" : k === 1 ? "every January" : `January to ${LONG[k - 1]} of every year`}.</b> The warmest five: ${top.map(p => `${p[0]} (${t(p[1])})`).join(", ")}.${e != null && l != null ? ` The last ten years were ${Math.abs(l - e).toFixed(1)} degrees ${l > e ? "warmer" : "colder"} than 1961-1990.` : ""}</p>${yearChart([{ name: "", points: full }], { unit: "°C", now: y.year, label: s.name + ", mean temperature of every year" })}<p class="note">The mean of whole months only${k < 12 ? `, so the place can differ a little from the table, which goes on to ${till}` : ""}. Red: ${y.year}. A gap is a year with a month missing.</p><p class="ck-links"><a href="#${s.icao}">Everything about ${s.name} →</a></p>`; }));
     }
     // silent: nothing heard for more than a day (the South Pole is normally quiet for six hours at a time)
     const utc = x => Date.parse(x.replace(" ", "T") + "Z");
@@ -187,22 +194,18 @@
         timechart(el, { title: "Any year, any period", start: "jan", years: 1, warm: 1, pick: [year - 1, year - 2, year - 10], series }, "station");
       }).catch(e => { console.error(e); el.remove(); });
     };
-    // an open station is long: a button that stays in view closes it, and so do a double click and Escape
-    const shutter = document.createElement("button"); shutter.className = "st-close"; shutter.hidden = true; document.body.append(shutter);
-    const watch = new IntersectionObserver(x => { shutter.hidden = !open || !x[x.length - 1].isIntersecting; });
+    // an open station is long: the cross that stays in view (rows.js) closes it, and so do a double click and Escape
     const close = () => { const row = open && body.querySelector(`tr.pick[data-id="${open}"]`); if (!row) return; toggle(row);
       const q = row.getBoundingClientRect(); if (q.top < 0 || q.bottom > innerHeight) row.scrollIntoView({ block: "center" }); };
-    shutter.onclick = close;
     body.addEventListener("dblclick", e => { if (!e.target.closest(".st-detail") || e.target.closest("a, button, input, select, label, .timechart svg")) return; getSelection().removeAllRanges(); close(); });      // in the big chart a double click is full screen
     document.addEventListener("keydown", e => { if (e.key === "Escape" && open && !document.fullscreenElement && !document.querySelector(".zoom.open")) close(); });
     const toggle = row => {
       const id = row.dataset.id, was = open === id;
       body.querySelectorAll("tr.detail").forEach(x => x.remove()); body.querySelectorAll("tr.pick.open").forEach(x => x.classList.remove("open"));
-      open = was ? null : id; shutter.hidden = true; watch.disconnect();
+      open = was ? null : id;
       if (was) return;
-      shutter.innerHTML = `✕ Close<span> ${all.find(s => s.icao === id).name}</span>`;
       row.classList.add("open");
-      row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="7"><p class="note">Loading the measurements…</p></td></tr>'); watch.observe(body.querySelector("tr.detail"));
+      row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="7"><p class="note">Loading the measurements…</p></td></tr>');
       const put = x => { const cell = body.querySelector("tr.detail td"); if (!cell || open !== id) return; cell.innerHTML = x;
         const box = cell.querySelector(".st-detail"), wrap = cell.closest(".table-wrap"); if (box) box.style.width = Math.min(cell.clientWidth, wrap.clientWidth) - 24 + "px"; };
       load().then(f => { const s = all.find(s => s.icao === id); put(detail(s, f)); const box = body.querySelector("tr.detail .st-detail"); if (box && open === id) extras(box, s, f[3]); }).catch(e => { console.error(e); put('<p class="note">The measurements could not be loaded.</p>'); });

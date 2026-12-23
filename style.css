@@ -514,9 +514,10 @@ html { scroll-padding-top: 1rem; }
 @media (max-width: 760px) { .st-detail > .st-where { float: none; display: block; margin: 0 auto .6rem; } }
 
 
-.st-close { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 39; max-width: calc(100vw - 13rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: inherit; font-weight: 600; font-size: .92rem; color: #fff; background: #13293d; border: 0; border-radius: 999px; padding: .7rem 1.2rem; cursor: pointer; box-shadow: 0 6px 22px rgba(6,24,42,.3); }
-.st-close:hover { background: #e10600; } .st-close[hidden] { display: none; }
-@media (max-width: 760px) { .st-close span { display: none; } }
+/* the small cross of everything that opens (rows.js) */
+.row-x { position: fixed; z-index: 41; width: 28px; height: 28px; padding: 0; border: 1px solid #b9cbd8; border-radius: 50%; background: rgba(255,255,255,.93); color: #41566a; font: 600 .82rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 5px rgba(6,24,42,.14); }
+.row-x:hover, .row-x:focus-visible { background: #13293d; border-color: #13293d; color: #fff; } .row-x[hidden] { display: none; }
+.row-more { padding: .3rem 2.3rem .4rem 0; } .rc-months { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; margin: .4rem 0; } .rc-months span { padding: .3rem .1rem; border-radius: 5px; text-align: center; font-size: .76rem; } .rc-months b { display: block; font-size: 1rem; } .rc-w { margin: .5rem 0 0; font-size: .85rem; } main details[open] > summary ~ * { padding-right: 2.3rem; }
 
 /* small previews of the weather animations on the front page */
 #weather-anim video { height: auto; aspect-ratio: 16 / 9; object-fit: cover; } #weather-anim .anim:fullscreen video { height: 100vh; aspect-ratio: auto; object-fit: contain; }
@@ -588,7 +589,7 @@ header .site-nav { margin-top: 0; }
 .hy-seas button[hidden] { display: none; }
 .hy-tune[hidden] { display: none; } #hy-steps .hy-seas { display: flex; gap: .35rem; flex-wrap: wrap; } #hy-steps button { font-size: .76rem; padding: .22rem .6rem; }
 .tab small { display: inline-block; margin-left: .45rem; font-size: .74rem; font-weight: 600; opacity: .7; }
-.late { color: #c00500; } #arrivals-table tr.open { cursor: pointer; } #arrivals-table tr.open:hover { background: rgba(27,108,168,.07); } #arrivals-table ul { columns: 2 260px; margin: .3rem 0; padding-left: 1.1rem; font-size: .88rem; }
+.late { color: #c00500; } #arrivals-table ul { columns: 2 260px; margin: .3rem 0; padding-left: 1.1rem; font-size: .88rem; }
 
 /* HYCOM: the colour settings (one box, over the small maps so that the large map stays in view) */
 .hy-chead { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; } .hy-chead h3 { margin: 0 0 .4rem; }
