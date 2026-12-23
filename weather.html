@@ -5,26 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="The weather over the Arctic and Antarctica: forecast maps for the next ten days, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261224q">
+<meta name="description" content="The weather over the Arctic and Antarctica: films of the last two days and the next five, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
+<link rel="stylesheet" href="style.css?v=20261224r">
 </head>
 <body>
 
 <header>
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>Weather</h1>
-  <p>The weather that moves the ice. The forecast for the next ten days over the Arctic, its seas and the Antarctic, the temperature at the weather stations now, and the Arctic Oscillation. Renewed automatically, three times a day.</p>
+  <p>The weather that moves the ice: films of the wind, the storms, the jet stream and the leads, the forecast in words, and real thermometers around both poles.</p>
   <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html" class="active">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="map.html">Map of the Arctic</a><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="drought.html">Drought, fire &amp; floods</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="glossary.html">Glossary</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
   <div class="credit">Arctic from space, June 2026 · <a href="https://worldview.earthdata.nasa.gov/">NASA Worldview</a></div>
 </header>
 
 <main>
-  <section id="forecast" hidden>
-    <div class="panel-head"><h2>The next ten days</h2><span class="src" id="fc-runs"></span></div>
-    <p class="intro">Forecast maps drawn for this site, three times a day, from the newest run of the European model (ECMWF) and the American one (GFS): one picture for every six hours, ten days ahead. Pick a region and a map, then drag the slider through the days or click the map to play it. Change the map and you stay at the same moment. Double-click for full screen.</p>
+  <div class="panel-head" id="weather-head" hidden><h2>Two days back, five days ahead</h2><span class="src">Source: NOAA GFS, US Navy HYCOM</span></div>
+  <p class="intro films-hide" hidden>Made for this site four times a day, from the numbers of the weather model itself. The lines are bits of air that really travel with the wind. Click to play, double-click for full screen, and zoom in with the buttons. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
+  <div class="wx-pair"><div id="weather-anim"></div><div id="weather-list"></div></div>
+
+  <section id="words" style="margin-top:2.5rem" hidden>
+    <div class="panel-head"><h2>The next ten days, in words</h2><span class="src" id="fc-runs"></span></div>
     <div class="tabs" id="fc-tabs" role="tablist" aria-label="Region"></div>
     <div id="fc-body"></div>
-    <p class="intro" style="margin-top:1rem">The first days of a forecast are solid; treat everything after day five or six as one possibility among several. The thin black lines on most maps are lines of equal air pressure: wind blows along them, and the closer together they lie, the harder it blows. L and H mark the lows and the highs. Snow, rain and temperature maps for the Alps, High Asia, Alaska, Iceland and Norway, and Patagonia are on the <a href="glaciers.html#forecast">glaciers page</a>.</p>
+  </section>
+
+  <section id="place" style="margin-top:2.5rem" hidden>
+    <div class="panel-head"><h2>The next ten days at a weather station</h2><span class="src">Source: ECMWF, NOAA GFS</span></div>
+    <div class="card" id="fc-station"><div class="tc-chips" id="fc-pick"></div><div class="tc-box"></div><p class="tc-note" id="fc-more"></p></div>
   </section>
 
   <section id="stations" style="margin-top:2.5rem">
@@ -110,7 +117,7 @@
   <div class="timechart" data-chart="ao"></div>
 
   <div class="panel-head" id="videos-head" style="margin-top:2rem"><h2>Weather videos on YouTube</h2><span class="src">Freegrass's channel</span></div>
-  <p class="intro">The newest animations are on the <a href="./#weather-head">front page</a>. The older ones are here.</p>
+  <p class="intro">The older animations, one for every day. The newest films are at the top of this page.</p>
   <div id="featured"></div>
   <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
   <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
@@ -144,79 +151,31 @@
   }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
 </script>
 <script src="player.js?v=5"></script>
+<script src="films.js?v=1"></script>
 <script>
-  // Forecast maps: made in the same repository as the animations (forecast.py), three times a day.
-  const GIFS = "https://freegrasss.github.io/asif-gifs/";
-  fetch(GIFS + "forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-    if (!d.items || !d.items.length) return;
-    // an old forecast is worse than none: after a day and a half without a new one the section stays hidden
+  // The forecast in words, and at a weather station: from forecast.py in the asif-gifs repository, with the films.
+  fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    // an old forecast is worse than none: after a day and a half without a new one it stays hidden
     if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const short = { nhem: "Northern hemisphere", arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", antarctic: "Antarctic", places: "Places &amp; stations" };
-    const kinds = {
-      z500: ["Pressure and 500 hPa", "The big picture. The colours show how high you must climb, about five and a half kilometres, before half of the air is below you: low where the air is cold, high where it is warm. The waves in the colours steer the lows and highs at the surface, drawn in black."],
-      jet: ["Jet stream", "The band of strong wind about ten kilometres up, where the airliners fly. It separates cold air from warm air. Big bends let warm air into the Arctic and cold air out."],
-      moist: ["Moisture", "All the water vapour in the air above each place, and the wind that carries it. Long green and blue plumes from the south bring warmth, cloud, snow or rain onto the ice."],
-      temp: ["Temperature", "Temperature two metres above the ground or ice. Dashed purple line: 0 °C."],
-      wind: ["Wind", "Wind speed at ten metres. The arrows show where it blows to; it pushes the ice roughly the same way."],
-      precip: ["Snow and rain", "What falls in each six hours. Blue: snow. Green: rain."],
-      upper: ["Air mass (850 hPa)", "Temperature about one and a half kilometres up, clear of the surface: it shows where warm and cold air really are. Black lines: the height of 500 hPa."],
-      total: ["Ten-day snow and rain", "Everything that falls in the ten days together, in the European model."] };
-    const words = w => !w ? "" : `<section class="card fc-words"><h3>The forecast in words</h3><p class="feed-src">For ${esc(w.area)}. Run of ${esc(d.runs.ECMWF)}.</p><dl>${w.lines.map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl><p class="feed-src">Written by a script straight from the numbers of the models, with the maps. Nobody edits it, and it is no official forecast: don't use it for travel or safety.</p></section>`;
-    const model = { ECMWF: "European (ECMWF)", GFS: "American (GFS)" };
-    const day = t => { const x = new Date(t.replace(" UTC", ":00Z").replace(" ", "T")); return x.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }) + ", " + String(x.getUTCHours()).padStart(2, "0") + " UTC"; };
-    const keys = [...d.views.filter(v => v.group !== "glaciers").map(v => v.key), ...(d.stills.some(f => f.view === "places") ? ["places"] : [])];
-    const tabs = document.getElementById("fc-tabs"), body = document.getElementById("fc-body");
-    const first = a => a.first_step == null ? (a.kind === "precip" ? 6 : 0) : a.first_step;
-    let view, kind, mod = "ECMWF";                          // what is shown
-    const startOf = a => Date.parse(a.run.replace(" UTC", ":00Z").replace(" ", "T")) + first(a) * 36e5;
-    let moment = null;                                      // the moment on the screen, in milliseconds
-    const show = () => {
-      const old = body.querySelector("figure.anim"); if (old && old.shown) moment = Date.parse(old.dataset.start) + old.shown() * old.dataset.hours * 36e5;
-      tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === view));
-      if (view === "places") {
-        const f = d.stills.find(x => x.view === "places");
-        body.innerHTML = `<div class="card" id="fc-station" hidden><h3>The next ten days at a weather station</h3><div class="tc-chips" id="fc-pick"></div><div class="tc-box"></div><p class="tc-note" id="fc-more"></p></div>
-          <figure class="card" style="margin:1rem 0 0"><img src="${GIFS + f.file}" alt="${esc(f.title)}"><figcaption>${esc(f.title)}. Model values for the nearest grid cell, not measurements: red is the European model, blue the American one. Where the two lines part, the forecast is less sure.</figcaption></figure>`;
-        stationForecast(document.getElementById("fc-station"));
-        return;
-      }
-      const here = d.items.filter(a => a.view === view), total = d.stills.find(f => f.view === view);
-      const have = Object.keys(kinds).filter(k => k === "total" ? total : here.some(a => a.kind === k));
-      if (!have.includes(kind)) kind = have.includes("temp") ? "temp" : have[0];
-      const both = here.filter(a => a.kind === kind), a = both.find(x => x.model === mod) || both[0];
-      const map = kind === "total" ? `<figure class="card fc-map" style="margin:0"><img src="${GIFS + total.file}" alt="${esc(total.title)}"></figure>` : `
-        <figure class="card anim fc-map" style="margin:0" data-frames="${a.frames}" data-fps="${a.fps}" data-hours="${a.step_hours || 6}" data-first="${first(a)}" data-start="${new Date(startOf(a)).toISOString()}">
-          <video src="${GIFS + a.video}" poster="${GIFS + a.still}" muted playsinline preload="none"></video>
-          <figcaption><button class="linkbtn" data-step="-1">◀ six hours</button> · <button class="linkbtn" data-step="1">six hours ▶</button> · <button class="linkbtn" data-step="-4">◀ a day</button> · <button class="linkbtn" data-step="4">a day ▶</button> · <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + a.video}">video</a></figcaption></figure>`;
-      body.innerHTML = `<div class="fc-big">${map}<div class="fc-side">
-        <h3>Map</h3><div class="fc-kinds">${have.map(k => `<button data-kind="${k}" aria-pressed="${k === kind}">${kinds[k][0]}</button>`).join("")}</div>
-        ${both.length > 1 ? `<h3>Model</h3><div class="fc-kinds">${both.map(x => `<button data-model="${x.model}" aria-pressed="${x === a}">${model[x.model] || x.model}</button>`).join("")}</div><p>Where the two agree, the forecast is probably right. Where they differ, nobody knows yet.</p>` : ""}
-        <h3>What you see</h3><p>${kinds[kind][1]}</p></div></div>${words((d.words || {})[view])}`;
-      const fig = body.querySelector("figure.anim");
-      if (fig) { animPlayer(fig); if (moment != null) { const n = Math.round((moment - startOf(a)) / 36e5 / (a.step_hours || 6)); if (n > 0) fig.goTo(n); } }
-    };
+    const short = { arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", nhem: "Northern hemisphere", antarctic: "Antarctic" }, W = d.words || {}, keys = Object.keys(short).filter(k => W[k]);
+    if (keys.length) { const tabs = document.getElementById("fc-tabs"), body = document.getElementById("fc-body");
+      const show = k => { const w = W[k]; tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+        body.innerHTML = `<section class="card fc-words"><p class="feed-src">For ${esc(w.area)}. European model, run of ${esc(d.runs.ECMWF)}.</p><dl>${w.lines.map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl><p class="feed-src">Written by a script straight from the numbers of the models. Nobody edits it, and it is no official forecast: don't use it for travel or safety.</p></section>`; };
+      tabs.innerHTML = keys.map(k => `<button class="tab" role="tab" data-k="${k}">${short[k]}</button>`).join(""); tabs.onclick = e => { const b = e.target.closest("[data-k]"); if (b) show(b.dataset.k); };
+      const old = location.hash.match(/^#fc-(\w+)/); show(old && W[old[1]] ? old[1] : keys[0]); document.getElementById("words").hidden = false; if (old || location.hash === "#words") document.getElementById("words").scrollIntoView(); }
     // the forecast at one weather station, beside its normal; pick a station with the buttons
-    let station = "ENSB";
-    const get = f => fetch("charts/stations/" + f, { cache: "no-store" }).then(r => r.ok ? r : Promise.reject(new Error(f)));
-    const stationForecast = card => Promise.all([get("stations.json").then(r => r.json()), get("normals.csv").then(r => r.text()), placeForecast.load()]).then(([list, normals, fc]) => {
-      const all = list.stations.filter(s => fc.places[s.icao]); if (!all.length || !card.isConnected) return;
+    let station = "ENSB"; const card = document.getElementById("fc-station"), get = f => fetch("charts/stations/" + f, { cache: "no-store" }).then(r => r.ok ? r : Promise.reject(new Error(f)));
+    Promise.all([get("stations.json").then(r => r.json()), get("normals.csv").then(r => r.text()), placeForecast.load()]).then(([list, normals, fc]) => {
+      const all = list.stations.filter(s => fc.places[s.icao]); if (!all.length) return;
       const norm = {}; normals.trim().split("\n").slice(1).forEach(l => { const p = l.trim().split(","); (norm[p[0]] = norm[p[0]] || {})[+p[1]] = [+p[2], +p[3], +p[4]]; });
       const put = () => { const s = all.find(x => x.icao === station) || all[0]; station = s.icao;
         document.getElementById("fc-pick").innerHTML = ["Arctic", "Antarctic"].map(r => all.filter(x => x.region === r).map(x => `<button data-st="${x.icao}" aria-pressed="${x === s}"${x === s ? ' style="background:#1b6ca8"' : ""}>${esc(x.name)}</button>`).join("")).join('<span class="tc-break"></span>');
-        document.getElementById("fc-more").innerHTML = `<b>${esc(s.name)}</b>, ${esc(s.place)}${s.now != null ? `. Measured now: ${s.now <= -.05 ? "−" : ""}${Math.abs(s.now).toFixed(1)} °C` : ""}. <a href="#${s.icao}">Its measurements and its whole record →</a>`;
+        document.getElementById("fc-more").innerHTML = `<b>${esc(s.name)}</b>, ${esc(s.place)}${s.now != null ? `. Measured now: ${s.now <= -.05 ? "−" : ""}${Math.abs(s.now).toFixed(1)} °C` : ""}. Model values for the nearest grid cell, not measurements. <a href="#${s.icao}">Its measurements and its whole record →</a>`;
         placeForecast.draw(card.querySelector(".tc-box"), s.icao, norm[s.icao]); };
-      card.hidden = false; put(); document.getElementById("fc-pick").onclick = e => { const b = e.target.closest("[data-st]"); if (b) { station = b.dataset.st; put(); } };
-    }).catch(e => { console.error(e); card.remove(); });
-    const choose = change => { change(); show(); history.replaceState(null, "", "#fc-" + view + (view === "places" ? "" : "-" + kind)); };
-    tabs.innerHTML = keys.map(k => `<button class="tab" role="tab" data-k="${k}">${short[k] || k}</button>`).join("");
-    tabs.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) choose(() => { view = b.dataset.k; }); });
-    body.addEventListener("click", e => { const b = e.target.closest("[data-kind], [data-model]"); if (b) choose(() => { if (b.dataset.kind) kind = b.dataset.kind; else mod = b.dataset.model; }); });
-    const wanted = location.hash.match(/^#fc-(\w+)(?:-(\w+))?/) || [];
-    view = keys.includes(wanted[1]) ? wanted[1] : keys[0]; kind = kinds[wanted[2]] ? wanted[2] : "z500";
-    show();
-    document.getElementById("fc-runs").textContent = Object.entries(d.runs).map(([m, r]) => `${m} run of ${day(r)}`).join(" · ");
-    document.getElementById("forecast").hidden = false;
+      document.getElementById("place").hidden = false; put(); document.getElementById("fc-pick").onclick = e => { const b = e.target.closest("[data-st]"); if (b) { station = b.dataset.st; put(); } };
+    }).catch(e => console.error(e));
+    document.getElementById("fc-runs").textContent = "ECMWF and NOAA GFS";
   }).catch(() => {});
 </script>
 <script src="downloads.js?v=3"></script>

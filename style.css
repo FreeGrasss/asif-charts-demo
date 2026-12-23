@@ -547,9 +547,9 @@ header .site-nav { margin-top: 0; }
 .anim:fullscreen .anim-view { width: 100vw; height: 100vh; border-radius: 0; background: #000; } .anim:fullscreen.idle .hy-zoom { opacity: 0; }
 @media (hover: hover) { .anim-view .hy-zoom { opacity: 0; } .anim-view:hover .hy-zoom, .anim-view.zoomed .hy-zoom, .anim-view .hy-zoom:focus-within { opacity: 1; } .anim:fullscreen.idle .hy-zoom { opacity: 0 !important; } }
 /* the weather animations: a small video beside the previews */
-.wx-pair { display: grid; grid-template-columns: 1.12fr 1fr; gap: 1.1rem; align-items: start; }
-.wx-pair .anim-group { margin: 0 0 .3rem; font-size: 1rem; } .wx-pair .wx-small + .anim-group { margin-top: .8rem; }
-.wx-pair .wx-small { grid-template-columns: repeat(5, 1fr); gap: .45rem; }
+.wx-pair { display: grid; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; }
+.wx-pair .anim-group { margin: 0 0 .25rem; font-size: .92rem; } .wx-pair .wx-small + .anim-group { margin-top: .6rem; }
+.wx-pair .wx-small { grid-template-columns: repeat(3, 1fr); gap: .45rem; }
 .wx-pair .wx-small button { font-size: .68rem; border-radius: 9px; padding-bottom: .3rem; } .wx-pair .wx-small span { padding: .25rem .35rem 0; line-height: 1.2; }
 @media (max-width: 860px) { .wx-pair { grid-template-columns: 1fr; } .wx-pair .wx-small { grid-template-columns: repeat(3, 1fr); } .wx-pair .wx-small button { font-size: .72rem; } }
 

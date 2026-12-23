@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261224q">
+<link rel="stylesheet" href="style.css?v=20261224r">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <section id="panel" role="tabpanel"></section>
 
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">Forecast maps and weather stations →</a></div>
+  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">The forecast in words, and the weather stations →</a></div>
   <div class="wx-pair"><div id="weather-anim"></div><div id="weather-list"></div></div>
 
   <div class="panel-head" style="margin-top:2rem" id="hycom-head"><h2>The ice and the ocean in HYCOM</h2><a class="src" href="hycom.html">More about this model of the US Navy →</a></div>
@@ -267,34 +267,12 @@
     const lines = Object.fromEntries(((d.words || {}).arctic || { lines: [] }).lines), el = document.getElementById("glance-new");
     const say = [lines["Pressure and wind"], lines["How sure is it?"]].filter(Boolean);
     if (!lines["Pressure and wind"]) return;
-    el.innerHTML = '<span class="hl-cat">The weather ahead, north of 70°N</span><p></p><a href="weather.html#fc-arctic-z500">The maps and the whole forecast →</a>';
+    el.innerHTML = '<span class="hl-cat">The weather ahead, north of 70°N</span><p></p><a href="weather.html#words">The whole forecast in words →</a>';
     el.querySelector("p").textContent = say.join(" "); el.hidden = false;
   }).catch(() => {});
 </script>
 <script src="player.js?v=5"></script>
-<script>
-  // Today's weather animations (made three times a day in the FreeGrasss/asif-gifs repository): one large, the others as small previews that take its place with a click.
-  (() => {
-    const GIFS = "https://freegrasss.github.io/asif-gifs/";
-    fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-      const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-      const items = (d.items || []).filter(a => a.video && a.still); if (!items.length) return;
-      const src = f => GIFS + f.split("/").map(encodeURIComponent).join("/"), box = document.getElementById("weather-anim"), list = document.getElementById("weather-list");
-      const short = a => a.name.replace(/^Antarctica: /, "").replace(/, about .*/, "").replace(/^./, c => c.toUpperCase());
-      const large = (a, play) => { box.innerHTML = `
-        <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
-          <video src="${src(a.video)}" poster="${src(a.still)}" width="2276" height="1280" muted playsinline preload="none"></video>
-          <figcaption><strong>${esc(a.name)}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-1">◀ frame</button> · <button class="linkbtn" data-step="1">frame ▶</button> ·
-            <button class="linkbtn" data-speed>speed 1×</button> · <a href="${src(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>`;
-        const fig = box.firstElementChild; animPlayer(fig); if (play) fig.querySelector("video").play().catch(() => {});
-        list.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", items[b.dataset.n] === a)); };
-      list.innerHTML = [["Arctic", a => a.group !== "Antarctica"], ["Antarctica", a => a.group === "Antarctica"]].map(([name, fits]) => !items.some(fits) ? "" : `<h3 class="anim-group">${name}</h3><div class="wx-small">${items.map((a, n) => fits(a) ? `<button data-n="${n}" title="${esc(a.name)}"><img src="${src(a.thumb || a.still)}" alt="" loading="lazy" width="320" height="180"><span>${esc(short(a))}</span></button>` : "").join("")}</div>`).join("");
-      list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; large(items[b.dataset.n], true); const q = box.getBoundingClientRect(); if (q.top < 0) box.scrollIntoView({ behavior: "smooth" }); });
-      large(items.find(a => a.name === "Temperature and wind") || items[0], false);
-      document.getElementById("weather-head").hidden = false;
-    }).catch(() => {});
-  })();
-</script>
+<script src="films.js?v=1"></script>
 <script src="hycom.js?v=38"></script>
 <script src="timechart.js?v=17"></script>
 <script src="lightbox.js?v=9"></script>
