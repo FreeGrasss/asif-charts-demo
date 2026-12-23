@@ -583,3 +583,4 @@ header .site-nav { margin-top: 0; }
 .hy-stage:fullscreen { border-radius: 0; } .hy-stage:fullscreen .hy-date span { display: block; } .hy-stage.idle, .hy-stage.idle canvas { cursor: none !important; } .hy-stage.idle .hy-zoom, .hy-stage.idle .hy-read { opacity: 0; pointer-events: none; } .hy-stage.idle .hy-time { display: none; } .hy-stage.idle .hy-under { left: auto; width: min(520px, 90vw); grid-template-columns: 1fr; }
 @media (max-width: 760px) { .hy-date { display: none; } .hy-stage:fullscreen .hy-zoom { top: 4.2rem; } .hy-under { position: static; grid-template-columns: 1fr; border-radius: 0; } .hy-stage:fullscreen .hy-under { position: absolute; } .hy-zoom { top: .5rem; transform: none; } }
 .hy-head .ahead { color: #e10600; font-weight: 700; }
+#leads { margin-top: 2rem; }
