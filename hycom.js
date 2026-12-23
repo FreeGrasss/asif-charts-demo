@@ -24,7 +24,8 @@
   <aside class="hy-side"><nav class="tabs" id="hy-poles" hidden><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
     <div id="hy-kinds" class="hy-kinds"></div></aside>
   <div class="hy-colours"><h3>Colours</h3><div class="hy-pals" id="hy-pals"></div>
-      <div class="hy-tune"><b>Contrast</b><label>from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label></div>
+      <div class="hy-tune" id="hy-steps" hidden><b>Every</b><span class="hy-seas"></span></div>
+      <div class="hy-tune" id="hy-contrast"><b>Contrast</b><label>from <input type="range" id="hy-lo" min="0" max="100" value="0"></label><label>to <input type="range" id="hy-hi" min="0" max="100" value="100"></label></div>
       <div class="hy-tune"><b>Colour</b><label class="hy-wide"><input type="range" id="hy-hue" min="0" max="360" value="0" aria-label="Turn the colours"></label></div>
       <div class="hy-tune"><b>Strength</b><label class="hy-wide"><input type="range" id="hy-sat" min="0" max="200" value="100" aria-label="How strong the colours are"></label></div>
       <div class="hy-tune" id="hy-opts"><label><input type="checkbox" data-o="dark"> Dark land</label><button class="linkbtn" id="hy-reset">Reset</button><button class="linkbtn" id="hy-keep" title="Kept in this browser, on this computer">Save my colours</button></div></div>
@@ -45,7 +46,8 @@
     stripes: ["Stripes", ["#06123a", "#8fd0ff", "#0b4fa8", "#d6f5ff", "#0c7a5b", "#d9f7a1", "#b88a00", "#fff3a0", "#c23a00", "#ffc4a0", "#8a0014", "#ffb3c8", "#3a0010"]],
     fire: ["Fire", ["#050000", "#5a0a00", "#b32000", "#f06000", "#ffb000", "#fff6c0"]],
     neon: ["Neon", ["#000000", "#3a00ff", "#00c8ff", "#00ff77", "#f6ff00", "#ff7b00", "#ff0099", "#ffffff"]],
-    steps: ["Steps", ["#173a86", "#2f73c4", "#74b9e8", "#cdeef6", "#fff4b8", "#fdc85c", "#f67f33", "#da2b20", "#930a1f", "#4a0012"]] };      // the same colours, in flat steps
+    steps: ["Steps", ["#3a3fc4", "#36a9f0", "#12b58a", "#b4e04a", "#ffe53b", "#ff9a1f", "#e6301c", "#ef45b4", "#8a2fd0", "#6b3d1e", "#ffffff", "#8f8f8f",
+      "#9a9cf0", "#0b5c94", "#0a5f49", "#5f7f12", "#a08a00", "#a85400", "#7c0f08", "#8c1464", "#d7b0f2", "#c59a78", "#cfd6db", "#3d3d3d"]] };      // a totally different colour for every step of the scale, every half metre for example (Freegrass)
   const K = {   // the maps: group, short name, the values on the scale (they sit at equal distances), colours to choose from, text
     thick: ["Ice", "Thickness", [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4, 5], ["red"], "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The old thick ice lies against Greenland and the Canadian islands."],
     open: ["Ice", "Opening: leads", [-10, -5, -2, 0, 2, 5, 10], ["two", "lead"], "Where the ice is pulled apart (red: leads open) and where it is pushed together (blue: ridges form). Worked out from the drift of the ice: how many percent the surface grows or shrinks in a day."],
@@ -72,8 +74,15 @@
   const back = d => Math.round((Date.parse(D.now) - Date.parse(d)) / 864e5), period = (k, m) => D.fields[k].days.filter(d => back(d) < PERIODS[m][1]);
   const daysOf = k => period(k, mode);
   const saved = p => (look.mine || []).find(m => m.id === p), base = p => (saved(p) || { p }).p;      // "My colours": sets that the visitor saved, up to four
-  const ramp = (p, x) => { p = base(p); const c = PAL[p][1]; if (p === "steps") return rgb(c[Math.max(0, Math.min(c.length - 1, Math.floor(x * c.length)))]); const f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
+  const ramp = (p, x) => { p = base(p); const c = PAL[p][1]; if (p === "steps") return rgb(c[Math.max(0, Math.min(9, Math.floor(x * 10)))]);      // only for the little button
+    const f = Math.max(0, Math.min(1, x)) * (c.length - 1), i = Math.min(c.length - 2, Math.floor(f)), a = rgb(c[i]), b = rgb(c[i + 1]); return a.map((v, n) => v + (b[n] - v) * (f - i)); };
   const place = (s, v) => { if (v <= s[0]) return 0; for (let i = 1; i < s.length; i++) if (v <= s[i]) return (i - 1 + (v - s[i - 1]) / (s[i] - s[i - 1])) / (s.length - 1); return 1; };
+  const value = (s, x) => { const q = Math.max(0, Math.min(1, x)) * (s.length - 1), i = Math.min(s.length - 2, Math.floor(q)); return s[i] + (q - i) * (s[i + 1] - s[i]); };      // the way back: from the place on the scale to the number
+  // the steps: where they begin and the three sizes to choose from
+  const STEPS = { thick: [0, .25, .5, 1], open: [-10, 1, 2, 5], drift: [0, 5, 10, 20], conc: [0, 5, 10, 20], sss: [26, .5, 1, 2], sst: [-2, .5, 1, 2], current: [0, 5, 10, 20], ssh: [-1.2, .1, .2, .4], t100: [-2, .5, 1, 2], t300: [-1, .5, 1, 2], t700: [-1, .25, .5, 1], s100: [31, .25, .5, 1] };
+  const stepsOf = k => STEPS[k.replace("S_", "")], sizes = k => stepsOf(k).slice(1);
+  const sizeOf = k => (look.size || {})[k] || sizes(k)[1];
+  const stepped = k => base(palette(k)) === "steps";
   // four ready to use (its own colours first), and four patterns to colour with the sliders (Freegrass: that is what the sliders are for)
   const ready = k => [...new Set([...K[k][3], "strong", "rainbow", "neon"])].slice(0, 4), patterns = k => ["stripes", "ice", "two", "steps", "fire"].filter(p => !ready(k).includes(p)).slice(0, 4);
   const choices = k => [...ready(k), ...patterns(k)];
@@ -82,7 +91,8 @@
   // the place on the scale (0 to 1) to a colour; the visitor can put all the colours on a part of the scale, for more contrast
   // the standard look: thick ice red with the colours on 0 to 70% of the scale, and dark land (Freegrass, 23 Dec 2026)
   const rangeOf = k => look.range[k] || (k === "thick" ? [0, .7] : [0, 1]), darkLand = () => look.dark ?? true;
-  const tone = (k, x) => { const [a, b] = rangeOf(k); return tint(own(k), ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a))))); };
+  const tone = (k, x) => { if (stepped(k)) { const s = K[k][2], z = sizeOf(k), c = PAL.steps[1]; return tint(own(k), rgb(c[Math.max(0, Math.floor((value(s, x) - stepsOf(k)[0]) / z + 1e-6)) % c.length])); }
+    const [a, b] = rangeOf(k); return tint(own(k), ramp(palette(k), Math.max(0, Math.min(1, (x - a) / (b - a))))); };
   // the colour sliders, remembered for each set of colours: every colour turned round the colour wheel (0 to 360 degrees), and stronger or weaker (100 = as it is); dark stays dark
   const tint = (p, c) => { const h = ((look.hue || {})[p] || 0) * Math.PI / 180, s = ((look.sat || {})[p] ?? 100) / 100; if (!h && s === 1) return c; const [R0, G, B] = c, y = .299 * R0 + .587 * G + .114 * B, u = R0 - y, v = B - y, co = Math.cos(h) * s, si = Math.sin(h) * s;
     const u2 = u * co - v * si, v2 = u * si + v * co; return [y + u2, y - (.299 * u2 + .114 * v2) / .587, y + v2].map(q => Math.max(0, Math.min(255, q))); };
@@ -119,6 +129,7 @@
     const button = p => { const g = [], free = patterns(key).includes(p); for (let i = 0; i < 40; i++) g.push(`rgb(${tint(own(key, p), ramp(p, (i + .5) / 40)).map(Math.round)}) ${i * 2.5}% ${i * 2.5 + 2.5}%`);
       return `<button data-p="${p}" aria-pressed="${p === palette(key)}"><i style="background:linear-gradient(90deg,${g.join(",")})"></i>${free && p === "ice" ? "One colour" : free && p === "two" ? "Two colours" : p === "fire" ? "Dark to light" : p === "red" && !key.endsWith("thick") ? "Blue to red" : saved(p) ? "" : PAL[p][0]}</button>`; };
     $("hy-pals").innerHTML = ready(key).map(button).join("") + "<b>Patterns, to colour yourself</b>" + patterns(key).map(button).join("") + ((look.mine || []).length ? "<b>My colours</b>" + look.mine.map((m, i) => button(m.id).replace("</button>", `Mine ${i + 1}<u data-del="${m.id}" title="Remove">×</u></button>`)).join("") : "");
+    $("hy-steps").hidden = !stepped(key); $("hy-contrast").hidden = stepped(key); if (stepped(key)) $("hy-steps").querySelector("span").innerHTML = sizes(key).map(z => `<button data-z="${z}" aria-pressed="${z === sizeOf(key)}">${key.endsWith("thick") ? (z < 1 ? z * 100 + " cm" : z + " m") : `${z} ${D.fields[key].unit}`}</button>`).join("");
     $("hy-keep").hidden = (look.mine || []).length > 3; $("hy-opts").querySelector("input").checked = darkLand(); const [lo, hi] = rangeOf(key); $("hy-lo").value = lo * 100; $("hy-hi").value = hi * 100; $("hy-hue").value = (look.hue || {})[own(key)] || 0; $("hy-sat").value = (look.sat || {})[own(key)] ?? 100; document.querySelectorAll("#hy-kinds [data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === key)); scale(); };
   const lastReal = () => list.some(d => d > (D.run || D.now)) ? list.filter(d => d <= (D.run || D.now)).pop() : "";   // empty without a forecast
   // the mark on the slider where the forecast begins
@@ -143,8 +154,9 @@
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
   $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole === "S"); };
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { const on = timer; stop(); choose(null, b.dataset.m); day = 0; fresh = false; show(); if (on) $("hy-play").click(); } };      // a period starts at its beginning
-  $("hy-keep").onclick = () => { const p = palette(key), m = { id: "mine" + Date.now(), p: base(p), h: (look.hue || {})[own(key)] || 0, s: (look.sat || {})[own(key)] ?? 100, r: look.range[key] || null }; look.mine = [...(look.mine || []), m].slice(0, 4); use(m); recolour(); thumbs(); };
-  const use = m => { colours[key] = m.id; (look.hue = look.hue || {})[m.id] = m.h; (look.sat = look.sat || {})[m.id] = m.s; if (m.r) look.range[key] = m.r; else delete look.range[key]; };
+  $("hy-keep").onclick = () => { const p = palette(key), m = { id: "mine" + Date.now(), p: base(p), h: (look.hue || {})[own(key)] || 0, s: (look.sat || {})[own(key)] ?? 100, r: look.range[key] || null, z: stepped(key) ? sizeOf(key) : 0 }; look.mine = [...(look.mine || []), m].slice(0, 4); use(m); recolour(); thumbs(); };
+  const use = m => { colours[key] = m.id; (look.hue = look.hue || {})[m.id] = m.h; (look.sat = look.sat || {})[m.id] = m.s; if (m.r) look.range[key] = m.r; else delete look.range[key]; if (m.z && sizes(key).includes(m.z)) (look.size = look.size || {})[key] = m.z; };
+  $("hy-steps").onclick = e => { const b = e.target.closest("[data-z]"); if (b) { (look.size = look.size || {})[key] = +b.dataset.z; recolour(); thumbs(); } };
   $("hy-pals").onclick = e => { const del = e.target.closest("[data-del]"); if (del) { const id = del.dataset.del; look.mine = look.mine.filter(m => m.id !== id); for (const k in colours) if (colours[k] === id) delete colours[k]; recolour(); return thumbs(); }
     const b = e.target.closest("[data-p]"); if (!b) return; if (saved(b.dataset.p)) { use(saved(b.dataset.p)); recolour(); return thumbs(); } colours[key] = b.dataset.p; recolour(); thumbs(); };
   const recolour = () => { try { localStorage.setItem("hycom-colours", JSON.stringify(colours)); localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } tell(); if (pic) { painted = paint(key, pic); draw(); } };

@@ -14,7 +14,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 ## How it works
 
 - Hosted for free on GitHub Pages, straight from the `main` branch. No build step: the HTML files are the site.
-- `.github/workflows/update-charts.yml` runs every script twice a day (06:17 and 14:17 UTC), and on every push that changes `scripts/` or `data/picks.json`. It commits the new charts and data back to the repository.
+- `.github/workflows/update-charts.yml` runs every script three or four times a day (asked every hour, because GitHub skips planned runs; it goes on when the last update is six hours old), and on every push that changes `scripts/` or `data/picks.json`. It commits the new charts and data back to the repository.
 - `.github/workflows/news.yml` collects only the news, the forum posts and the list of threads (`reading.py`, `forum_index.py`), every hour.
 - Each script runs inside its own `|| echo "::warning::..."` so one broken source never stops the others.
 
@@ -55,6 +55,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `style.css` | All styling. Shared by every page |
 | `player.js` | Animation player (click to play or pause, pause at the end, slider, frame steps), with zoom (buttons, wheel in full screen) and dragging, also while it plays, and full screen on double-click; used on `weather.html`, `maps.html`, `index.html`, `antarctica.html` and `history.html` |
 | `timechart.js` | Charts with a choice of period (3 months to all) and, with `years: 1`, a line for every year you pick, in every period up to ten years, with zoom (drag, or buttons) and full screen, drawn in the page from the CSV files the scripts save: `<div class="timechart" data-chart="extent"></div>` (the sea ice chart has Arctic, Antarctic and Global; `data-region="Antarctic"` starts there). The list of charts and their files is at the top of the script; a chart whose file is missing is left out |
+| `fresh.js` | How fresh the season charts are (front page and `charts.html`): the newest day on every tab, and when the charts were made |
 | `lightbox.js` | Image viewer (click to enlarge to the size that fits, then the same controls as `player.js`: wheel, drag, double click) and the drop-down menus |
 | `scripts/` | Python scripts that make charts and data. `yearly.py` (whole-year charts) and `temperature_more.py` read the CSVs other scripts save |
 | `charts/` | Generated images and data. **Never edit by hand**, the workflow overwrites them |

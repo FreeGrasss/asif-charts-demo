@@ -3,6 +3,18 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "How fresh are the season charts?",
+    "note": "Every tab shows the newest day of data, and a line below says when the charts were made.",
+    "page": "./#season-title",
+    "more": "The institutes publish the ice of a day on the next day, or a little later. The charts are now made three or four times a day instead of twice."
+   },
+   {
+    "what": "HYCOM in steps",
+    "note": "A new pattern gives every step of the scale its own colour, for example every 25 cm of ice.",
+    "page": "./#hycom-head",
+    "more": "Choose Steps under Patterns, and then the size of the steps. For the thickness that is 25 cm, 50 cm or a metre. The edges between the colours are like the height lines on a map, so small differences become easy to see."
+   },
+   {
     "what": "Charts and pictures fit your screen",
     "note": "Click a chart, map or daily report: it fits the screen, and you zoom in with the wheel of the mouse.",
     "page": "./",

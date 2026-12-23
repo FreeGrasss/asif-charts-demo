@@ -2,8 +2,9 @@ name: Update charts
 
 on:
   schedule:
-    - cron: "17 6 * * *"
-    - cron: "17 14 * * *"
+    # GitHub starts planned runs hours late and skips many, so it is asked every hour; the job "due" stops a run when the last
+    # update is less than six hours old. That gives three or four updates a day.
+    - cron: "17 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -16,12 +17,21 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: update-charts
-  cancel-in-progress: false
-
 jobs:
+  due:
+    runs-on: ubuntu-latest
+    outputs: { go: "${{ steps.age.outputs.go }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: charts/updated.txt, sparse-checkout-cone-mode: false }
+      - id: age
+        run: |
+          last=$(date -u -d "$(cat charts/updated.txt)" +%s || echo 0); age=$(( $(date -u +%s) - last )); echo "the last update is $((age / 60)) minutes old"
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$age" -gt 21600 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
   update:
+    needs: due
+    if: needs.due.outputs.go == 'true'
+    concurrency: { group: update-charts, cancel-in-progress: false }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

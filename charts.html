@@ -6,7 +6,7 @@
 <title>Daily charts | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily updated Arctic sea ice extent and area charts from NSIDC, OSI SAF and JAXA, made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261223x">
+<link rel="stylesheet" href="style.css?v=20261223z">
 </head>
 <body>
 
@@ -58,6 +58,7 @@
 </footer>
 
 
+<script src="fresh.js?v=1"></script>
 <script>
   // Show forum codes ([b], [i], [u], [color]) as real formatting; "Copy for the forum" keeps the codes.
   const bb = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))
@@ -109,6 +110,7 @@
       </figure>`).join("");
     panel.innerHTML = `
       <div class="panel-head"><h2>${ds.label}</h2><span class="src">Source: ${ds.source}</span></div>
+      <p class="fresh" id="fresh"></p>
       <div class="grid">${cards}</div>
       <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
     fetch(enc((ds.report || ds.data) + "_Report.txt"), { cache: "no-store" })
@@ -119,6 +121,7 @@
         b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
       })
       .catch(() => { const a = panel.querySelector("#report-actions"); if (a) a.remove(); });
+    freshness.line(panel.querySelector("#fresh"), enc((ds.report || ds.data) + "_Report.txt"));
     // a few lines about NSIDC and OSI SAF together, the same under every tab
     fetch(enc("Daily_Summary.txt"), { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
       const b = panel.querySelector("#copy-short"); if (!b) return; b.hidden = panel.querySelector("#short-dot").hidden = false;
@@ -131,7 +134,7 @@
     const b = document.createElement("button");
     b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
     b.onclick = () => show(ds);
-    tabs.appendChild(b);
+    tabs.appendChild(b); if (!ds.images) freshness.tab(b, enc((ds.report || ds.data) + "_Report.txt"));
   });
   show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
 
