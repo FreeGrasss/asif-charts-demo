@@ -3,6 +3,12 @@
   "date": "2026-12-23",
   "items": [
    {
+    "what": "The Sea of Okhotsk in HYCOM",
+    "note": "A map of its own, next to the Arctic and Antarctica: thickness, drift and concentration.",
+    "page": "hycom.html#O_thick",
+    "more": "This sea fell off the edge of the Arctic map. It has its own frame now, closer by and with north up. The days of the past weeks fill in over the next runs, because the server of the model is slow."
+   },
+   {
     "what": "Much more about El Niño",
     "note": "Week by week up to last week, the official index, the trade winds, the clouds and NOAA's forecast.",
     "page": "enso.html",

@@ -21,7 +21,7 @@
     <div class="hy-below"><div class="hy-seas" id="hy-modes"></div></div>
     <p class="intro" id="hy-text"></p><p class="feed-src"><span id="hy-note">Loading…</span> <span id="hy-updated"></span></p>
   </section>
-  <aside class="hy-side"><nav class="tabs" id="hy-poles" hidden><button class="tab" data-pole="N" aria-selected="true">Arctic</button><button class="tab" data-pole="S">Antarctica</button></nav>
+  <aside class="hy-side"><nav class="tabs" id="hy-poles" hidden><button class="tab" data-pole="" aria-selected="true">Arctic</button><button class="tab" data-pole="S_">Antarctica</button><button class="tab" data-pole="O_">Okhotsk</button></nav>
     <div id="hy-kinds" class="hy-kinds"></div></aside>
   <div class="hy-colours"><div class="hy-chead"><h3>Colours</h3><button class="linkbtn" id="hy-open" aria-expanded="false">⚙ Colour settings</button></div>
     <div id="hy-sets"><div class="hy-pals" id="hy-pals"></div><p class="hy-why" id="hy-why"></p></div></div>
@@ -61,11 +61,14 @@
     t300: ["Under water", "Temperature, 300 m", [-1, -.5, 0, .5, 1, 1.5, 2, 3, 5, 7], ["warm"], "The Atlantic water: it comes in between Svalbard and Norway, sinks under the fresh cold water and flows around the whole Arctic Ocean. There is enough heat in it to melt all the ice, if it could reach it."],
     t700: ["Under water", "Temperature, 700 m", [-1, -.5, 0, .25, .5, 1, 2, 4, 6], ["warm"], "The lower side of the Atlantic water."],
     s100: ["Under water", "Salinity, 100 m", [31, 31.5, 32, 32.5, 33, 33.5, 34, 34.5, 35], ["salt"], "The fresh water of the Beaufort Gyre reaches deep; on the side of the Atlantic it is salt all the way up."] };
-  for (const k of ["thick", "open", "drift", "conc"]) K["S_" + k] = [K[k][0], K[k][1], K[k][2], K[k][3], K[k][4]];
+  for (const z of ["S_", "O_"]) for (const k of ["thick", "open", "drift", "conc"]) K[z + k] = [K[k][0], K[k][1], K[k][2], K[k][3], K[k][4]];
   K.S_thick[4] = "How thick the ice is. The model gives the mean thickness of all the ice in a square, ridges included. The thickest ice lies in the west of the Weddell Sea, against the Antarctic Peninsula.";
+  K.O_thick[4] = "The Sea of Okhotsk. Its ice comes as far south as the latitude of Venice, and all of it is new ice, every winter again. North is up here.";
+  K.O_drift[4] = "How fast the ice moves, and where to. Along Sakhalin it drifts to the south, down to Hokkaido in Japan.";
+  K.O_conc[4] = "How much of the sea is covered with ice.";
   K.S_drift[4] = "How fast the ice moves, and where to. Along the coast it drifts to the west; further out, in the belt of the west winds, to the east.";
   K.S_thick[2] = [0, .25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4];
-  let D, south = false, mode = "1m", list = [], key = "thick", day = 0, pic = null, view = { x: .5, y: .5, z: 1 }, arrows = true, colours = {}, look = {}, painted = null, timer = null, fresh = true;      // fresh: the page opens on today, but the first play starts at the first day (Freegrass)
+  let D, zone = "", south = false, mode = "1m", list = [], key = "thick", day = 0, pic = null, view = { x: .5, y: .5, z: 1 }, arrows = true, colours = {}, look = {}, painted = null, timer = null, fresh = true;      // fresh: the page opens on today, but the first play starts at the first day (Freegrass)
   try { colours = JSON.parse(localStorage.getItem("hycom-colours") || "{}"); look = JSON.parse(localStorage.getItem("hycom-look") || "{}"); } catch (e) { }
   const cache = new Map(), rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const vector = k => /drift|current/.test(k);
@@ -75,7 +78,7 @@
   // which periods a map has: some maps are made every other day or every five days, not every map has a forecast, and older days are still being fetched
   const offers = (k, m) => { const l = period(k, m); return l.length > 1 && (m !== "fc" || back(l[l.length - 1]) < 0) && (m !== "2m" || back(l[0]) > 45); };
   const daysOf = k => period(k, mode);
-  const stepsOf = k => STEPS[k.replace("S_", "")];
+  const bare = k => k.replace(/^[SO]_/, ""), stepsOf = k => STEPS[bare(k)];
   // Two kinds of sets. The ready ones never change (Freegrass: "they all need a setting that can't be changed"). An own set is kept in
   // look.own: { id, name, from: the ready set it began as, kind: smooth or steps, cols, rep: repeat the colours, h: turned, s: strength, maps: { map: { r: part of the scale, z: size of the steps } } }
   const STEPS = { thick: [0, .25, .5, 1], open: [-10, 1, 2, 5], drift: [0, 5, 10, 20], conc: [0, 5, 10, 20], sss: [26, .5, 1, 2], sst: [-2, .5, 1, 2], current: [0, 5, 10, 20], ssh: [-1.2, .1, .2, .4], t100: [-2, .5, 1, 2], t300: [-1, .5, 1, 2], t700: [-1, .25, .5, 1], s100: [31, .25, .5, 1] };      // where the steps begin, and round sizes; the third is the standard one
@@ -111,14 +114,16 @@
       for (let i = 0; i < a.length; i += 4) { let q; if (a[i + 2] < 128) { q = a[i + 2] < 1 ? land : none; o[i] = q[0]; o[i + 1] = q[1]; o[i + 2] = q[2]; } else { const u = F.lo + (a[i] - 2) * step, v = F.lo + (a[i + 1] - 2) * step, b = Math.min(1023, Math.round(Math.sqrt(u * u + v * v) / top * 1023)) * 3; o[i] = lut[b]; o[i + 1] = lut[b + 1]; o[i + 2] = lut[b + 2]; } o[i + 3] = 255; } }
     c.putImageData(im, 0, 0); return out; };
   // places on the map, 0 to 1 from the left and from the top
-  const at = (lat, lon) => { const q = 2 * R * Math.tan((90 - Math.abs(lat)) / 2 * Math.PI / 180), a = (lon + (south ? 0 : 45)) * Math.PI / 180; return [.5 + q * Math.sin(a) / (2 * D.lim), .5 + (south ? -1 : 1) * q * Math.cos(a) / (2 * D.lim)]; };
-  const where = (x, y) => { const X = (x - .5) * 2 * D.lim, Y = (y - .5) * 2 * D.lim * (south ? -1 : 1); let lon = Math.atan2(X, Y) * 180 / Math.PI - (south ? 0 : 45); if (lon < -180) lon += 360; return [90 - 2 * Math.atan(Math.hypot(X, Y) / (2 * R)) * 180 / Math.PI, lon]; };
+  // the frame of the map: half its width in km, the longitude that points down (up for Antarctica), and how far its middle lies below the Pole
+  const view0 = () => zone === "O_" ? D.frames.O_ : { lim: D.lim, lon0: south ? 0 : -45, cy: 0 };
+  const at = (lat, lon) => { const { lim, lon0, cy } = view0(), q = 2 * R * Math.tan((90 - Math.abs(lat)) / 2 * Math.PI / 180), a = (lon - lon0) * Math.PI / 180, Y = (south ? 1 : -1) * q * Math.cos(a); return [.5 + q * Math.sin(a) / (2 * lim), .5 - (Y - cy) / (2 * lim)]; };
+  const where = (x, y) => { const { lim, lon0, cy } = view0(), X = (x - .5) * 2 * lim, Y = -(y - .5) * 2 * lim + cy; let lon = Math.atan2(X, south ? Y : -Y) * 180 / Math.PI + lon0; if (lon < -180) lon += 360; if (lon > 180) lon -= 360; return [90 - 2 * Math.atan(Math.hypot(X, Y) / (2 * R)) * 180 / Math.PI, lon]; };
   const frame = () => { const W = canvas.width, H = canvas.height, s = Math.max(W, H) * (document.fullscreenElement ? Math.min(W, H) / Math.max(W, H) : 1) * view.z, w = W / s, h = H / s; const keep = (c, half) => half >= .5 ? .5 : Math.max(half, Math.min(1 - half, c)); view.x = keep(view.x, w / 2); view.y = keep(view.y, h / 2); return { W, H, s, x0: view.x - w / 2, y0: view.y - h / 2 }; };
   const draw = () => { if (!painted) return; const f = frame(), dpr = f.W / canvas.clientWidth; ctx.fillStyle = "#0b1b2b"; ctx.fillRect(0, 0, f.W, f.H); ctx.imageSmoothingEnabled = f.s / painted.width < 2.5; ctx.imageSmoothingQuality = "high";
     ctx.drawImage(painted, -f.x0 * f.s, -f.y0 * f.s, f.s, f.s); const sx = x => (x - f.x0) * f.s, sy = y => (y - f.y0) * f.s;
     ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = dpr * .8; ctx.setLineDash([4 * dpr, 5 * dpr]); ctx.font = `600 ${11 * dpr}px system-ui, sans-serif`; ctx.fillStyle = "rgba(255,255,255,.75)";
-    for (const la of [60, 70, 80]) { const y = at(la, south ? 180 : -45)[1]; ctx.beginPath(); ctx.arc(sx(.5), sy(.5), (y - .5) * f.s, 0, 7); ctx.stroke(); const [tx, ty] = at(la, south ? -140 : 178); ctx.fillText(la + (south ? "° S" : "° N"), sx(tx) + 4 * dpr, sy(ty) - 4 * dpr); }
-    for (let lo = -180; lo < 180; lo += 30) { const a = at(88, lo), b = at(50, lo); ctx.beginPath(); ctx.moveTo(sx(a[0]), sy(a[1])); ctx.lineTo(sx(b[0]), sy(b[1])); ctx.stroke(); } ctx.restore();
+    const okh = zone === "O_", mid = at(90, 0); for (const la of okh ? [45, 50, 55, 60] : [60, 70, 80]) { const y = at(la, view0().lon0)[1]; ctx.beginPath(); ctx.arc(sx(mid[0]), sy(mid[1]), Math.abs(y - mid[1]) * f.s, 0, 7); ctx.stroke(); const [tx, ty] = at(la, okh ? 162.5 : south ? -140 : 178); ctx.fillText(la + (south ? "° S" : "° N"), sx(tx) + 4 * dpr, sy(ty) - 4 * dpr); }
+    for (let lo = -180; lo < 180; lo += okh ? 10 : 30) { const a = at(okh ? 75 : 88, lo), b = at(okh ? 40 : 50, lo); ctx.beginPath(); ctx.moveTo(sx(a[0]), sy(a[1])); ctx.lineTo(sx(b[0]), sy(b[1])); ctx.stroke(); } ctx.restore();
     if (vector(key) && arrows && pic) { const F = D.fields[key], st = (F.hi - F.lo) / 253, gap = 26 * dpr, most = /drift/.test(key) ? 45 : 60; ctx.lineCap = "round";
       for (const [w, c] of [[2.6 * dpr, "rgba(0,0,0,.45)"], [1.25 * dpr, "#fff"]]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath();
         for (let y = gap / 2; y < f.H; y += gap) for (let x = gap / 2; x < f.W; x += gap) { const mx = Math.floor((x / f.s + f.x0) * pic.n), my = Math.floor((y / f.s + f.y0) * pic.n); if (mx < 0 || my < 0 || mx >= pic.n || my >= pic.n) continue; const i = (my * pic.n + mx) * 4; if (pic.px[i + 2] < 128) continue;
@@ -156,16 +161,16 @@
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => { }); };
   // another map, pole or period: stay as close as possible to the same day
   const choose = (k, m) => { const was = list[day]; if (k) key = k; if (m) mode = m; if (!offers(key, mode)) mode = "1m"; list = daysOf(key); const goal = Date.parse(was || D.run || D.now || list[list.length - 1]); day = list.reduce((b, d, i) => Math.abs(Date.parse(d) - goal) < Math.abs(Date.parse(list[b]) - goal) ? i : b, 0);  };
-  const kinds = () => { const have = Object.keys(K).filter(k => D.fields[k] && k.startsWith("S_") === south), groups = [...new Set(have.map(k => K[k][0]))];
+  const kinds = () => { const have = Object.keys(K).filter(k => D.fields[k] && (k.match(/^[SO]_/) || [""])[0] === zone), groups = [...new Set(have.map(k => K[k][0]))];
     $("hy-kinds").innerHTML = groups.map(g => `<div><h3>${g}</h3><div class="hy-small">${have.filter(k => K[k][0] === g).map(k => `<button data-k="${k}"><canvas data-c="${k}" width="10" height="10"></canvas><span>${K[k][1]}</span></button>`).join("")}</div></div>`).join("");
-    $("hy-poles").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", (b.dataset.pole === "S") === south)); };
+    $("hy-poles").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.pole === zone)); };
   const remember = () => { if (!front) history.replaceState(null, "", "#" + key); };
-  const pole = s => { stop(); south = s; view = { x: .5, y: .5, z: 1 }; const other = (s ? "S_" : "") + key.replace("S_", ""); choose(D.fields[other] ? other : s ? "S_thick" : "thick"); kinds(); show(); thumbs(); remember(); };
+  const pole = z => { stop(); zone = z; south = z === "S_"; view = { x: .5, y: .5, z: 1 }; const other = z + bare(key); choose(D.fields[other] ? other : z + "thick"); kinds(); show(); thumbs(); remember(); };
   const start = d => { D = d; const want = front ? "" : location.hash.slice(1); if (K[want]) key = want;
-    if (!D.fields[key]) key = "thick"; south = key.startsWith("S_"); $("hy-poles").hidden = !D.fields.S_thick; choose(); kinds();
+    if (!D.fields[key]) key = "thick"; zone = (key.match(/^[SO]_/) || [""])[0]; south = zone === "S_"; $("hy-poles").hidden = !D.fields.S_thick; $("hy-poles").lastElementChild.hidden = !D.fields.O_thick; choose(); kinds();
     $("hy-updated").textContent = "Updated " + D.updated; size(); show(); thumbs(); };
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
-  $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole === "S"); };
+  $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole); };
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { const on = timer; stop(); choose(null, b.dataset.m); day = 0; fresh = false; show(); if (on) $("hy-play").click(); } };      // a period starts at its beginning
   // the settings box. It shows the settings of the set in use. A ready set never changes: the first change makes a copy of it, "your own"
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
