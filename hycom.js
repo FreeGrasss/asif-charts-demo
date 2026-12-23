@@ -151,10 +151,10 @@
   $("hy-day").oninput = () => { stop(); day = +$("hy-day").value; show(); };
   const SPEEDS = [1, 2, 4, .5]; let speed = SPEEDS.includes(look.speed) ? look.speed : 1; const tempo = () => { $("hy-speed").textContent = (speed === .5 ? "½" : speed) + "×"; }; tempo();
   $("hy-speed").onclick = () => { speed = look.speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; tempo(); try { localStorage.setItem("hycom-look", JSON.stringify(look)); } catch (x) { } };
-  // playing: a short stop on the last real day, where the forecast begins, and a longer one at the end
+  // playing, with a stop at the end (none where the forecast begins: the mark on the slider is enough, Freegrass)
   $("hy-play").onclick = () => { if (timer) return stop(); $("hy-play").textContent = "❚❚";
     const next = async () => { const mine = timer; day = (day + 1) % list.length; const t0 = performance.now(); for (let i = 1; i <= (speed > 1 ? 5 : 2); i++) load(list[(day + i) % list.length], key).catch(() => { }); await show(); if (timer !== mine) return;
-      timer = setTimeout(next, Math.max(15, (day === list.length - 1 ? 1900 : list[day] === lastReal() ? 1000 : 450 / speed) - (performance.now() - t0))); };
+      timer = setTimeout(next, Math.max(15, (day === list.length - 1 ? 1900 : 450 / speed) - (performance.now() - t0))); };
     timer = setTimeout(next, 0); };
   $("hy-in").onclick = () => go(1.6); $("hy-out").onclick = () => go(1 / 1.6); $("hy-full").onclick = full; $("hy-all").onclick = () => go(0); $("hy-arrows").onclick = () => { arrows = !arrows; tell(); draw(); };
   $("hy-save").onclick = () => { const c = document.createElement("canvas"), h = Math.round(canvas.width * .11); c.width = canvas.width; c.height = canvas.height + h; const x = c.getContext("2d"), u = canvas.width / 1000; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(canvas, 0, 0); x.fillStyle = "#13293d"; x.font = `700 ${24 * u}px system-ui, sans-serif`; x.fillText(`${D.fields[key].name}, ${long(list[day])}${D.now && list[day] > (D.run || D.now) ? " (forecast)" : ""}`, 16 * u, canvas.height + 32 * u);
