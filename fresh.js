@@ -1,4 +1,4 @@
-// How fresh the season charts are, on the front page and on charts.html: the newest day of every series on its tab, and a line with
+// How fresh the season charts are, on the front page and on charts.html: a line above them with
 // the newest day of the open one and when the charts were made. The day comes from the report of the series (second line), the time
 // from charts/season_updated.txt, which every update writes. arrivals(): the table of when the institutes bring out new data, from
 // data/arrivals.json (scripts/arrivals.py).
@@ -15,7 +15,6 @@ window.freshness = (() => {
   const newest = {};
   const read = url => newest[url] = newest[url] || get(url).then(t => { const m = t.match(/(\d{1,2} [A-Z][a-z]+ \d{4})/), d = m && new Date(m[1] + " UTC"); return d && !isNaN(d) ? d : null; }).catch(() => null);
   return {
-    tab: (button, url) => read(url).then(d => { if (d) button.insertAdjacentHTML("beforeend", `<small>${d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</small>`); }),
     // the head of the open series: which source it is, its newest day, when the charts were made, the next day, and how punctual it is
     line: (el, url, name, source) => Promise.all([read(url), made, log]).then(([d, u, a]) => { if (!el) return; const facts = [], fact = (n, v, s, late) => facts.push(`<div${late ? ' class="late"' : ""}><dt>${n}</dt><dd><b>${v}</b><span>${s}</span></dd></div>`);
       const when = t => { const x = new Date(t), now = new Date(), away = Math.round((new Date(x.toDateString()) - new Date(now.toDateString())) / 864e5); return away === 0 ? "today" : away === -1 ? "yesterday" : away === 1 ? "tomorrow" : "on " + short(t); };

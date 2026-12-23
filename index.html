@@ -86,7 +86,7 @@
 
 
 <script src="forumpost.js?v=5"></script>
-<script src="fresh.js?v=4"></script>
+<script src="fresh.js?v=5"></script>
 <script>
   // which leads the picture shows (scripts/leads.py puts a new one there when the sky is clear)
   fetch("charts/maps/leads.json", { cache: "no-store" }).then(r => r.json()).then(d => { document.getElementById("leads-when").textContent = d.place + ", " + new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); document.querySelector("#leads img").src = "charts/maps/leads.jpg?" + d.date; }).catch(() => {});
@@ -158,7 +158,7 @@
     const b = document.createElement("button");
     b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
     b.onclick = () => show(ds);
-    tabs.appendChild(b); freshness.tab(b, enc((ds.report || ds.data) + "_Report.txt"));
+    tabs.appendChild(b);
   });
   show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
 

@@ -67,7 +67,7 @@
 
 <script src="rows.js?v=1"></script>
 <script src="milestones.js?v=1"></script>
-<script src="fresh.js?v=4"></script>
+<script src="fresh.js?v=5"></script>
 <script>
   // Show forum codes ([b], [i], [u], [color]) as real formatting; "Copy for the forum" keeps the codes.
   const bb = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))
@@ -142,7 +142,7 @@
     const b = document.createElement("button");
     b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
     b.onclick = () => show(ds);
-    tabs.appendChild(b); if (!ds.images) freshness.tab(b, enc((ds.report || ds.data) + "_Report.txt"));
+    tabs.appendChild(b);
   });
   const toTable = location.hash === "#arrivals";
   show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
