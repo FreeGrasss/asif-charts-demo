@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Turn the globe any way you like, and keep your own start position",
+    "note": "You can drag over the poles now. The pin keeps the position on your screen: the globe opens there, and the house brings you back.",
+    "page": "globe.html",
+    "more": "Until now north always stayed up. On a phone two fingers turn the globe as well. The position stays in your own browser; a second click on the pin removes it. A link keeps the tilt too."
+   },
+   {
+    "what": "A menu that floats over the globe in full screen",
+    "note": "Click the bar to open or close it, drag it to where it is not in the way.",
+    "page": "globe.html",
+    "more": "The globe fills the whole screen now. The bar remembers its place and whether it was open."
+   },
+   {
     "what": "A hundred and fifty new stories on the map of the Arctic",
     "note": "Click a name, or \"Tell me a story\" and see where you end up: a forest of two million years old, a waterfall under the sea, a ship that became a desk.",
     "page": "map.html",
