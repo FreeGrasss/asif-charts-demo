@@ -49,9 +49,15 @@ window.animPlayer = function (fig) {
     vid.addEventListener("loadedmetadata", fn, { once: true });
     vid.preload = "auto"; vid.load();
   };
+  // a part of the film: fig.only(a, b) in seconds; it plays only that, and the slider runs from its begin to its end
+  let from = 0, till = 0;
+  const lo = () => from, hi = () => till || vid.duration || 0;
+  const again = () => { clearTimeout(timer); timer = setTimeout(() => { vid.currentTime = lo(); vid.play().catch(() => {}); }, 1800); };
+  fig.only = (a, b) => { from = a; till = b; const on = !vid.paused; clearTimeout(timer); whenReady(() => { vid.currentTime = lo(); slider.value = 0; if (on) vid.play().catch(() => {}); }); };
+  vid.addEventListener("play", () => { const look = () => { if (vid.paused || !till) return; if (vid.currentTime >= till) { vid.pause(); again(); } else requestAnimationFrame(look); }; look(); });
   const toggle = () => {
     clearTimeout(timer);
-    if (vid.ended) vid.currentTime = 0;
+    if (vid.ended || vid.currentTime >= hi() - .03 || vid.currentTime < lo() - .03) vid.currentTime = lo();
     if (vid.paused) vid.play().catch(() => {}); else vid.pause();
   };
   // zoom: z times larger, moved by x and y pixels
@@ -91,15 +97,15 @@ window.animPlayer = function (fig) {
   btn.addEventListener("click", toggle);
   vid.addEventListener("play", () => { btn.textContent = "❚❚"; });
   vid.addEventListener("pause", () => { btn.textContent = "▶"; });
-  vid.addEventListener("timeupdate", () => { if (vid.duration && !start) slider.value = 1000 * vid.currentTime / vid.duration; });
-  vid.addEventListener("ended", () => { timer = setTimeout(() => { vid.currentTime = 0; vid.play().catch(() => {}); }, 1800); });
-  slider.addEventListener("input", () => { if (start) return fig.goTo(+slider.value); clearTimeout(timer); vid.pause(); whenReady(() => { vid.currentTime = slider.value / 1000 * vid.duration; }); });
+  vid.addEventListener("timeupdate", () => { if (vid.duration && !start) slider.value = 1000 * (vid.currentTime - lo()) / (hi() - lo()); });
+  vid.addEventListener("ended", again);
+  slider.addEventListener("input", () => { if (start) return fig.goTo(+slider.value); clearTimeout(timer); vid.pause(); whenReady(() => { vid.currentTime = lo() + slider.value / 1000 * (hi() - lo()) - (slider.value > 999 ? .02 : 0); }); });
   fig.addEventListener("click", e => {
     const t = e.target;
     if (t.dataset.step && start) fig.goTo(fig.shown() + +t.dataset.step);
     else if (t.dataset.step) {
       clearTimeout(timer); vid.pause();
-      whenReady(() => { vid.currentTime = Math.max(0, Math.min(vid.duration - 0.01, vid.currentTime + frame() * t.dataset.step)); });
+      whenReady(() => { vid.currentTime = Math.max(lo(), Math.min(hi() - 0.01, vid.currentTime + frame() * t.dataset.step)); });
     } else if (t.hasAttribute("data-speed")) {
       const s = [1, 0.5, 0.25, 2];
       vid.playbackRate = s[(s.indexOf(vid.playbackRate) + 1) % s.length];

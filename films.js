@@ -1,25 +1,39 @@
 // The weather films (made four times a day in the FreeGrasss/asif-gifs repository, flow/flow.py): one large, the others as small previews that take its place with
-// a click. <div id="weather-anim"></div><div id="weather-list"></div>, on the front page and on the weather page; antarctica.html has its own, with only its three.
+// a click; the Arctic or Antarctica, and a period of your own out of the seven days (Freegrass, 24 December 2026). <div id="weather-anim"></div><div id="weather-list"></div>
+// weather.html#antarctica opens with Antarctica.
 (() => {
   const GIFS = "https://freegrasss.github.io/asif-gifs/", box = document.getElementById("weather-anim"), list = document.getElementById("weather-list"); if (!box || !list) return;
   const SAY = { "Temperature and wind": "The lines are bits of air that travel with the wind, at the speed of the clock. Pink: the edge of the ice.", "Wind": "Close pressure lines mean strong wind.", "Sea level pressure": "A letter glides along with its storm; at its deepest or highest point it stops and the pressure pops out.", "Snow and rain": "Snow in blue and white, rain in green and yellow.", "Water vapour": "Long plumes from the south bring warmth, cloud and snow onto the ice.", "Temperature at 1.5 km (850 hPa)": "Clear of the surface: here you see where warm and cold air really are.",
     "Ice thickness and wind": "The ice of the US Navy's HYCOM model under the wind.",
     "Jet stream (250 hPa, about 10 km)": "The river of wind where the airliners fly. Big bends let warm air into the Arctic, and cold air out.", "Wind at 5.5 km (500 hPa)": "The colours show how high you must climb before half of the air is below you: low where the air is cold. These waves steer the storms.", "Lower vortex, wind at 70 hPa (about 18 km)": "The lower part of the polar vortex.", "Polar vortex, wind at 10 hPa (about 30 km)": "A strong round ring keeps the cold locked in. When it breaks, winter can come south weeks later.", "Polar vortex, temperature at 10 hPa": "A sudden warming up here is the first sign that the vortex breaks." };
+  const SOUTH = { "Water vapour": "Long plumes from the north bring warmth, cloud and snow onto the ice.", "Temperature at 1.5 km (850 hPa)": "Look at the sea and the coast only: most of Antarctica is higher than 1.5 km, so there this level lies inside the ice sheet.",
+    "Jet stream (250 hPa, about 10 km)": "The river of wind where the airliners fly, all the way around the southern ocean. Where it bends, warm air reaches the ice.", "Polar vortex, wind at 10 hPa (about 30 km)": "In winter a strong ring that keeps the cold in, and the ozone hole grows inside it. In summer the ring is gone, and a weak wind blows the other way.", "Polar vortex, temperature at 10 hPa": "Very cold in winter, and warm in summer, when the sun shines on the ozone all day." };
+  const cap = t => t.replace(/^./, c => c.toUpperCase()), plain = a => cap(a.name.replace(/^Antarctica: /, "")), pole = a => a.region || (/^Antarctica/.test(a.name) ? "Antarctic" : "Arctic");
   fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), items = (d.items || []).filter(a => a.video && a.still && !/^Leads/.test(a.name)); if (!items.length) return;
-    const src = (f, a) => GIFS + f.split("/").map(encodeURIComponent).join("/") + "?v=" + encodeURIComponent(a.updated || ""), short = a => a.name.replace(/^Antarctica: /, "").replace(/^Polar vortex, (.*?) at 10 hPa.*/, "Vortex: $1, 30 km").replace(/^Lower vortex.*/, "Vortex: wind, 18 km").replace(/ \(.*\)/, "").replace(/^./, c => c.toUpperCase());
-    const day = x => new Date(x + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" }), period = a => { const p = (a.period || "").match(/\d{4}-\d\d-\d\d/g); return p && p.length === 2 ? `${day(p[0])} to ${day(p[1])}` : a.period || ""; };
-    const large = (a, play) => { box.innerHTML = `
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])), all = (d.items || []).filter(a => a.video && a.still && !/^Leads/.test(a.name)); if (!all.length) return;
+    const src = (f, a) => GIFS + f.split("/").map(encodeURIComponent).join("/") + "?v=" + encodeURIComponent(a.updated || ""), short = a => cap(plain(a).replace(/^Polar vortex, (.*?) at 10 hPa.*/, "Vortex: $1, 30 km").replace(/^Lower vortex.*/, "Vortex: wind, 18 km").replace(/ \(.*\)/, ""));
+    const [back, ahead] = all[0].hours || [-48, 120], days = n => `${Math.abs(n)} day${Math.abs(n) === 1 ? "" : "s"}`, word = h => h === 0 ? "now" : h < 0 ? days(h / 24) + " back" : days(h / 24) + " ahead", range = (a, b) => { const o = []; for (let h = a; h <= b; h += 24) o.push(h); return o; };
+    const first = a => new Date((a.period || "").slice(0, 10) + "T" + (a.zero || "T00:00").split("T")[1] + "Z"), date = (a, h) => new Date(+first(a) + (h - back) * 36e5).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+    let region = location.hash === "#antarctica" ? "Antarctic" : "Arctic", items, now, h0 = back, h1 = ahead;
+    const head = document.getElementById("weather-head"), bar = document.createElement("div"); bar.className = "wx-bar"; list.before(bar); const side = document.createElement("div"); bar.before(side); side.append(bar, list);
+    const seconds = h => (h - back) * (now.frames - 1) / (ahead - back) / now.fps;
+    const part = () => { const f = box.querySelector("figure"); if (h0 === back && h1 === ahead) f.only(0, 0); else f.only(seconds(h0), seconds(h1)); }, dates = () => { box.querySelector(".wx-dates").textContent = `${date(now, h0)} to ${date(now, h1)}`; };
+    const choices = () => { bar.innerHTML = `<nav class="tabs" aria-label="Which Pole">${["Arctic", "Antarctic"].map(p => `<button class="tab" data-pole="${p}" aria-selected="${p === region}">${p === "Arctic" ? p : "Antarctica"}</button>`).join("")}</nav>
+      <div class="wx-when"><label>From <select data-end="0">${range(back, Math.min(h1, ahead) - 24).map(h => `<option value="${h}"${h === h0 ? " selected" : ""}>${word(h)}</option>`).join("")}</select></label> <label>to <select data-end="1">${range(h0 + 24, ahead).map(h => `<option value="${h}"${h === h1 ? " selected" : ""}>${word(h)}</option>`).join("")}</select></label></div>`; };
+    const large = (a, play) => { now = a; const name = plain(a), say = region === "Antarctic" && SOUTH[name] || SAY[name]; box.innerHTML = `
       <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ""}">
         <video src="${src(a.video, a)}" poster="${src(a.still, a)}" width="${a.video_width || 1600}" height="${a.video_height || 900}" muted playsinline preload="none"></video>
-        <figcaption><strong>${esc(a.name)}</strong> · ${esc(period(a))}${SAY[a.name] ? `<br>${esc(SAY[a.name])}` : ""}<br><button class="linkbtn" data-step="-3">◀ hour</button> · <button class="linkbtn" data-step="3">hour ▶</button> ·
-          <button class="linkbtn" data-speed>speed 1×</button> · <a href="${src(a.file, a)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>`;
-      const fig = box.firstElementChild; animPlayer(fig); if (play) fig.querySelector("video").play().catch(() => {});
+        <figcaption><strong>${region === "Antarctic" ? "Antarctica: " + esc(name.replace(/^./, c => c.toLowerCase())) : esc(name)}</strong> · <span class="wx-dates"></span>${say ? `<br>${esc(say)}` : ""}<br><button class="linkbtn" data-step="-3">◀ hour</button> · <button class="linkbtn" data-step="3">hour ▶</button> ·
+          <button class="linkbtn" data-speed>speed 1×</button> · <a href="${src(a.file, a)}">GIF for the forum (all ${Math.round((ahead - back) / 24)} days, ${a.mb} MB)</a></figcaption></figure>`;
+      const fig = box.firstElementChild; animPlayer(fig); dates(); if (h0 !== back || h1 !== ahead) part(); if (play) fig.querySelector("video").play().catch(() => {});
       list.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", items[b.dataset.n] === a)); };
-    const groups = [...new Set(items.map(a => a.group))];
-    list.innerHTML = groups.map(g => `<h3 class="anim-group">${esc(g)}</h3><div class="wx-small">${items.map((a, n) => a.group === g ? `<button data-n="${n}" title="${esc(a.name)}"><img src="${src(a.thumb || a.still, a)}" alt="" loading="lazy" width="320" height="180"><span>${esc(short(a))}</span></button>` : "").join("")}</div>`).join("");
+    const draw = (name, play) => { items = all.filter(a => pole(a) === region); const group = a => a.group === "Antarctica" ? "At the surface" : a.group, groups = [...new Set(items.map(group))]; choices();
+      list.innerHTML = groups.map(g => `<h3 class="anim-group">${esc(g)}</h3><div class="wx-small">${items.map((a, n) => group(a) === g ? `<button data-n="${n}" title="${esc(plain(a))}"><img src="${src(a.thumb || a.still, a)}" alt="" loading="lazy" width="320" height="180"><span>${esc(short(a))}</span></button>` : "").join("")}</div>`).join("");
+      large(items.find(a => plain(a) === name) || items[0], play); };
     list.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; large(items[b.dataset.n], true); const q = box.getBoundingClientRect(); if (q.top < 0) box.scrollIntoView({ behavior: "smooth" }); });
-    large(items.find(a => a.name === "Temperature and wind") || items[0], false);
-    const head = document.getElementById("weather-head"); if (head) head.hidden = false; document.querySelectorAll(".films-hide").forEach(x => x.hidden = false);
-  }).catch(() => {});
+    bar.addEventListener("click", e => { const p = e.target.dataset.pole; if (!p || p === region) return; region = p; draw(plain(now), !box.querySelector("video").paused); });
+    bar.addEventListener("change", e => { if (e.target.dataset.end === "0") h0 = +e.target.value; else h1 = +e.target.value; choices(); dates(); part(); box.querySelector("video").play().catch(() => {}); });
+    draw("Temperature and wind", false);
+    if (head) head.hidden = false; document.querySelectorAll(".films-hide").forEach(x => x.hidden = false); if (region === "Antarctic" && head) head.scrollIntoView();
+  }).catch(e => console.warn("weather films", e));
 })();

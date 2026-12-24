@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Weather films: Antarctica has them all, and you choose the days",
+    "note": "Two buttons, Arctic and Antarctica, with the same twelve films behind both. With From and to you choose which days play.",
+    "more": "It opens with two days back and five days ahead, as before. Antarctica had only three films; new are snow and rain, water vapour, the jet stream, the polar vortex, and the sea ice under the wind.",
+    "page": "weather.html"
+   },
+   {
     "what": "The age of the ice as a film",
     "note": "Forty-two years of ice, every second week since 1984, in 75 seconds: the ice older than four years nearly disappears.",
     "more": "The bars beside the map show how much ice there is of every age, with a line for the same time in 1984. There are two GIFs for the forum: every March and every September.",
@@ -11,7 +17,7 @@
    {
     "what": "The volume chart opens with the measured ice",
     "note": "The chart of any year and any period starts with CryoSat-2 + SMOS now: every winter since 2010, up to this week.",
-    "more": "PIOMAS comes second, because it has brought out nothing new since 28 February 2026, and the Navy's model last, because it only goes back to August 2024.",
+    "more": "PIOMAS comes second, because it has brought out nothing new since 28 February 2026, and the Navy's model last, because it only goes back to August 2024. It shows January to December, so a line that stopped in February is not taken for a whole year.",
     "page": "volume.html"
    },
    {

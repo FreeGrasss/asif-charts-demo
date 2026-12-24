@@ -6,7 +6,7 @@
 <title>Antarctica | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Antarctic sea ice right now: extent, area, how far below normal, yearly minimum and maximum, daily maps and live images.">
-<link rel="stylesheet" href="style.css?v=20261225n">
+<link rel="stylesheet" href="style.css?v=20261225o">
 <script src="nice.js?v=1"></script>
 </head>
 <body>
@@ -50,9 +50,8 @@
   </div>
 
   <div class="night">
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>The weather over Antarctica</h2><a class="src" href="weather.html">All animations →</a></div>
-  <p class="intro" id="weather-intro" hidden>The last two days and the forecast for the next five. Click a picture to play it, double-click for full screen.</p>
-  <div class="grid" id="weather-anim"></div>
+  <div class="panel-head" style="margin-top:2rem" id="weather"><h2>The weather over Antarctica</h2></div>
+  <p class="intro">Wind, temperature, storms, snow and the polar vortex: the same films as for the Arctic. <a href="weather.html#antarctica">Weather films of Antarctica →</a></p>
   </div>
 
   <div class="panel-head" style="margin-top:2rem" id="institutes"><h2>From the institutes</h2><span class="src">Shown straight from the source</span></div>
@@ -97,27 +96,7 @@
     if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
   });
 </script>
-<script src="player.js?v=5"></script>
-<script>
-  // Today's Antarctic weather animations (made four times a day in the FreeGrasss/asif-gifs repository).
-  (() => {
-    const GIFS = "https://freegrasss.github.io/asif-gifs/";
-    fetch(GIFS + "index.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-      const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-      const items = (d.items || []).filter(a => a.video && a.group === "Antarctica");
-      if (!items.length) return;
-      document.getElementById("weather-anim").innerHTML = items.map(a => `
-        <figure class="card anim" style="margin:0" data-frames="${a.frames || 0}" data-fps="${a.fps || ''}">
-          <video src="${GIFS + encodeURIComponent(a.video)}" poster="${GIFS + encodeURIComponent(a.still)}" muted playsinline preload="none"></video>
-          <figcaption><strong>${esc(a.name.replace(/^Antarctica: /, "").replace(/^./, c => c.toUpperCase()))}</strong>${a.period ? " · " + esc(a.period) : ""}<br><button class="linkbtn" data-step="-3">◀ hour</button> · <button class="linkbtn" data-step="3">hour ▶</button> ·
-            <button class="linkbtn" data-speed>speed 1×</button> · <a href="${GIFS + encodeURIComponent(a.file)}">GIF for the forum (${a.mb} MB)</a></figcaption></figure>`).join("");
-      document.querySelectorAll("#weather-anim figure.anim").forEach(animPlayer);
-      document.getElementById("weather-head").hidden = false;
-      document.getElementById("weather-intro").hidden = false;
-    }).catch(() => {});
-  })();
-</script>
-<script src="timechart.js?v=20"></script>
+<script src="timechart.js?v=21"></script>
 <script src="antstations.js?v=4"></script>
 <script src="lightbox.js?v=12"></script>
 </body>
