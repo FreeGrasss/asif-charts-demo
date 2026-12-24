@@ -3,16 +3,22 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "One weather map for everything",
+    "note": "The map without edges and the weather films are one now, with one menu and the same colours.",
+    "more": "Two maps of the same weather was one too many. The map is drawn live in your browser. What only exists as a film plays in the same box: the levels high in the sky, the ice with the wind, and looking back a week, two weeks or a month. Snow and rain have their own colours now, and the menu says what the pink line is: the edge of the ice. Old links go to the same place.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Atmospheric rivers",
+    "note": "A new layer on the weather map: where the wind carries the most water vapour.",
+    "more": "Asked on the forum. It shows the vapour that passes every second, from the ground up to nine kilometres, from NOAA's weather model. A long narrow band above 250 is called an atmospheric river. In winter they bring warm, damp air over the ice.",
+    "page": "weather.html#river/-20,65,1.4/72/air-hl-ice"
+   },
+   {
     "what": "The whole-year charts: years you can tell apart",
     "note": "Last year and the five years with the lowest minimum, each in its own colour, with the name at the end of the line.",
     "more": "These charts had the last ten years in ten nearly equal greens. Every other year is still in the light blue band, and in the chart with any year you can light up the ones you want. The same look for the Arctic, the Antarctic and the whole world.",
     "page": "charts.html"
-   },
-   {
-    "what": "What the pink line is",
-    "note": "Beside the weather films it now says so: it is the edge of the ice.",
-    "more": "It was only explained under one of the films. On the weather map you can switch the line on and off, in the films it is part of the picture.",
-    "page": "weather.html"
    },
    {
     "what": "All seas at a glance: compare a sea with any year",
@@ -24,7 +30,7 @@
     "what": "A weather map without edges",
     "note": "Drag it anywhere, also over the poles, and it never turns by itself. The place you look at always has its true shape.",
     "more": "It comes in place of the globe and has everything the globe had: weather from four models, the sea, gases, smoke and dust, a week long. But this one is flat and fills the whole screen. The map is drawn again for every place you look at, so only things far away get stretched. The wheel zooms in on the place you point at. Old links to the globe open the same view here.",
-    "page": "moving.html"
+    "page": "weather.html"
    },
    {
     "what": "The ice today: larger buttons, and a chart that opens",

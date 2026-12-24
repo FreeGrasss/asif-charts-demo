@@ -24,8 +24,7 @@ MENU = [
         ("Drifting buoys", "buoys.html"),
     ]),
     ("Weather", [
-        ("Films &amp; forecast", "weather.html"),
-        ("Weather map", "moving.html"),
+        ("Weather map &amp; forecast", "weather.html"),
         ("Arctic temperature &amp; snow", "temperature.html"),
         ("Webcams", "webcams.html"),
     ]),
