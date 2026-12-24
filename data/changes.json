@@ -22,7 +22,7 @@
    },
    {
     "what": "The ice today: larger buttons, and a chart that opens",
-    "note": "Two clear buttons lead to all charts and all ice maps, and the chart of the five institutes opens large with a click.",
+    "note": "Two clear buttons lead to all charts and all ice maps, and the chart of the five institutes opens large with a click, with zoom.",
     "more": "The way to the daily charts was a small line in the corner, and there was no way to the ice maps at all in that part of the front page.",
     "page": "index.html"
    },
