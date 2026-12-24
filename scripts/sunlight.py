@@ -31,7 +31,7 @@ SEAS = [("Sea of Okhotsk", "sea_of_okhotsk", 55, "#2f7d32", ""), ("Bering Sea", 
 
 # NSIDC leaves the circle that the satellites can't see out of the area; it changed with every generation of satellites (million km2, user guide
 # of the Sea Ice Index v4, table 8). It is full of ice, so it is added to the Central Arctic: otherwise 2008 and 2025 look like jumps in the ice.
-HOLE = [("1978-10-01", 1.19), ("1987-08-01", .31), ("2008-01-01", .029), ("2025-01-01", .064)]
+HOLE = [("1978-10-01", 1.19), ("1987-08-21", .31), ("2008-01-01", .029), ("2025-01-01", .064)]
 
 
 def sun(lat, doy):

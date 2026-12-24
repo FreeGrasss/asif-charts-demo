@@ -10,13 +10,13 @@ Run from inside charts/.
 """
 import datetime as dt
 import re
-import textwrap
 from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from matplotlib.font_manager import FontProperties
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
 INK, BG, RED, BLUE, MUTED = "#13293d", "#eaf3f8", "#e10600", "#2b6cb0", "#5b7083"
@@ -74,7 +74,7 @@ def parse(text):
     r["day_avg"] = num(m[6]) * (1 if m[5].lower() == "gain" else -1)
     m = g(r"(gain|loss) from (?:the )?(minimum|maximum) on this date is ([\d,]+) k, which is ([\d,]+) k, ([\d.]+)% (more|less)")
     r["melting"], r["season"], r["season_diff"], r["season_pct"], r["season_word"] = m[2] == "maximum", num(m[3]), num(m[4]), float(m[5]), m[6]
-    m = g(r"is (\d+)\w+ lowest in the (\d+) year")
+    m = g(r"is (\d+)\w+ lowest (?:in|of) the (\d+) year")
     r["rank"], r["years"] = int(m[1]), int(m[2])
     m = g(r"lowest for (\d+) days so far")
     r["days_lowest"] = int(m[1]) if m else 0
@@ -252,7 +252,7 @@ def write(r, x):
     """The sentences: a headline and four short parts."""
     metric = "area" if r["title"].upper().endswith("AREA") else "extent"
     grew = lambda v: "grew by" if v >= 0 else "shrank by"
-    lead = f"The {'lowest' if r['rank'] == 1 else nth(r['rank']) + ' lowest'} for the date in {r['years']} years of satellite measurements."
+    lead = f"The {'lowest' if r['rank'] == 1 else nth(r['rank']) + ' lowest'} of the {r['years']} years with a measurement on this date."
     if r["rank"] == 1 and "beaten" in x:
         lead += f" The lowest until now was {x['beaten'][0]}, with {km(x['beaten'][1])} more."
     elif 1 < r["rank"] <= 5 and "lower" in x:
@@ -337,9 +337,21 @@ def summary(done):
     return "\n".join(out + ["", f"[url={SITE}#season]All charts, tables and the full report[/url]", ""])
 
 
-def paragraph(fig, text, x, y, chars, size, color=INK, weight="normal"):
+def lines(fig, text, size, width):
+    """The text in lines that fit in so many pixels: measured, not counted in letters."""
+    pen, prop, out = fig.canvas.get_renderer(), FontProperties(size=size, family=plt.rcParams["font.family"]), []
+    text = re.sub(r"(?<=\d) (?=million|km²|days?\b)|(?<=million) (?=km²)", "\u00a0", text)
+    for word in text.split(" "):
+        if out and pen.get_text_width_height_descent(out[-1] + " " + word, prop, False)[0] <= width:
+            out[-1] += " " + word
+        else:
+            out.append(word)
+    return out
+
+
+def paragraph(fig, text, x, y, width, size, color=INK, weight="normal"):
     lh = size * 1.5 * DPI / 72
-    for row in textwrap.wrap(text, chars):
+    for row in lines(fig, text, size, width):
         fig.text(x / W, 1 - y / H, row, fontsize=size, color=color, va="top", fontweight=weight)
         y += lh
     return y
@@ -355,24 +367,24 @@ def card(r, name, lead, parts, out):
     if r["trailing"]:  # in large letters on purpose (Freegrass)
         fig.text(50 / W, 1 - 175 / H, "(5-Day Trailing Average)", fontsize=26, color="white", va="top", fontweight="bold")
     fig.text((W - 50) / W, 1 - 58 / H, day(r["date"], True), fontsize=15, color="#cfe3ef", va="top", ha="right")
-    txt = f"{'Lowest' if r['rank'] == 1 else nth(r['rank']).capitalize() + ' lowest'} for the date in {r['years']} years"
+    txt = f"{'Lowest' if r['rank'] == 1 else nth(r['rank']).capitalize() + ' lowest'} of {r['years']} years for the date"
     fig.text((W - 50) / W, 1 - 120 / H, f" {txt} ", fontsize=13, color="white", va="top", ha="right", fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.4", facecolor=RED if r["rank"] <= 3 else "#3f5e78", edgecolor="none"))
     # left: the text, as large as fits
     size, body = 12.5, [lead.split(". ", 1)[1]] if ". " in lead else []
     while True:
-        chars, lh = int(63 * 12.5 / size), size * 1.5 * DPI / 72
-        need = sum(len(textwrap.wrap(t, chars)) * lh for t in body + [t for _, t in parts]) + len(parts) * (size + 1.5) * 1.6 * DPI / 72 + (len(parts) + len(body) - 1) * 20
+        lh = size * 1.5 * DPI / 72
+        need = sum(len(lines(fig, t, size, 930)) * lh for t in body + [t for _, t in parts]) + len(parts) * (size + 1.5) * 1.6 * DPI / 72 + (len(parts) + len(body) - 1) * 20
         if need < H - top - 95 or size <= 8.5:
             break
         size -= .25
     gap = min(38, 20 + (H - top - 95 - need) / max(1, len(parts)))
     y = top + 38
     for t in body:
-        y = paragraph(fig, t, 50, y, chars, size) + gap
+        y = paragraph(fig, t, 50, y, 930, size) + gap
     for h, t in parts:
         fig.text(50 / W, 1 - y / H, h, fontsize=size + 1.5, color=RED if h == "Special on this day" else INK, fontweight="bold", va="top")
-        y = paragraph(fig, t, 50, y + (size + 1.5) * 1.6 * DPI / 72, chars, size) + gap
+        y = paragraph(fig, t, 50, y + (size + 1.5) * 1.6 * DPI / 72, 930, size) + gap
     # right: comparison bars
     x0, x1, y0 = 1090, W - 50, top + 35
     fig.add_artist(FancyBboxPatch(((x0 - 30) / W, 75 / H), (x1 - x0 + 55) / W, (H - 75 - y0) / H, boxstyle="round,pad=0,rounding_size=0.015",

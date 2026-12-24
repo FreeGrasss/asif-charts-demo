@@ -3,9 +3,21 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Season charts checked",
+    "note": "A check of the season charts and the daily report found some mistakes; they are corrected, and the charts have the same look as the rest.",
+    "more": "The average date of the maximum was a fixed date instead of a calculated one, the trend line was fitted over the wrong period, and NSIDC's area for the autumn of 1987 was 0.88 million km² too high. Everything that was wrong is on the page with checks and corrections. The report card now says of how many years the ranking is, because the first years of the record have gaps.",
+    "page": "check.html"
+   },
+   {
+    "what": "Forum posts only on the front page",
+    "note": "The list with the latest posts from the forum was on two pages; now it is only on the front page.",
+    "more": "The News page is for news from outside and new research. The page to search the forum stays where it was, under About.",
+    "page": "news.html"
+   },
+   {
     "what": "One look for the charts",
     "note": "Some 130 charts have the letters of the site now, and all of them write dates, minus signs and CO₂ in the same way.",
-    "more": "The letters are clearer when a chart is small, above all on a phone. The season charts, the whole-year charts and the daily report cards stay exactly as they were.",
+    "more": "The letters are clearer when a chart is small, above all on a phone. The season charts, the whole-year charts and the daily report cards followed later the same day.",
     "page": "charts.html"
    },
    {

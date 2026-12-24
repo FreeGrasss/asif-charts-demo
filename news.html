@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>News and research | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Research papers, news and the best forum posts about Arctic sea ice and the cryosphere.">
+<meta name="description" content="News, new research papers and good reads about Arctic sea ice and the cryosphere.">
 <link rel="stylesheet" href="style.css?v=20261225i">
 </head>
 <body>
@@ -13,7 +13,7 @@
 <header>
   <div class="eyebrow">Arctic Sea Ice Forum</div>
   <h1>News &amp; research</h1>
-  <p>News, research, charts and the best of the Arctic Sea Ice Forum. Arctic sea ice and the rest of the cryosphere, all in one place.</p>
+  <p>The news and the newest scientific papers about sea ice and the rest of the cryosphere, all in one place.</p>
   <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><a href="globe.html">The globe</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="map.html">Map of the Arctic</a><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="drought.html">Drought, fire &amp; floods</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html" class="active">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="glossary.html">Glossary</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
   <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html">see the film</a></div>
 </header>
@@ -35,9 +35,6 @@
   <div id="papers"><p class="feed-src">Loading…</p></div>
   <p class="feed-src" style="margin-top:1.2rem"><b>Preprint:</b> open for discussion, not yet checked by other scientists. <b>Free to read:</b> the paper has an open licence; others may ask for a subscription. The summary is shown when its licence allows it. Papers stay in the list for four months. The topics are sorted by the words in the title, so now and then one is in the wrong place.</p>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Latest from the forum</h2><a class="src" href="forum.html">Search the forum →</a></div>
-  <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
-
   <div class="panel-head" style="margin-top:2rem"><h2>Worth reading</h2><span class="src">Picked by forum members</span></div>
   <div id="picks" class="links"></div>
 </main>
@@ -54,23 +51,6 @@
   const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
   const li = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
       <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<em class="note">${esc(it.note)}</em>` : ""}${it.url && !/arctic-sea-ice\.net/.test(it.url) ? `<span class="share-from">${forumButton(Object.assign({}, it, { date: fmt(it.date) }))}</span>` : ""}</li>`;
-  const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
-    return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
-  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
-    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
-  fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const posts = (d.all || []).filter(p => p.fits !== false).slice(0, 6);
-    document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
-      <div class="post card">
-        <span class="post-meta">${ago(p.date)}</span>
-        <a class="post-title" href="${esc(p.url)}"><strong>${esc(p.topic)}</strong></a>
-        <span class="post-text">${esc(p.excerpt)}</span>
-        <span class="post-actions">
-          <a class="post-btn" href="${esc(p.url)}">Read on the forum</a>
-          ${replyUrl(p.url) ? `<a class="post-btn reply" href="${esc(replyUrl(p.url))}" title="Opens the forum's reply form with this post quoted">↩ Reply</a>` : ""}
-        </span>
-      </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
-  }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
   window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x.filter(a => a.article !== false && a.title && a.title !== a.site)).catch(() => window.__shared = []);
   window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     // "Best of the forum" comes back as soon as there are picks for it in data/picks.json (Freegrass: a list of the most read threads is of no use)

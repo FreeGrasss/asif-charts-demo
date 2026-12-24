@@ -154,7 +154,7 @@ def generate_text_report(df, iso_today, metric):
     curr_val = latest['val_daily']
     curr_change = latest['daily_change']
     
-    total_years_record = len(df['year'].unique())
+    total_years_record = df.loc[(df['month'] == curr_date.month) & (df['day'] == curr_date.day), 'year'].nunique()      # the years that have a value for this date (from 3 December 1987 to 12 January 1988 there are none)
     
     yearly_stats = {}
     for y in df['year'].unique():
@@ -186,7 +186,7 @@ def generate_text_report(df, iso_today, metric):
     avg_min_doy = sum(min_doy_terms) / len(min_doy_terms) if min_doy_terms else curr_date.dayofyear
     
     pct_season_done = (curr_loss_to_date / avg_total_loss_10yr) * 100 if avg_total_loss_10yr else 0
-    days_to_min = int(avg_min_doy - curr_date.dayofyear)
+    days_to_min = round(avg_min_doy) - curr_date.dayofyear
     
     avg_rem_loss_10yr = avg_total_loss_10yr - avg_loss_today_10yr
     proj_min = curr_val - avg_rem_loss_10yr
@@ -219,7 +219,7 @@ def generate_text_report(df, iso_today, metric):
 
     avg_1980s = df_today[(df_today['year'] >= 1980) & (df_today['year'] <= 1989)]['val_daily'].mean()
     avg_2010s = df_today[(df_today['year'] >= 2010) & (df_today['year'] <= 2019)]['val_daily'].mean()
-    avg_2020s = df_today[(df_today['year'] >= 2020) & (df_today['year'] <= 2025)]['val_daily'].mean()
+    avg_2020s = df_today[(df_today['year'] >= 2020) & (df_today['year'] < curr_date.year)]['val_daily'].mean()
 
     record_low_years = get_record_low_years(df, current_year)
     compare_years = sorted({current_year - 1, current_year - 2, current_year - 3} | record_low_years, reverse=True)
@@ -249,7 +249,7 @@ def generate_text_report(df, iso_today, metric):
     report.append("")
     
     days_low_str = f" {metric} has been lowest for {days_lowest} days so far this year." if days_lowest > 0 else ""
-    report.append(f"* {metric} is {get_ordinal(curr_rank)} lowest in the {total_years_record} year satellite record.{days_low_str}")
+    report.append(f"* {metric} is {get_ordinal(curr_rank)} lowest of the {total_years_record} years with a number for this date.{days_low_str}")
     report.append("")
     
     for yr, diff in comparisons.items():
@@ -262,7 +262,7 @@ def generate_text_report(df, iso_today, metric):
     
     report.append(f"* {metric} is  {abs(curr_val - avg_1980s)/1000:,.0f} k {word_1980s} than the 1980's Average")
     report.append(f"* {metric} is  {abs(curr_val - avg_2010s)/1000:,.0f} k {word_2010s} than the 2010's Average")
-    report.append(f"* {metric} is  {abs(curr_val - avg_2020s)/1000:,.0f} k {word_2020s} than the 2020-2025 Average.")
+    report.append(f"* {metric} is  {abs(curr_val - avg_2020s)/1000:,.0f} k {word_2020s} than the 2020-{curr_date.year - 1} Average.")
     report.append("")
     
     report.append(f"On average {pct_season_done:.1f}% of {metric} losses from maximum to minimum done, and {days_to_min} days to the average date of the minimum.")
@@ -271,7 +271,7 @@ def generate_text_report(df, iso_today, metric):
     report.append("")
     
     below_above = "below" if proj_min < record_min_val else "above"
-    report.append(f"Average remaining {metric} loss (of the last 10 years) would produce a minimum in September {current_year} of {proj_min/1e6:.2f} million km2, {abs(proj_min - record_min_val)/1e6:.2f} million km2 {below_above} the September {record_min_year} record low minimum of {record_min_val/1e6:.2f} million km2, and {get_ordinal(proj_rank)} lowest in the {total_years_record} year satellite record.")
+    report.append(f"Average remaining {metric} loss (of the last 10 years) would produce a minimum in September {current_year} of {proj_min/1e6:.2f} million km2, {abs(proj_min - record_min_val)/1e6:.2f} million km2 {below_above} the September {record_min_year} record low minimum of {record_min_val/1e6:.2f} million km2, and {get_ordinal(proj_rank)} lowest of the {total_years_record} years with a number for this date.")
     
     text_output = "\n".join(report)
     print("\n" + text_output + "\n")
@@ -291,6 +291,11 @@ def generate_charts(df, metric):
     df['day_of_year_dt'] = pd.to_datetime('2024-' + df['date'].dt.strftime('%m-%d'), format='%Y-%m-%d', errors='coerce')
     base_dates = pd.date_range("2024-01-01", "2024-12-31")
 
+    # 60 days either side of today, the same as in the other season scripts (it was fixed on June to October: no line for this year before June)
+    curr_plot_date = datetime.date(2024, curr_date.month, curr_date.day)
+    start_window = curr_plot_date - datetime.timedelta(days=60)
+    end_window = curr_plot_date + datetime.timedelta(days=60)
+
     def decadal_mean(sub_df, value_col):
         avg_series = sub_df.groupby('day_of_year_dt')[value_col].mean()
         avg_df = pd.DataFrame({'date_dt': base_dates}).merge(
@@ -302,7 +307,7 @@ def generate_charts(df, metric):
         "1990's Average": (1990, 1999, DECADE_COLORS[1]),
         "2000's Average": (2000, 2009, DECADE_COLORS[2]),
         "2010's Average": (2010, 2019, DECADE_COLORS[3]),
-        "2020-2025 Average": (2020, 2025, DECADE_COLORS[4]),
+        f"2020-{curr_date.year - 1} Average": (2020, curr_date.year - 1, DECADE_COLORS[4]),
     }
     decadal_series = {}
     for label, (start_y, end_y, color) in decades.items():
@@ -327,12 +332,13 @@ def generate_charts(df, metric):
     plt.figure(figsize=(12, 8))
     ax = plt.gca()
     ax.set_facecolor(CHART_BG)
-    ax.set_xlim([datetime.date(2024, 6, 1), datetime.date(2024, 10, 31)])
+    ax.set_xlim([start_window, end_window])
 
     avg_df = decadal_mean(df[(df['year'] >= current_year - 10) & (df['year'] < current_year)], 'daily_change')
     plt.plot(avg_df['date_dt'], avg_df['val'], label="Average Daily Change of Last 10 years", color=HEADER_GRADIENT_LINE, linewidth=3)
 
-    valid_avg = avg_df.dropna().copy()
+    # the trend of what the chart shows (60 days either side), not of the whole year: over a year the gains and losses cancel out and the line lies at zero
+    valid_avg = avg_df[(avg_df['date_dt'] >= pd.Timestamp(start_window)) & (avg_df['date_dt'] <= pd.Timestamp(end_window))].dropna().copy()
     if not valid_avg.empty:
         x_numeric = (valid_avg['date_dt'] - valid_avg['date_dt'].min()).dt.days
         z = np.polyfit(x_numeric, valid_avg['val'], 1)
@@ -348,22 +354,20 @@ def generate_charts(df, metric):
 
     plt.axhline(0, color=TEXT_COLOR, linestyle='-', linewidth=1)
 
-    plt.title(f"{SOURCE_NAME} - Arctic Sea Ice {metric}\nDaily Gain(+) & Loss(-) in km²", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)
+    plt.title(f"{SOURCE_NAME} - Arctic Sea Ice {metric}\nDaily Gain(+) & Loss(-) in km² | As at {curr_date.strftime('%d %b %Y')}", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)
     plt.ylabel("Daily Change (km²)", fontsize=11, color=TEXT_COLOR)
 
     def plus_minus_format(x, pos):
         if x > 0: return f"+{int(x):,}"
         return f"{int(x):,}"
     plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(plus_minus_format))
-    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))
+    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
     plt.gca().xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
     plt.xticks(rotation=45)
     plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
     for spine in ax.spines.values():
         spine.set_color(GRID_COLOR)
 
-    ax.text(0.98, 0.96, "By FreeGrass", transform=ax.transAxes, ha='right', va='top', fontsize=9, color=TEXT_COLOR,
-            bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=4, fontsize=9, frameon=False, labelcolor=TEXT_COLOR)
     plt.tight_layout()
 
@@ -385,7 +389,7 @@ def generate_charts(df, metric):
     plt.figure(figsize=(12, 8))
     ax = plt.gca()
     ax.set_facecolor(CHART_BG)
-    ax.set_xlim([datetime.date(2024, 6, 1), datetime.date(2024, 10, 31)])
+    ax.set_xlim([start_window, end_window])
 
     for label, (x_dates, y_vals, color) in decadal_series.items():
         plt.plot(x_dates, y_vals, label=label, color=color, linewidth=2.5)
@@ -402,17 +406,15 @@ def generate_charts(df, metric):
     plt.fill_between(_past.index, _past['min'], _past['max'], color="#c7e3ef", linewidth=0, zorder=0, label="Range of all earlier years")
     plt.plot(curr_data['day_of_year_dt'], curr_data['val_daily'], label=f"{current_year}", color=NEGATIVE_COLOR, linewidth=3.5, zorder=10)
 
-    plt.title(f"{SOURCE_NAME} Arctic Sea Ice {metric} in km²", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)
+    plt.title(f"{SOURCE_NAME} Arctic Sea Ice {metric} in km² | As at {curr_date.strftime('%d %b %Y')}", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)
     plt.ylabel(f"{metric} (km²)", fontsize=12, color=TEXT_COLOR)
     plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, p: format(int(x), ',')))
-    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d-%b'))
+    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
     plt.gca().xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
     plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
     for spine in ax.spines.values():
         spine.set_color(GRID_COLOR)
 
-    ax.text(0.98, 0.96, "By FreeGrass", transform=ax.transAxes, ha='right', va='top', fontsize=9, color=TEXT_COLOR,
-            bbox=dict(facecolor='white', edgecolor='none', alpha=0.75, pad=3))
     plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=5, fontsize=9, frameon=False, labelcolor=TEXT_COLOR)
     plt.tight_layout()
 
@@ -443,7 +445,7 @@ def generate_ranking_table(df, metric):
         ("1990's Average", 1990, 1999),
         ("2000's Average", 2000, 2009),
         ("2010's Average", 2010, 2019),
-        ("2020-2025 Average", 2020, 2025),
+        (f"2020-{curr_date.year - 1} Average", 2020, curr_date.year - 1),
     ]
     
     table_data = []
@@ -466,8 +468,8 @@ def generate_ranking_table(df, metric):
         diff_pct = (diff / val) * 100 if val != 0 else 0
         rk = int(row['rank'])
         
-        diff_str = f"{diff:+,.0f}" if yr != curr_date.year else "+0"
-        pct_str = f"{diff_pct:+.1f}%" if yr != curr_date.year else "+0.0%"
+        diff_str = f"{diff:+,.0f}" if yr != curr_date.year else ""
+        pct_str = f"{diff_pct:+.1f}%" if yr != curr_date.year else ""
         table_data.append([str(yr), f"{val:,.0f}", diff_str, pct_str, str(rk)])
 
     n_rows = len(table_data)            
@@ -575,12 +577,12 @@ def generate_projection_table(df, metric):
         hist_today_area_m = hist_today_row['metric_val'].iloc[0] / 1e6
         remaining_loss = hist_today_area_m - min_area_m
         area_loss_to_date = max_area_m - hist_today_area_m
-        days_to_min = (datetime.date(2024, min_date.month, min_date.day) - datetime.date(2024, curr_date.month, curr_date.day)).days
+        days_to_min = (min_date - hist_today_row['date'].iloc[0]).days      # the real days of that year
         
         hist_records.append({
             'year': f"{y}", 'rem_loss': remaining_loss, 'hist_today_area': hist_today_area_m,
             'min_area': min_area_m, 'max_area': max_area_m, 'loss_to_date': area_loss_to_date,
-            'min_date': min_date.strftime('%d-%b'), 'days_to_min': days_to_min
+            'min_date': min_date.strftime('%d-%b'), 'days_to_min': days_to_min, 'doy': min_date.dayofyear
         })
 
     df_proj = pd.DataFrame(hist_records)
@@ -593,22 +595,25 @@ def generate_projection_table(df, metric):
     record_low_years = set(df_proj.nsmallest(N_RECORD_LOW_YEARS, 'min_area')['year'])
     
     table_rows = []
+
+    def usual(rows):
+        """The average date of the minimum, and the days until then, the same way as in the report."""
+        n = round(rows['doy'].mean())
+        return [(datetime.date(curr_date.year, 1, 1) + datetime.timedelta(days=n - 1)).strftime('%d-%b'), f"{n - curr_date.dayofyear}"]
     
     res_2026_min = curr_area_m - avg_10yr_loss
-    avg_10_days = df_proj.tail(10)['days_to_min'].mean()
     table_rows.append([
         "Last 10 Years Average", f"- {avg_10yr_loss:.2f}", "+ 0.0%", f"{res_2026_min:.2f}",
         f"- {avg_10yr_loss_to_date:.2f}", f"{curr_area_m:.2f}", f"{df_proj.tail(10)['min_area'].mean():.2f}",
-        "12-Sep", f"{int(avg_10_days)}" if not pd.isna(avg_10_days) else "-"
+        *usual(df_proj.tail(10))
     ])
     
     var_5yr = ((avg_5yr_loss - avg_10yr_loss) / avg_10yr_loss) * 100 if avg_10yr_loss != 0 else 0
     res_2026_min_5yr = curr_area_m - avg_5yr_loss
-    avg_5_days = df_proj.tail(5)['days_to_min'].mean()
     table_rows.append([
         "Last 5 Years Average", f"- {avg_5yr_loss:.2f}", f"{var_5yr:+.1f}%", f"{res_2026_min_5yr:.2f}",
         f"- {df_proj.tail(5)['loss_to_date'].mean():.2f}", f"{curr_area_m:.2f}", f"{df_proj.tail(5)['min_area'].mean():.2f}",
-        "12-Sep", f"{int(avg_5_days)}" if not pd.isna(avg_5_days) else "-"
+        *usual(df_proj.tail(5))
     ])
     
     for _, r in df_proj.iterrows():
@@ -626,11 +631,11 @@ def generate_projection_table(df, metric):
     max_loss_row = last_10.loc[last_10['rem_loss'].idxmax()]
     
     table_rows.append([
-        "Minimum (last\n10 years)", f"- {min_loss_row['rem_loss']:.2f}", "Min Loss", f"{curr_area_m - min_loss_row['rem_loss']:.2f}",
+        "Smallest loss (10 years)", f"- {min_loss_row['rem_loss']:.2f}", "Min Loss", f"{curr_area_m - min_loss_row['rem_loss']:.2f}",
         f"- {min_loss_row['loss_to_date']:.2f}", f"{min_loss_row['hist_today_area']:.2f}", f"{min_loss_row['min_area']:.2f}", min_loss_row['min_date'], f"{min_loss_row['days_to_min']}"
     ])
     table_rows.append([
-        "Maximum (last\n10 years)", f"- {max_loss_row['rem_loss']:.2f}", "Max Loss", f"{curr_area_m - max_loss_row['rem_loss']:.2f}",
+        "Largest loss (10 years)", f"- {max_loss_row['rem_loss']:.2f}", "Max Loss", f"{curr_area_m - max_loss_row['rem_loss']:.2f}",
         f"- {max_loss_row['loss_to_date']:.2f}", f"{max_loss_row['hist_today_area']:.2f}", f"{max_loss_row['min_area']:.2f}", max_loss_row['min_date'], f"{max_loss_row['days_to_min']}"
     ])
 
@@ -690,9 +695,9 @@ def generate_projection_table(df, metric):
 
         if row_label in record_low_years:
             cell.set_facecolor(HIGHLIGHT)
-        elif "Minimum" in row_label:
+        elif "Smallest" in row_label:
             cell.set_facecolor(MIN_TINT)
-        elif "Maximum" in row_label:
+        elif "Largest" in row_label:
             cell.set_facecolor(MAX_TINT)
         elif "Season" in row_label:
             cell.set_facecolor(HIGHLIGHT)

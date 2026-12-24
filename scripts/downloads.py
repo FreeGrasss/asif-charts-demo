@@ -14,7 +14,7 @@ ALL5 = [["JAXA", JAXA], ["NSIDC", NSIDC], ["EUMETSAT OSI SAF", OSI]]
 ANALYZER = [["Climate Reanalyzer", "https://climatereanalyzer.org/"]]
 GML = [["NOAA GML", "https://gml.noaa.gov/ccgg/trends/"]]
 AVG = "NSIDC's area is a 5-day trailing average: that is how NSIDC gives it in the file it comes from."
-HOLE = " It is the sum of NSIDC's 14 seas plus the hole around the Pole that the satellites cannot see (1.19 million km² before 1988, 310,770 km² to 2007, 29,234 km² to 2024, 63,779 km² since)."
+HOLE = " It is the sum of NSIDC's 14 seas plus the hole around the Pole that the satellites cannot see (1.19 million km² to 20 August 1987, 310,770 km² to 2007, 29,234 km² to 2024, 63,779 km² since)."
 
 # (group, [(file, name, what is in it, sources)])
 CATALOGUE = [

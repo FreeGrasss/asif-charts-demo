@@ -53,7 +53,7 @@ jobs:
           done); done
           python ../scripts/look.py ../scripts/milestones.py || echo "::warning::Million by million failed"
           python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
-          python ../scripts/report_cards.py || echo "::warning::Report cards failed"
+          python ../scripts/look.py ../scripts/report_cards.py || echo "::warning::Report cards failed"
           date -u +"%Y-%m-%d %H:%M UTC" > season_updated.txt
       - name: Save
         run: |

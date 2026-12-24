@@ -13,6 +13,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.figure import Figure
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import look  # noqa: E402,F401  the letters, dates and signs of the site; from here on every savefig does that first
+
 save = Figure.savefig
 SHORT = re.compile(r"scale\([^)]*\)|-?\d+\.\d{3,}")
 
