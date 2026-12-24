@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "More pressure numbers on the weather map",
+    "note": "The number now pops up every time a storm turns, not once in its life.",
+    "more": "A storm can deepen, weaken and deepen again. Every time it is at its deepest, or a high at its highest, the pressure shows, as long as it differs by at least 3 hPa.",
+    "page": "weather.html"
+   },
+   {
     "what": "The value under your mouse, on the weather map",
     "note": "A small label goes along with the mouse, and keeps counting while the weather passes by.",
     "more": "Hold the mouse still on one place and watch a storm go over it. The label is framed, so you can read it on every colour, and it no longer hides behind the menu in full screen. On a phone it shows after a tap.",
