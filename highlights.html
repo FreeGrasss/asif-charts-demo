@@ -6,8 +6,8 @@
 <title>Highlights | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The most striking Arctic and climate numbers right now: new extremes, big moves and unusual events, found automatically in the data.">
-<link rel="stylesheet" href="style.css?v=20261225w">
-<script src="nice.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=20261225x">
+<script src="nice.js?v=2"></script>
 </head>
 <body>
 
@@ -38,7 +38,7 @@
         ${h.image ? `<img src="${esc(h.image)}" alt="" loading="lazy">` : ""}
         <div class="hl-body">
           <span class="hl-cat">${esc(h.category)}${h.score >= 90 ? " · New extreme" : ""}</span>
-          <h3><a href="${esc(h.link)}">${esc(h.headline)}</a></h3>
+          <h3><a href="${esc(hlLink(h))}">${esc(h.headline)}</a></h3>
           <p>${esc(h.detail)}</p>
         </div>
       </article>`).join("") || '<p class="feed-src">Nothing exceptional right now.</p>';

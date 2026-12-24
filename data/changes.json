@@ -15,6 +15,12 @@
     "page": "weather.html"
    },
    {
+    "what": "A highlight brings you to its own chart",
+    "note": "A click on a highlight goes to the chart it is about, and the chart lights up for a moment.",
+    "more": "Before, the four highlights on the front page all went to the page with highlights.",
+    "page": "highlights.html"
+   },
+   {
     "what": "Look back at the weather of the last month",
     "note": "With Period on the weather page you play the last week, two weeks or whole month, for all films of the Arctic and Antarctica.",
     "more": "The films of the past have a picture for every hour and are made once a day. You see the storms come and go, and the edge of the ice move.",

@@ -791,3 +791,4 @@ footer { max-width: 900px; margin: 0 auto; }
 @media (max-width: 960px) { .it-two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 600px) { .it-two .it-wide { display: none; } .it-two .data th, .it-two .data td { padding-left: .35rem; padding-right: .35rem; font-size: .86rem; } }
 .it-lead .it-get { margin-top: .9rem; display: flex; gap: .5rem; flex-wrap: wrap; } .it-get .btn { font-size: .85rem; padding: .35rem .9rem; }
 .wx-own input { font: inherit; font-size: .82rem; padding: .22rem .4rem; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .1); color: inherit; color-scheme: dark; } .wx-own > span:last-child { display: inline-flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
+.found { outline: 3px solid var(--warm); outline-offset: 3px; transition: outline-color .8s; }      /* the chart a highlight led to */

@@ -1,2 +1,9 @@
 // "2026-12-24 11:27 UTC" as "24 Dec 2026, 11:27 UTC". In the head of every page, because the first answers can be there before the scripts at the bottom are.
 window.niceTime = t => String(t).trim().replace(/(\d{4})-(\d\d)-(\d\d)( (\d\d:\d\d))?/g, (_, y, m, d, x, h) => `${+d} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m - 1]} ${y}${h ? ", " + h : ""}`);
+
+// A highlight leads to its own chart: hlLink(h) makes the address (the page, ?chart=<picture>, and the tab where that is needed), and the page itself looks the
+// picture up, brings it into view and lets it light up for a moment (Freegrass, 24 December 2026).
+window.hlLink = h => { if (!h.image) return h.link; const [page, hash] = h.link.split("#"), tab = page === "charts.html" && !hash ? (/charts\/(JAXA|NSIDC|OSI(?:%20| )SAF)(?:%20| )(Extent|Area)/.exec(h.image) || []) : []; return `${page}?chart=${encodeURIComponent(decodeURIComponent(h.image))}${hash ? "#" + hash : tab[1] ? "#" + tab[1].replace(/%20| /, "").toLowerCase() + "-" + tab[2].toLowerCase() : ""}`; };
+addEventListener("DOMContentLoaded", () => { const want = new URLSearchParams(location.search).get("chart"); if (!want) return; let tries = 0, moved = false; ["wheel", "touchstart", "keydown"].forEach(n => addEventListener(n, () => { moved = true; }, { once: true, passive: true }));
+  const find = () => { const img = [...document.querySelectorAll("main img")].find(i => decodeURIComponent((i.getAttribute("src") || "").split("?")[0]) === want && i.offsetParent); if (!img) { if (tries++ < 40) setTimeout(find, 250); return; }
+    const box = img.closest(".card") || img; let n = 0; const go = () => { if (moved) return; box.scrollIntoView({ block: "center" }); if (n++ < 6) setTimeout(go, 350); }; go(); box.classList.add("found"); setTimeout(() => box.classList.remove("found"), 6000); }; find(); });      // a few times, because pictures above it still push it down
