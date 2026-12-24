@@ -99,7 +99,7 @@ def arctic_extent():
     big = wk.abs().idxmax()
     if abs(ch[big]) >= 0.15:
         out.append(hl(60, "Sea ice", f"Big jump in Arctic sea ice on {big:%-d %B}",
-                      f"Extent changed {round(ch[big] * 1000) * 1000:+,} km² in a single day (NSIDC).", "charts.html", f"{big:%Y-%m-%d}"))
+                      f"Extent changed {round(ch[big] * 1000) * 1000:+,} km² in a single day (NSIDC).", "charts.html", f"{big:%Y-%m-%d}", "charts/NSIDC%20Extent%201.png"))
     return out
 
 
@@ -108,7 +108,11 @@ def regional():
     status = load_json(CHARTS / "regional" / "regional_status.json") or []
     out = []
     for r in status:
-        e = r.get("extent") or {}
+        e = dict(r.get("extent") or {})
+        try:
+            e["date"] = datetime.datetime.strptime(f"{e['date']} {e['year']}", "%d %b %Y").strftime("%-d %B")      # 22 December, as in the other highlights
+        except (KeyError, ValueError):
+            pass
         if e.get("rank") and e["rank"] <= 2 and e["value"] > 0.005:
             out.append(hl(80 - (e["rank"] - 1) * 15, "Regional",
                           f"{r['name']}: {rank_words(e['rank'], 'lowest')} sea ice extent for {e['date']}{SINCE}",
@@ -229,8 +233,8 @@ def climate():
                       "world.html", g["date"], "charts/climate/Global%20temp.png"))
     c = st.get("co2") or {}
     if c.get("daily"):
-        out.append(hl(45, "Climate", f"CO2 at Mauna Loa: {c['daily']:.1f} ppm",
-                      f"Measured on {words_date(c['date'])}. In {c['growth_year']} CO2 rose {c['growth']:.2f} ppm"
+        out.append(hl(45, "Climate", f"CO₂ at Mauna Loa: {c['daily']:.1f} ppm",
+                      f"Measured on {words_date(c['date'])}. In {c['growth_year']} CO₂ rose {c['growth']:.2f} ppm"
                       + (f", {rank_words(c['growth_rank'], 'largest')} yearly rise{SINCE}." if c['growth_rank'] <= 5 else "."),
                       "climate.html", c["date"], "charts/climate/CO2%201.png"))
     return out
