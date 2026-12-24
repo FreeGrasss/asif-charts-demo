@@ -50,14 +50,17 @@ window.animPlayer = function (fig) {
     vid.preload = "auto"; vid.load();
   };
   // a part of the film: fig.only(a, b) in seconds; it plays only that, and the slider runs from its begin to its end
-  let from = 0, till = 0;
+  let from = 0, till = 0, seen = true, away = false;
   const lo = () => from, hi = () => till || vid.duration || 0;
-  const again = () => { clearTimeout(timer); timer = setTimeout(() => { vid.currentTime = lo(); vid.play().catch(() => {}); }, 1800); };
+  const again = () => { clearTimeout(timer); timer = setTimeout(() => { vid.currentTime = lo(); if (seen) vid.play().catch(() => {}); else away = true; }, 1800); };
   fig.only = (a, b) => { from = a; till = b; const on = !vid.paused; clearTimeout(timer); whenReady(() => { vid.currentTime = lo(); slider.value = 0; if (on) vid.play().catch(() => {}); }); };
   const stop = () => { if (vid.paused || !till || vid.currentTime < till) return false; vid.pause(); again(); return true; };
   vid.addEventListener("play", () => { const look = () => { if (!vid.paused && !stop()) requestAnimationFrame(look); }; look(); });      // to the picture
   vid.addEventListener("timeupdate", stop);                                          // and in a hidden tab, where the line above stands still
+  // off the screen it stops, and it goes on when you come back (Freegrass, 24 December 2026)
+  if (window.IntersectionObserver) new IntersectionObserver(l => { seen = l[l.length - 1].intersectionRatio > .15 || document.fullscreenElement === fig; if (!seen && !vid.paused) { away = true; vid.pause(); } else if (seen && away) { away = false; vid.play().catch(() => {}); } }, { threshold: [0, .15, .3] }).observe(view);
   const toggle = () => {
+    away = false;
     clearTimeout(timer);
     if (vid.ended || vid.currentTime >= hi() - .03 || vid.currentTime < lo() - .03) vid.currentTime = lo();
     if (vid.paused) vid.play().catch(() => {}); else vid.pause();
