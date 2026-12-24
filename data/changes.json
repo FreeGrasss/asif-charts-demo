@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Look back at the weather of the last month",
+    "note": "With Period on the weather page you play the last week, two weeks or whole month, for all films of the Arctic and Antarctica.",
+    "more": "The films of the past have a picture for every hour and are made once a day. You see the storms come and go, and the edge of the ice move.",
+    "page": "weather.html"
+   },
+   {
     "what": "The ice today: all institutes together",
     "note": "The front page shows JAXA, NSIDC, OSI SAF, Bremen and MASIE in one table and one chart, instead of only the report of JAXA.",
     "more": "The extents can't be compared, because every institute measures in its own way. How far each one is from its own average of the 2010s can be, and there they agree very well. Click an institute for the same date in other years. With the button under the summary you copy the short report for the forum. The daily reports themselves are on the page with the daily charts.",
