@@ -23,7 +23,7 @@ jobs:
           git config user.name "asif-charts-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for n in 1 2 3 4 5 6 7 8 9 10 11; do
             timeout 30m python ../scripts/hycom_redo.py --redo 9 2>&1 | tail -4 | tee redo.log || true
-            python ../scripts/export.py --history 16 2>&1 | grep -v "^curl\|^$" | tail -30 | tee export.log || true
+            timeout 25m python ../scripts/export.py --history 16 2>&1 | grep -v "^curl\|^$" | tail -30 | tee export.log || true
             cd ..; git add -f charts/export/daily.csv charts/volume/hycom_fixed.csv charts/redo.log charts/export.log 2>/dev/null || true; git commit -qm "HYCOM history, part $n" || true; git push -q -f origin HEAD:hycom-history || true; cd charts
             grep -q complete redo.log && grep -q complete export.log && exit 0
           done
