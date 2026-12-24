@@ -6,7 +6,7 @@
 <title>Daily extent &amp; area | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily updated Arctic sea ice extent and area charts from NSIDC, OSI SAF and JAXA, made by members of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261225z">
+<link rel="stylesheet" href="style.css?v=20261226a">
 <script src="nice.js?v=2"></script>
 </head>
 <body>
@@ -26,7 +26,10 @@
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <section id="panel" role="tabpanel"></section>
 
-  <div class="timechart" data-chart="extent"></div>
+  <div class="panel-head" style="margin-top:2rem"><h2 id="sheets">The ranking and the outlook</h2><span class="src">For any day since 1979</span></div>
+  <div id="sheet"></div>
+
+  <div class="timechart" data-chart="extent" style="margin-top:2rem"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2 id="million">Million by million</h2><span class="src">How many days it takes</span></div>
   <p class="intro">Every year is a bar, and every colour is one million km². So you see when the ice passed each million, and how fast it went. Click a year for the dates.</p>
@@ -48,6 +51,7 @@
 
 
 <script src="rows.js?v=4"></script>
+<script src="sheets.js?v=1"></script>
 <script src="milestones.js?v=1"></script>
 <script src="fresh.js?v=7"></script>
 <script>
@@ -70,11 +74,14 @@
   document.getElementById("season-title").textContent = melting ? "Melting season charts" : "Freezing season charts";
   document.getElementById("season-note").textContent = melting ? "March to September" : "The melting season charts take over in March";
   const captions = {1: "Daily gain and loss", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: `Projection of the ${melting ? "September minimum" : "March maximum"}`, 5: "The whole year, January to December", 6: "Daily report"};
-  const order = [6, 2, 1, 4, 3, 5];
+  const order = [6, 2, 1, 5];       // the two data sheets (3 and 4) are live tables below the charts, with a link to the picture
   const tabs = document.getElementById("tabs");
   const panel = document.getElementById("panel");
   const enc = (s, year) => (melting && !year ? "charts/melt/" : "charts/") + encodeURIComponent(s);
 
+  // the ranking and the outlook, live
+  const sheet = ds => { const file = { bremen: "more/bremen_extent.csv", masie: "more/masie.csv" }[ds.id] || ds.data + ".csv", name = ds.images ? ds.label + " extent" : ds.label.replace(/ (Extent|Area)$/, t => t.toLowerCase());
+    iceSheet(document.getElementById("sheet"), { file, name, label: name, word: / area$/.test(name) ? "area" : "extent", source: ds.source, pictures: ds.images ? null : [3, 4].map(n => enc(ds.file + " " + n + ".png")) }); };
   function show(ds) {
     for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
     if (ds.images) {
@@ -88,6 +95,7 @@
             <figcaption>${cap}</figcaption>
           </figure>`).join("")}</div>`;
       history.replaceState(null, "", "#" + ds.id);
+      sheet(ds);
       return;
     }
     const cards = order.map(n => `
@@ -114,6 +122,7 @@
       const b = panel.querySelector("#copy-short"); if (!b) return; b.hidden = panel.querySelector("#short-dot").hidden = false;
       b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy the short version", 2000); });
     }).catch(() => {});
+    sheet(ds);
     history.replaceState(null, "", "#" + ds.id);
   }
 
@@ -123,7 +132,7 @@
     b.onclick = () => show(ds);
     tabs.appendChild(b);
   });
-  const goal = /^#(arrivals|million|season)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  const goal = /^#(arrivals|million|season|sheets)$/.test(location.hash) && document.getElementById(location.hash.slice(1));
   show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
   freshness.arrivals(document.getElementById("arrivals-table"));
   // a link to a part of this page: what stands above it fills in later and pushes it down, so keep it in place until the visitor does something, for five seconds at most
@@ -139,7 +148,8 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
     .catch(() => document.getElementById("updated").hidden = true);
 </script>
-<script src="timechart.js?v=24"></script>
+<script src="timechart.js?v=25"></script>
 <script src="lightbox.js?v=12"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

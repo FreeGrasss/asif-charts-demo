@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The ranking and the outlook are live",
+    "note": "Choose any day since 1979, and see where the ice stood and where it could end.",
+    "more": "The two data sheets were pictures of today. Now you can choose the day, sort every column, and open a year to see its line. The outlook takes the ice of the day you chose and lets it do what every earlier year still did after that date. For a day in the past it also shows what really happened. The pictures are still there for posts on the forum.",
+    "page": "charts.html#sheets"
+   },
+   {
+    "what": "Visits are counted, without cookies",
+    "note": "GoatCounter counts how many people come here and which pages they open.",
+    "more": "GoatCounter is a small, open counter that puts no cookies on your computer and follows nobody from site to site. It only runs on the pages of this site.",
+    "page": "index.html"
+   },
+   {
     "what": "The chart with any year: let the years light up",
     "note": "Thirty-two ready-made choices, with arrows to go through them, or Surprise me. The buttons became three menus.",
     "more": "New are for example the years least like this one, every new record low, the earliest and latest minimum, whole decades, strong La Niñas and the years after big volcanoes. A click on a year still switches it on or off.",

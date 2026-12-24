@@ -71,6 +71,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `milestones.js` (on `charts.html#million`) | "Million by million": the day the ice passed every whole million, a bar per year, freezing and melting, three sources, from `scripts/milestones.py` (also two pictures for the forum). After Jim Pettit's chart of 2017; checked against his numbers |
 | `gif.js` | `makeGif()`: GIFs made in the page, for `globe.js` and `hycom.js` |
 | `floatmenu.js` | The bar with the menu in full screen, for `globe.js` and `hycom.js`: click to open or close, drag to move, remembers both (Freegrass, 24 Dec 2026). In HYCOM the lists of maps, periods and colours move into it (`house()`) and back |
+| `sheets.js` (on `charts.html#sheets`) | The two data sheets of Gerontocrat, live, for every source and any day since 1979: "Where does it stand?" (that date in every year; sort, open a year, "Light up" sends the years to `timechart.js` with `el.light(years, name)`) and "Where will it end?" (the ice of that day plus what every earlier year still did after the same date; only years before it; for a day in the past also what really happened). The averages are the same as in the pictures (checked on 24 Dec 2026: 14.18, 13.87 to 14.45 for NSIDC extent). The pictures are still made for the forum, with a link under the table |
 | `rows.js` | Everything that opens with a click: `openRows(table, row => html)` for rows with class `pick`, `yearChart()` (a small line chart over the years), and the small round cross that every open row and every open `<details>` gets by itself (it stays in view; Escape closes too). Freegrass likes tables that open: use it for a new table when there is something real to put behind a row, and leave a table alone when there is not |
 | `nice.js` | Writes dates nicely (`niceTime`); in the head of every page, because it is needed before the scripts at the bottom are there |
 | `lightbox.js` | Image viewer (click to enlarge to the size that fits, then the same controls as `player.js`: wheel, drag, double click) and the drop-down menus |
@@ -87,6 +88,8 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 | `.github/workflows/try.yml`, `tools/try.txt` | Development lane: put commands in `tools/try.txt` (one command per line; longer checks go in `tools/probe.sh`), push, and the output lands on the `try-output` branch, never on the live site |
 | `tools/update_nav.py` | Rewrites the menu on every page. Run it after adding or renaming a page. **Don't delete the `tools/` folder** when cleaning up test files |
 | `assets/` | Banner image (NASA Worldview, public domain) |
+
+**Visitors** are counted with GoatCounter (`freegrass.goatcounter.com`, Freegrass's own account, no cookies): one script line above `</body>` on every page, not on the pages that only redirect. A new page needs that line too.
 
 ## Rules
 

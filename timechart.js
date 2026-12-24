@@ -303,6 +303,9 @@
       }
       if (range === "picture") box.innerHTML = `<img src="${enc(c.picture[1])}" alt="${c.picture[0]}" loading="lazy">`; else whole = draw(box, s, s.data, range, zoom);
     };
+    // from another part of the page (sheets.js): these years, in this series
+    let want = null; const use = () => { if (!want || !good.length) return; const i = good.findIndex(q => q.name.toLowerCase() === want.name.toLowerCase()); if (i >= 0) now = i; sel = want.years; want = null; last = ""; range = "jan"; zoom = [0, 1]; focus = null; boom = true; show(); };
+    el.light = (years, name) => { want = { years, name }; if (place && place !== places_[0]) go(places_[0]); else use(); };
     const keep = () => { try { localStorage.setItem(store, JSON.stringify(sel)); } catch (e) { /* not kept */ } }, year = () => { const p = good[now].data.pts; return new Date(p[p.length - 1][0]).getUTCFullYear(); };
     // the ready-made choices: from the list, one further with the arrows, or any of them. The years light up one after the other (Freegrass, 24 December 2026: "like a christmas tree")
     const light = q => { last = q.key; sel = [year(), ...q.years]; boom = true; keep(); show(); };
@@ -314,12 +317,12 @@
     el.querySelector(".tc-menu").addEventListener("change", e => { const v = e.target.value, m = e.target.dataset.m; if (m === "p") return go(v); if (m === "i") { now = +v; if (range === "picture") range = c.start; } else range = v; zoom = [0, 1]; focus = null; show(); });
     // only what has its file; nothing at all: the chart is left out, the pictures around it stay
     const get = list => Promise.all(list.map(s => read(s).then(data => data.pts.length > 1 ? Object.assign(s, { data, place }) : null).catch(() => null))).then(all => all.filter(Boolean));
-    const load = () => get(c.regions ? c.regions[place] : c.series).then(all => { good = loaded[place] = all; good.length ? show() : el.remove(); });
+    const load = () => get(c.regions ? c.regions[place] : c.series).then(all => { good = loaded[place] = all; good.length ? show() : el.remove(); use(); });
     // another region: the same source and period stay chosen where that region has them
     const go = to => { if (to === place) return; const was = good[now] && good[now].name; place = to; box.style.opacity = .4;
       const mine = place; (loaded[mine] ? Promise.resolve(loaded[mine]) : get(c.regions[mine])).then(all => { if (mine !== place) return; box.style.opacity = "";
         if (!all.length) { good = []; box.innerHTML = '<p class="tc-note">These numbers could not be loaded. Try again later.</p>'; return; }
-        loaded[mine] = good = all; now = Math.max(0, all.findIndex(s => s.name === was)); zoom = [0, 1]; focus = null; show(); }); };
+        loaded[mine] = good = all; now = Math.max(0, all.findIndex(s => s.name === was)); zoom = [0, 1]; focus = null; show(); use(); }); };
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(x => { if (x.some(q => q.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "400px" }); o.observe(el); } else load();
     let w = window.innerWidth; window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - w) > 60) { w = window.innerWidth; show(); } });
   };
