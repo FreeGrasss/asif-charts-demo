@@ -154,7 +154,7 @@
     el.innerHTML = `<b>forecast from ${new Date(list[n + 1]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</b>`; };
   let turn = 0;
   const show = async () => { const t = ++turn; tell(); box.classList.add("busy"); try { const p = await load(list[day], key); if (t !== turn) return; pic = p; painted = paint(key, p); draw(); $("hy-note").textContent = ""; } catch (e) { if (t === turn) $("hy-note").textContent = "This map could not be loaded."; } if (t === turn) box.classList.remove("busy"); };
-  const thumbs = async () => { for (const c of document.querySelectorAll("#hy-kinds canvas, #hy-poles canvas")) { const k = c.dataset.c; try { const p = await load(D.fields[k].days.filter(x => !D.now || x <= D.now).pop() || D.now || D.days[D.days.length - 1], k, true), q = paint(k, p); c.width = c.height = q.width; c.getContext("2d").drawImage(q, 0, 0); } catch (e) { } } };
+  const thumbs = async () => { for (const c of document.querySelectorAll("#hy-kinds canvas, #hy-poles canvas")) { const k = c.dataset.c; try { const d = D.fields[k].days.filter(x => !D.now || x <= D.now).pop() || D.now || D.days[D.days.length - 1], p = await load(d, k, true).catch(() => load(d, k)), q = paint(k, p); c.width = c.height = q.width; c.getContext("2d").drawImage(q, 0, 0); } catch (e) { } } };
   const stop = () => { clearTimeout(timer); timer = null; $("hy-play").textContent = "▶"; };
   const go = z => { const q = view.z * z; view.z = Math.max(1, Math.min(16, q)); if (view.z === 1) view.x = view.y = .5; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); };
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => { }); };
