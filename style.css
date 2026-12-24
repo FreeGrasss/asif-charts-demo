@@ -774,7 +774,7 @@ footer { max-width: 900px; margin: 0 auto; }
 
 /* the weather films: which Pole, and which days */
 .wx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 .8rem; } .wx-bar .tabs { margin: 0; }
-.wx-when { display: flex; flex-wrap: wrap; gap: .4rem .5rem; font-size: .82rem; color: var(--muted, inherit); } .wx-when label { white-space: nowrap; } .wx-when select { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: .25rem .4rem; }
+.wx-bar .hy-seas { width: 100%; gap: .4rem 1rem; } #wx-period { font: inherit; font-size: .85rem; padding: .3rem .5rem; border: 0; border-radius: 9px; background: rgba(255, 255, 255, .1); color: inherit; cursor: pointer; } #wx-period option, #wx-period optgroup { background: #fff; color: #13293d; }
 
 /* the menu of HYCOM: a label and its control, on one line under the map and as rows in full screen */
 .hy-below .hy-seas { width: 100%; gap: .5rem .8rem; align-items: center; } .hy-f { display: inline-flex; align-items: center; gap: .4rem; min-height: 2rem; } .hy-f > span:first-child { font-size: .8rem; color: #9fb4c4; }

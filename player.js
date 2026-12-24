@@ -51,7 +51,7 @@ window.animPlayer = function (fig) {
   };
   // a part of the film: fig.only(a, b) in seconds; it plays only that, and the slider runs from its begin to its end
   let from = 0, till = 0, seen = true, away = false;
-  const lo = () => from, hi = () => till || vid.duration || 0;
+  const lo = () => from, hi = () => Math.min(till || 1e9, vid.duration || 0);
   const again = () => { clearTimeout(timer); timer = setTimeout(() => { vid.currentTime = lo(); if (seen) vid.play().catch(() => {}); else away = true; }, 1800); };
   fig.only = (a, b) => { from = a; till = b; const on = !vid.paused; clearTimeout(timer); whenReady(() => { vid.currentTime = lo(); slider.value = 0; if (on) vid.play().catch(() => {}); }); };
   const stop = () => { if (vid.paused || !till || vid.currentTime < till) return false; vid.pause(); again(); return true; };

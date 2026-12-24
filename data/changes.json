@@ -27,9 +27,9 @@
     "page": "hycom.html"
    },
    {
-    "what": "Weather films: Antarctica has them all, and you choose the days",
-    "note": "Two buttons, Arctic and Antarctica, with the same twelve films behind both. With From and to you choose which days play.",
-    "more": "It opens with two days back and five days ahead, as before. Antarctica had only three films; new are snow and rain, water vapour, the jet stream, the polar vortex, and the sea ice under the wind.",
+    "what": "Weather films: Antarctica has them all, and you choose the period",
+    "note": "Two buttons, Arctic and Antarctica, with the same twelve films behind both, and a list with periods.",
+    "more": "It opens with two days back and five days ahead, as before. A film stops when it is off the screen and goes on when you come back. Antarctica had only three films; new are snow and rain, water vapour, the jet stream, the polar vortex, and the sea ice under the wind.",
     "page": "weather.html"
    },
    {
