@@ -21,6 +21,12 @@
     "more": "The finer maps are only fetched when you zoom in, so the globe still opens as fast as before."
    },
    {
+    "what": "Better wind lines on the globe",
+    "note": "The wind on the globe is drawn like in the weather films: long soft tails, bright where it blows hard and faint where it is calm.",
+    "page": "globe.html#wind/-20,60,2/72/air-hl",
+    "more": "All lines used to be equally bright, so a storm did not stand out from a breeze. The currents, the waves and the jet stream have the same lines now."
+   },
+   {
     "what": "Real currents on the map of the Arctic",
     "note": "The drawn arrows are gone. The lines now move with the water, at four depths, so sharp that you can find the Keldysh Current.",
     "page": "map.html",

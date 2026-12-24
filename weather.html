@@ -114,11 +114,6 @@
 
   <div class="timechart" data-chart="ao"></div>
 
-  <div class="panel-head" id="videos-head" style="margin-top:2rem"><h2>Weather videos on YouTube</h2><span class="src">Freegrass's channel</span></div>
-  <p class="intro">The older animations, one for every day. The newest films are at the top of this page.</p>
-  <div id="featured"></div>
-  <div class="video-grid" id="videos"><p class="feed-src">Loading…</p></div>
-  <p class="intro" style="margin-top:1.5rem">Do you make videos about the Arctic or the climate? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Let us know in the ASIG thread</a> and your channel can be added here too.</p>
 </main>
 
 <footer>
@@ -127,27 +122,6 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 <script src="rows.js?v=3"></script>
-<script>
-  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const player = id => `<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
-  function play(v) {
-    document.getElementById("featured").innerHTML = `<section class="card video-main">${player(v.id)}
-      <h2>${esc(v.title)}</h2><p class="feed-src">${esc(v.channel)} · ${esc(v.date)}</p>${v.description ? `<p class="video-desc">${esc(v.description)}</p>` : ""}</section>`;
-    window.scrollTo({ top: document.getElementById("featured").offsetTop - 20, behavior: "smooth" });
-  }
-  fetch("data/videos.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const vs = (d.videos || []).slice(0, 6);  // show the 6 newest; older ones are on the channel
-    if (!vs.length) throw 0;
-    document.getElementById("videos").innerHTML = vs.map((v, i) => `
-      <button class="card video-card" data-i="${i}">
-        <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span>
-        <strong>${esc(v.title)}</strong><span class="feed-src">${esc(v.channel)} · ${esc(v.date)}</span>
-      </button>`).join("");
-    document.querySelectorAll(".video-card").forEach(b => b.onclick = () => play(vs[+b.dataset.i]));
-    document.getElementById("videos").insertAdjacentHTML("afterend",
-      '<p class="extras" style="margin-top:1rem"><a href="https://www.youtube.com/channel/UCulShhVvl6j5lgqKkyyKSng/videos" target="_blank" rel="noopener">All videos on YouTube →</a></p>');
-  }).catch(() => document.getElementById("videos").innerHTML = '<p class="feed-src">The first videos are coming soon.</p>');
-</script>
 <script src="player.js?v=5"></script>
 <script src="films.js?v=2"></script>
 <script>
