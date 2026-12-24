@@ -1,8 +1,6 @@
 """Global and Antarctic sea ice (NSIDC Sea Ice Index) and MASIE (NSIDC/NIC), for charts.html.
 
 Writes (run from inside charts/):
-  more/Global extent.png      Arctic + Antarctic, every year since 1979
-  more/Antarctic extent.png   Antarctic, every year since 1979
   more/MASIE extent.png       MASIE Northern Hemisphere extent (4 km), every year since 2006
   more/Bremen extent.png, more/Bremen area.png   University of Bremen's own series (ASI algorithm, 6.25 km since 2012)
   more/more_ice_status.json   for the highlights
@@ -106,15 +104,6 @@ def year_chart(s, title, credit, name, status_key, status):
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
-    try:
-        n, s = nsidc("north"), nsidc("south")
-        year_chart(s, "Antarctic sea ice extent", "Data: NSIDC Sea Ice Index v4 (Southern Hemisphere) · Chart: ASIF Charts",
-                   "Antarctic extent.png", "antarctic", status)
-        both = pd.concat([n.resample("D").mean().interpolate(limit=3), s.resample("D").mean().interpolate(limit=3)], axis=1).dropna().sum(axis=1)
-        year_chart(both, "Global sea ice extent (Arctic + Antarctic)", "Data: NSIDC Sea Ice Index v4, both hemispheres added up · Chart: ASIF Charts",
-                   "Global extent.png", "global", status)
-    except Exception as e:
-        print(f"[more_ice] NSIDC failed, keeping the previous charts: {e}")
     try:
         txt = fetch(MASIE)
         lines = [l for l in txt.splitlines() if l[:1].isdigit() or l.strip()[:1].isdigit()]
