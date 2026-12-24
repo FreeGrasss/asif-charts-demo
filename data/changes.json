@@ -63,9 +63,9 @@
   "items": [
    {
     "what": "The Sea of Okhotsk in HYCOM",
-    "note": "A map of its own, next to the Arctic and Antarctica: thickness, drift and concentration.",
-    "page": "hycom.html#O_thick",
-    "more": "This sea fell off the edge of the Arctic map. It has its own frame now, closer by and with north up. The days of the past weeks fill in over the next runs, because the server of the model is slow."
+    "note": "The map of the Arctic will reach down to Japan, with the whole Sea of Okhotsk on it.",
+    "page": "hycom.html",
+    "more": "The map used to be cut off halfway that sea. First we planned a map of its own; one larger map is simpler. The older days are filled in little by little, because the Navy's server is slow."
    },
    {
     "what": "Much more about El Niño",
