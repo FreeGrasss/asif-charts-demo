@@ -9,10 +9,10 @@
     "more": "Until now north always stayed up. On a phone two fingers turn the globe as well. The position stays in your own browser; a second click on the pin removes it. A link keeps the tilt too."
    },
    {
-    "what": "A menu that floats over the globe in full screen",
+    "what": "A menu that floats in full screen, on the globe and in HYCOM",
     "note": "Click the bar to open or close it, drag it to where it is not in the way.",
     "page": "globe.html",
-    "more": "The globe fills the whole screen now. The bar remembers its place and whether it was open."
+    "more": "The map fills the whole screen now. The bar remembers its place and whether it was open. In HYCOM all the maps, the periods and the colours are in it."
    },
    {
     "what": "A hundred and fifty new stories on the map of the Arctic",

@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-24",
+  "where": "HYCOM",
+  "what": "The map of the water temperature of 22 December had a dark red circle of rubbish around the Pole, north of about 75°.",
+  "found": "It was seen on the page, some two hours after the map was made.",
+  "why": "The Navy's server broke off in the middle of its answer. The program that reads it only wrote a warning and gave back random numbers as if nothing was wrong, and our script drew them.",
+  "effect": "Everything inside the circle was wrong on that map. Other maps made in that same slow night are being checked again.",
+  "fix": "Every answer is now checked for warnings and for impossible numbers, and asked again when something is wrong. All maps are also searched for jumps that no sea has; such a map is thrown out and made again.",
+  "page": [
+   "HYCOM",
+   "hycom.html"
+  ],
+  "code": [
+   "hycom.py",
+   "https://github.com/FreeGrasss/asif-hycom/commits/main/hycom.py"
+  ]
+ },
+ {
+  "date": "2026-12-24",
   "where": "The globe",
   "what": "The last hour of six gases, smoke and dust was in the list, but its map did not exist. In the night of 23 to 24 December all gases were gone from the globe for about half an hour.",
   "found": "A run that wanted to use the maps of the evening again could not find the last one.",
