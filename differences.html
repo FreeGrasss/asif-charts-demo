@@ -6,7 +6,7 @@
 <title>Why the numbers differ | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
-<link rel="stylesheet" href="style.css?v=20261227b">
+<link rel="stylesheet" href="style.css?v=20261227c">
 <script src="nice.js?v=2"></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
   <h1>Why the numbers differ</h1>
   <p>Five sources follow the same ice and give five different numbers. None of that is a mistake. Here is where the differences come from, how large they are, and what you can safely compare.</p>
   <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html" class="active">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
-  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html">see the film</a></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the film</a></div>
 </header>
 
 <main>
@@ -242,7 +242,7 @@
       return `<p class="df-lead"><b>${LONG[+v.month.slice(5) - 1]} ${v.month.slice(0, 4)}: the days behind the mean.</b> The model had ${Math.abs(Math.round((v.hycom - v.satellite) / v.satellite * 100))}% ${v.hycom < v.satellite ? "less" : "more"} ice than the satellites saw.</p><table class="data plain df-in"><thead><tr><th>Day</th><th class="num">Satellites</th><th class="num">HYCOM</th><th class="num">Difference</th></tr></thead><tbody>${v.list.map(q => `<tr><td>${day(q[0])}</td><td class="num">${q[1].toFixed(1)}</td><td class="num">${q[2].toFixed(1)}</td><td class="num">${sign(q[2] - q[1], 1)}</td></tr>`).join("")}</tbody></table><p class="feed-src">In 1000 km³. Only days that both have a value for. The satellite value of a day is made from the measurements of about a week.</p><p class="ck-links"><a href="volume.html#measured">Thickness and volume from space →</a> <a href="hycom.html">The HYCOM maps →</a></p>`; });
   }).catch(() => { document.querySelector("#df-now tbody").innerHTML = '<tr><td colspan="3">The numbers are being made. Check back soon.</td></tr>'; });
 </script>
-<script src="lightbox.js?v=12"></script>
+<script src="lightbox.js?v=13"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

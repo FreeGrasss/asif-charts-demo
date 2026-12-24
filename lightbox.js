@@ -142,3 +142,12 @@
   const toggle = () => b.classList.toggle("show", window.scrollY > 600);
   window.addEventListener("scroll", toggle, { passive: true }); toggle();
 })();
+
+// A link to a part of a page (weather.html#map, charts.html#sheets): what stands above it fills in later and pushes it down, so keep it in place until the visitor does something, six seconds at most
+(function () {
+  if (!/^#[\w-]+$/.test(location.hash)) return;
+  const id = location.hash.slice(1), go = () => { const el = document.getElementById(id); if (!el) return; for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; el.scrollIntoView({ behavior: "instant" }); };
+  const stay = new ResizeObserver(go), stop = () => stay.disconnect(); go(); stay.observe(document.body);
+  for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, stop, { once: true, passive: true });
+  setTimeout(stop, 6000);
+})();

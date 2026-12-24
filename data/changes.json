@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Links go straight to the map",
+    "note": "A link to a map or a chart now opens on that map, not at the top of the page.",
+    "more": "Pages fill in while they load, and that pushed the map away from where the link pointed. Now the page keeps the right place in view until you scroll yourself. Handy for the forum: weather.html#map, hycom.html#maps, regional.html#seas and charts.html#years.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "A card for every weather station on the map",
     "note": "Click a station: first its numbers, and with a second click its charts, forecast and records.",
     "more": "The card shows the temperature now, the last 24 hours, what is normal for the date, and how warm this month and this year are so far. The name of a station can be clicked too, not only its dot.",
