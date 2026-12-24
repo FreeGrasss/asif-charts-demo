@@ -36,6 +36,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q pandas numpy matplotlib openpyxl
+      - run: sudo apt-get update -qq; sudo apt-get install -y -qq fonts-inter >/dev/null || true      # the letters of our own charts (look.py)
       - run: python scripts/arrivals.py || echo "::warning::Release times failed"
       - name: Season charts
         working-directory: charts
@@ -50,7 +51,7 @@ jobs:
           for d in . melt; do (cd "$d" && for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do
             mv -f "$f" "${f%_*}.${f##*.}"
           done); done
-          python ../scripts/milestones.py || echo "::warning::Million by million failed"
+          python ../scripts/look.py ../scripts/milestones.py || echo "::warning::Million by million failed"
           python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/report_cards.py || echo "::warning::Report cards failed"
           date -u +"%Y-%m-%d %H:%M UTC" > season_updated.txt

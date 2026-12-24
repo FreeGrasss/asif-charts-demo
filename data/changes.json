@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "One look for the charts",
+    "note": "Some 130 charts have the letters of the site now, and all of them write dates, minus signs and CO₂ in the same way.",
+    "more": "The letters are clearer when a chart is small, above all on a phone. The season charts, the whole-year charts and the daily report cards stay exactly as they were.",
+    "page": "charts.html"
+   },
+   {
     "what": "New page: World temperature",
     "note": "The air and the oceans of the whole Earth have a page of their own. They stood at the bottom of Greenhouse gases.",
     "more": "It is in the menu under Charts, Climate. Greenhouse gases is only about the gases now. The number World sea surface on the front page led to the snow page by mistake; it leads here now.",

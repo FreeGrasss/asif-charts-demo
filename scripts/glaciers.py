@@ -76,7 +76,7 @@ def world_glaciers(status):
         s.set_color(GRID)
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=9, frameon=False)
+    ax.legend(h1 + h2, l1 + l2, loc="lower left", fontsize=9, frameon=True, facecolor="#eaf3f8", edgecolor="none", framealpha=.9)
     ax.set_title(f"The world's reference glaciers | {int(last.year)}: {last.mb:+.2f} metres of water "
                  f"({'most negative' if rank == 1 else history.ordinal(rank) + ' most negative'} of {len(df)} years)",
                  fontsize=12, fontweight="bold", color=INK, pad=12)
