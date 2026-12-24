@@ -93,7 +93,7 @@ def parse(text):
 
 
 SEAS = {"hudson_bay": "Hudson Bay", "gulf_of_st_lawrence": "the Gulf of St. Lawrence", "canadian_archipelago": "the Canadian Archipelago", "central_arctic": "the Central Arctic",
-        "baffin_bay": "Baffin Bay"}
+        "baffin_bay": "Baffin Bay", "sea_of_okhotsk": "the Sea of Okhotsk"}
 
 
 def where(folder, r, metric):
