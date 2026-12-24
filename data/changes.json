@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "A hundred and fifty new stories on the map of the Arctic",
+    "note": "Click a name, or \"Tell me a story\" and see where you end up: a forest of two million years old, a waterfall under the sea, a ship that became a desk.",
+    "page": "map.html",
+    "more": "There are 174 places with a story now; there were 108, and most of those have a second part with things that few people know. The button takes you to a place you have not seen yet. Do you know a better one, or is something not right? Tell us in the ASIG thread."
+   },
+   {
+    "what": "Highs and lows on the globe as in the weather films",
+    "note": "The letter waits where its storm is at its deepest, the number pops up there and fades while the letter moves on. A click on the globe plays or pauses.",
+    "page": "globe.html#press/-20,60,1.6/72/air-iso-hl",
+    "more": "The numbers used to travel along with the letters, and all of them appeared when the film was paused. A double click is full screen, as with the films."
+   },
+   {
     "what": "The sea on the globe",
     "note": "Waves, currents and water temperature of the whole Earth, also the currents under the ice of the Arctic.",
     "page": "globe.html#cur/-20,82,1.9/72/air-ice",

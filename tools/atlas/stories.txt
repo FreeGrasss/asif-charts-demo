@@ -1,0 +1,155 @@
+# The second part of the stories on the map of the Arctic: name | what few people know. It comes under the text of names.txt, or stands alone when there is none.
+# Works for every name on the map, also for the small ones from Natural Earth. Only facts that can be checked; say "perhaps" where nobody is sure. Read by atlas.py.
+Arctic Ocean|It holds about 1% of the salt water of the world and gets some 10% of all river water, which is why its surface is so fresh. About 49 million years ago it was a warm, almost closed sea with a carpet of floating ferns. The remains lie in the sea floor near the Pole, where a drill brought them up in 2004.
+Beaufort Sea|Named after Francis Beaufort, the man of the wind scale. He never saw it.
+Chukchi Sea|In September 1871 the ice closed in on 33 whaling ships off Alaska. All 1,219 people got away in small boats, women and children too. Nobody died, but most of the ships were lost.
+East Siberian Sea|On little Zhokhov Island people lived 9,000 years ago, when it was a hill in a wide plain. They hunted polar bears and bred dogs for the sledge, among the first in the world to do so.
+Laptev Sea|Named after two cousins, Dmitry and Khariton Laptev, who drew this coast around 1740, on foot and by dog sledge. Until 1935 it was called the Nordenskiöld Sea.
+Kara Sea|The Soviet navy used it as a dump: thousands of containers with radioactive waste, old reactors, and a whole nuclear submarine, the K-27, sunk on purpose in 1982 in water only some 30 metres deep.
+Barents Sea|In 1942 the British cruiser Edinburgh went down here with four and a half tonnes of Russian gold, payment for weapons. Divers brought up nearly all of the 465 bars in the 1980s, from 245 metres. Five are still missing.
+Greenland Sea|On the ridge between Greenland and Norway stands Loki's Castle: chimneys on the sea floor, 2,300 metres down, that blow out water of 300 °C. In the mud around it the Asgard archaea were found, the closest living relatives of the ancestor of all plants and animals.
+Norwegian Sea|About 8,200 years ago a piece of the shelf the size of Iceland slid into the deep, the Storegga slide. The wave ran up more than twenty metres in the Shetlands and left a layer of sand along the coast of Scotland.
+Baffin Bay|William Baffin drew it in 1616, but people at home did not believe him, and the bay vanished from the maps for two hundred years. In 1818 John Ross sailed in and found everything where Baffin had put it.
+Bering Sea|Steller's sea cow lived here, a relative of the manatee, up to eight metres long. It was described in 1741. Twenty-seven years later hunters had killed the last one.
+Hudson Bay|The land here is still rising, about a centimetre a year, now the ice sheet of the ice age no longer presses on it. Henry Hudson never left the bay: in 1611 his crew put him in a small boat with his son and sailed home.
+Lincoln Sea|Named after Robert Todd Lincoln, the son of the president. He was Secretary of War when Greely's expedition mapped this coast in 1882.
+White Sea|In late winter hundreds of thousands of harp seals come to the ice here to have their pups. The white fur lasts two weeks.
+Pechora Sea|The first oil from the Russian Arctic shelf comes from here, since 2013, from a platform that stands on the sea floor and has to hold back the ice.
+Labrador Sea|In cold winters the water has turned over down to two kilometres and more. Seen from above it is a small patch, and a good part of the world's deep water passes through it.
+Sea of Okhotsk|In 1971 American divers from a submarine laid a listening device around a Soviet telephone cable on the bottom here. It worked for ten years, until a spy sold the secret.
+Foxe Basin|Named after Luke Foxe, who turned round here in 1631. Its large islands were only drawn on the map in 1948, from the air.
+Bering Strait|In 1987 the American Lynne Cox swam from one Diomede island to the other, in water of about 4 °C, across the closed border of the Cold War. It took her two hours. In the ice age this was a plain a thousand kilometres wide.
+Fram Strait|The sea floor here has been watched since 1999 by the deep-sea stations of the Hausgarten. On the ice the count of plastic is among the highest ever measured: it freezes in and travels along.
+Nares Strait|Tiny Hans Island in the middle was claimed by Canada and Denmark. For years the soldiers of each side left a bottle for the other, whisky or schnapps. In 2022 they split the island, so the two countries now have a land border.
+Denmark Strait|The water that falls here is about three million cubic metres a second, more than ten times the Amazon. Nobody at the surface sees anything of it.
+Vilkitsky Strait|Found in 1913, by the same expedition that found Severnaya Zemlya on the other side of it.
+Sannikov Strait|Yakov Sannikov saw a high land north of here in 1811. Baron Toll went to look for it in 1902 and never came back. Sannikov Land does not exist. Perhaps it was a mirage, perhaps an island of ice that melted away.
+Long Strait|Named after Thomas Long, an American whaler. In 1867 he gave Wrangel Island its name, after the man who had looked for it for years and never found it.
+Lancaster Sound|In 1818 John Ross turned back here because he saw a chain of mountains closing the way. He even gave them a name, the Croker Mountains. It was a mirage. A year later his own officer Parry sailed straight through them.
+M'Clure Strait|McClure left his ship Investigator in the ice in 1853 and was the first to complete the Northwest Passage, partly on foot. The ship was found in 2010, upright on the bottom in eleven metres of water.
+Viscount Melville Sound|In 1819 Parry earned £5,000 here, the prize of the British parliament for the first ship to pass 110° west.
+Amundsen Gulf|Amundsen came through in 1905 with a herring boat of 47 tonnes and six men. To tell the world he had to go some 800 kilometres by dog sledge to the nearest telegraph, in Eagle in Alaska.
+Fury and Hecla Strait|Named after the two ships of Parry. He waited two summers at this end, in 1822 and 1823, and the ice never let him through.
+Greenland|Under the ice lies a canyon of 750 kilometres, longer than the Grand Canyon. And the ice was not always there: soil from under it, forgotten in a freezer since the 1960s, held remains of moss and twigs. The north-west was free of ice some 400,000 years ago.
+Siberia|Near Batagay the ground has opened: a slope of a kilometre long where the permafrost thaws, and it grows by metres every year. The oldest ice that comes free there is 650,000 years old.
+Alaska|The United States bought it from Russia in 1867 for 7.2 million dollars, about two cents for each acre. Newspapers made jokes about it for years.
+Canada|More than half of its coast lies in the Arctic. It has the longest coastline of any country, some 200,000 kilometres.
+Iceland|When the ice came to the coast, polar bears sometimes came with it, right up to our own time.
+Lapland|The Sámi call it Sápmi. In winter the back of a reindeer's eye turns from gold to blue, so that it catches more of the little light there is. No other mammal is known to do that.
+Taymyr Peninsula|Musk oxen died out here thousands of years ago. In 1974 thirty of them were brought from Canada and Alaska. Now there are thousands.
+Kola Peninsula|Here is the deepest hole in the world, the Kola borehole: 12,262 metres deep and as wide as a dinner plate. They stopped in 1992 because the rock at the bottom was 180 °C, far hotter than expected. It is closed with a rusty lid.
+Peary Land|Two million years ago there was a forest here, with mastodons, reindeer and geese. We know it from DNA in the soil, found in 2022, the oldest DNA ever read at that moment. Today hardly anything grows.
+Boothia Peninsula|On 1 June 1831 James Clark Ross stood here on the magnetic north pole, the first person to do so. Since then the pole has moved away over the Arctic Ocean, towards Siberia.
+Ungava Peninsula|In the north lies the Pingualuit crater, made by a meteorite 1.4 million years ago: a round lake, 267 metres deep, with some of the clearest water in the world. No river runs into it or out of it.
+Svalbard|By a treaty of 1920 anybody from the countries that signed may live and work here without a visa. More than forty countries have signed.
+Franz Josef Land|Found in 1873 by accident: the ship of an Austrian expedition was stuck in the ice and drifted to it. In the Second World War the Germans had a secret weather station here. In 1944 the men had to be fetched by aeroplane, ill from eating raw polar bear.
+Novaya Zemlya|On 30 October 1961 the largest bomb ever went off above the north island, more than three thousand times Hiroshima. The mushroom cloud was over 60 kilometres high, and windows broke hundreds of kilometres away.
+Severnaya Zemlya|The finders called it Emperor Nicholas II Land. In 1926 that would no longer do. Only between 1930 and 1932 did four people map it with dogs and find that it was not one land but several islands.
+New Siberian Islands|On Maly Lyakhovsky a mammoth came out of the ice in 2013 with meat that was still red, and a dark liquid that looked like blood.
+Bolshoy Lyakhovsky Island|Named after Ivan Lyakhov, a merchant. Around 1770 he saw reindeer tracks coming from the north over the ice, so there had to be land. He followed them and found it, full of mammoth ivory.
+Maly Lyakhovsky Island|In 2013 a female mammoth came out of the ice here, some 40,000 years old. The meat was still red, and dark liquid ran from under the belly. She had been stuck in a bog.
+Wrangel Island|In 1921 four men and the Iñupiat seamstress Ada Blackjack went ashore here to claim the island. Three men left over the ice for help and were never seen again, the fourth died of scurvy. Ada taught herself to shoot and trap, and was fetched after two years, alive, with the cat Vic.
+Baffin Island|Mount Thor has the highest sheer drop on earth, 1,250 metres. In the middle lies the Barnes Ice Cap, the last piece of the ice sheet that once covered Canada.
+Ellesmere Island|In 2004 Tiktaalik was found here: a fish of 375 million years old with a neck and with elbows in its fins, halfway to walking on land. The place lay near the equator then.
+Victoria Island|It has an island in a lake, on an island in a lake, on this island. That is the largest one of its kind that we know, about the size of three football fields.
+Banks Island|More musk oxen have lived here than anywhere else, some 70,000 at the top. The frozen ground is falling apart fast: sixty times as many slides on the slopes in 2015 as in 1984.
+Devon Island|The training ground for Mars is the Haughton crater, 23 kilometres wide, made by a meteorite. Researchers test space suits and robots in it every summer.
+Axel Heiberg Island|The trees did not turn into stone. The wood is still wood: you can saw it, and it burns. Heiberg was the director of a brewery, who paid for the expedition.
+Melville Island|Parry spent the winter of 1819 here with two ships and tried everything to keep his men cheerful: a theatre, and a newspaper of their own, the North Georgia Gazette.
+Prince Patrick Island|The most western of the northern islands of Canada, and one of the least visited places of the country.
+Somerset Island|In the summer more than a thousand belugas come to one small bay in the north, Cunningham Inlet, to rub off their old skin on the gravel.
+King William Island|The Inuit had told where the ships were, already in the 1850s. It took 160 years before somebody listened well enough. Amundsen learned here from them how to live in the cold, and that later brought him to the South Pole.
+Prince Charles Island|More than 100 kilometres across, and nobody had put it on a map until 1948, when an aeroplane of the Canadian air force flew over.
+Southampton Island|Here lived the Sadlermiut, a people with a language and tools of their own. A disease that came along with a whaling ship killed nearly all of them in the winter of 1902.
+Bathurst Island|In the 1970s the magnetic north pole lay here. It was on its way north even then.
+Ellef Ringnes Island|Named after a brewer. The Ringnes brothers of Oslo paid for the expedition of Otto Sverdrup, and so two islands in the ice carry the name of a beer.
+Bylot Island|Robert Bylot was the captain when Baffin made his great discoveries. He had also been one of the men on the ship that left Hudson behind. Perhaps that is why the bay is not called after him.
+Jan Mayen|The northernmost active volcano above the sea. It last erupted in 1985.
+Bear Island|Willem Barentsz gave it the name in 1596, after his men had fought a polar bear for two hours. South-west of it, at 1,680 metres, lies the Soviet submarine Komsomolets, with a reactor and two nuclear torpedoes. It sank in 1989.
+Kvitøya|The films had lain in the cold for 33 years, and still 93 pictures could be saved. The best show the balloon on the ice, with two men looking at it.
+Nordaustlandet|The last German soldiers to give up in the Second World War sat here: eleven men of a secret weather station. They were forgotten, and surrendered on 4 September 1945 to the captain of a Norwegian seal boat.
+Spitsbergen|The name means pointed mountains, and it is Dutch, from Willem Barentsz. Around 1620 there was a Dutch whaling station in the north-west called Smeerenburg, blubber town.
+Edgeøya|Four Dutchmen spent the winter of 1968 here, in a hut on the west coast, to find out how polar bears live. Hunting them was still allowed then. Since 1973 it is not.
+Vaygach|A holy island of the Nenets. Travellers in the 16th century saw hundreds of wooden gods standing at its southern tip.
+Vize Island|First worked out at a desk, then found. In 1924 Vladimir Vize studied the drift of the Saint Anna, a ship that was lost in the ice, and saw that something had to stand in the way. In 1930 a ship went to look. There it was, and Vize was on board.
+Ushakov Island|Covered with ice from coast to coast, and one of the last islands of the Arctic to be found, in 1935.
+Kotelny|Kotel means kettle. The finders found a copper kettle on the beach in 1773, so somebody had been there before them. Nobody knows who.
+Bennett Island|Things from the Jeannette, among them a pair of oilskin trousers, turned up three years later on the south-west coast of Greenland. There had to be a current right across the Arctic. That gave Nansen the idea of the Fram.
+St. Lawrence Island|Closer to Russia than to the rest of Alaska: from the village of Gambell you can see the mountains of Siberia. The people on both sides speak the same language.
+St. Matthew Island|In 1944 the American coast guard put 29 reindeer ashore as a reserve of food. In 1963 there were 6,000. Then came one hard winter, and all the lichen was eaten. In 1966 there were 42 left. Now there are none.
+Diomede Islands|The Russian one is almost a day ahead: from America you look at tomorrow. In winter you could walk there over the ice, if it were allowed.
+Disko Island|One of the few places on earth with lumps of natural iron in the rock that did not fall from space. The largest weighs 22 tonnes.
+Ob|Together with the Irtysh it is one of the longest rivers of the world, 5,400 kilometres. It thaws first in the south, so the water runs into the ice and floods the plains every spring.
+Yenisei|In 1908 something exploded in the air above the forest near a side river, the Stony Tunguska, and knocked down some 80 million trees. No crater was ever found.
+Lena|In April the ice on it is so thick that lorries drive on it. In Yakutsk, a city of more than 300,000 people, it is the way to cross the river in winter: there has never been a bridge.
+Kolyma|In the frozen bank Russian researchers found the store of a ground squirrel from the ice age. From seeds and fruits of 32,000 years old they grew a plant, and it flowered with white petals. In the same region gold was dug by the prisoners of the Gulag.
+Mackenzie|In its delta stand more than a thousand pingos: hills with a heart of ice, up to 50 metres high, pushed up by the frozen ground.
+Yukon|The best-known bet is on its side river the Tanana, in Nenana. People have guessed the minute the ice goes since 1917, and so it became one of the best records of the spring in Alaska.
+Indigirka|Near the mouth lies Russkoye Ustye, a village of Russians who came centuries ago, perhaps in the time of Ivan the Terrible. They kept songs and words that had long been forgotten in Russia.
+Yana|People lived here 31,600 years ago, in the middle of the ice age, far north of the Arctic Circle. They left needles, beads of ivory and two milk teeth.
+Khatanga|Beside it lies the Popigai crater, 100 kilometres wide, from a meteorite 36 million years ago. The blow turned graphite into diamonds, trillions of carats, too small and too hard for rings.
+Olenyok|Vasili Pronchishchev and his wife Tatiana are buried at the mouth, in one grave. They mapped the coast in 1736, and she was the first woman we know of to go on an Arctic expedition. They died twelve days apart.
+Pyasina|In 2020 a fuel tank near Norilsk sank through the thawing ground, and some 21,000 tonnes of diesel ran out, most of it into the rivers that feed this one.
+Coppermine|Samuel Hearne walked here from Hudson Bay in 1771 with the Dene leader Matonabbee, the first European to reach the Arctic Ocean over land in America. He had come for copper. He found one lump of two kilos.
+Ural Mountains|In February 1959 nine experienced hikers fled from their tent in the night, cut open from the inside, and died in the cold. Sixty years later two Swiss researchers showed that a small, delayed slab of snow could explain the start of the Dyatlov mystery.
+Chersky Range|One of the last great mountain ranges to be put on the map, in 1926. Until then people thought there was a plain.
+Scandinavian Mountains|Kebnekaise, the highest mountain of Sweden, lost that title in 2019. Its southern top is a glacier and has melted below the rocky northern one.
+Mackenzie Mountains|In rock of 890 million years old here are traces that are perhaps sponges. If that is right, they are the oldest animals we know, by more than 300 million years.
+Koryak Mountains|In a stream here pieces of a meteorite were found with a kind of crystal that was thought impossible in nature: a quasicrystal. An expedition went to fetch more in 2011, after searching through museum drawers and old diaries.
+Byrranga Mountains|The northernmost mountains on the mainland of any continent.
+Verkhoyansk Range|During the ice age the land here had hardly any ice sheet. It was too dry. Mammoths grazed at its feet.
+Torngat Mountains|The name comes from the Inuit word for spirits.
+Lomonosov Ridge|Soviet scientists on an ice camp found it in 1948 and kept it a secret for years. Until then everybody thought the Arctic Ocean was one deep bowl.
+Canada Basin|The deep water has been here for some 500 years without touching the air. It is among the oldest water in all the seas of the north.
+Gakkel Ridge|Close to 87° north whole gardens of giant sponges grow on dead volcanoes, some of them 300 years old. There is hardly any food in the water. They live on the remains of worms that died out there thousands of years ago. Further along, at nearly four kilometres, hot chimneys smoke under the ice.
+Nansen Basin|Nansen had expected a shallow sea. His line was much too short, so the men took a steel cable of the ship apart and made a longer one from the wires. At 3,500 metres they found the bottom.
+Makarov Basin|Named after the admiral who thought of the first real icebreaker, the Yermak of 1898. The plateau north of Svalbard carries the name of the ship.
+Mendeleev Ridge|Named after the man of the periodic table. He also wanted to go to the Pole, with an icebreaker, but never got the money.
+Alpha Ridge|Named after an American ice camp that drifted over it in 1957. It is probably made of lava, a flood of it, from the time of the dinosaurs.
+Molloy Deep|The first person to go to the bottom was Victor Vescovo, on 24 August 2019, alone in a small submarine. Months earlier he had been in the deepest place of all, the Mariana Trench.
+St. Anna Trough|Named after a ship. The Saint Anna was caught in the ice in 1912 with 24 people on board. In 1914 some of them walked away over the ice, and two of those reached land. Of the ship and the others nothing was ever seen again. Her drift helped to find Vize Island.
+Yermak Plateau|The scratches on the bottom show that icebergs of a kilometre thick ran aground here in the ice ages.
+Siberian Shelf|In the ice age it was dry land with grass, mammoths and rivers. The old beds of the rivers can still be seen on the sea floor.
+North Pole|In 1958 the submarine Nautilus passed under it. The first people of whom it is certain that they saw it flew over in the airship Norge, in 1926. Since 2007 a Russian flag of titanium stands on the bottom.
+Longyearbyen|Cats are forbidden here, because of the birds. In the mountain beside the airport lies the store with seeds from the whole world, more than a million samples. In 1998 graves were opened in search of the flu of 1918.
+Tiksi|The name means landing place. In the Cold War long-range bombers could refuel here on the way over the Pole.
+Tromsø|The sun stays away from late November to the middle of January. The German battleship Tirpitz was sunk beside the town in 1944.
+Nuuk|More than a third of all the people of Greenland live here, some 20,000. You cannot drive to another town: there is no road between any two towns in Greenland.
+Resolute|Named after a ship with a strange end. The British left the Resolute in the ice in 1854. She freed herself, drifted some 1,900 kilometres without a soul on board, and was found by an American whaler. Of her wood the desk was made at which the presidents of America sit. People have lived here only since 1953, when Canada moved Inuit families from Quebec. It said sorry for that in 2010.
+Alert|The sun does not rise for more than four months. The air is so clean that it has been one of the main stations for CO2 since 1975.
+Eureka|One of the coldest weather stations of Canada, with a mean of about −19 °C for the year. On clear nights without moon the sky is so dark and still that astronomers have a telescope here.
+Pituffik|In January 1968 an American bomber with four hydrogen bombs crashed on the ice of the bay next to the base. The bombs did not go off, but plutonium was spread over the ice.
+Station Nord|The base of the Danish dog patrol Sirius lies further south, at Daneborg. Every winter its teams, two people and a dozen dogs, travel for months along this empty coast.
+Ittoqqortoormiit|Beside it begins Scoresby Sound, the largest fjord system of the world. The nearest town is some 800 kilometres away.
+Ilulissat|The iceberg that sank the Titanic most probably came from this coast. The name simply means icebergs.
+Summit|In 1993 a drill reached the bottom of the ice here, at three kilometres. The core tells of more than 100,000 years of weather, and of temperatures that jumped by ten degrees within a human life.
+Dikson|In August 1942 the German warship Admiral Scheer shelled the village, one of the most northern fights of the war.
+Norilsk|The city was built by prisoners of the Gulag. No road or railway leads to the rest of Russia: people come by plane, or by ship over the river.
+Verkhoyansk|The +38 °C was measured on 20 June 2020, and the World Meteorological Organization recognised it as the highest temperature ever measured north of the Arctic Circle.
+Yakutsk|The houses stand on poles, otherwise the warmth would thaw the ground and they would sink. At −50 °C you can hear your own breath freeze. The Yakuts call it the whisper of the stars.
+Pevek|The power station is a ship, the Akademik Lomonosov. It was towed here in 2019 and gives power and warmth to the town.
+Cambridge Bay|Amundsen's second polar ship, the Maud, lay here on the bottom from 1930. Norwegians lifted her in 2016 and brought her home two years later.
+Tuktoyaktuk|The sea takes away the coast by a metre or more every year, and houses have been moved. Since 2017 a road leads here, the first in Canada to the Arctic Ocean.
+Prudhoe Bay|From the largest oil field of North America a pipe of 1,300 kilometres runs to the south coast. For half of the way it stands on legs, so that the warm oil does not thaw the ground.
+Nome|In January 1925 diphtheria broke out. Twenty men with dog teams brought the medicine over more than a thousand kilometres, one after the other, in five and a half days. Balto ran the last stretch and got the statue. Togo ran the longest and most dangerous one.
+Arkhangelsk|In 1918 and 1919 American and British soldiers fought here against the Red Army, also after the First World War was over.
+Ny-Ålesund|The mast from which the airship Norge left for the Pole in 1926 is still standing. Mobile phones and wifi are forbidden, because of the radio telescopes.
+Kirkenes|One of the most bombed towns of the Second World War, with more than 300 air attacks. Street signs are in Norwegian and in Russian.
+Murmansk|The youngest of the big Arctic towns: it was founded in 1916, the last city that the tsars founded. In the war the convoys with help from America and Britain came in here.
+Cape Chelyuskin|Semyon Chelyuskin reached it in May 1742 with dogs, from the land side. No ship passed it for another 136 years, until Nordenskiöld's Vega in 1878.
+Cape Zhelaniya|The most northern point of Novaya Zemlya. Willem Barentsz went round it in 1596 and got stuck a little further on. The Keldysh Current begins near here.
+Iqaluit|The name means place of many fish. The capital of Nunavut has some 8,000 people, and no road leads to it.
+Lofoten|Between the southern islands runs the Moskstraumen, one of the strongest tidal currents of the open sea. Edgar Allan Poe and Jules Verne let their ships go down in it.
+Vestfjorden|Every winter the cod of the Barents Sea come here to lay their eggs. People have lived on that for more than a thousand years: dried cod was the first thing that Norway sold abroad.
+Graham Bell Island|In the Cold War the Soviet Union had an airfield for its bombers here, in the middle of the way to America.
+Franklin Bay|On the east side are the Smoking Hills. Layers of coal and sulphur in the cliffs catch fire by themselves and have smoked for centuries. Franklin's men saw the smoke in 1826 and thought of camp fires.
+Melville Bay|The Inuit here had iron tools long before they traded with anyone. They took it from a meteorite near Cape York. Peary carried the largest piece off in 1897, 31 tonnes. It lies in a museum in New York.
+Frobisher Bay|In 1578 Martin Frobisher shipped more than a thousand tonnes of gold ore from here to England. It was worthless: fool's gold. Part of it was used to mend roads.
+Ungava Bay|The tide can rise and fall by some sixteen metres. It is a close match with the Bay of Fundy for the highest in the world. On this coast the Inuit go under the ice at low tide in winter to pick mussels.
+Shelikhov Gulf|In Penzhina Bay, in the far north-east, the sea rises and falls by up to thirteen metres, the highest tide of the Pacific.
+Scoresby Sound|The largest fjord system of the world: the arms reach 350 kilometres into the land and are up to 1,500 metres deep.
+Uummannaq fjord|In June 2017 a mountain side fell into the fjord to the north of here. The wave ran up 90 metres on the other side and washed away houses of the village Nuugaatsiaq. Four people died.
+Matochkin Strait|It cuts Novaya Zemlya in two and is in places only 600 metres wide. In the mountains beside it the Soviet Union tested 39 atomic bombs under the ground.
+Prince William Sound|Here was the strongest earthquake ever measured in America, 9.2, in 1964. In 1989 the Exxon Valdez ran aground and lost some 40 million litres of oil.
+Gulf of Bothnia|The land around it rises so fast after the ice age, almost a centimetre a year, that harbours have had to move. In the narrow part Finland and Sweden will be joined in some 2,000 years.
+Kennedy Channel|In the middle lies Hans Island, 1.3 square kilometres of bare rock. Canada and Denmark argued about it for almost fifty years, politely, with flags and bottles.
