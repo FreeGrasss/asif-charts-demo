@@ -73,7 +73,7 @@
   "what": "The ranking was given among too many years.",
   "found": "By reading the scripts and calculating the numbers again.",
   "why": "There are gaps in the first years of the record: the satellites measured every other day until 1987, and there is nothing between 3 December 1987 and 12 January 1988. The script counted all years, also those without a number for the date.",
-  "effect": "For 22 December the report said 49 years. There are 48 for NSIDC and 42 for JAXA. The ranks were right.",
+  "effect": "For 22 December the report said 49 years. There are 48 for NSIDC's area and for OSI SAF, 43 for NSIDC's extent and 42 for JAXA. The ranks were right.",
   "fix": "Only years with a number for the date are counted, and the report says so.",
   "page": [
    "Daily extent & area",

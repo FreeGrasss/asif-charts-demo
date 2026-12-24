@@ -12,7 +12,6 @@ MENU = [
     ("This season", "index.html"),
     ("Highlights", "highlights.html"),
     ("Weather", "weather.html"),
-    ("The globe", "globe.html"),
     ("Charts", [
         ("Sea ice", None),                                  # None: a small heading in the menu
         ("Daily extent &amp; area", "charts.html"),

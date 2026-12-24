@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The globe is out of the menu",
+    "note": "The site is about the ice, and the globe took it a step too far for now.",
+    "more": "The page still works for who kept the link, and nothing is thrown away. The weather films, HYCOM and the map of the Arctic stay where they are.",
+    "page": "weather.html"
+   },
+   {
     "what": "Season charts checked",
     "note": "A check of the season charts and the daily report found some mistakes; they are corrected, and the charts have the same look as the rest.",
     "more": "The average date of the maximum was a fixed date instead of a calculated one, the trend line was fitted over the wrong period, and NSIDC's area for the autumn of 1987 was 0.88 million km² too high. Everything that was wrong is on the page with checks and corrections. The report card now says of how many years the ranking is, because the first years of the record have gaps.",
