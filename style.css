@@ -763,6 +763,12 @@ footer { max-width: 900px; margin: 0 auto; }
 @media (max-width: 420px) { .door h3 { margin: .6rem .7rem .2rem; } .door p { margin: 0 .7rem; font-size: .92rem; } .door p a { padding: .38rem 0; } }
 
 /* HYCOM: a month from the past year, beside the periods */
-#hy-past { font: inherit; font-size: .85rem; padding: .3rem .5rem; border-radius: 999px; border: 1px solid transparent; background: rgba(255,255,255,.1); color: inherit; cursor: pointer; max-width: 12.5rem; }
+#hy-past { font: inherit; font-size: .85rem; padding: .3rem .5rem; border-radius: 999px; border: 1px solid transparent; background: rgba(255,255,255,.1); color: inherit; cursor: pointer; max-width: 9.5rem; }
 #hy-past.on { background: rgba(255,255,255,.92); color: #13293d; font-weight: 600; }
 #hy-past option { background: #fff; color: #13293d; }
+/* and the switch for the forecast */
+#hy-fc { display: inline-flex; align-items: center; gap: .45rem; }
+#hy-fc i { width: 1.9rem; height: 1.05rem; border-radius: 999px; background: rgba(255,255,255,.22); position: relative; transition: background .2s; }
+#hy-fc i::after { content: ""; position: absolute; top: .15rem; left: .15rem; width: .75rem; height: .75rem; border-radius: 50%; background: #fff; transition: transform .2s; }
+#hy-fc[aria-checked=true] i { background: var(--warm, #ff8a4c); }
+#hy-fc[aria-checked=true] i::after { transform: translateX(.85rem); }
