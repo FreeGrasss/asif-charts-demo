@@ -1,6 +1,91 @@
 [
  {
   "date": "2026-12-24",
+  "where": "NSIDC area, 1987",
+  "what": "The area from 21 August to the end of 1987 was 0.88 million km² too high.",
+  "found": "By looking at the charts: the highest area for early December was a flat line.",
+  "why": "The satellites cannot see a hole around the Pole, and it has to be added to the area. A new satellite with a much smaller hole took over in August 1987. The script kept the large hole until the end of the year.",
+  "effect": "The top of the band of all earlier years, and the average of the 1980s, in the charts and the table for the end of August to December.",
+  "fix": "The smaller hole counts from the day the new satellite's numbers begin, 21 August 1987. The sizes are those in NSIDC's user guide (version 4, table 8).",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_nsidc_osisaf.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Table with projections, daily report",
+  "what": "The average date of the maximum was always 15 March.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "The date was typed in, and not calculated from the years in the table.",
+  "effect": "For JAXA the real average of the last ten years is 9 March. The number of days until the maximum was one too high in winters without a 29 February.",
+  "fix": "The date and the days are now calculated from the same years as the rest of the table. The same was done for the minimum in September.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_jaxa.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Chart with the daily gain and loss",
+  "what": "The trend line lay almost flat near zero.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "The line was fitted over a whole year, in which gains and losses cancel out, while the chart shows four months.",
+  "effect": "The dashed line did not follow the average beside it.",
+  "fix": "The line is fitted over the four months in the chart.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_jaxa.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Season charts, averages of ten years",
+  "what": "The averages in the chart were not the same as those in the table for the autumn.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "The chart grouped the years by winter (2009-10 counted as 2010), and the table by calendar year.",
+  "effect": "Small differences between the lines in the chart and the numbers in the table and the report, from October to December.",
+  "fix": "Both use calendar years now.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_jaxa.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Table and daily report",
+  "what": "The ranking was given among too many years.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "There are gaps in the first years of the record: the satellites measured every other day until 1987, and there is nothing between 3 December 1987 and 12 January 1988. The script counted all years, also those without a number for the date.",
+  "effect": "For 22 December the report said 49 years. There are 48 for NSIDC and 42 for JAXA. The ranks were right.",
+  "fix": "Only years with a number for the date are counted, and the report says so.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/report_cards.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+  ]
+ },
+ {
+  "date": "2026-12-24",
   "where": "Front page, whole-year charts, Lows & highs",
   "what": "The newest day could be missing for some hours: the report already had 23 December for JAXA, the number at the top and the whole-year chart still had 22 December.",
   "found": "While looking over every page in the night of 24 December: two numbers on one page did not agree.",
