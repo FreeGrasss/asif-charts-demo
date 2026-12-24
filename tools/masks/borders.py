@@ -1,6 +1,6 @@
 """The borders between the seas as lines, for the maps of HYCOM: data/masks/borders.json from data/masks/masks25.npz (python3 tools/masks/borders.py, from the
 top folder). Per mask: "l", lines of [latitude, longitude, ...] in hundredths of a degree, made smooth because the masks are steps of 25 km; "n", where the name
-of every sea goes. Only where water meets water: along a coast there is no line."""
+of every sea goes. Only where water meets water: along a coast there is no line. 15 is open water that belongs to no sea in that mask."""
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -24,7 +24,7 @@ def simple(p, far=.22):
 
 out = {}
 for name in ("ct", "nsidc2007", "nsidc2023", "masie", "iho"):
-    g = z[name].astype(int); link = defaultdict(set)
+    g = z[name].astype(int); g[z["sea"] & (g == 0)] = 15; link = defaultdict(set)
     for i, j in np.argwhere((g[:, 1:] != g[:, :-1]) & (g[:, 1:] > 0) & (g[:, :-1] > 0)): link[(i, j + 1)].add((i + 1, j + 1)); link[(i + 1, j + 1)].add((i, j + 1))
     for i, j in np.argwhere((g[1:] != g[:-1]) & (g[1:] > 0) & (g[:-1] > 0)): link[(i + 1, j)].add((i + 1, j + 1)); link[(i + 1, j + 1)].add((i + 1, j))
     lines, used = [], set()
