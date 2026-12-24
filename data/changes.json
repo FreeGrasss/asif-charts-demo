@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "All seas at a glance: compare a sea with any year",
+    "note": "Click a sea, and light up the years you want in the large chart.",
+    "more": "Until now the large chart only had this year and the average. Now it opens with 2012, 2020 and last year, every other year is a click away, and a list has ready-made choices such as the lowest on this date or the lowest per decade. The numbers of the day under your pointer stand above the chart. It works for all four sources and all five masks, and your years stay when you open another sea.",
+    "page": "regional.html"
+   },
+   {
     "what": "Flat Earth, locally: a weather map without edges",
     "note": "Drag it anywhere, also over the poles. The place you look at always has its true shape.",
     "more": "It comes in place of the globe and has everything the globe had: weather from four models, the sea, gases, smoke and dust, a week long. But it is flat and fills the whole screen. The map is drawn again for every place you look at, so only things far away get stretched. The wheel zooms in on the place you point at. Old links to the globe open the same view here.",
