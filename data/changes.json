@@ -3,6 +3,24 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The sea on the globe",
+    "note": "Waves, currents and water temperature of the whole Earth, also the currents under the ice of the Arctic.",
+    "page": "globe.html#cur/-20,82,1.9/72/air-ice",
+    "more": "The waves come from NOAA's wave model, every three hours. The currents and the temperature of the water come from NOAA's ocean model RTOFS, a map a day, in steps of about 25 kilometres. The moving lines follow the water or the waves instead of the wind."
+   },
+   {
+    "what": "Four weather models on the globe",
+    "note": "NOAA, ECMWF (Europe), Canada and the UK: one click changes the model, at the same place and hour.",
+    "page": "globe.html",
+    "more": "Every model makes its own forecast from its own calculation. When all four show the same storm, the forecast is more certain; when they differ, it is still open. The UK Met Office gives fewer maps away: no jet stream, moisture or snow depth. Canada has no moisture. What a model does not have is grey."
+   },
+   {
+    "what": "The globe is sharper when you zoom in",
+    "note": "The weather comes in steps of fifty kilometres instead of a hundred as soon as you come closer, and a film rests a moment on its last picture before it starts again.",
+    "page": "globe.html#temp/-40,72,3.2/72/air-hl-ice",
+    "more": "The finer maps are only fetched when you zoom in, so the globe still opens as fast as before."
+   },
+   {
     "what": "Real currents on the map of the Arctic",
     "note": "The drawn arrows are gone. The lines now move with the water, at four depths, so sharp that you can find the Keldysh Current.",
     "page": "map.html",
