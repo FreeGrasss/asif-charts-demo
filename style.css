@@ -764,7 +764,6 @@ footer { max-width: 900px; margin: 0 auto; }
 
 /* HYCOM: a month from the past year, beside the periods */
 #hy-past { font: inherit; font-size: .85rem; padding: .3rem .5rem; border-radius: 999px; border: 1px solid transparent; background: rgba(255,255,255,.1); color: inherit; cursor: pointer; max-width: 9.5rem; }
-#hy-past.on { background: rgba(255,255,255,.92); color: #13293d; font-weight: 600; }
 #hy-past option { background: #fff; color: #13293d; }
 /* and the switch for the forecast */
 #hy-fc { display: inline-flex; align-items: center; gap: .45rem; }
@@ -776,3 +775,12 @@ footer { max-width: 900px; margin: 0 auto; }
 /* the weather films: which Pole, and which days */
 .wx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 .8rem; } .wx-bar .tabs { margin: 0; }
 .wx-when { display: flex; flex-wrap: wrap; gap: .4rem .5rem; font-size: .82rem; color: var(--muted, inherit); } .wx-when label { white-space: nowrap; } .wx-when select { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: .25rem .4rem; }
+
+/* the menu of HYCOM: a label and its control, on one line under the map and as rows in full screen */
+.hy-below .hy-seas { width: 100%; gap: .5rem 1.6rem; align-items: center; } .hy-f { display: inline-flex; align-items: center; gap: .6rem; min-height: 2rem; } .hy-f > span:first-child { font-size: .8rem; color: #9fb4c4; }
+#hy-past { max-width: 12.5rem; border-radius: 9px; } #hy-past optgroup { background: #fff; color: #13293d; } .hy-sp { display: inline-flex; gap: .1rem; padding: .15rem; border-radius: 9px; background: rgba(255, 255, 255, .07); } #hy-fc { padding-left: 0; }
+.hy-speed { display: none; } .hy-stage.shut:fullscreen .hy-speed { display: inline-block; }
+.hy-in2 .hy-below { margin: 0; } .hy-in2 .hy-seas { display: grid; gap: .35rem; } .hy-in2 .hy-f { display: grid; grid-template-columns: 4.6rem 1fr; justify-items: start; }
+.hy-in2 .hy-below, .hy-in2 .hy-colours, .hy-in2 .hy-tools { border-top: 1px solid rgba(195, 211, 224, .16); padding-top: .7rem; } .hy-in2 .hy-colours, .hy-in2 .hy-set { order: 1; } .hy-in2 .hy-tools { order: 2; } .hy-in2 > .hy-colours .hy-why { display: none; }
+@media (max-width: 600px) { .hy-below .hy-seas { display: grid; gap: .3rem; } .hy-below .hy-f { display: grid; grid-template-columns: 4.6rem 1fr; justify-items: start; } }
+.hy-stage:fullscreen .hy-read { left: .8rem; right: auto; top: 5rem; }      /* under the date: at the right it was behind the menu */
