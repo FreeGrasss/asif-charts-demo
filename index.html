@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice, day by day</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice today: extent, volume, temperature and weather at a glance, and the way to all charts and maps of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261226c">
+<link rel="stylesheet" href="style.css?v=20261226d">
 <script src="nice.js?v=2"></script>
 <script>
   // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
@@ -20,7 +20,7 @@
   <h1 id="season-h1">This season</h1>
   <p id="season-sub">Charts, maps and the latest from the forum, all in one place.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Films &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Films &amp; forecast</a><a href="moving.html">Flat Earth, locally</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
   <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html">see the film</a></div>
 </header>
 
@@ -29,15 +29,16 @@
   <div class="glance" id="glance"></div>
   <div class="card glance-new" id="glance-new" hidden></div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>The ice today</h2><a class="src" href="charts.html">All daily charts, tables and reports →</a></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>The ice today</h2><span class="src">Five institutes, side by side</span></div>
   <div id="ice-today"></div>
+  <p class="it-more"><a class="btn" href="charts.html">All daily charts →</a><a class="btn" href="maps.html">All ice maps →</a></p>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Find your way</h2></div>
   <div class="doors">
     <section class="card door"><a class="door-pic" href="maps.html" tabindex="-1" aria-hidden="true"><img src="charts/maps/NSIDC%20concentration.png" alt="" style="object-position: 50% 46%"></a><h3>Sea ice</h3>
       <p><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="antarctica.html">Antarctica</a></p></section>
     <section class="card door"><a class="door-pic" href="weather.html" tabindex="-1" aria-hidden="true"><img id="door-weather" src="assets/banner.jpg" alt="" loading="lazy"></a><h3>Weather</h3>
-      <p><a href="weather.html">Films &amp; forecast</a><a href="weather.html#stations">Weather stations</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></p></section>
+      <p><a href="weather.html">Films &amp; forecast</a><a href="moving.html">Flat Earth, locally</a><a href="weather.html#stations">Weather stations</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></p></section>
     <section class="card door"><a class="door-pic" href="world.html" tabindex="-1" aria-hidden="true"><img src="charts/climate/Global%20temp.png" alt=""></a><h3>Climate</h3>
       <p><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></p></section>
     <section class="card door"><a class="door-pic" href="map.html" tabindex="-1" aria-hidden="true"><img src="assets/door-map.webp" alt=""></a><h3>To explore</h3>
@@ -162,7 +163,7 @@
   }).catch(() => {});
 </script>
 <script src="rows.js?v=4"></script>
-<script src="icetoday.js?v=3"></script>
+<script src="icetoday.js?v=4"></script>
 <script src="lightbox.js?v=12"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

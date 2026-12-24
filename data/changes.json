@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Flat Earth, locally: a weather map without edges",
+    "note": "Drag it anywhere, also over the poles. The place you look at always has its true shape.",
+    "more": "It comes in place of the globe and has everything the globe had: weather from four models, the sea, gases, smoke and dust, a week long. But it is flat and fills the whole screen. The map is drawn again for every place you look at, so only things far away get stretched. The wheel zooms in on the place you point at. Old links to the globe open the same view here.",
+    "page": "moving.html"
+   },
+   {
+    "what": "The ice today: larger buttons, and a chart that opens",
+    "note": "Two clear buttons lead to all charts and all ice maps, and the chart of the five institutes opens large with a click.",
+    "more": "The way to the daily charts was a small line in the corner, and there was no way to the ice maps at all in that part of the front page.",
+    "page": "index.html"
+   },
+   {
     "what": "The season charts: full lines, with the year at the end of every line",
     "note": "The dots are gone, and you no longer have to look up the colours under the chart.",
     "more": "The daily gain and loss shows every day of this year as a bar, and all lines there are the mean of seven days now: with single days it was a knot of zigzags. The grey-blue band is what happens on four days in five. In the other chart the scale follows the ice you see, so the lines lie further apart. Last year is always gold.",

@@ -25,6 +25,7 @@ MENU = [
     ]),
     ("Weather", [
         ("Films &amp; forecast", "weather.html"),
+        ("Flat Earth, locally", "moving.html"),
         ("Arctic temperature &amp; snow", "temperature.html"),
         ("Webcams", "webcams.html"),
     ]),
@@ -55,7 +56,7 @@ MENU = [
 ]
 
 # pages that get the menu but are not in it
-HIDDEN = ["globe.html"]
+HIDDEN = []
 
 
 def href(page):
