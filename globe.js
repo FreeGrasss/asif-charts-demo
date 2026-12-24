@@ -1,11 +1,11 @@
 // The globe (globe.html): the weather and the air of the whole Earth on a ball that you can spin, zoom and play. The numbers are
-// made in the FreeGrasss/asif-gifs repository (flow/globe.py): the weather from NOAA's GFS or one of three other models (MODELS), the sea from
+// made in the FreeGrasss/asif-globe repository (globe.py): the weather from NOAA's GFS or one of three other models (MODELS), the sea from
 // NOAA's wave model and its ocean model RTOFS, the gases from NASA's GEOS-CF. From SHARP on (the zoom) the weather comes in half a degree instead of one; the sea is always finer.
 // The page colours them itself. What can be chosen (LAYERS), the colours and the texts are at the top.
 // The part of the globe on the screen can be saved as a picture or as a GIF, and the link keeps the view (see "link").
 (() => {
   const root = document.getElementById("globe"); if (!root) return;
-  const FROM = "https://freegrasss.github.io/asif-gifs/globe/", GFS = "NOAA GFS", CF = "NASA GEOS-CF", SHARP = 1.8, PAUSE = 1.3;   // PAUSE: seconds that the last picture stays before the film starts again (Freegrass, 24 Dec 2026)
+  const FROM = "https://freegrasss.github.io/asif-globe/", GFS = "NOAA GFS", CF = "NASA GEOS-CF", SHARP = 1.8, PAUSE = 1.3;   // PAUSE: seconds that the last picture stays before the film starts again (Freegrass, 24 Dec 2026)
   const MODELS = { gfs: ["NOAA", GFS, "", "new every six hours"], ecmwf: ["ECMWF", "ECMWF, the European model", "ecmwf/", "new every six hours"], gdps: ["Canada", "Canada's GDPS", "gdps/", "new twice a day"], ukmo: ["UK", "the UK Met Office", "ukmo/", "new twice a day"] };
   const HEAT = [[0, "#0a1c30"], [.12, "#123c5e"], [.28, "#1a7a86"], [.45, "#6fb865"], [.62, "#f0d24f"], [.78, "#ee8234"], [.9, "#cf2f34"], [1, "#8a1470"]];
   // c: colours at values; f: colours at parts of the range (0 to 1); t: the numbers on the scale
