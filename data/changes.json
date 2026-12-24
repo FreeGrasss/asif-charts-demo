@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "All pages looked over",
+    "note": "Links in the dark titles that you could not read, tables that were cut off, half-empty rows, dates and minus signs written in different ways: made the same on every page.",
+    "more": "Every page was looked at on a computer and on a phone. A chart that stood alone beside an empty half now has the whole width, dates are written as 22 Dec 2026 everywhere, and the front page and the weather page count the same weather stations.",
+    "page": "index.html"
+   },
+   {
+    "what": "Broken thermometers on the drifting buoys",
+    "note": "A buoy that is far from everything around it is grey now, with a question mark.",
+    "more": "Some buoys said 20 or 30 degrees above zero in the middle of the winter: a broken sensor, or a buoy that lies in a warm room on land. One of them held the title of the coldest report with −43 °C. They no longer count.",
+    "page": "buoys.html"
+   },
+   {
     "what": "34 currents with a name on the map of the Arctic",
     "note": "Fixed arrows now, like the rivers: warm in red, cold in blue, the drift of the ice in purple. Click one for its story.",
     "more": "The lines follow the strongest water of the Navy's ocean model, so they lie where the water really goes. Fourteen are new on the map, from the Norwegian Coastal Current to the Kamchatka Current. The moving water still flows over them, and has a button of its own to switch it off.",

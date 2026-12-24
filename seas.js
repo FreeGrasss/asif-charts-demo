@@ -3,7 +3,7 @@
 // (lowest, highest and the average of the 2010s for every day of the year). A source whose files are not there yet gets no button.
 (() => {
   const box = document.getElementById("seas-box"); if (!box) return;
-  const NAMES = ["Central Arctic", "Canadian islands", "Beaufort Sea", "Chukchi Sea", "Bering Sea", "East Siberian Sea", "Laptev Sea", "Kara Sea", "Barents Sea", "Greenland Sea", "Baffin Bay & Labrador Sea", "Gulf of St. Lawrence", "Hudson Bay", "Sea of Okhotsk"];
+  const NAMES = ["Central Arctic", "Canadian Archipelago", "Beaufort Sea", "Chukchi Sea", "Bering Sea", "East Siberian Sea", "Laptev Sea", "Kara Sea", "Barents Sea", "Greenland Sea", "Baffin Bay & Labrador Sea", "Gulf of St. Lawrence", "Hudson Bay", "Sea of Okhotsk"];
   const MASK = { nsidc2007: "NSIDC 2007", nsidc2023: "NSIDC 2023", ct: "Cryosphere Today", masie: "MASIE", iho: "Official (IHO)" };
   const SRC = {
     cdr: ["NSIDC", "now.json", "NOAA and NSIDC's climate record: 25 km, every day since 1979. The best one for comparing years.", "NOAA/NSIDC Climate Data Record, G02202 and G10016"],

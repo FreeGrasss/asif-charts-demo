@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice this season</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
   <div class="night">
   <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">The forecast in words, and the weather stations →</a></div>
   <div class="wx-pair"><div id="weather-anim"></div><div id="weather-list"></div></div>
-  <p class="go-globe"><a class="btn" href="globe.html">Spin the whole Earth: the globe, with methane, CO2 and smoke →</a></p>
+  <p class="go-globe"><a class="btn" href="globe.html">Spin the whole Earth: the globe, with methane, CO₂ and smoke →</a></p>
 
   <div class="panel-head" style="margin-top:2rem" id="hycom-head"><h2>The ice and the ocean in HYCOM</h2><a class="src" href="hycom.html">More about this model of the US Navy →</a></div>
   <div id="hycom" data-front></div>
@@ -177,7 +177,7 @@
 
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
-    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 
   const shareCard = a => `
@@ -252,7 +252,7 @@
       if (vDay) { const v = vols[vDay], y = vols[(vDay.slice(0, 4) - 1) + vDay.slice(4)];
         add("volume.html", "Arctic sea ice volume", v[0].toFixed(1), "thousand km³", (y ? `${sign(v[0] - y[0], 1)} thousand km³ against a year ago<br>` : "") + `${(v[0] / v[1]).toFixed(1)} m thick on average`, `US Navy model (HYCOM) · ${day(vDay)}`); }
       if (era && era.value != null) add("temperature.html", "Arctic air temperature", era.value.toFixed(1).replace("-", "−"), "°C", `${era.anomaly == null ? "" : sign(era.anomaly, 1) + " °C against 1991-2020<br>"}${place(era.rank_warm, era.years, "warmest", "coldest")} for the date in ${era.years} years`, `ERA5, north of 66.5°N · ${day(era.date)}`);
-      if (st) { const a = st.stations.filter(s => s.region === "Arctic" && s.anomaly24 != null), up = a.filter(s => s.anomaly24 > 0).length, w = a.slice().sort((x, y) => y.anomaly24 - x.anomaly24)[0];
+      if (st) { const a = st.stations.filter(s => s.region === "Arctic" && s.now != null && s.anomaly24 != null), up = a.filter(s => s.anomaly24 > 0).length, w = a.slice().sort((x, y) => y.anomaly24 - x.anomaly24)[0];
         if (w) add("weather.html#stations", "Arctic weather stations", `${up} of ${a.length}`, "", `warmer than normal in the last 24 hours<br>${w.name}: ${sign(w.anomaly24, 1)} °C`, `NOAA · ${day(st.newest_report.slice(0, 10))}, ${st.newest_report.slice(11)} UTC`); }
       const sst = other && other.sst_world, nino = enso && enso.enso;
       if (sst) add("snow.html", "World sea surface", sst.value.toFixed(1), "°C", `${sign(sst.anomaly, 2)} °C against 1991-2020${nino && nino.nino34 != null ? `<br>El Niño region: ${sign(nino.nino34, 1)} °C` : ""}`, `NOAA OISST · ${day(sst.date)}`);
@@ -278,8 +278,8 @@
 <script src="films.js?v=2"></script>
 <script src="floatmenu.js?v=1"></script>
 <script src="gif.js?v=1"></script>
-<script src="hycom.js?v=44"></script>
+<script src="hycom.js?v=45"></script>
 <script src="timechart.js?v=18"></script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

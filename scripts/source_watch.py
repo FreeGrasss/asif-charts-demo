@@ -106,7 +106,7 @@ def main():
                 age = (now - when).total_seconds() / 86400
                 entry.update({"last": f"{when:%Y-%m-%d}", "age_days": round(age, 1), "stale": age > max_age})
         except Exception as e:
-            entry.update({"last": None, "stale": False, "note": f"could not check: {str(e)[:60]}"})
+            entry.update({"last": None, "stale": False, "note": "not reached at the last check"})
         prev = old.get(key, {})
         if prev.get("stale") and entry.get("stale") is False and entry.get("last"):
             entry["resumed"] = f"{now:%Y-%m-%d}"

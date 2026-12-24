@@ -6,7 +6,7 @@
 <title>How the site is checked | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Every day the site lays its own numbers beside the numbers the institutes publish, and lists the mistakes that were found and fixed.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -62,13 +62,13 @@
     set("ck-n", d.checked); set("ck-ok", d.agree); set("ck-bad", bad); set("ck-miss", miss);
     set("ck-phase", bad ? `${bad} ${bad === 1 ? "number differs" : "numbers differ"} from the source` : "Every number compared agrees with its source");
     document.getElementById("ck-status").className = "card enso-status " + (bad ? "warm" : "cold");
-    set("ck-updated", "Checked " + d.updated);
+    set("ck-updated", "Checked " + niceTime(d.updated));
     const f = v => v == null ? "–" : (Number.isInteger(v) ? v : v.toFixed(3));
     let group = "";
     document.querySelector("#ck-table tbody").innerHTML = d.checks.map((c, i) => {
       const head = c.group !== group ? `<tr><td colspan="5"><b>${esc(group = c.group)}</b></td></tr>` : "";
       return head + `<tr class="pick" data-i="${i}" tabindex="0" title="Click: how this is checked"><td><span class="dot ${c.diff == null ? "" : c.ok ? "on" : "off"}"${c.diff == null ? ' style="background:#b8c4cf"' : ""}></span>${esc(c.what)}${c.note ? `<span class="sub">${esc(c.note)}</span>` : ""}</td>
-        <td class="num">${f(c.ours)}</td><td class="num">${f(c.theirs)}</td><td class="num">${c.diff == null ? "–" : (c.diff > 0 ? "+" : "") + f(c.diff)}</td><td>${c.tolerance ? "±" + c.tolerance : "none"} <span class="sub">${esc(c.unit)}</span></td></tr>`; }).join("");
+        <td class="num">${f(c.ours)}</td><td class="num">${f(c.theirs)}</td><td class="num">${c.diff == null ? "–" : (c.diff > 0 ? "+" : c.diff < 0 ? "−" : "") + f(Math.abs(c.diff))}</td><td>${c.tolerance ? "±" + c.tolerance : "none"} <span class="sub">${esc(c.unit)}</span></td></tr>`; }).join("");
     const DAY = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv", SOUTH = DAY.replace("north", "south").replace("N_", "S_"), OSI = q => `https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_${q}_nh_sii-v3p0_daily.txt`;
     const HOW = { "Daily values": ["The newest day in the file behind our charts.", "The same day in the institute's own file, fetched again.", "Only the last digit may differ, from rounding."],
       "Monthly means": ["The mean of all the daily values of the month in our file.", "The value for the month that NSIDC publishes itself, in another file.", "NSIDC works out its month a little differently, so a small difference is normal. A missing day or a wrong unit would be far outside this."],
@@ -87,6 +87,6 @@
         <p class="ck-links">${x.page ? `<a href="${esc(x.page[1])}">See it now: ${esc(x.page[0])} →</a>` : ""}${x.code ? `<a href="${esc(x.code[1])}">The change in the code (${esc(x.code[0])}) →</a>` : ""}</p>`; });
   }).catch(() => {});
 </script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

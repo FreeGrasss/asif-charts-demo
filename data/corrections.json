@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-24",
+  "where": "Drifting buoys",
+  "what": "The coldest report on the page, −43 °C, came from a broken thermometer. Four longitudes were written as 221 to 235 degrees instead of 125 to 139 degrees west.",
+  "found": "While looking over every page in the night of 24 December.",
+  "why": "The page took over every number that a buoy sends, also when it could not be true.",
+  "effect": "The coldest report at the top of the page, some temperatures and pressures in the table, and a few dots on the map of the buoys. The tracks and distances were right.",
+  "fix": "Every thermometer is compared with the buoys around it. One that is far off is shown in grey with a question mark and is not counted. Longitudes always go from 180 west to 180 east now.",
+  "page": [
+   "Drifting buoys",
+   "buoys.html"
+  ],
+  "code": [
+   "scripts/buoys.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/buoys.py"
+  ]
+ },
+ {
+  "date": "2026-12-24",
   "where": "HYCOM",
   "what": "The map of the water temperature of 22 December had a dark red circle of rubbish around the Pole, north of about 75°.",
   "found": "It was seen on the page, some two hours after the map was made.",

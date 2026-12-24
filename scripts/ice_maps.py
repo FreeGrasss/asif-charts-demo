@@ -353,6 +353,12 @@ def buoy_map(status):
             rows.append((lat, lon, temp))
     if not rows:
         raise RuntimeError("no recent buoys in the IABP table")
+    try:                                                         # broken thermometers get a grey dot, like on the page Drifting buoys
+        import buoys
+        q = [{"active": True, "ice": True, "lat": a, "lon": b, "temp": None if np.isnan(c) else c, "pressure": None, "name": "", "type": ""} for a, b, c in rows]
+        buoys.broken_sensors(q); rows = [(r["lat"], r["lon"], np.nan if r["temp"] is None else r["temp"]) for r in q]
+    except Exception as e:
+        print("  buoys not checked:", e)
     lat, lon, temp = map(np.array, zip(*rows))
     # position on the NSIDC 25 km polar stereographic grid (true at 70°N, 45°W straight down)
     r = 6371.0 * (1 + np.sin(np.deg2rad(70))) * np.tan(np.deg2rad(90 - lat) / 2)

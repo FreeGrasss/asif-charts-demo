@@ -9,7 +9,7 @@ from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parent.parent
 z, n = np.load(sys.argv[1]), np.load(sys.argv[2]); sea = z["anc_surface_type"] == 50; la, lo = z["anc_latitude"], z["anc_longitude"]
-SEAS = ["Central Arctic", "Canadian islands", "Beaufort Sea", "Chukchi Sea", "Bering Sea", "East Siberian Sea", "Laptev Sea", "Kara Sea", "Barents Sea", "Greenland Sea", "Baffin Bay & Labrador Sea", "Gulf of St. Lawrence", "Hudson Bay", "Sea of Okhotsk"]
+SEAS = ["Central Arctic", "Canadian Archipelago", "Beaufort Sea", "Chukchi Sea", "Bering Sea", "East Siberian Sea", "Laptev Sea", "Kara Sea", "Barents Sea", "Greenland Sea", "Baffin Bay & Labrador Sea", "Gulf of St. Lawrence", "Hudson Bay", "Sea of Okhotsk"]
 def turn(a, t):
     o = np.zeros(a.shape, np.uint8)
     for k, v in t.items(): o[a == k] = v

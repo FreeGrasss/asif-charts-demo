@@ -107,6 +107,24 @@ def base_picture(conc, land):
     return {"file": "Buoy base map.png", "col0": c0, "col1": c1, "row0": r0, "row1": r1}
 
 
+def broken_sensors(rows):
+    """A thermometer that is far from all its neighbours is broken, or lies in a warm room: leave its temperature out, and say so ("odd"). The same for a pressure that no weather map has."""
+    warm = [r for r in rows if r["active"] and r["temp"] is not None]
+    for r in rows:
+        if r["pressure"] is not None and not 935 <= r["pressure"] <= 1070:
+            r["pressure"] = None
+    for r in warm:
+        near = sorted((float(km(r["lat"], r["lon"], q["lat"], q["lon"])), q["temp"]) for q in warm if q is not r)[:9]
+        near = [t for d, t in near if d < 1200]
+        gap = r["temp"] - float(np.median(near)) if len(near) >= 4 else 0
+        if not -22 <= gap <= 18 or r["ice"] and gap > 10 and r["temp"] > 5:
+            r["odd"] = r["temp"]
+    for r in warm:
+        if "odd" in r:
+            r["temp"] = None
+    print("[buoys] thermometers left out:", [(r["name"], r["type"], r["odd"]) for r in warm if "odd" in r])
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     f = OUT / "tracks.csv"
@@ -166,7 +184,7 @@ def main():
         on_ice = bool(0 <= r_ < conc.shape[0] and 0 <= c_ < conc.shape[1] and np.nan_to_num(conc[r_, c_]) >= 15)
         rows.append({"id": bid, "active": bool(active), "last": last.date, "first": whole.date.min(), "days_known": int(whole.date.nunique()),
                      "ice": on_ice, "name": n.get("name", ""), "owner": n.get("owner", ""), "type": n.get("type", ""),
-                     "lat": round(float(last.lat), 2), "lon": round(float(last.lon), 2), "days": int(len(g)),
+                     "lat": round(float(last.lat), 2), "lon": round((float(last.lon) + 180) % 360 - 180, 2), "days": int(len(g)),
                      "path_km": round(float(step.sum())), "net_km": round(float(km(g.lat.iloc[0], g.lon.iloc[0], last.lat, last.lon))),
                      "temp": num(last.ta) if not pd.isna(last.ta) else num(last.ts), "pressure": num(last.bp)})
     # the same buoy is sometimes listed under two numbers: keep the one with a name
@@ -178,6 +196,7 @@ def main():
             seen.add(spot)
             unique.append(r)
     rows = sorted(unique, key=lambda r: -r["lat"])
+    broken_sensors(rows)
     live = [r for r in rows if r["active"]]
     status["buoys"] = len(live)
     status["silent"] = len(rows) - len(live)

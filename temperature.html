@@ -6,7 +6,7 @@
 <title>Arctic temperature | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily Arctic air temperature charts from DMI and ERA5, updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -75,10 +75,10 @@
 <script>
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
-    .then(t => document.getElementById("updated").textContent = "Last update: " + t.trim())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
     .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
 </script>
 <script src="timechart.js?v=18"></script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

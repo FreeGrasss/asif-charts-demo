@@ -6,7 +6,7 @@
 <title>Drifting buoys | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -59,7 +59,7 @@
 <script src="rows.js?v=3"></script>
 <script>
   fetch("charts/buoys/buoys.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys;
+    const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys, num = (v, n) => v == null ? "" : (v < 0 && +v.toFixed(n) ? "−" : "") + Math.abs(v).toFixed(n);
     const esc = x => String(x == null ? "" : x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     rows.forEach(b => { if (b.active == null) b.active = true; });
     const onIce = rows.filter(b => b.ice !== false && b.active);
@@ -69,9 +69,9 @@
     set("by-count", onIce.length);
     set("by-drift", s.median_km_30_ice != null ? s.median_km_30_ice : (s.median_km_30 == null ? "–" : s.median_km_30));
     set("by-fast", far ? far.path_km : "–");
-    set("by-cold", temps.length ? Math.min(...temps).toFixed(1) : "–");
-    document.getElementById("by-date").textContent = "Source: IABP · positions of " + s.through;
-    const body = document.querySelector("#by-table tbody"), num = (v, n) => v == null ? "" : v.toFixed(n);
+    set("by-cold", temps.length ? num(Math.min(...temps), 1) : "–");
+    document.getElementById("by-date").textContent = "Source: IABP · positions of " + niceTime(s.through);
+    const body = document.querySelector("#by-table tbody");
     let key = "name", dir = 1;
     // --- one buoy: its track on a small map and what it measured, from the daily positions the site keeps
     let tracks = null, open = null;
@@ -137,7 +137,7 @@
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
       body.innerHTML = sorted.map(b => `<tr class="pick" data-id="${esc(b.id)}" tabindex="0" title="Click for the track and the measurements"><td><span class="dot ${b.active ? "on" : "off"}" title="${b.active ? "Heard from in the last two days" : "Silent"}"></span>${esc(b.name || b.id)}<span class="sub">${esc(b.type)}${b.active ? "" : (b.type ? " · " : "") + "silent since " + day(b.last)}</span></td><td>${esc(b.owner)}</td>
         <td class="num">${num(b.lat, 2)}</td><td class="num">${num(b.lon, 2)}</td><td class="num">${b.path_km}</td><td class="num">${b.net_km}</td>
-        <td class="num">${num(b.temp, 1)}</td><td class="num">${num(b.pressure, 1)}</td></tr>`).join("");
+        <td class="num">${b.odd != null ? `<span class="odd" title="Far from what the buoys around it measure: the thermometer is probably broken">${num(b.odd, 1)}?</span>` : num(b.temp, 1)}</td><td class="num">${num(b.pressure, 1)}</td></tr>`).join("");
       if (open) { const row = body.querySelector(`tr.pick[data-id="${CSS.escape(open)}"]`); open = null; if (row) toggle(row); }
     };
     const toggle = row => {
@@ -169,6 +169,6 @@
     show();
   }).catch(() => document.getElementById("by-status").remove());
 </script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

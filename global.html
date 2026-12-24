@@ -6,7 +6,7 @@
 <title>Global sea ice | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Global sea ice right now: Arctic and Antarctic added up, how far below normal, and which pole the difference comes from.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -49,7 +49,7 @@
 
 <script>
   fetch("charts/global/global_status.json", { cache: "no-store" }).then(r => r.json()).then(s => {
-    const sign = v => (v > 0 ? "+" : "") + v.toFixed(2);
+    const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
     const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
     document.getElementById("glob-phase").textContent = (s.rank_low === 1 ? "Lowest" : ord(s.rank_low) + " lowest") + " for the date in " + s.years + " years";
     document.getElementById("glob-extent").textContent = s.value.toFixed(2);
@@ -61,6 +61,6 @@
   }).catch(() => document.getElementById("glob-status").remove());
 </script>
 <script src="timechart.js?v=18"></script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

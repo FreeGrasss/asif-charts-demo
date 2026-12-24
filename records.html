@@ -6,7 +6,7 @@
 <title>Lows and highs | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="How many days of this year the sea ice was the lowest, or the highest, for the date since satellite measurements began: Arctic, Antarctic and global, from JAXA and NSIDC, against every earlier year.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
         <caption>Month by month in ${y}, million km²</caption>
         <thead><tr><th>Month</th><th class="num">Average</th><th>Place</th><th class="num">Lowest<span class="sub">other year</span></th><th class="num">Highest<span class="sub">other year</span></th></tr></thead>
         <tbody>${months}</tbody></table><p class="note">Click a month to see it in every year.</p></div></div>
-      <div class="card"><div class="table-wrap">
+      <div class="card alone"><div class="table-wrap">
         <p class="cap">Who holds each date now</p>
         <p class="note">Of the 365 dates of the year, how many have their lowest value in which year.</p>
         <ul class="holders">${hold(s.hold_low)}</ul>
@@ -120,6 +120,6 @@
     if (hit) document.getElementById("rc-thread").href = `https://forum.arctic-sea-ice.net/index.php/topic,${hit[0]}.0.html`;
   }).catch(() => {});
 </script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

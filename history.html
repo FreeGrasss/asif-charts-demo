@@ -6,7 +6,7 @@
 <title>Climate through history | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The climate through history: 800,000 years of ice cores, 12,000 and 2,000 years of reconstructions, thermometers since 1850 and Central England since 1659.">
-<link rel="stylesheet" href="style.css?v=20261225g">
+<link rel="stylesheet" href="style.css?v=20261225h">
 </head>
 <body>
 
@@ -22,7 +22,7 @@
   <section class="card enso-status warm" id="hist-status">
     <div class="enso-big"><span class="hl-cat">Where we are now</span><strong id="hist-phase">…</strong></div>
     <div class="enso-nums">
-      <div><b id="hist-co2">…</b><span>CO2 in the air now (ppm)</span></div>
+      <div><b id="hist-co2">…</b><span>CO₂ in the air now (ppm)</span></div>
       <div><b id="hist-icemax">…</b><span>The most it ever was before, in 800,000 years of ice cores (ppm)</span></div>
       <div><b id="hist-temp">…</b><span id="hist-temp-label">Global temperature, compared with 1850-1900 (°C)</span></div>
       <div><b id="hist-ten">…</b><span>Average of the last 10 years (°C)</span></div>
@@ -31,7 +31,7 @@
   <p class="intro">The sea ice charts on this site cover less than fifty years. This page puts those years in their place: from ice that is 800,000 years old to this year's thermometers, each chart zooming in on the one before. For the Arctic of today, see <a href="temperature.html">Temperature</a> and <a href="climate.html">Greenhouse gases</a>. Talk about it on the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>.</p>
 
   <div class="panel-head" style="margin-top:1.5rem"><h2>Climate spirals</h2><span class="src">Source: HadCRUT5, NSIDC, NOAA GML · after Ed Hawkins</span></div>
-  <p class="intro">Every month of every year, drawn around a clock face. Click a spiral to play it; double-click for full screen. Temperature and CO2 spiral outward, the Arctic sea ice spirals in. The idea comes from climate scientist Ed Hawkins.</p>
+  <p class="intro">Every month of every year, drawn around a clock face. Click a spiral to play it; double-click for full screen. Temperature and CO₂ spiral outward, the Arctic sea ice spirals in. The idea comes from climate scientist Ed Hawkins.</p>
   <div class="grid spirals">
     <figure class="card anim" style="margin:0" data-fps="12">
       <video src="charts/spirals/Temperature%20spiral.mp4" poster="charts/spirals/Temperature%20spiral.png" muted playsinline preload="none"></video>
@@ -43,14 +43,14 @@
     </figure>
     <figure class="card anim" style="margin:0" data-fps="6">
       <video src="charts/spirals/CO2%20spiral.mp4" poster="charts/spirals/CO2%20spiral.png" muted playsinline preload="none"></video>
-      <figcaption><strong>CO2 in the air since 1958</strong><br><button class="linkbtn" data-step="-1">◀ year</button> · <button class="linkbtn" data-step="1">year ▶</button> · <button class="linkbtn" data-speed>speed 1×</button> · <a href="charts/spirals/CO2%20spiral.gif">GIF for the forum</a></figcaption>
+      <figcaption><strong>CO₂ in the air since 1958</strong><br><button class="linkbtn" data-step="-1">◀ year</button> · <button class="linkbtn" data-step="1">year ▶</button> · <button class="linkbtn" data-speed>speed 1×</button> · <a href="charts/spirals/CO2%20spiral.gif">GIF for the forum</a></figcaption>
     </figure>
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>800,000 years: the ice ages</h2><span class="src">Source: EPICA Dome C ice core, NOAA Paleoclimatology; Mauna Loa, NOAA GML</span></div>
-  <p class="intro">Snow that fell on Antarctica hundreds of thousands of years ago is still there, pressed into ice, with bubbles of the air of its time. The ice shows eight ice ages. In all that time CO2 stayed between about 180 and 300 parts per million. The red line at the right edge is the last 150 years.</p>
+  <p class="intro">Snow that fell on Antarctica hundreds of thousands of years ago is still there, pressed into ice, with bubbles of the air of its time. The ice shows eight ice ages. In all that time CO₂ stayed between about 180 and 300 parts per million. The red line at the right edge is the last 150 years.</p>
   <div class="grid">
-    <figure class="card wide" style="margin:0"><img src="charts/history/Ice%20cores%20800000%20years.png" alt="CO2 and Antarctic temperature over 800,000 years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>CO2 in the air and the temperature in Antarctica, from ice cores, with today's CO2 measured on Mauna Loa</figcaption></figure>
+    <figure class="card wide" style="margin:0"><img src="charts/history/Ice%20cores%20800000%20years.png" alt="CO2 and Antarctic temperature over 800,000 years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>CO₂ in the air and the temperature in Antarctica, from ice cores, with today's CO₂ measured on Mauna Loa</figcaption></figure>
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>12,000 years: since the last ice age</h2><span class="src">Source: Temp12k (Kaufman et al. 2020), NOAA Paleoclimatology; HadCRUT5, Met Office</span></div>
@@ -93,9 +93,9 @@
 
 <script>
   fetch("charts/history/history_status.json", { cache: "no-store" }).then(r => r.json()).then(s => {
-    const sign = v => (v > 0 ? "+" : "") + v.toFixed(2);
+    const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
     const set = (id, v) => document.getElementById(id).textContent = v;
-    set("hist-phase", "There is " + Math.round(100 * (s.co2_now / s.co2_ice_max - 1)) + "% more CO2 in the air than at any time in the last 800,000 years");
+    set("hist-phase", "There is " + Math.round(100 * (s.co2_now / s.co2_ice_max - 1)) + "% more CO₂ in the air than at any time in the last 800,000 years");
     set("hist-co2", Math.round(s.co2_now));
     set("hist-icemax", Math.round(s.co2_ice_max));
     set("hist-temp", sign(s.latest));
@@ -105,6 +105,6 @@
 </script>
 <script src="player.js?v=5"></script>
 <script>document.querySelectorAll("figure.anim").forEach(animPlayer);</script>
-<script src="lightbox.js?v=9"></script>
+<script src="lightbox.js?v=10"></script>
 </body>
 </html>

@@ -168,7 +168,7 @@
   const start = d => { D = d; if (!d.checked && d.fields.sst) for (const l of ["days", "daily"]) if (d.fields.sst[l]) d.fields.sst[l] = d.fields.sst[l].filter(x => x !== "2026-12-22");      // a map of rubbish (see corrections.json), hidden until the script that checks its maps has made it again
     shorts = new Set(d.short || []); const want = front ? "" : location.hash.slice(1).replace(/^O_/, ""); if (K[want]) key = want;
     if (!D.fields[key]) key = "thick"; zone = (key.match(/^S_/) || [""])[0]; south = zone === "S_"; $("hy-poles").hidden = !D.fields.S_thick; choose(); kinds();
-    $("hy-updated").textContent = "Updated " + D.updated; size(); show(); thumbs(); };
+    $("hy-updated").textContent = "Updated " + (window.niceTime || String)(D.updated); size(); show(); thumbs(); };
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
   $("hy-poles").onclick = e => { const b = e.target.closest("[data-pole]"); if (b) pole(b.dataset.pole); };
   $("hy-modes").onclick = e => { const b = e.target.closest("[data-m]"); if (b) { const on = timer; stop(); choose(null, b.dataset.m); day = 0; fresh = false; show(); if (on) $("hy-play").click(); } };      // a period starts at its beginning

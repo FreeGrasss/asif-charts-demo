@@ -27,7 +27,7 @@
     if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " °C"; document.getElementById("st-cold-name").innerHTML = nameOf("coldest", cold); }
     if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " °C"; document.getElementById("st-warm-name").innerHTML = nameOf("furthest above normal", warm); }
     if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").innerHTML = nameOf("furthest below normal", below); }
-    document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + d.newest_report + " UTC · NOAA");
+    document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + niceTime(d.newest_report) + " UTC · NOAA");
     document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
     document.getElementById("st-many").textContent = all.length;
     let key = "lat", dir = -1, lateKey = "last_day", lateDir = -1, open = null;      // the late stations have an order of their own: newest day first
