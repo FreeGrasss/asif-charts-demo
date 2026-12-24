@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "HYCOM: the map first on small screens",
+    "note": "On a phone or in a narrow window the large map stands at the top now, and the small ones to choose from below it.",
+    "more": "A click on a small map brings you back to the large one.",
+    "page": "hycom.html"
+   },
+   {
     "what": "Forecast on or off in HYCOM",
     "note": "A switch under the map leaves the forecast out, so you only see what really happened.",
     "more": "The switch works for every period from 5 days to 2 months, and your browser remembers it. With the forecast off, the film ends on the newest day that is over.",

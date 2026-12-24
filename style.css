@@ -543,7 +543,7 @@ header .site-nav { margin-top: 0; }
 .hy-colours .hy-pals button[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #e10600; box-shadow: 0 0 0 1px #e10600; }
 .hy-colours h3 { margin: 0 0 .4rem; font-size: .95rem; }
 .hy-tune { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin-top: .7rem; font-size: .82rem; } .hy-tune label { display: flex; align-items: center; gap: .4rem; } .hy-tune input[type=range] { width: 78px; accent-color: var(--accent); }
-@media (max-width: 960px) { .hy-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .hy-pair > .hy-box { grid-row: auto; } .hy-side { order: -1; } }
+@media (max-width: 960px) { .hy-pair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .hy-pair > .hy-box { grid-row: auto; } }
 /* zoom in the animations */
 .anim-view { position: relative; overflow: hidden; border-radius: 10px; background: #0e2238; } .anim-view.zoomed video { cursor: grab; touch-action: none; } .anim-view.zoomed video:active { cursor: grabbing; } .anim-view video { user-select: none; }
 .anim:fullscreen .anim-view { width: 100vw; height: 100vh; border-radius: 0; background: #000; } .anim:fullscreen.idle .hy-zoom { opacity: 0; }
