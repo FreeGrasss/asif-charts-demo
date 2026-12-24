@@ -177,7 +177,7 @@
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
-    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+    .catch(() => document.getElementById("updated").hidden = true);
 
   const shareCard = a => `
       <article class="card share">

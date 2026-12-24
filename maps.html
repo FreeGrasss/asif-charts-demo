@@ -91,7 +91,7 @@
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
-    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+    .catch(() => document.getElementById("updated").hidden = true);
 </script>
 <script>
   fetch("charts/ascat/ascat_date.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {

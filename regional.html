@@ -60,7 +60,7 @@
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
-    .catch(() => document.getElementById("updated").textContent = "First charts coming soon");
+    .catch(() => document.getElementById("updated").hidden = true);
   const tabs = document.getElementById("tabs"), region = document.getElementById("region");
   const SRC = { nsidc: { prefix: "", status: "regional_status.json", label: "Source: NSIDC Sea Ice Index v4, regional data", overview: "Regional overview.png" },
                 osi:   { prefix: "OSI ", status: "regional_status_osi.json", label: "Source: EUMETSAT OSI SAF Sea Ice Index v3, regional data", overview: "Regional overview OSI.png" } };
