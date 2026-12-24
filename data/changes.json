@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The HYCOM GIF no longer gets squashed",
+    "note": "When the map on the screen changed size while a GIF was being made, the rest of the GIF came out deformed. That is fixed.",
+    "more": "The GIF is drawn on a canvas of its own now. So you can go on looking around while it is being made: full screen, another map or another period, nothing changes in the GIF.",
+    "page": "hycom.html"
+   },
+   {
     "what": "Borders of the seas on the HYCOM maps",
     "note": "With Lines, under the map, you choose what lies over it: the circles of latitude, nothing, or the borders of the seas from one of the five masks.",
     "more": "The five masks are those of the regional page: Cryosphere Today, NSIDC 2007 and 2023, MASIE and the official limits. The borders also come along in the picture and the GIF.",
