@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Real currents on the map of the Arctic",
+    "note": "The drawn arrows are gone. The lines now move with the water, at four depths, so sharp that you can find the Keldysh Current.",
+    "page": "map.html",
+    "more": "The currents come from the US Navy's ocean model HYCOM: the average of one day in every month of 2026, at the surface and at 80, 300 and 1,000 metres. Zoom in on the Barents and Kara Seas to see how the warm Atlantic water finds its way into the Arctic Ocean. The Keldysh Current and the two Atlantic branches have a name and a story now."
+   },
+   {
     "what": "Calmer buttons",
     "note": "All buttons on the site are smaller and quieter: a row of choices is one soft bar in which only the chosen one lights up.",
     "page": "globe.html",

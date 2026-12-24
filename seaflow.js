@@ -1,4 +1,4 @@
-// The real currents on the map of the Arctic (map.html): a year of the US Navy's ocean model (ESPC-D V02, HYCOM), averaged, at four depths.
+// The real currents on the map of the Arctic (map.html): the US Navy's ocean model (ESPC-D V02, HYCOM), the average of the 15th of every month of 2026, at four depths.
 // data/currents/mean_<depth>.webp are pictures of numbers, 1600 by 1600 cells of 5 km on the same kind of map as assets/atlas.webp: red is the speed to the
 // right, green upwards, as 128 + 127 * sign * sqrt(metres a second), 0 is land or too shallow. Made by tools/atlas/currents.py (run it in the test lane).
 // atlas.js calls seaFlow(stage, view) once and then .depth(d) and .show(yes); the lines are drawn again in every picture, so zooming and dragging just works.
