@@ -7,6 +7,7 @@
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Live webcams from the South Pole, Antarctica, the Arctic and the glaciers of the Alps, on one page.">
 <link rel="stylesheet" href="style.css?v=20261225j">
+<script src="nice.js?v=1"></script>
 </head>
 <body>
 
@@ -57,6 +58,6 @@
       return `<div class="panel-head" style="margin-top:1.8rem" id="${p.split(" ")[0].toLowerCase()}"><h2>${p === "Antarctica" ? "Antarctica and South Georgia" : p}</h2><span class="src">${on.length} live</span></div><div class="cams">${on.map(card).join("")}</div>${off.length ? `<p class="feed-src">Silent at the moment: ${off.map(c => `<a href="${esc(c.page)}">${esc(c.name)}</a> (last picture ${ago(c.time)})`).join(", ")}.</p>` : ""}`; }).join("");
   }).catch(() => document.getElementById("cams").innerHTML = '<p class="feed-src">The webcams could not be loaded.</p>');
 </script>
-<script src="lightbox.js?v=11"></script>
+<script src="lightbox.js?v=12"></script>
 </body>
 </html>
