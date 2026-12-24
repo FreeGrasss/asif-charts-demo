@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The volume chart opens with the measured ice",
+    "note": "The chart of any year and any period starts with CryoSat-2 + SMOS now: sixteen winters, up to this week.",
+    "more": "PIOMAS comes second, because it has brought out nothing new since 28 February 2026, and the Navy's model last, because it only goes back to August 2024.",
+    "page": "volume.html"
+   },
+   {
     "what": "Which thickness should I use?",
     "note": "The table at the bottom of the thickness page opens now: a click on a source tells how it works, where it is strong and where it is weak.",
     "more": "Two of the four are measured from space and two are calculated by a model. That is why they never give exactly the same number.",

@@ -29,9 +29,9 @@
       { name: "OSI SAF extent", file: "records/global_daily.csv", y: "osisaf_extent_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" },
       { name: "OSI SAF area", file: "records/global_daily.csv", y: "osisaf_area_km2", div: 1e6, unit: "million km²", n: 2, normal: 1, source: "EUMETSAT OSI SAF" }] } },
     volume: { title: "Arctic sea ice volume: any year, any period", start: "1y", years: 1, pick: [2025, 2024, 2017, 2012, 1980], series: [
-      { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
       { name: "CryoSat-2 + SMOS (measured)", file: "thickness/volume.csv", y: "volume", unit: "thousand km³", n: 1, gap: 20, fill: 1, about: "October to April only, the mean of seven days", source: "AWI/ESA, CS2SMOS v300" },
-      { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
+      { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, about: "stopped at 28 February 2026", source: "PIOMAS, University of Washington" },
+      { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" }] },
     export: { title: "Ice export: any year, any period", start: "1y", years: 1, pick: [2025, 2024], series: [
       { name: "Fram Strait", file: "export/week.csv", y: "fram", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
       { name: "Nares Strait", file: "export/week.csv", y: "nares", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
