@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The chart with any year: let the years light up",
+    "note": "Thirty-two ready-made choices, with arrows to go through them, or Surprise me. The buttons became three menus.",
+    "more": "New are for example the years least like this one, every new record low, the earliest and latest minimum, whole decades, strong La Niñas and the years after big volcanoes. A click on a year still switches it on or off.",
+    "page": "charts.html"
+   },
+   {
     "what": "New colours for all charts",
     "note": "The background is almost white, blue is for the past, last year is gold, and only this year is a warm orange-red.",
     "more": "Light blue is long ago and dark blue is recent, so you see the decades go by. The pictures are drawn again one by one, so for half an hour you may see both sets of colours.",

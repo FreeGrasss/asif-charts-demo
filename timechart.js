@@ -166,6 +166,7 @@
   const MANY = 14, shade = { on: false, first: 0, last: 0 }, mix = k => [[143, 190, 215], [19, 41, 61]].reduce((a, b) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join()})`);
   const colourOf = (y, held, cur) => y === cur ? "#f0502d" : shade.on ? mix((y - shade.first) / Math.max(1, shade.last - shade.first)) : COLOURS[held[y] % COLOURS.length];
   // ready-made choices for "Compare with", worked out from the numbers themselves. warm: for temperatures
+  const cap = t => t[0].toUpperCase() + t.slice(1);
   const choices = (data, warm) => {
     if (data.choices) return data.choices;
     const { pts } = data, at = new Map(pts.map(p => [Math.round(p[0] / D), p[1]])), get = t => { const k = Math.round(t / D); return at.has(k) ? at.get(k) : at.has(k - 1) ? at.get(k - 1) : at.get(k + 1); };
@@ -179,13 +180,24 @@
     const day = y => get(Date.UTC(y, E.getUTCMonth(), E.getUTCDate())), dated = all.filter(y => y < cur && day(y) != null).sort((a, b) => (day(a) - day(b)) * (warm ? -1 : 1)).slice(0, 5);
     const far = y => { let s = 0, n = 0; for (let k = 0; k < 60; k++) { const t = new Date(end - k * D), a = get(+t), b = get(Date.UTC(t.getUTCFullYear() - cur + y, t.getUTCMonth(), t.getUTCDate())); if (a != null && b != null) { s += (a - b) ** 2; n++; } } return n < 45 ? Infinity : s / n; };
     const like = all.filter(y => y < cur && isFinite(far(y))).map(y => [far(y), y]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
-    const list = [["last", "the last ten years", "The ten years before this one", Array.from({ length: 10 }, (_, i) => cur - 1 - i)]];
-    if (whole.length > 9 && warm !== "plain") list.push(...(warm ? [["hot", "warmest years", "The five years with the highest mean", top(y => stat[y].mean, true)], ["cold", "coldest years", "The five years with the lowest mean", top(y => stat[y].mean)], ["dhot", "warmest per decade", "The warmest year of every decade", each(y => stat[y].mean, true)], ["dcold", "coldest per decade", "The coldest year of every decade", each(y => stat[y].mean)]]
-      : [["min", "lowest minimums", "The five years with the lowest value of the year", top(y => stat[y].lo)], ["max", "lowest maximums", "The five years with the lowest peak", top(y => stat[y].hi)], ["high", "highest minimums", "The five years with the highest minimum", top(y => stat[y].lo, true)], ["mean", "lowest averages", "The five years with the lowest mean over the whole year", top(y => stat[y].mean)], ["melt", "biggest melt", "The five years that lost most between the peak and the minimum", top(y => stat[y].hi - stat[y].lo, true)],
-        ["dlow", "lowest per decade", "The year with the lowest minimum of every decade", each(y => stat[y].lo)], ["dhigh", "highest per decade", "The year with the highest minimum of every decade", each(y => stat[y].lo, true)]]));
-    if (all.length > 9) list.push(...(warm === "plain" ? [] : [["date", warm ? "warmest on this date" : "lowest on this date", "The five earlier years that were " + (warm ? "warmest" : "lowest") + " on the date of the newest value", dated], ["like", "most like this year", "The three years that ran closest to this one over the last 60 days", like]]),
-      ["tens", "one per decade", "This year and every tenth year before it", [10, 20, 30, 40, 50, 60, 70, 80].map(k => cur - k)], ["nino", "big El Niño years", "The years after the start of the strongest El Niños: 1983, 1998, 2016 and 2024", [1983, 1998, 2016, 2024]], ["all", "every year", "From light blue (long ago) to dark blue (recent)", all.filter(y => y < cur)]);
-    return data.choices = list.map(([key, name, tip, years]) => ({ key, name, tip, years: years.filter(y => all.includes(y)) })).filter(q => q.years.length);
+    // when in the year the lowest and the highest value came
+    const when = (y, low) => { let b = null; by[y].forEach(p => { if (!b || (low ? p[1] < b[1] : p[1] > b[1])) b = p; }); return b[0] - Date.UTC(y, 0, 1); }, first = (low, late) => top(y => when(y, low), late);
+    // every year that broke the record of its time: first is only where the record starts
+    const records = (f, down) => { let best = null; return whole.filter(y => { const v = f(y); if (best == null) { best = v; return false; } if (down ? v > best : v < best) { best = v; return true; } return false; }); };
+    const other = all.filter(y => y < cur && day(y) != null).sort((a, b) => (day(b) - day(a)) * (warm ? -1 : 1)).slice(0, 5), unlike = all.filter(y => y < cur && isFinite(far(y))).map(y => [far(y), y]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(q => q[1]);
+    const S = y => stat[y], G = [], group = (name, ...q) => G.push([name, q.filter(Boolean)]), many = whole.length > 9 && warm !== "plain", dates = all.length > 9 && warm !== "plain", H = warm ? "warmest" : "lowest", C = warm ? "coldest" : "highest";
+    if (dates) group("Like this year", ["like", "Most like this year", "The three years that ran closest to this one over the last 60 days", like], ["unlike", "Least like this year", "The three years that were furthest from this one over the last 60 days", unlike], ["date", `${cap(H)} on this date`, `The five earlier years that were ${H} on the date of the newest value`, dated], ["dateh", `${cap(C)} on this date`, `The five earlier years that were ${C} on the date of the newest value`, other]);
+    if (many && warm) { group("Warm and cold", ["hot", "Warmest years", "The five years with the highest mean", top(y => S(y).mean, true)], ["cold", "Coldest years", "The five years with the lowest mean", top(y => S(y).mean)], ["rec", "Every new record", "Each of these years was the warmest until then", records(y => S(y).mean, true)]);
+      group("Decades", ["dhot", "Warmest per decade", "The warmest year of every decade", each(y => S(y).mean, true)], ["dcold", "Coldest per decade", "The coldest year of every decade", each(y => S(y).mean)]); }
+    else if (many) { group("Low", ["min", "Lowest minimums", "The five years with the lowest value of the year", top(y => S(y).lo)], ["max", "Lowest maximums", "The five years with the lowest peak", top(y => S(y).hi)], ["mean", "Lowest averages", "The five years with the lowest mean over the whole year", top(y => S(y).mean)], ["rec", "Every new record low", "Each of these years had the lowest minimum until then", records(y => S(y).lo)]);
+      group("High", ["high", "Highest minimums", "The five years with the highest minimum", top(y => S(y).lo, true)], ["highm", "Highest maximums", "The five years with the highest peak", top(y => S(y).hi, true)], ["meanh", "Highest averages", "The five years with the highest mean over the whole year", top(y => S(y).mean, true)]);
+      group("Melt and timing", ["melt", "Biggest melt", "The five years that lost most between the peak and the minimum", top(y => S(y).hi - S(y).lo, true)], ["melts", "Smallest melt", "The five years that lost least between the peak and the minimum", top(y => S(y).hi - S(y).lo)], ["emin", "Earliest minimum", "The five years that reached their minimum first", first(true)], ["lmin", "Latest minimum", "The five years that went on melting longest", first(true, true)], ["emax", "Earliest maximum", "The five years that reached their peak first", first(false)], ["lmax", "Latest maximum", "The five years that went on freezing longest", first(false, true)]);
+      group("Decades", ["dlow", "Lowest per decade", "The year with the lowest minimum of every decade", each(y => S(y).lo)], ["dhigh", "Highest per decade", "The year with the highest minimum of every decade", each(y => S(y).lo, true)]); }
+    const tens = [...new Set(all.map(y => Math.floor(y / 10) * 10))].filter(d => all.filter(y => y >= d && y < d + 10 && y < cur).length > 2);
+    if (all.length > 9) { const q = [["tens", "One per decade", "This year and every tenth year before it", [10, 20, 30, 40, 50, 60, 70, 80].map(k => cur - k)], ["fives", "Every fifth year", "This year and every fifth year before it", Array.from({ length: 18 }, (_, i) => cur - 5 * (i + 1))], ...tens.map(d => ["d" + d, `The ${d}s`, `All the years of the ${d}s`, all.filter(y => y >= d && y < d + 10 && y < cur)])], g = G.find(g => g[0] === "Decades"); if (g) g[1].push(...q); else group("Decades", ...q); }
+    group("Special years", ["nino", "Big El Niño years", "The years after the start of the strongest El Niños", [1983, 1998, 2016, 2024]], ["nina", "Strong La Niña years", "The years after the start of the strongest La Niñas", [1974, 1976, 1989, 1999, 2000, 2008, 2011]], ["volcano", "After the big volcanoes", "The years after El Chichón (1982) and Pinatubo (1991), when their haze dimmed the Sun", [1983, 1992]]);
+    group("Recent", ["last", "The last ten years", "The ten years before this one", Array.from({ length: 10 }, (_, i) => cur - 1 - i)], ["last5", "The last five years", "The five years before this one", Array.from({ length: 5 }, (_, i) => cur - 1 - i)], ["all", "Every year", "From light blue (long ago) to dark blue (recent)", all.filter(y => y < cur)], ["none", "Only this year", "No other year", []]);
+    return data.choices = G.flatMap(([g, q]) => q.map(([key, name, tip, years]) => ({ g, key, name, tip, years: years.filter(y => all.includes(y) && y < cur) }))).filter(q => q.years.length || q.key === "none");
   };
   const idx = t => new Date(t).getUTCFullYear() * 365 + doy(t);             // days counted without 29 February, so every year is as long
   const dateOf = i => { const d = new Date(Date.UTC(2001, 0, 1 + ((i % 365) + 365) % 365)); return Date.UTC(Math.floor(i / 365), d.getUTCMonth(), d.getUTCDate()); };
@@ -236,13 +248,13 @@
 
   // el: an empty element · c: a chart as in CHARTS · name: under which the chosen years are remembered. Also for charts other scripts make (stations.html)
   const start = window.timechart = (el, c, name) => {
-    let now = 0, range = c.start, good = [], sel = null, zoom = [0, 1], focus = null; const held = {};
+    let now = 0, range = c.start, good = [], sel = null, zoom = [0, 1], focus = null, last = "", boom = false; const held = {};
     const store = "tc-years-" + name;           // the chosen years stay in this visitor's own browser, nowhere else
     try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
-    el.innerHTML = `<h3>${c.title}</h3><div class="tc-choice tc-region" hidden></div><div class="tc-choice"></div><div class="tc-choice"></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
+    el.innerHTML = `<h3>${c.title}</h3><div class="tc-menu"><label hidden><span>Where</span><select data-m="p"></select></label><label hidden><span>What</span><select data-m="i"></select></label><label><span>Period</span><select data-m="r"></select></label></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
     const places_ = c.regions ? Object.keys(c.regions) : [], loaded = {}; let place = places_.includes(el.dataset.region) ? el.dataset.region : places_[0];
-    const [regs, names, periods] = el.querySelectorAll(".tc-choice"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years"), zoomBox = el.querySelector(".tc-zoom");
+    const [regs, names, periods] = el.querySelectorAll(".tc-menu select"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years"), zoomBox = el.querySelector(".tc-zoom");
     // zoom: drag over the chart with the mouse, or use the buttons; a zoom in goes to the day last pointed at, else to the newest days
     const setZoom = (a, b) => { const least = Math.min(1, ((good[now].gap || 10) > 25 ? 370 : 10) / whole); let w = Math.min(1, Math.max(least, b - a)); a = Math.max(0, Math.min(1 - w, (a + b) / 2 - w / 2)); zoom = w > .995 ? [0, 1] : [a, a + w]; show(); };
     const after = () => {
@@ -269,42 +281,45 @@
     const show = () => { paint(); after(); };
     const paint = () => {
       const s = good[now]; if (!s) return;
-      names.hidden = good.length < 2; regs.hidden = places_.length < 2;
-      regs.innerHTML = places_.map(q => `<button data-p="${q}" aria-pressed="${q === place}">${q}</button>`).join("");
-      names.innerHTML = good.map((x, i) => `<button data-i="${i}" aria-pressed="${i === now}">${x.name}</button>`).join("");
+      names.parentNode.hidden = good.length < 2; regs.parentNode.hidden = places_.length < 2; const opt = (v, on, t) => `<option value="${v}"${on ? " selected" : ""}>${t}</option>`;
+      regs.innerHTML = places_.map(q => opt(q, q === place, q)).join("");
+      names.innerHTML = good.map((x, i) => opt(i, i === now, x.name)).join("");
       const p = s.data.pts, long = (p[p.length - 1][0] - p[0][0]) / D / 365.25, dense = p.length / long > 40;
       const have = (c.ranges || Object.keys(LABEL).filter(k => k !== "jan" && k !== "near")).filter(r => r === "all" || (r === "3m" ? dense : parseInt(r) < long));
       if (c.years) have.unshift("jan", "near");
       if (range !== "picture" && !have.includes(range)) range = have.includes(c.start) ? c.start : "all";
-      periods.innerHTML = have.map(r => `<button data-r="${r}" aria-pressed="${r === range}">${LABEL[r]}</button>`).join("") + (c.picture ? `<button data-r="picture" aria-pressed="${range === "picture"}">${c.picture[0]}</button>` : "");
+      periods.innerHTML = have.map(r => opt(r, r === range, LABEL[r])).join("") + (c.picture ? opt("picture", range === "picture", c.picture[0]) : "");
       const byYear = c.years && range !== "picture" && range !== "all" && range !== "30y";     // thirty years or everything: one line has them all
       yearBox.hidden = !byYear;
       if (byYear) {
         const ys = [...new Set(p.map(q => new Date(q[0]).getUTCFullYear()))], cur = ys[ys.length - 1];
         if (!sel) sel = [cur, ...c.pick];
         const on = sel.filter(y => ys.includes(y)); shade.on = on.length > MANY; shade.first = Math.min(...on); shade.last = cur - 1; places(on, cur, held); const same = q => q.length === on.filter(y => y !== cur).length && q.every(y => on.includes(y)) && on.includes(cur); const chip = y => { const k = on.includes(y); return `<button data-y="${y}" aria-pressed="${k}"${k ? ` style="background:${colourOf(y, held, cur)};border-color:${colourOf(y, held, cur)}"` : ""}>${y}</button>`; };
-        yearBox.innerHTML = `<div class="tc-choice"><b>Compare with</b>${choices(s.data, "warm" in s ? s.warm : c.warm).map(q => `<button data-y="${q.key}" title="${q.tip}" aria-pressed="${same(q.years)}">${q.name}</button>`).join("")}<button data-y="none" aria-pressed="${same([])}">no other year</button></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
+        const list = choices(s.data, "warm" in s ? s.warm : c.warm), mine = list.find(q => q.key === last && same(q.years)) || list.find(q => same(q.years)); last = mine && mine.key;
+        yearBox.innerHTML = `<div class="tc-light"><span>Light up</span><button data-go="-1" aria-label="The one before" title="The one before">◀</button><select aria-label="Which years light up">${mine ? "" : '<option value="" selected>My own years</option>'}${[...new Set(list.map(q => q.g))].map(g => `<optgroup label="${g}">${list.filter(q => q.g === g).map(q => opt(q.key, q === mine, q.name)).join("")}</optgroup>`).join("")}</select><button data-go="1" aria-label="The next one" title="The next one">▶</button><button class="tc-dice" data-go="0" title="Any of them">Surprise me</button><p>${mine ? mine.tip : "Click any year to switch it on or off"}</p></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
+        if (boom) { boom = false; const lit = [...yearBox.querySelectorAll('.tc-chips [aria-pressed="true"]')], gap = Math.min(70, 900 / lit.length); lit.forEach((b, i) => { b.classList.add("boom"); b.style.animationDelay = Math.round(i * gap) + "ms"; }); }
         if (on.length === 1 && on[0] === cur && range !== "jan" && range !== "near") whole = draw(box, s, s.data, range, zoom); else whole = drawYears(box, s, s.data, on, range, held, zoom);
         return;
       }
       if (range === "picture") box.innerHTML = `<img src="${enc(c.picture[1])}" alt="${c.picture[0]}" loading="lazy">`; else whole = draw(box, s, s.data, range, zoom);
     };
-    el.addEventListener("click", e => { const b = e.target.closest("button[data-y]"); if (!b) return;
-      const y = b.dataset.y, p = good[now].data.pts, cur = new Date(p[p.length - 1][0]).getUTCFullYear();
-      const pick = choices(good[now].data, "warm" in good[now] ? good[now].warm : c.warm).find(q => q.key === y); if (y === "none") sel = [cur]; else if (pick) sel = [cur, ...pick.years];
-      else sel = sel.includes(+y) ? sel.filter(q => q !== +y) : [...sel, +y];
-      try { localStorage.setItem(store, JSON.stringify(sel)); } catch (e2) { /* not kept */ }
-      show(); });
-    el.addEventListener("click", e => { const b = e.target.closest("button[data-i], button[data-r]"); if (!b) return; if (b.dataset.i) { now = +b.dataset.i; if (range === "picture") range = c.start; } else range = b.dataset.r; zoom = [0, 1]; focus = null; show(); });
+    const keep = () => { try { localStorage.setItem(store, JSON.stringify(sel)); } catch (e) { /* not kept */ } }, year = () => { const p = good[now].data.pts; return new Date(p[p.length - 1][0]).getUTCFullYear(); };
+    // the ready-made choices: from the list, one further with the arrows, or any of them. The years light up one after the other (Freegrass, 24 December 2026: "like a christmas tree")
+    const light = q => { last = q.key; sel = [year(), ...q.years]; boom = true; keep(); show(); };
+    el.addEventListener("click", e => { const b = e.target.closest("button[data-y], button[data-go]"); if (!b) return;
+      if (b.dataset.y) { const y = +b.dataset.y; sel = sel.includes(y) ? sel.filter(q => q !== y) : [...sel, y]; keep(); return show(); }
+      const list = choices(good[now].data, "warm" in good[now] ? good[now].warm : c.warm), at = list.findIndex(q => q.key === last), step = +b.dataset.go; let n = step ? (at < 0 ? (step > 0 ? 0 : list.length - 1) : (at + step + list.length) % list.length) : at; while (!step && n === at) n = Math.floor(Math.random() * (list.length - 1));
+      light(list[n]); const again = el.querySelector(`[data-go="${step}"]`); if (again) again.focus({ preventScroll: true }); });
+    yearBox.addEventListener("change", e => { const q = choices(good[now].data, "warm" in good[now] ? good[now].warm : c.warm).find(q => q.key === e.target.value); if (q) light(q); });
+    el.querySelector(".tc-menu").addEventListener("change", e => { const v = e.target.value, m = e.target.dataset.m; if (m === "p") return go(v); if (m === "i") { now = +v; if (range === "picture") range = c.start; } else range = v; zoom = [0, 1]; focus = null; show(); });
     // only what has its file; nothing at all: the chart is left out, the pictures around it stay
     const get = list => Promise.all(list.map(s => read(s).then(data => data.pts.length > 1 ? Object.assign(s, { data, place }) : null).catch(() => null))).then(all => all.filter(Boolean));
     const load = () => get(c.regions ? c.regions[place] : c.series).then(all => { good = loaded[place] = all; good.length ? show() : el.remove(); });
     // another region: the same source and period stay chosen where that region has them
-    el.addEventListener("click", e => { const b = e.target.closest("button[data-p]"); if (!b || b.dataset.p === place) return;
-      const was = good[now] && good[now].name; place = b.dataset.p; regs.querySelectorAll("button").forEach(q => q.setAttribute("aria-pressed", q === b)); box.style.opacity = .4;
+    const go = to => { if (to === place) return; const was = good[now] && good[now].name; place = to; box.style.opacity = .4;
       const mine = place; (loaded[mine] ? Promise.resolve(loaded[mine]) : get(c.regions[mine])).then(all => { if (mine !== place) return; box.style.opacity = "";
         if (!all.length) { good = []; box.innerHTML = '<p class="tc-note">These numbers could not be loaded. Try again later.</p>'; return; }
-        loaded[mine] = good = all; now = Math.max(0, all.findIndex(s => s.name === was)); zoom = [0, 1]; focus = null; show(); }); });
+        loaded[mine] = good = all; now = Math.max(0, all.findIndex(s => s.name === was)); zoom = [0, 1]; focus = null; show(); }); };
     if ("IntersectionObserver" in window) { const o = new IntersectionObserver(x => { if (x.some(q => q.isIntersecting)) { o.disconnect(); load(); } }, { rootMargin: "400px" }); o.observe(el); } else load();
     let w = window.innerWidth; window.addEventListener("resize", () => { if (Math.abs(window.innerWidth - w) > 60) { w = window.innerWidth; show(); } });
   };
