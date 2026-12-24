@@ -54,7 +54,9 @@ window.animPlayer = function (fig) {
   const lo = () => from, hi = () => till || vid.duration || 0;
   const again = () => { clearTimeout(timer); timer = setTimeout(() => { vid.currentTime = lo(); vid.play().catch(() => {}); }, 1800); };
   fig.only = (a, b) => { from = a; till = b; const on = !vid.paused; clearTimeout(timer); whenReady(() => { vid.currentTime = lo(); slider.value = 0; if (on) vid.play().catch(() => {}); }); };
-  vid.addEventListener("play", () => { const look = () => { if (vid.paused || !till) return; if (vid.currentTime >= till) { vid.pause(); again(); } else requestAnimationFrame(look); }; look(); });
+  const stop = () => { if (vid.paused || !till || vid.currentTime < till) return false; vid.pause(); again(); return true; };
+  vid.addEventListener("play", () => { const look = () => { if (!vid.paused && !stop()) requestAnimationFrame(look); }; look(); });      // to the picture
+  vid.addEventListener("timeupdate", stop);                                          // and in a hidden tab, where the line above stands still
   const toggle = () => {
     clearTimeout(timer);
     if (vid.ended || vid.currentTime >= hi() - .03 || vid.currentTime < lo() - .03) vid.currentTime = lo();
