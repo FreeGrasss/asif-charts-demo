@@ -110,6 +110,6 @@ def smooth(q, n=10):
     return [[round(float(v), 1) for v in p] for p in out + [P[-2]]]
 
 
-flow = [{"kind": k["kind"], "name": k["name"], "text": k["text"], "at": put(*k["at"]), "lines": [smooth(l) for l in k["lines"]]} for k in json.loads((HERE / "currents.json").read_text())]
+flow = [{"kind": k["kind"], "name": k["name"], "text": k["text"], "at": put(*k["at"]), **({"depth": k["depth"]} if "depth" in k else {}), "lines": [smooth(l) for l in k["lines"]]} for k in json.loads((HERE / "currents.json").read_text())]
 (ROOT / "data/atlas.json").write_text(json.dumps({"names": names, "currents": flow}, ensure_ascii=False, separators=(",", ":")))
 print(len(names), "names", len(flow), "currents", (ROOT / "assets/atlas.webp").stat().st_size // 1000, "KB")
