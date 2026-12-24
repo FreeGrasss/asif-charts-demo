@@ -76,7 +76,7 @@
   const upright = () => { const [lo, la, tilt] = held(), u = usual(lo, la); go([lo, la, zoom, Math.abs(wrap(tilt - u)) < 2 ? 0 : u]); };
   const between = (A, B) => { const m = (i, j) => A[0][j] * B[0][i] + A[1][j] * B[1][i] + A[2][j] * B[2][i], g = Math.acos(Math.max(-1, Math.min(1, (m(0, 0) + m(1, 1) + m(2, 2) - 1) / 2))), k = [m(2, 1) - m(1, 2), m(0, 2) - m(2, 0), m(1, 0) - m(0, 1)], l = Math.hypot(...k); return [l > 1e-6 ? k.map(c => c / l) : A[1], g]; };      // the one turn that brings A to B
   const mine = o => { try { if (o === undefined) return JSON.parse(localStorage.getItem("moving-start")); o ? localStorage.setItem("moving-start", JSON.stringify(o)) : localStorage.removeItem("moving-start"); } catch (e) { } return null; };      // the visitor's own start position: [longitude, latitude, zoom, tilt], in his browser
-  let V = hold(PLACES.Arctic), needle = 0;
+  let V = hold([-45, 90]), needle = 0;
   // ---------------------------------------------------------------- the drawing programs
   const sh = (a, b) => { const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const o = gl.createShader(k); gl.shaderSource(o, "#version 300 es\nprecision highp float;\n" + s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); gl.attachShader(p, o); } gl.linkProgram(p); const u = {}; return { p, u: n => n in u ? u[n] : u[n] = gl.getUniformLocation(p, n) }; };
   const ball = sh(`in vec2 a; out vec2 p; void main(){ p = a; gl_Position = vec4(a, 0., 1.); }`, `in vec2 p; out vec4 o; uniform vec2 size; uniform float r, mixing, mixP, vec, iso, edge, sea; uniform mat3 back; uniform sampler2D A, B, pal, ice, PA, PB, land;
