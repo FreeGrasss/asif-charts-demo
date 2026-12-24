@@ -5,7 +5,7 @@
    {
     "what": "A card for every weather station on the map",
     "note": "Click a station: first its numbers, and with a second click its charts, forecast and records.",
-    "more": "The card shows the temperature now, the last 24 hours, what is normal for the date, and how warm this month and this year are so far. The name of a station can be clicked too, not only its dot. The compass has moved to the bar at the bottom, beside the value under your mouse.",
+    "more": "The card shows the temperature now, the last 24 hours, what is normal for the date, and how warm this month and this year are so far. The name of a station can be clicked too, not only its dot.",
     "page": "weather.html#temp/-45,90,1.25/72/air-spots"
    }
   ]
@@ -18,12 +18,6 @@
     "note": "Choose how the ball is laid flat: the globe is back, with a world map, a butterfly and more.",
     "more": "It is the same weather map, only the last step is different. On the globe and on Atlantis you can turn the Earth any way you like; on the world maps left and right turns the Earth and north stays up. The map always opens in the stereographic one, unless you pin another.",
     "page": "weather.html#temp/-45,72,0.92,0,O/72/air-hl-ice"
-   },
-   {
-    "what": "What fell in three hours",
-    "note": "Under “More weather”: all the snow and rain of the last three hours, also when you look back.",
-    "more": "“Rain and snow” shows what is falling at that moment. This one shows what came down, so you see whether it snowed on the ice.",
-    "page": "weather.html#acc/-45,90,1.25/72/air-hl-ice"
    },
    {
     "what": "The weather films and the waves are gone",
