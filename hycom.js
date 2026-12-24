@@ -154,7 +154,7 @@
     el.innerHTML = `<b>forecast from ${new Date(list[n + 1]).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</b>`; };
   let turn = 0;
   const show = async () => { const t = ++turn; tell(); box.classList.add("busy"); try { const p = await load(list[day], key); if (t !== turn) return; pic = p; painted = paint(key, p); draw(); $("hy-note").textContent = ""; } catch (e) { if (t === turn) $("hy-note").textContent = "This map could not be loaded."; } if (t === turn) box.classList.remove("busy"); };
-  const thumbs = async () => { for (const c of document.querySelectorAll("#hy-kinds canvas, #hy-poles canvas")) { const k = c.dataset.c; try { const p = await load(D.now || D.days[D.days.length - 1], k, true), q = paint(k, p); c.width = c.height = q.width; c.getContext("2d").drawImage(q, 0, 0); } catch (e) { } } };
+  const thumbs = async () => { for (const c of document.querySelectorAll("#hy-kinds canvas, #hy-poles canvas")) { const k = c.dataset.c; try { const p = await load(D.fields[k].days.filter(x => !D.now || x <= D.now).pop() || D.now || D.days[D.days.length - 1], k, true), q = paint(k, p); c.width = c.height = q.width; c.getContext("2d").drawImage(q, 0, 0); } catch (e) { } } };
   const stop = () => { clearTimeout(timer); timer = null; $("hy-play").textContent = "▶"; };
   const go = z => { const q = view.z * z; view.z = Math.max(1, Math.min(16, q)); if (view.z === 1) view.x = view.y = .5; canvas.style.cursor = view.z > 1 ? "grab" : "crosshair"; draw(); };
   const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (stage.requestFullscreen) stage.requestFullscreen().catch(() => { }); };
@@ -165,7 +165,8 @@
     $("hy-poles").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.pole === zone)); };
   const remember = () => { if (!front) history.replaceState(null, "", "#" + key); };
   const pole = z => { stop(); zone = z; south = z === "S_"; view = { x: .5, y: .5, z: 1 }; const other = z + bare(key); choose(D.fields[other] ? other : z + "thick"); kinds(); show(); thumbs(); remember(); };
-  const start = d => { D = d; shorts = new Set(d.short || []); const want = front ? "" : location.hash.slice(1).replace(/^O_/, ""); if (K[want]) key = want;
+  const start = d => { D = d; if (!d.checked && d.fields.sst) for (const l of ["days", "daily"]) if (d.fields.sst[l]) d.fields.sst[l] = d.fields.sst[l].filter(x => x !== "2026-12-22");      // a map of rubbish (see corrections.json), hidden until the script that checks its maps has made it again
+    shorts = new Set(d.short || []); const want = front ? "" : location.hash.slice(1).replace(/^O_/, ""); if (K[want]) key = want;
     if (!D.fields[key]) key = "thick"; zone = (key.match(/^S_/) || [""])[0]; south = zone === "S_"; $("hy-poles").hidden = !D.fields.S_thick; choose(); kinds();
     $("hy-updated").textContent = "Updated " + D.updated; size(); show(); thumbs(); };
   $("hy-kinds").onclick = e => { const b = e.target.closest("[data-k]"); if (!b) return; choose(b.dataset.k); remember(); show(); const q = box.getBoundingClientRect(); if (q.top < 0 || q.top > innerHeight * .6) box.scrollIntoView({ behavior: "smooth" }); };
