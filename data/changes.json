@@ -3,10 +3,22 @@
   "date": "2026-12-24",
   "items": [
    {
-    "what": "Waves that look like waves",
-    "note": "On the map of the waves, little crests roll the way the waves go.",
-    "more": "They were drawn with the same lines as the wind, so it looked as if the map showed the wind. In a big storm the crests are longer and further apart. The colours are the height, as before.",
-    "page": "weather.html#wave/-30,55,1.3/72/air-hl-ice"
+    "what": "Nine projections",
+    "note": "Choose how the ball is laid flat: the globe is back, with a world map, a butterfly and more.",
+    "more": "It is the same weather map, only the last step is different. On the globe and on Atlantis you can turn the Earth any way you like; on the world maps left and right turns the Earth and north stays up. The map always opens in the stereographic one, unless you pin another.",
+    "page": "weather.html#temp/-45,72,0.92,0,O/72/air-hl-ice"
+   },
+   {
+    "what": "What fell in three hours",
+    "note": "Under “More weather”: all the snow and rain of the last three hours, also when you look back.",
+    "more": "“Rain and snow” shows what is falling at that moment. This one shows what came down, so you see whether it snowed on the ice.",
+    "page": "weather.html#acc/-45,90,1.25/72/air-hl-ice"
+   },
+   {
+    "what": "The weather films and the waves are gone",
+    "note": "The map does everything the films did, and more.",
+    "more": "The films of the forecast and of the last month, and their ready-made GIFs, are deleted. Make a GIF on the map itself, of any place and any period. Old links to the films open the same thing on the map. The map of the waves is out: it was no use for the ice.",
+    "page": "weather.html"
    },
    {
     "what": "More pressure numbers on the weather map",

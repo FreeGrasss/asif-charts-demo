@@ -832,3 +832,4 @@ footer { max-width: 900px; margin: 0 auto; }
 #moving .gl-read b { font-size: .98rem; color: #fff; } #moving .gl-read span { color: #a9bfd0; } #moving .gl-read:empty { display: none; }
 .gl-val { display: grid; width: 7.6rem; min-height: 2.1rem; align-content: center; line-height: 1.2; white-space: nowrap; overflow: hidden; } .gl-val b { font-size: .95rem; color: #fff; } .gl-val span { font-size: .7rem; color: #a9bfd0; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 600px) { .gl-val { width: 5.9rem; } }
+#moving[data-paper="world"] .gl-compass, #moving[data-paper="sheet"] .gl-compass { display: none; } .gl-what { margin: 0; font-size: .82rem; line-height: 1.4; color: #a9bfd0; }

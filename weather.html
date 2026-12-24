@@ -6,7 +6,7 @@
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The weather over the Arctic and Antarctica: films of the last two days and the next five, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261226m">
+<link rel="stylesheet" href="style.css?v=20261226n">
 <script src="nice.js?v=2"></script>
 </head>
 <body>
@@ -21,16 +21,17 @@
 
 <main>
   <div class="night">
-  <div class="panel-head" id="weather-head"><h2>The weather map</h2><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA, US Navy</span></div>
+  <div class="panel-head" id="weather-head"><h2>The weather map</h2><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA</span></div>
   <p class="intro">Everything in one map. Push it around with your mouse, also over the poles; it only turns when you turn the compass. Or double click the compass: the easiest way to face north. A click plays or pauses, a double click is full screen. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
   <div id="moving"></div>
   <details class="wx-about"><summary>How this map works</summary>
   <div class="links">
-    <section class="card"><h2>Looking back</h2><p>Under "Look back" you play the last week, two weeks, a month, or days of your own choice. It is the same map: push it around, zoom in on a storm, and make a GIF of it. These are not forecasts but the first hours of every run of NOAA's model, so close to what really happened. The archive grows until it holds three months. Only the ice of the Navy's model with the wind is still a finished film.</p></section>
+    <section class="card"><h2>Looking back</h2><p>Under "Look back" you play the last week, two weeks, a month, or days of your own choice. It is the same map: push it around, zoom in on a storm, and make a GIF of it. These are not forecasts but the first hours of every run of NOAA's model, so close to what really happened. The archive grows until it holds three months.</p></section>
     <section class="card"><h2>How to use it</h2><p>Drag the map wherever you like. A click plays or pauses, a double click is full screen. After a click the wheel of your mouse zooms in on the place you point at; on a phone two fingers do. Dragging never turns the map. For that there is the compass: drag it round. A click puts the map the usual way up, in the Arctic with Greenland down, and a double click puts north up. The pin keeps the place you like best: the map opens there from then on.</p></section>
+    <section class="card"><h2>Other maps of the world</h2><p>Under "Projection" you find eight other ways to lay the ball flat: a globe, five maps of the whole world, one with the oceans in one piece, a cone and a butterfly. On the globe and the ocean map you can turn the Earth any way you like. On the others left and right turns the Earth, and north stays up. A link and the pin remember your choice.</p></section>
     <section class="card"><h2>Why not a normal world map?</h2><p>You can't lay a ball flat without stretching it somewhere. Most maps on the internet stretch the north: Greenland looks as big as Africa, but Africa is fourteen times bigger, and the North Pole isn't even on the map. This one is drawn again for every place you look at. The method is called stereographic, and it is more than two thousand years old.</p></section>
     <section class="card"><h2>The weather</h2><p>A map every three hours: two days back, five days ahead. Four weather models make their own forecast: NOAA (America), ECMWF (Europe), Canada and the UK. Switch between them. Where they agree, the forecast is more certain; where they don't, wait and see.</p></section>
-    <section class="card"><h2>The sea</h2><p>Waves from NOAA, every three hours. Currents and water temperature from NOAA's ocean model RTOFS, a map a day, also under the ice. It shows the great streams and their eddies, not the tides. For the currents of the Arctic from close by there is the <a href="map.html">map of the Arctic</a>.</p></section>
+    <section class="card"><h2>The sea</h2><p>Currents and water temperature from NOAA's ocean model RTOFS, a map a day, also under the ice. It shows the great streams and their eddies, not the tides. For the currents of the Arctic from close by there is the <a href="map.html">map of the Arctic</a>.</p></section>
     <section class="card"><h2>The gases, smoke and dust</h2><p>From NASA's GEOS-CF, once a day, five days ahead. NASA calls it a test. It is a model that works with weather, emissions and satellites: good for seeing where the air goes, not for reading the exact amount at one spot.</p></section>
     <section class="card"><h2>Borders, capitals and stations</h2><p>Switch them on in the menu. More capitals appear when you zoom in. The borders come from Natural Earth and show who controls the land in practice, not who should. Borders that are disputed or not fixed are fainter. The weather stations show what the thermometers say now, whatever the time on the map; click one for its records.</p></section>
     <section class="card"><h2>How sharp is it?</h2><p>The weather: a value about every hundred kilometres, and every fifty when you zoom in (every hundred when you look back). The currents: every 25. For the ice there is <a href="hycom.html">HYCOM</a>.</p></section>
@@ -129,17 +130,16 @@
 </main>
 
 <footer>
-  The map: <a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">NOAA GFS</a>, <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (CC BY 4.0), <a href="https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps_en/">Environment and Climate Change Canada, GDPS</a>, <a href="https://registry.opendata.aws/met-office-global-deterministic/">UK Met Office</a> (Crown copyright, CC BY-SA 4.0). Waves: NOAA GFS-Wave. Currents and water temperature: <a href="https://polar.ncep.noaa.gov/global/">NOAA RTOFS</a>. The maps are our own, made from their numbers. Gases, smoke and dust: <a href="https://gmao.gsfc.nasa.gov/gmao-products/geos-cf/">NASA GMAO, GEOS-CF</a>. Coastlines, borders and capitals: Natural Earth.<br>
+  The map: <a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast">NOAA GFS</a>, <a href="https://www.ecmwf.int/en/forecasts/datasets/open-data">ECMWF open data</a> (CC BY 4.0), <a href="https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps_en/">Environment and Climate Change Canada, GDPS</a>, <a href="https://registry.opendata.aws/met-office-global-deterministic/">UK Met Office</a> (Crown copyright, CC BY-SA 4.0). Currents and water temperature: <a href="https://polar.ncep.noaa.gov/global/">NOAA RTOFS</a>. The maps are our own, made from their numbers. Gases, smoke and dust: <a href="https://gmao.gsfc.nasa.gov/gmao-products/geos-cf/">NASA GMAO, GEOS-CF</a>. Coastlines, borders and capitals: Natural Earth.<br>
   Data: hourly station reports (METAR) from the <a href="https://www.weather.gov/">US National Weather Service</a> and <a href="https://www.ncei.noaa.gov/products/global-historical-climatology-network-hourly">NOAA GHCN-Hourly</a> · long station records from <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA GHCN-Daily</a> · forecasts from ECMWF open data and NOAA GFS<br>
   Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 <script src="rows.js?v=4"></script>
-<script src="player.js?v=9"></script>
 <script src="floatmenu.js?v=1"></script>
 <script src="gif.js?v=1"></script>
-<script src="films.js?v=8"></script>
-<script src="moving.js?v=16"></script>
+<script src="projections.js?v=1"></script>
+<script src="moving.js?v=17"></script>
 <script>
   // The forecast in words: from forecast.py in the asif-gifs repository, with the films.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
