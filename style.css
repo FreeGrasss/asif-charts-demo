@@ -784,3 +784,8 @@ footer { max-width: 900px; margin: 0 auto; }
 .hy-in2 .hy-below, .hy-in2 .hy-colours, .hy-in2 .hy-tools { border-top: 1px solid rgba(195, 211, 224, .16); padding-top: .7rem; } .hy-in2 .hy-colours, .hy-in2 .hy-set { order: 1; } .hy-in2 .hy-tools { order: 2; } .hy-in2 > .hy-colours .hy-why { display: none; }
 @media (max-width: 600px) { .hy-below .hy-seas { display: grid; gap: .3rem; } .hy-below .hy-f { display: grid; grid-template-columns: 4.6rem 1fr; justify-items: start; } }
 .hy-stage:fullscreen .hy-read { left: .8rem; right: auto; top: 5rem; }      /* under the date: at the right it was behind the menu */
+
+/* the ice today, all institutes (front page) */
+.it-lead { margin-bottom: 1.1rem; } .it-lead p { margin: 0; font-size: 1.06rem; } .it-lead ul { margin: .7rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--ink-soft); }
+.it-two { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; } .it-two > * { margin: 0; } .it-two .data td .sub { display: block; }
+@media (max-width: 960px) { .it-two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 600px) { .it-two .it-wide { display: none; } .it-two .data th, .it-two .data td { padding-left: .35rem; padding-right: .35rem; font-size: .86rem; } }

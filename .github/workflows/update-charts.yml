@@ -114,6 +114,7 @@ jobs:
         working-directory: charts
         run: |
           python ../scripts/look.py ../scripts/report_cards.py || echo "::warning::Report cards failed"
+          python ../scripts/today.py || echo "::warning::The ice today failed"
           python ../scripts/source_watch.py || echo "::warning::Source check failed"
           python ../scripts/look.py ../scripts/milestones.py || echo "::warning::Million by million failed"
           python ../scripts/look.py ../scripts/differences.py || echo "::warning::Why the numbers differ failed"

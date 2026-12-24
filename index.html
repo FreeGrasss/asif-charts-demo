@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice, day by day</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice today: extent, volume, temperature and weather at a glance, and the way to all charts and maps of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261225s">
+<link rel="stylesheet" href="style.css?v=20261225t">
 <script src="nice.js?v=1"></script>
 <script>
   // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
@@ -30,7 +30,7 @@
   <div class="card glance-new" id="glance-new" hidden></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>The ice today</h2><a class="src" href="charts.html">All daily charts, tables and reports →</a></div>
-  <div class="grid" id="today"></div>
+  <div id="ice-today"></div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Find your way</h2></div>
   <div class="doors">
@@ -70,9 +70,6 @@
   document.getElementById("season-sub").textContent = melting
     ? "From the first melt ponds to the September minimum: the ice day by day."
     : "From the September minimum to the March maximum: the ice day by day.";
-  // the daily report and the whole year of JAXA, the source that is out first
-  const pic = (n, text) => { const at = (n === 5 || !melting ? "charts/" : "charts/melt/") + encodeURIComponent("JAXA Extent " + n); return `<figure class="card" style="margin:0"><img src="${at}.png" data-full="${at}.svg" alt="${text}" loading="lazy"><figcaption>${text}</figcaption></figure>`; };
-  document.getElementById("today").innerHTML = pic(6, "The daily report") + pic(5, "This year against all other years");
   // the picture of the weather: the newest film
   const FILMS = "https://freegrasss.github.io/asif-gifs/";
   fetch(FILMS + "index.json", { cache: "no-store" }).then(r => r.json()).then(d => { const f = d.items.find(a => a.name === "Temperature and wind"); if (f) document.getElementById("door-weather").src = FILMS + (f.thumb || f.still).split("/").map(encodeURIComponent).join("/") + "?v=" + encodeURIComponent(f.updated || ""); }).catch(() => {});
@@ -120,10 +117,10 @@
     const step = csv => {                                  // change against the day before, in thousands of km²
       const l = csv.trim().split("\n").slice(-2).map(x => x.split(","));
       return l.length === 2 && Date.parse(l[1][0]) - Date.parse(l[0][0]) === 864e5 ? { date: l[1][0], k: Math.round((l[1][1] - l[0][1]) / 1000) } : null; };
-    Promise.all([json("charts/records/records.json"), text("charts/JAXA_Extent.csv"), text("charts/NSIDC_Extent.csv"), json("charts/ERA5_Arctic_status.json"),
+    Promise.all([json("charts/records/records.json"), text("charts/JAXA_Extent.csv"), json("charts/ERA5_Arctic_status.json"),
       json("charts/stations/stations.json"), json("charts/other/status.json"), json("charts/climate/climate_status.json"), json("charts/climate/ocean_enso_status.json"),
       text("charts/volume/hycom_volume_all.csv")])
-    .then(([rec, jaxa, nsidc, era, st, other, clim, enso, vol]) => {
+    .then(([rec, jaxa, era, st, other, clim, enso, vol]) => {
       const tiles = [], add = (link, head, big, unit, line, date) => tiles.push(`<a class="card" href="${link}"><span class="hl-cat">${head}</span><strong>${big}<small> ${unit}</small></strong><span class="post-text">${line}</span><span class="gl-date">${date}</span></a>`);
       const ice = (region, source, head, link, csv) => {
         const g = rec && rec.regions.find(r => r.key === region), s = g && g.series.find(x => x.source === source && x.metric === "extent"); if (!s) return;
@@ -131,7 +128,6 @@
         add(link, head, s.last_value.toFixed(2), "million km²", place(s.last_rank, s.years, "lowest", "highest") + " for the date since " + s.first_year
           + (d && d.date === s.last_date ? `<br>${sign(d.k, 0)},000 km² in a day` : ""), `${source} · ${day(s.last_date)}`); };
       ice("arctic", "JAXA", "Arctic sea ice extent", "charts.html#jaxa-extent", jaxa);
-      ice("arctic", "NSIDC", "Arctic sea ice extent", "charts.html#nsidc-extent", nsidc);
       ice("antarctic", "NSIDC", "Antarctic sea ice extent", "antarctica.html");
       ice("global", "NSIDC", "Global sea ice extent", "global.html");
       const vols = {}; vol.trim().split("\n").slice(1).forEach(l => { const p = l.split(","); if (+p[1] > 0) vols[p[0].slice(0, 10)] = [+p[1], +p[3]]; });
@@ -161,6 +157,8 @@
     el.querySelector("p").textContent = say.join(" "); el.hidden = false;
   }).catch(() => {});
 </script>
+<script src="rows.js?v=3"></script>
+<script src="icetoday.js?v=1"></script>
 <script src="lightbox.js?v=12"></script>
 </body>
 </html>

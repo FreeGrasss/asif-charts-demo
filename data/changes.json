@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The ice today: all institutes together",
+    "note": "The front page shows JAXA, NSIDC, OSI SAF, Bremen and MASIE in one table and one chart, instead of only the report of JAXA.",
+    "more": "The extents can't be compared, because every institute measures in its own way. How far each one is from its own average of the 2010s can be, and there they agree very well. Click an institute for the same date in other years. The daily reports themselves are on the page with the daily charts.",
+    "page": "index.html"
+   },
+   {
     "what": "The HYCOM GIF no longer gets squashed",
     "note": "When the map on the screen changed size while a GIF was being made, the rest of the GIF came out deformed. That is fixed.",
     "more": "The GIF is drawn on a canvas of its own now. So you can go on looking around while it is being made: full screen, another map or another period, nothing changes in the GIF.",
