@@ -252,7 +252,7 @@
     const store = "tc-years-" + name;           // the chosen years stay in this visitor's own browser, nowhere else
     try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
-    el.innerHTML = `<h3>${c.title}</h3><div class="tc-menu"><label hidden><span>Where</span><select data-m="p"></select></label><label hidden><span>What</span><select data-m="i"></select></label><label><span>Period</span><select data-m="r"></select></label></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
+    el.innerHTML = `<h3>${c.title}</h3><div class="tc-menu" hidden><label hidden><span>Where</span><select data-m="p"></select></label><label hidden><span>What</span><select data-m="i"></select></label><label><span>Period</span><select data-m="r"></select></label></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
     const places_ = c.regions ? Object.keys(c.regions) : [], loaded = {}; let place = places_.includes(el.dataset.region) ? el.dataset.region : places_[0];
     const [regs, names, periods] = el.querySelectorAll(".tc-menu select"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years"), zoomBox = el.querySelector(".tc-zoom");
     // zoom: drag over the chart with the mouse, or use the buttons; a zoom in goes to the day last pointed at, else to the newest days
@@ -281,7 +281,7 @@
     const show = () => { paint(); after(); };
     const paint = () => {
       const s = good[now]; if (!s) return;
-      names.parentNode.hidden = good.length < 2; regs.parentNode.hidden = places_.length < 2; const opt = (v, on, t) => `<option value="${v}"${on ? " selected" : ""}>${t}</option>`;
+      names.closest(".tc-menu").hidden = false; names.parentNode.hidden = good.length < 2; regs.parentNode.hidden = places_.length < 2; const opt = (v, on, t) => `<option value="${v}"${on ? " selected" : ""}>${t}</option>`;
       regs.innerHTML = places_.map(q => opt(q, q === place, q)).join("");
       names.innerHTML = good.map((x, i) => opt(i, i === now, x.name)).join("");
       const p = s.data.pts, long = (p[p.length - 1][0] - p[0][0]) / D / 365.25, dense = p.length / long > 40;

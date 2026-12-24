@@ -801,3 +801,4 @@ footer { max-width: 900px; margin: 0 auto; }
 @keyframes tc-boom { 0% { transform: scale(.7); filter: brightness(2.2) saturate(.2); } 45% { transform: scale(1.38); filter: brightness(1.35); box-shadow: 0 0 16px 4px rgba(255, 190, 90, .85); } 100% { transform: none; filter: none; box-shadow: none; } }
 .tc-chips .boom { animation: tc-boom .6s ease-out backwards; position: relative; z-index: 1; } @media (prefers-reduced-motion: reduce) { .tc-chips .boom { animation: none; } }
 @media (max-width: 600px) { .tc-menu { display: grid; } .tc-menu label { display: grid; grid-template-columns: 4rem 1fr; } .tc-light > span { width: 100%; } .tc-light select { min-width: 0; flex: 1 1 10rem; } .tc-light .tc-dice { flex: 1 1 100%; } .tc-light p { flex-basis: 100%; margin: .2rem 0 0; } }
+.tc-menu[hidden] { display: none; }
