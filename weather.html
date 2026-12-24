@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="The weather over the Arctic and Antarctica: films of the last two days and the next five, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
+<meta name="description" content="The weather over the Arctic and Antarctica: one map of the whole Earth with the forecast and the past three months, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
 <link rel="stylesheet" href="style.css?v=20261226n">
 <script src="nice.js?v=2"></script>
 </head>
@@ -139,9 +139,9 @@
 <script src="floatmenu.js?v=1"></script>
 <script src="gif.js?v=1"></script>
 <script src="projections.js?v=1"></script>
-<script src="moving.js?v=17"></script>
+<script src="moving.js?v=18"></script>
 <script>
-  // The forecast in words: from forecast.py in the asif-gifs repository, with the films.
+  // The forecast in words: from forecast.py in the asif-gifs repository.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
     // an old forecast is worse than none: after a day and a half without a new one it stays hidden
     if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
