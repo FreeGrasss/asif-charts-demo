@@ -825,3 +825,4 @@ footer { max-width: 900px; margin: 0 auto; }
 .wx-about { margin-top: 1.4rem; background: none; } .wx-about .links { margin-top: 1rem; }
 .gl-film video { height: auto; aspect-ratio: 16 / 9; border-radius: 0; } .gl-film .anim { min-width: 0; }
 @media (max-width: 960px) { #moving.filming:not(:fullscreen) .gl-stage { height: auto; min-height: 0; padding-bottom: .5rem; } #moving.filming:not(:fullscreen) .gl-film { position: relative; inset: auto; } }
+.filming .gl-stage > canvas { visibility: hidden; }
