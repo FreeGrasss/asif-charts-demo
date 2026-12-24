@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Make a GIF of a HYCOM map",
+    "note": "A button above the map makes a GIF of the period you chose, ready for the forum.",
+    "more": "It takes what you see: the map, the zoom and your colours. The title, the date and the scale are under it. Both buttons, for a picture and for a GIF, are in the menu in full screen too. Your own computer makes the GIF, so give it a moment.",
+    "page": "hycom.html"
+   },
+   {
     "what": "Turn the globe any way you like, and keep your own start position",
     "note": "You can drag over the poles now. The pin keeps the position on your screen: the globe opens there, and the house brings you back.",
     "page": "globe.html",
