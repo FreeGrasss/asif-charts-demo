@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Which thickness should I use?",
+    "note": "The table at the bottom of the thickness page opens now: a click on a source tells how it works, where it is strong and where it is weak.",
+    "more": "Two of the four are measured from space and two are calculated by a model. That is why they never give exactly the same number.",
+    "page": "volume.html"
+   },
+   {
     "what": "HYCOM: the map first on small screens",
     "note": "On a phone or in a narrow window the large map stands at the top now, and the small ones to choose from below it.",
     "more": "A click on a small map brings you back to the large one.",
