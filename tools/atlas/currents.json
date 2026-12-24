@@ -1,22 +1,1288 @@
 [
- {"kind": "warm", "name": "Norwegian Atlantic Current", "text": "The end of the Gulf Stream. It brings warm, salty water along Norway to the north. At the North Cape it splits in two.", "at": [69, 8], "lines": [[[57, -14], [60, -6], [62.5, -1], [65, 4], [68, 8.5], [70.5, 14], [72, 17]]]},
- {"kind": "warm", "name": "West Spitsbergen Current", "text": "The warm branch that goes on through the Fram Strait. It keeps the west of Svalbard free of ice. North of there it dives under the cold water, a few hundred metres deep.", "at": [76.5, 9], "lines": [[[71.5, 15.5], [74, 12.5], [76.5, 10], [78.5, 7.5], [80, 6.5], [81.2, 12]]]},
- {"kind": "warm", "name": "North Cape Current", "text": "The other branch: into the Barents Sea. It gives off so much warmth there that most of that sea does not freeze.", "at": [72.6, 27], "lines": [[[71.3, 17], [72.2, 24], [72.7, 32], [73.3, 40], [75, 46]]]},
- {"kind": "deep", "name": "Atlantic water, 200 to 800 metres deep", "text": "The warm Atlantic water goes all the way round the Arctic Ocean, along the edge of the shelf, below the cold surface. There is enough warmth in it to melt all the ice, but the light, fresh layer on top keeps it down. On the side of Svalbard and the Laptev Sea it comes closer to the surface now.", "at": [80.7, 112], "lines": [[[81.2, 12], [82, 30], [82.3, 50], [82, 75], [81.5, 95], [79.5, 115], [78.6, 132], [79.5, 146], [82, 148], [85.5, 146], [88, 120]], [[79.5, 146], [78.5, 160], [78, 178], [76.5, -168], [74.8, -157], [73, -148], [72.8, -137], [75, -128], [78.5, -118], [82, -100], [84, -75], [84.5, -45], [83.5, -20], [81, -6]]], "depth": 300},
- {"kind": "cold", "name": "East Greenland Current", "text": "The cold way out. Water and ice from the whole Arctic go south along Greenland, all the way round the southern tip.", "at": [72, -17], "lines": [[[80.5, -6], [78, -8], [75, -13], [72, -18.5], [69.3, -22.5], [67, -29], [65.3, -36], [62.5, -41], [59.8, -43.2]]]},
- {"kind": "warm", "name": "Irminger Current", "text": "A warm branch that turns back west of Iceland. It brings warm water to the glaciers of south-east Greenland.", "at": [64.3, -29], "lines": [[[59, -25], [62, -26], [64.6, -27.5], [65, -32], [63, -37], [60.3, -40.5]]]},
- {"kind": "warm", "name": "West Greenland Current", "text": "Partly warm water that goes north along the west coast, to the glaciers of Disko Bay and Melville Bay. This is why the west side of Baffin Bay freezes first and the east side last.", "at": [66, -55], "lines": [[[59.5, -46], [62, -51.5], [65, -54.5], [68.5, -56.5], [71.5, -58], [74, -61], [75.5, -66]]]},
- {"kind": "cold", "name": "Baffin Island Current", "text": "Cold water and ice from Nares Strait and the Canadian channels go south here, with the icebergs of Greenland.", "at": [69.5, -63], "lines": [[[76.3, -73], [74.2, -76], [72, -72], [69.5, -65.5], [66.8, -60.5], [63.5, -61], [61, -62.5]]]},
- {"kind": "cold", "name": "Labrador Current", "text": "It carries icebergs to Newfoundland. The Titanic hit one of them.", "at": [57.5, -58.5], "lines": [[[61, -62.8], [58.8, -60.5], [56.5, -58.3], [54, -54.5]]]},
- {"kind": "warm", "name": "Inflow from the Pacific", "text": "Through the Bering Strait comes fresher water, warm in summer. It spreads over the Chukchi Sea in three branches and opens it from the south.", "at": [67.5, -168.5], "lines": [[[62, -174], [64.5, -170.5], [66, -168.8], [68.3, -168.5], [70.5, -166.5], [71.6, -158.5]], [[68.3, -168.8], [70.3, -173], [72.3, -175.5]]]},
- {"kind": "ice", "name": "Beaufort Gyre", "text": "The great wheel of ice, clockwise, driven by the high pressure that often lies over it. The ice goes round in some years. It holds a store of fresh water, which has grown a lot since the 1990s. Nobody knows when it will let go.", "at": [78, -150], "lines": [[[73, -150], [73.5, -163], [76, -174], [79.5, -176], [82.3, -160], [82.3, -138], [80, -126], [76.5, -127], [73.8, -135], [73, -147]], [[75.8, -147], [76.6, -158], [78.6, -161], [80, -150], [79.2, -138], [77, -137], [75.9, -144]]]},
- {"kind": "ice", "name": "Transpolar Drift", "text": "The conveyor belt of ice: from Siberia over the Pole to the Fram Strait, in one to three years. Nansen proved it with the Fram (1893-1896), which he let freeze in. The Polarstern did it again in 2019-2020, and Tara is doing it now.", "at": [82.3, 152], "lines": [[[77.5, 140], [81, 146], [85, 155], [88.3, 170], [89, -40], [86.5, -10], [83.5, -3], [81, -3.5]], [[76.5, 165], [80.5, 172], [84.5, -178], [87.2, -120], [86.6, -50], [84, -20], [81.5, -8]], [[79, 112], [82.5, 110], [86, 90], [87.5, 35], [85.5, 8], [82.5, 1]]]},
- {"kind": "cold", "name": "Siberian Coastal Current", "text": "Fresh river water goes east along the coast, until it meets the water from the Bering Strait.", "at": [71.3, 158], "lines": [[[74.5, 128], [73.6, 140], [72, 152], [70.6, 163], [70, 173], [69, 179], [67.6, -174]]]},
- {"kind": "cold", "name": "Out through Nares Strait", "text": "Between Greenland and Ellesmere, when no ice arch blocks the way.", "at": [79.2, -71], "lines": [[[83, -59], [81.7, -62.5], [80.2, -68.5], [78.6, -73.2], [76.8, -73]]]},
- {"kind": "cold", "name": "East Icelandic Current", "text": "A side branch of the East Greenland Current, north of Iceland.", "at": [67.3, -11.5], "lines": [[[70, -19.5], [68.7, -15], [67, -11], [65.5, -8.5]]]},
- {"kind": "cold", "name": "Out through the Canadian channels", "text": "A part of the fresh water of the Beaufort Sea finds its way between the islands.", "at": [74.4, -95], "lines": [[[75.3, -124], [74.6, -113], [74.4, -101], [74.2, -90], [73.8, -80.5]]]},
- {"kind": "warm", "name": "Keldysh Current", "at": [79.5, 73.5], "depth": 80, "text": "A current that was only described in 2022, from measurements at sea in 2021. Atlantic water that crossed the Barents Sea stays at the surface at its fresh northern edge, passes the north tip of Novaya Zemlya, turns north along the east side of the St. Anna Trough and then goes east along the slope towards Severnaya Zemlya. More than 1,000 km long, 50 to 100 km wide and only 50 to 100 metres deep, at some 10 to 20 cm a second. On this map you see it best at the surface and at 80 m: about 20 cm a second in the middle, along the east side of the trough. In summer the water is one to two degrees warmer than the water beside it. Named after the research ship Akademik Mstislav Keldysh. (Osadchiev and others, 2026, Frontiers in Marine Science.)", "lines": []},
- {"kind": "deep", "name": "Barents Sea branch", "at": [81.7, 82], "depth": 300, "text": "One of the two roads of Atlantic water into the Arctic Ocean. It loses nearly all its warmth to the air on the way through the Barents Sea, becomes heavy, sinks between Novaya Zemlya and Franz Josef Land and pours through the St. Anna Trough into the deep ocean. The Keldysh Current runs above it, along the same way. The map shows how fast the water goes, not how warm it is, so the two look like one stream here.", "lines": []},
- {"kind": "deep", "name": "Fram Strait branch", "at": [81.9, 34], "depth": 300, "text": "The other road of Atlantic water, and the warmest. It comes in west of Svalbard, turns east and follows the edge of the shelf north of Svalbard and Franz Josef Land, a few hundred metres deep. Part of it turns into the St. Anna Trough. Further east it meets the Barents Sea branch.", "lines": []},
- {"kind": "cold", "name": "Novaya Zemlya Coastal Current", "at": [72.9, 51.2], "depth": 15, "text": "A narrow band of fresh water, less than 20 km wide, that goes north-east along the west coast of Novaya Zemlya in early summer, when rivers and melting ice bring the water. Not the same as the Keldysh Current. A model with steps of a few kilometres can hardly show it.", "lines": []}
+ {
+  "kind": "warm",
+  "name": "Norwegian Atlantic Current",
+  "text": "The end of the Gulf Stream. It brings warm, salty water along Norway to the north. At the North Cape it splits in two.",
+  "lines": [
+   [
+    [
+     57,
+     -14
+    ],
+    [
+     60,
+     -6
+    ],
+    [
+     62.5,
+     -1
+    ],
+    [
+     65,
+     4
+    ],
+    [
+     68,
+     8.5
+    ],
+    [
+     70.5,
+     14
+    ],
+    [
+     72,
+     17
+    ]
+   ]
+  ],
+  "rank": 1
+ },
+ {
+  "kind": "warm",
+  "name": "West Spitsbergen Current",
+  "text": "The warm branch that goes on through the Fram Strait. It keeps the west of Svalbard free of ice. North of there it dives under the cold water, a few hundred metres deep.",
+  "lines": [
+   [
+    [
+     71.5,
+     15.5
+    ],
+    [
+     74,
+     12.5
+    ],
+    [
+     76.5,
+     10
+    ],
+    [
+     78.5,
+     7.5
+    ],
+    [
+     80,
+     6.5
+    ],
+    [
+     81.2,
+     12
+    ]
+   ]
+  ],
+  "rank": 1
+ },
+ {
+  "kind": "warm",
+  "name": "North Cape Current",
+  "text": "The other branch: into the Barents Sea. It gives off so much warmth there that most of that sea does not freeze.",
+  "lines": [
+   [
+    [
+     71.3,
+     17
+    ],
+    [
+     72.2,
+     24
+    ],
+    [
+     72.7,
+     32
+    ],
+    [
+     73.3,
+     40
+    ],
+    [
+     75,
+     46
+    ]
+   ]
+  ]
+ },
+ {
+  "kind": "deep",
+  "name": "Atlantic water in the deep",
+  "text": "At 200 to 800 metres. The warm Atlantic water goes all the way round the Arctic Ocean, along the edge of the shelf, below the cold surface. There is enough warmth in it to melt all the ice, but the light, fresh layer on top keeps it down. On the side of Svalbard and the Laptev Sea it comes closer to the surface now.",
+  "lines": [
+   [
+    [
+     81.9,
+     88
+    ],
+    [
+     81.3,
+     97
+    ],
+    [
+     79.5,
+     115
+    ],
+    [
+     78.6,
+     132
+    ],
+    [
+     79.5,
+     146
+    ],
+    [
+     82,
+     148
+    ],
+    [
+     85.5,
+     146
+    ],
+    [
+     88,
+     120
+    ]
+   ],
+   [
+    [
+     79.5,
+     146
+    ],
+    [
+     78.5,
+     160
+    ],
+    [
+     78,
+     178
+    ],
+    [
+     76.5,
+     -168
+    ],
+    [
+     74.8,
+     -157
+    ],
+    [
+     73,
+     -148
+    ],
+    [
+     72.8,
+     -137
+    ],
+    [
+     75,
+     -128
+    ],
+    [
+     78.5,
+     -118
+    ],
+    [
+     82,
+     -100
+    ],
+    [
+     84,
+     -75
+    ],
+    [
+     84.5,
+     -45
+    ],
+    [
+     83.5,
+     -20
+    ],
+    [
+     81,
+     -6
+    ]
+   ]
+  ],
+  "depth": 300
+ },
+ {
+  "kind": "cold",
+  "name": "East Greenland Current",
+  "text": "The cold way out. Water and ice from the whole Arctic go south along Greenland, all the way round the southern tip.",
+  "lines": [
+   [
+    [
+     80.5,
+     -6
+    ],
+    [
+     78,
+     -8
+    ],
+    [
+     75,
+     -13
+    ],
+    [
+     72,
+     -18.5
+    ],
+    [
+     69.3,
+     -22.5
+    ],
+    [
+     67,
+     -29
+    ],
+    [
+     65.3,
+     -36
+    ],
+    [
+     62.5,
+     -41
+    ],
+    [
+     59.8,
+     -43.2
+    ]
+   ]
+  ],
+  "rank": 1
+ },
+ {
+  "kind": "warm",
+  "name": "Irminger Current",
+  "text": "A warm branch that turns back west of Iceland. It brings warm water to the glaciers of south-east Greenland.",
+  "lines": [
+   [
+    [
+     59,
+     -25
+    ],
+    [
+     62,
+     -26
+    ],
+    [
+     64.6,
+     -27.5
+    ],
+    [
+     65,
+     -32
+    ],
+    [
+     63,
+     -37
+    ],
+    [
+     60.3,
+     -40.5
+    ]
+   ]
+  ]
+ },
+ {
+  "kind": "warm",
+  "name": "West Greenland Current",
+  "text": "Partly warm water that goes north along the west coast, to the glaciers of Disko Bay and Melville Bay. This is why the west side of Baffin Bay freezes first and the east side last.",
+  "lines": [
+   [
+    [
+     59.5,
+     -46
+    ],
+    [
+     62,
+     -51.5
+    ],
+    [
+     65,
+     -54.5
+    ],
+    [
+     68.5,
+     -56.5
+    ],
+    [
+     71.5,
+     -58
+    ],
+    [
+     74,
+     -61
+    ],
+    [
+     75.5,
+     -66
+    ]
+   ]
+  ]
+ },
+ {
+  "kind": "cold",
+  "name": "Baffin Island Current",
+  "text": "Cold water and ice from Nares Strait and the Canadian channels go south here, with the icebergs of Greenland.",
+  "lines": [
+   [
+    [
+     76.3,
+     -73
+    ],
+    [
+     74.2,
+     -76
+    ],
+    [
+     72,
+     -72
+    ],
+    [
+     69.5,
+     -65.5
+    ],
+    [
+     66.8,
+     -60.5
+    ],
+    [
+     63.5,
+     -61
+    ],
+    [
+     61,
+     -62.5
+    ]
+   ]
+  ]
+ },
+ {
+  "kind": "cold",
+  "name": "Labrador Current",
+  "text": "It carries icebergs to Newfoundland. The Titanic hit one of them.",
+  "lines": [
+   [
+    [
+     61,
+     -62.8
+    ],
+    [
+     58.8,
+     -60.5
+    ],
+    [
+     56.5,
+     -58.3
+    ],
+    [
+     54,
+     -54.5
+    ]
+   ]
+  ],
+  "rank": 1
+ },
+ {
+  "kind": "warm",
+  "name": "Inflow from the Pacific",
+  "text": "Through the Bering Strait comes fresher water, warm in summer. It spreads over the Chukchi Sea in three branches and opens it from the south.",
+  "lines": [
+   [
+    [
+     62,
+     -174
+    ],
+    [
+     64.5,
+     -170.5
+    ],
+    [
+     66,
+     -168.8
+    ],
+    [
+     68.3,
+     -168.5
+    ],
+    [
+     70.5,
+     -166.5
+    ],
+    [
+     71.6,
+     -158.5
+    ]
+   ],
+   [
+    [
+     68.3,
+     -168.8
+    ],
+    [
+     70.3,
+     -173
+    ],
+    [
+     72.3,
+     -175.5
+    ]
+   ]
+  ],
+  "rank": 2
+ },
+ {
+  "kind": "ice",
+  "name": "Beaufort Gyre",
+  "text": "The great wheel of ice, clockwise, driven by the high pressure that often lies over it. The ice goes round in some years. It holds a store of fresh water, which has grown a lot since the 1990s. Nobody knows when it will let go.",
+  "lines": [
+   [
+    [
+     73,
+     -150
+    ],
+    [
+     73.5,
+     -163
+    ],
+    [
+     76,
+     -174
+    ],
+    [
+     79.5,
+     -176
+    ],
+    [
+     82.3,
+     -160
+    ],
+    [
+     82.3,
+     -138
+    ],
+    [
+     80,
+     -126
+    ],
+    [
+     76.5,
+     -127
+    ],
+    [
+     73.8,
+     -135
+    ],
+    [
+     73,
+     -147
+    ]
+   ],
+   [
+    [
+     75.8,
+     -147
+    ],
+    [
+     76.6,
+     -158
+    ],
+    [
+     78.6,
+     -161
+    ],
+    [
+     80,
+     -150
+    ],
+    [
+     79.2,
+     -138
+    ],
+    [
+     77,
+     -137
+    ],
+    [
+     75.9,
+     -144
+    ]
+   ]
+  ],
+  "rank": 1
+ },
+ {
+  "kind": "ice",
+  "name": "Transpolar Drift",
+  "text": "The conveyor belt of ice: from Siberia over the Pole to the Fram Strait, in one to three years. Nansen proved it with the Fram (1893-1896), which he let freeze in. The Polarstern did it again in 2019-2020, and Tara is doing it now.",
+  "lines": [
+   [
+    [
+     77.5,
+     140
+    ],
+    [
+     81,
+     146
+    ],
+    [
+     85,
+     155
+    ],
+    [
+     88.3,
+     170
+    ],
+    [
+     89,
+     -40
+    ],
+    [
+     86.5,
+     -10
+    ],
+    [
+     83.5,
+     -3
+    ],
+    [
+     81,
+     -3.5
+    ]
+   ],
+   [
+    [
+     76.5,
+     165
+    ],
+    [
+     80.5,
+     172
+    ],
+    [
+     84.5,
+     -178
+    ],
+    [
+     87.2,
+     -120
+    ],
+    [
+     86.6,
+     -50
+    ],
+    [
+     84,
+     -20
+    ],
+    [
+     81.5,
+     -8
+    ]
+   ],
+   [
+    [
+     79,
+     112
+    ],
+    [
+     82.5,
+     110
+    ],
+    [
+     86,
+     90
+    ],
+    [
+     87.5,
+     35
+    ],
+    [
+     85.5,
+     8
+    ],
+    [
+     82.5,
+     1
+    ]
+   ]
+  ],
+  "rank": 1
+ },
+ {
+  "kind": "cold",
+  "name": "Siberian Coastal Current",
+  "text": "Fresh river water goes east along the coast, until it meets the water from the Bering Strait.",
+  "lines": [
+   [
+    [
+     74.3,
+     131.5
+    ],
+    [
+     73.4,
+     140
+    ],
+    [
+     72.3,
+     150
+    ],
+    [
+     71,
+     160
+    ],
+    [
+     70,
+     171
+    ],
+    [
+     69.6,
+     179
+    ],
+    [
+     67.8,
+     -175
+    ]
+   ]
+  ]
+ },
+ {
+  "kind": "cold",
+  "name": "Out through Nares Strait",
+  "text": "Between Greenland and Ellesmere, when no ice arch blocks the way.",
+  "lines": [
+   [
+    [
+     83,
+     -59
+    ],
+    [
+     81.7,
+     -62.5
+    ],
+    [
+     80.2,
+     -68.5
+    ],
+    [
+     78.6,
+     -73.2
+    ],
+    [
+     76.8,
+     -73
+    ]
+   ]
+  ],
+  "rank": 3
+ },
+ {
+  "kind": "cold",
+  "name": "East Icelandic Current",
+  "text": "A side branch of the East Greenland Current, north of Iceland.",
+  "lines": [
+   [
+    [
+     70,
+     -19.5
+    ],
+    [
+     68.7,
+     -15
+    ],
+    [
+     67,
+     -11
+    ],
+    [
+     65.5,
+     -8.5
+    ]
+   ]
+  ],
+  "rank": 3
+ },
+ {
+  "kind": "cold",
+  "name": "Out through the Canadian channels",
+  "text": "A part of the fresh water of the Beaufort Sea finds its way between the islands.",
+  "lines": [
+   [
+    [
+     75.3,
+     -124
+    ],
+    [
+     74.6,
+     -113
+    ],
+    [
+     74.4,
+     -101
+    ],
+    [
+     74.2,
+     -90
+    ],
+    [
+     73.8,
+     -80.5
+    ]
+   ]
+  ],
+  "rank": 3
+ },
+ {
+  "kind": "warm",
+  "name": "Keldysh Current",
+  "depth": 80,
+  "text": "A current that was only described in 2022, from measurements at sea in 2021. Atlantic water that crossed the Barents Sea stays at the surface at its fresh northern edge, passes the north tip of Novaya Zemlya, turns north along the east side of the St. Anna Trough and then goes east along the slope towards Severnaya Zemlya. More than 1,000 km long, 50 to 100 km wide and only 50 to 100 metres deep, at some 10 to 20 cm a second. On this map you see it best at the surface and at 80 m: about 20 cm a second in the middle, along the east side of the trough. In summer the water is one to two degrees warmer than the water beside it. Named after the research ship Akademik Mstislav Keldysh. (Osadchiev and others, 2026, Frontiers in Marine Science.)",
+  "lines": [
+   [
+    [
+     77.2,
+     66
+    ],
+    [
+     77.6,
+     70.5
+    ],
+    [
+     79,
+     73.5
+    ],
+    [
+     80.6,
+     74.5
+    ],
+    [
+     81.2,
+     79
+    ],
+    [
+     81.3,
+     88
+    ]
+   ]
+  ],
+  "trace": 80,
+  "rank": 2
+ },
+ {
+  "kind": "deep",
+  "name": "Barents Sea branch",
+  "depth": 300,
+  "text": "One of the two roads of Atlantic water into the Arctic Ocean. It loses nearly all its warmth to the air on the way through the Barents Sea, becomes heavy, sinks between Novaya Zemlya and Franz Josef Land and pours through the St. Anna Trough into the deep ocean. The Keldysh Current runs above it, along the same way. The map shows how fast the water goes, not how warm it is, so the two look like one stream here.",
+  "lines": [
+   [
+    [
+     79.7,
+     71
+    ],
+    [
+     80.6,
+     73.5
+    ],
+    [
+     81.4,
+     74.5
+    ],
+    [
+     82,
+     84
+    ]
+   ]
+  ],
+  "rank": 2
+ },
+ {
+  "kind": "deep",
+  "name": "Fram Strait branch",
+  "depth": 300,
+  "text": "The other road of Atlantic water, and the warmest. It comes in west of Svalbard, turns east and follows the edge of the shelf north of Svalbard and Franz Josef Land, a few hundred metres deep. Part of it turns into the St. Anna Trough. Further east it meets the Barents Sea branch.",
+  "lines": [
+   [
+    [
+     79,
+     7.5
+    ],
+    [
+     80.6,
+     11
+    ],
+    [
+     81.4,
+     20
+    ],
+    [
+     81.9,
+     31
+    ],
+    [
+     82.1,
+     45
+    ],
+    [
+     82,
+     60
+    ]
+   ]
+  ],
+  "rank": 2
+ },
+ {
+  "kind": "cold",
+  "name": "Novaya Zemlya Coastal Current",
+  "depth": 15,
+  "text": "A narrow band of fresh water, less than 20 km wide, that goes north-east along the west coast of Novaya Zemlya in early summer, when rivers and melting ice bring the water. Not the same as the Keldysh Current. A model with steps of a few kilometres can hardly show it.",
+  "lines": [
+   [
+    [
+     71,
+     51.3
+    ],
+    [
+     72.5,
+     51.8
+    ],
+    [
+     74,
+     54.3
+    ],
+    [
+     75.4,
+     57.5
+    ],
+    [
+     76.4,
+     64
+    ]
+   ]
+  ],
+  "rank": 3
+ },
+ {
+  "kind": "cold",
+  "name": "Norwegian Coastal Current",
+  "rank": 2,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     61,
+     4.4
+    ],
+    [
+     63,
+     7
+    ],
+    [
+     65.5,
+     10.5
+    ],
+    [
+     68.3,
+     12.8
+    ],
+    [
+     70.3,
+     18.5
+    ],
+    [
+     71.4,
+     25.5
+    ],
+    [
+     70.8,
+     31
+    ]
+   ]
+  ],
+  "text": "Fresher water from the Baltic, the North Sea and the fjords. It lies as a wedge against the coast of Norway, in the upper 50 to 100 metres, and runs beside the warm Atlantic current. (University of Miami, Ocean Surface Currents.)"
+ },
+ {
+  "kind": "warm",
+  "name": "Murman Current",
+  "rank": 3,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     71,
+     31
+    ],
+    [
+     70.4,
+     36
+    ],
+    [
+     69.8,
+     41
+    ],
+    [
+     70.2,
+     46
+    ]
+   ]
+  ],
+  "text": "What the North Cape Current is called after it leaves the Norwegian side. It follows the coast to the east, beside the coastal current. (Institute of Marine Research, Norway.)"
+ },
+ {
+  "kind": "cold",
+  "name": "East Spitsbergen Current",
+  "rank": 3,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     79.3,
+     27
+    ],
+    [
+     78,
+     23.5
+    ],
+    [
+     77,
+     20.5
+    ],
+    [
+     76.4,
+     17
+    ],
+    [
+     77.2,
+     13.8
+    ]
+   ]
+  ],
+  "text": "Cold water and ice that come down the east side of Svalbard and turn round its southern tip. That is why the east side keeps its ice so much longer than the west."
+ },
+ {
+  "kind": "cold",
+  "name": "Persey Current",
+  "rank": 3,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     77.6,
+     44
+    ],
+    [
+     76.9,
+     36
+    ],
+    [
+     76.2,
+     29.5
+    ],
+    [
+     75.2,
+     25.5
+    ]
+   ]
+  ],
+  "text": "Cold Arctic water that crosses the northern Barents Sea to the west, against the direction of the warm water in the south. Named after the Persey, the first Soviet research ship of the Arctic seas."
+ },
+ {
+  "kind": "cold",
+  "name": "Bear Island Current",
+  "rank": 3,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     76,
+     24.5
+    ],
+    [
+     74.8,
+     22.5
+    ],
+    [
+     74.2,
+     19
+    ],
+    [
+     75,
+     16.5
+    ],
+    [
+     76,
+     15.5
+    ]
+   ]
+  ],
+  "text": "Arctic water that goes round Bear Island. Where it meets the Atlantic water lies the polar front, a sharp border in the sea."
+ },
+ {
+  "kind": "cold",
+  "name": "Jan Mayen Current",
+  "rank": 3,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     73.6,
+     -13.5
+    ],
+    [
+     72.7,
+     -9
+    ],
+    [
+     72.3,
+     -4.5
+    ],
+    [
+     73,
+     0
+    ]
+   ]
+  ],
+  "text": "A branch of the East Greenland Current that turns off to the east, north of Jan Mayen."
+ },
+ {
+  "kind": "warm",
+  "name": "North Icelandic Irminger Current",
+  "rank": 3,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     64.9,
+     -25.2
+    ],
+    [
+     66,
+     -25.6
+    ],
+    [
+     66.8,
+     -23
+    ],
+    [
+     66.7,
+     -19
+    ],
+    [
+     66.4,
+     -15.5
+    ]
+   ]
+  ],
+  "text": "A small warm branch that goes round the north-west of Iceland. The herring and the winters of the north coast depend on how far it gets."
+ },
+ {
+  "kind": "cold",
+  "name": "Vilkitsky Strait Current",
+  "rank": 2,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     77.3,
+     96
+    ],
+    [
+     77.9,
+     102
+    ],
+    [
+     77.9,
+     107
+    ],
+    [
+     77.5,
+     112.5
+    ]
+   ]
+  ],
+  "text": "River water of the Ob and the Yenisei that leaves the Kara Sea past the northernmost cape of Asia. Only 10 to 20 km wide, at its strongest from August to March. It carries about 500 cubic kilometres of fresh water a year. (Janout and others, 2015, Journal of Geophysical Research.)"
+ },
+ {
+  "kind": "warm",
+  "name": "Alaskan Coastal Current",
+  "rank": 2,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     66,
+     -168
+    ],
+    [
+     67.8,
+     -166.5
+    ],
+    [
+     69,
+     -166.7
+    ],
+    [
+     70.3,
+     -162.5
+    ],
+    [
+     71.2,
+     -158
+    ]
+   ]
+  ],
+  "text": "The warmest road from the Bering Strait, close along the coast of Alaska. It melts the ice there first."
+ },
+ {
+  "kind": "cold",
+  "name": "Anadyr Current",
+  "rank": 2,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     62,
+     177.5
+    ],
+    [
+     63.2,
+     -177
+    ],
+    [
+     64,
+     -173.5
+    ],
+    [
+     65.2,
+     -170.5
+    ],
+    [
+     66,
+     -169
+    ]
+   ]
+  ],
+  "text": "It brings about 80% of the water that goes through the Bering Strait, and most of the food for the plankton of the Chukchi Sea. In winter the north wind can turn it round. (Measurements with moorings in Anadyr Strait; Wang and others, 2009.)"
+ },
+ {
+  "kind": "cold",
+  "name": "Chukchi Slope Current",
+  "rank": 3,
+  "trace": 80,
+  "depth": 80,
+  "lines": [
+   [
+    [
+     71.9,
+     -156
+    ],
+    [
+     72.4,
+     -159
+    ],
+    [
+     73,
+     -163
+    ],
+    [
+     73.7,
+     -168
+    ],
+    [
+     74.5,
+     -174
+    ]
+   ]
+  ],
+  "text": "Pacific water that comes out of Barrow Canyon and turns west. For a long time everybody thought that most of it went east. It was only described in 2017, from 46 crossings by ship. (Corlett and Pickart, 2017.)"
+ },
+ {
+  "kind": "cold",
+  "name": "Beaufort Shelfbreak Jet",
+  "rank": 3,
+  "trace": 80,
+  "depth": 80,
+  "lines": [
+   [
+    [
+     71.6,
+     -154
+    ],
+    [
+     71.35,
+     -150
+    ],
+    [
+     71,
+     -146
+    ],
+    [
+     70.6,
+     -141
+    ]
+   ]
+  ],
+  "text": "The other part of the water from Barrow Canyon: a narrow stream to the east, right along the edge of the shelf north of Alaska. (Pickart, 2004.)"
+ },
+ {
+  "kind": "cold",
+  "name": "Bering Slope Current",
+  "rank": 2,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     55.8,
+     -170
+    ],
+    [
+     57.5,
+     -174
+    ],
+    [
+     59.3,
+     -178.5
+    ],
+    [
+     60.8,
+     178
+    ]
+   ]
+  ],
+  "text": "Along the edge between the deep and the shallow half of the Bering Sea. It is the east side of a great wheel of water, and the food that it lifts up makes this one of the richest fishing grounds of the world. (NOAA PMEL.)"
+ },
+ {
+  "kind": "cold",
+  "name": "Kamchatka Current",
+  "rank": 2,
+  "trace": 15,
+  "depth": 15,
+  "lines": [
+   [
+    [
+     61,
+     172
+    ],
+    [
+     59.8,
+     167
+    ],
+    [
+     58,
+     163.8
+    ],
+    [
+     56.3,
+     163.8
+    ]
+   ]
+  ],
+  "text": "The west side of the wheel in the Bering Sea: cold water that goes south along Kamchatka, out into the Pacific. (NOAA PMEL.)"
+ }
 ]

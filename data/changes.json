@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "34 currents with a name on the map of the Arctic",
+    "note": "Fixed arrows now, like the rivers: warm in red, cold in blue, the drift of the ice in purple. Click one for its story.",
+    "more": "The lines follow the strongest water of the Navy's ocean model, so they lie where the water really goes. Fourteen are new on the map, from the Norwegian Coastal Current to the Kamchatka Current. The moving water still flows over them, and has a button of its own to switch it off.",
+    "page": "map.html"
+   },
+   {
     "what": "A compass on the globe",
     "note": "Click it and north is up again; drag it round to turn the globe the way you like.",
     "more": "Dragging the globe no longer makes it tilt: north stays where it is. Only close to a pole the globe still rolls freely, because there every direction is south. When it hangs a little crooked after that, it straightens itself.",

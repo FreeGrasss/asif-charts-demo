@@ -1,6 +1,6 @@
 """The map of the Arctic (map.html): run by hand, only when something on it changes. python3 tools/atlas/atlas.py <folder with Natural Earth files>
 Makes assets/atlas.webp (sea depth, land, glaciers, lakes and rivers, without a single word) and data/atlas.json (names, stories and currents, with
-their place on the picture). Names and stories: names.txt. Currents, drawn by hand: currents.json. Map data: Natural Earth (public domain), GeoJSON
+their place on the picture). Names and stories: names.txt. Currents: currents.json and trace.py. Map data: Natural Earth (public domain), GeoJSON
 files from github.com/nvkelso/natural-earth-vector."""
 import json
 import sys
@@ -102,17 +102,10 @@ for src in ("10m_geography_regions_polys", "10m_geography_marine_polys"):
         if 0 < cx < 1000 and 0 < cy < 1000: names.append([g, 5 if (p.get("scalerank") or 9) <= 5 else 6, name, round(cx, 1), round(cy, 1), "", None, None]); have.add(name.lower())
 
 
-def smooth(q, n=10):
-    x, y = xy([p[1] for p in q], [p[0] for p in q]); P = np.stack([x, y], 1) / S * 1000; P = np.vstack([2 * P[0] - P[1], P, 2 * P[-1] - P[-2]]); out = []
-    for i in range(1, len(P) - 2):
-        a, b, d, e = P[i - 1:i + 3]
-        for t in np.linspace(0, 1, n, endpoint=False): out.append(.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t ** 2 + (-a + 3 * b - 3 * d + e) * t ** 3))
-    return [[round(float(v), 1) for v in p] for p in out + [P[-2]]]
-
-
 more = dict(l.split("|", 1) for l in (HERE / "stories.txt").read_text().splitlines() if l.strip() and l[0] != "#")     # what few people know: under the text of names.txt, or alone
 for q in names:
     if q[2] in more: q[5] = (q[5] + "\n" if q[5] else "") + more[q[2]]; q[1] = min(q[1], 5)
-flow = [{"kind": k["kind"], "name": k["name"], "text": k["text"], "at": put(*k["at"]), **({"depth": k["depth"]} if "depth" in k else {}), "lines": [smooth(l) for l in k["lines"]]} for k in json.loads((HERE / "currents.json").read_text())]
+import importlib.util as iu; _s = iu.spec_from_file_location('tr', HERE / 'trace.py'); tr = iu.module_from_spec(_s); _s.loader.exec_module(tr)      # the currents follow the water of the model (trace.py)
+flow = tr.currents()
 (ROOT / "data/atlas.json").write_text(json.dumps({"names": names, "currents": flow}, ensure_ascii=False, separators=(",", ":")))
 print(len(names), "names", len(flow), "currents", (ROOT / "assets/atlas.webp").stat().st_size // 1000, "KB")
