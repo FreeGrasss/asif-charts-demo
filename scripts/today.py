@@ -64,7 +64,7 @@ def main():
         for p in (folder / "Daily_Summary.txt").read_text(encoding="utf-8").split("\n\n"):
             if not re.search(r"\[b\]|\[url", p): say.append(p.strip())
     except OSError: pass
-    a, b = words(rows); Path("today.json").write_text(json.dumps({"sources": rows, "lead": a, "more": b, "say": say}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print("[today]", a, b)
+    a, b = words(rows); Path("today.json").write_text(json.dumps({"sources": rows, "lead": a, "more": b, "say": say, "report": str(folder / "Daily_Summary.txt")}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"); print("[today]", a, b)
     for r in rows: print("[today]", {k: v for k, v in r.items() if k not in ("line", "link", "who")})
 
 

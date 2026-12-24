@@ -789,3 +789,4 @@ footer { max-width: 900px; margin: 0 auto; }
 .it-lead { margin-bottom: 1.1rem; } .it-lead p { margin: 0; font-size: 1.06rem; } .it-lead ul { margin: .7rem 0 0; padding-left: 1.1rem; display: grid; gap: .3rem; color: var(--ink-soft); }
 .it-two { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.1rem; align-items: start; } .it-two > * { margin: 0; } .it-two .data td .sub { display: block; }
 @media (max-width: 960px) { .it-two { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 600px) { .it-two .it-wide { display: none; } .it-two .data th, .it-two .data td { padding-left: .35rem; padding-right: .35rem; font-size: .86rem; } }
+.it-lead .it-get { margin-top: .9rem; display: flex; gap: .5rem; flex-wrap: wrap; } .it-get .btn { font-size: .85rem; padding: .35rem .9rem; }
