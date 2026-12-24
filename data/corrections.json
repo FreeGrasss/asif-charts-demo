@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-24",
+  "where": "Front page, whole-year charts, Lows & highs",
+  "what": "The newest day could be missing for some hours: the report already had 23 December for JAXA, the number at the top and the whole-year chart still had 22 December.",
+  "found": "While looking over every page in the night of 24 December: two numbers on one page did not agree.",
+  "why": "In the big update the new files got their final names at the very end. The charts in between read the files of the update before.",
+  "effect": "The charts and counts were right, but one update old, until the next one some hours later. The daily report and the season charts were up to date.",
+  "fix": "The files get their names right after they are made, before the other charts read them.",
+  "page": [
+   "This season",
+   "index.html"
+  ],
+  "code": [
+   "update-charts.yml",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/.github/workflows/update-charts.yml"
+  ]
+ },
+ {
+  "date": "2026-12-24",
   "where": "Drifting buoys",
   "what": "The coldest report on the page, −43 °C, came from a broken thermometer. Four longitudes were written as 221 to 235 degrees instead of 125 to 139 degrees west.",
   "found": "While looking over every page in the night of 24 December.",

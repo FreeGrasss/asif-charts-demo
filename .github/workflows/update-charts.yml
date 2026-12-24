@@ -54,6 +54,8 @@ jobs:
         run: |
           python ../scripts/sharp.py ../scripts/freezing_nsidc_osisaf.py || echo "::warning::NSIDC/OSI SAF script failed"
           python ../scripts/sharp.py ../scripts/freezing_jaxa.py || echo "::warning::JAXA script failed"
+          # the charts below read these files, so they get their final names now: until 24 December 2026 that came at the end, and the whole-year charts and Lows & highs ran one update behind
+          for f in *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv *_20[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt; do [ -e "$f" ] && mv -f "$f" "${f%_*}.${f##*.}"; done || true
           python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/look.py ../scripts/more_ice.py || echo "::warning::Global/Antarctic/MASIE failed"
           python ../scripts/look.py ../scripts/antarctic.py || echo "::warning::Antarctic failed"
