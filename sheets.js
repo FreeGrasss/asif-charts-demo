@@ -107,7 +107,7 @@
       box.innerHTML = `<div class="wx-bar"><div class="tabs"><button class="tab" data-v="now" aria-selected="${view === "now"}">Where does it stand?</button><button class="tab" data-v="end" aria-selected="${view === "end"}">Where will it end?</button></div>
         <div class="sh-date"><span class="sh-lab">Date</span><button data-d="-1" aria-label="A day earlier" title="A day earlier"${at <= data.first + 370 ? " disabled" : ""}>◀</button><input type="date" aria-label="Date" min="${iso(data.first + 370)}" max="${iso(data.last)}" value="${iso(at)}"><button data-d="1" aria-label="A day later" title="A day later"${at >= data.last ? " disabled" : ""}>▶</button>${at < data.last ? '<button class="linkbtn" data-a="today">Back to the newest day</button>' : ""}</div></div>
         <div class="sh-body">${view === "now" ? nowView() : endView()}</div>
-        <p class="sh-foot"><button class="linkbtn" data-a="copy">Copy for the forum</button>${pic ? ` · <a href="${pic}" target="_blank" rel="noopener">The data sheet as a picture</a>` : ""} · After the data sheets of Gerontocrat on the forum · Source: ${o.source}</p>`;
+        <p class="sh-foot"><button class="linkbtn" data-a="copy">Copy for the forum</button>${pic ? ` · <a href="${pic}" target="_blank" rel="noopener">The data sheet as a picture</a>` : ""} · After the data sheets of Gerontocrat on the forum · Source: ${o.source}${o.file.includes("masie") ? "" : ". Until 1987 there was a map every second day; the days between are filled in here, so this table can count a few years more than the daily report"}</p>`;
       const t = box.querySelector(".sh-now"); if (t) openRows(t, more);
     };
     box.onclick = e => { const b = e.target.closest("button, th[data-k]"); if (!b) return; const q = b.dataset;
