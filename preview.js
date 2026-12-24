@@ -51,17 +51,17 @@ window.filePreview = (() => {
     const pad = (hi - lo) * .05 || 1; lo -= pad; hi += pad;
     const div = Math.max(Math.abs(lo), Math.abs(hi)) >= 1e6 ? 1e6 : 1, raw = (hi - lo) / div / 5, e = Math.pow(10, Math.floor(Math.log10(raw))), step = [1, 2, 5, 10].map(k => k * e).find(k => k >= raw * .8), n = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
     const X = t => L + (t - x0) / (x1 - x0) * (R - L), Y = v => B - (v - lo) / (hi - lo) * (B - T);
-    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
-    for (let v = Math.ceil(lo / div / step) * step; v <= hi / div; v += step) { if (Math.abs(v) < step / 1e3) v = 0; g += `<line x1="${L}" x2="${R}" y1="${Y(v * div)}" y2="${Y(v * div)}" stroke="#9fb7c6" stroke-dasharray="3 3" stroke-width=".7"/><text x="${L - 6}" y="${Y(v * div) + 4}" text-anchor="end">${v.toLocaleString("en-GB", { minimumFractionDigits: n, maximumFractionDigits: n }).replace("-", "−")}</text>`; }
+    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f7fafc"/>`;
+    for (let v = Math.ceil(lo / div / step) * step; v <= hi / div; v += step) { if (Math.abs(v) < step / 1e3) v = 0; g += `<line x1="${L}" x2="${R}" y1="${Y(v * div)}" y2="${Y(v * div)}" stroke="#c0d2df" stroke-dasharray="3 3" stroke-width=".7"/><text x="${L - 6}" y="${Y(v * div) + 4}" text-anchor="end">${v.toLocaleString("en-GB", { minimumFractionDigits: n, maximumFractionDigits: n }).replace("-", "−")}</text>`; }
     const span = (x1 - x0) / D / 365.25, marks = [];
     if (span < 2) for (let d = new Date(x0), m = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1)); +m <= x1; m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + (phone ? 2 : 1), 1))) marks.push([+m, day(m, { day: undefined, year: undefined })]);
     else { const s = [1, 2, 5, 10, 20, 50].find(k => span / k <= (phone ? 6 : 12)); for (let y = Math.ceil(new Date(x0).getUTCFullYear() / s) * s; Date.UTC(y, 0, 1) <= x1; y += s) if (Date.UTC(y, 0, 1) >= x0) marks.push([Date.UTC(y, 0, 1), y]); }
-    marks.forEach(([t, l]) => { g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" stroke="#9fb7c6" stroke-dasharray="3 3" stroke-width=".7"/><text x="${Math.max(L + 10, Math.min(R - 12, X(t)))}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
+    marks.forEach(([t, l]) => { g += `<line x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${B}" stroke="#c0d2df" stroke-dasharray="3 3" stroke-width=".7"/><text x="${Math.max(L + 10, Math.min(R - 12, X(t)))}" y="${H - 6}" text-anchor="middle">${l}</text>`; });
     // long series: the lowest and the highest value in every bit of the width, so no peak is lost
     let q = p; if (p.length > 2400) { const k = Math.ceil(p.length / 1000); q = []; for (let i = 0; i < p.length; i += k) { const b = p.slice(i, i + k); let a = b[0], z = b[0]; b.forEach(o => { if (o[1] < a[1]) a = o; if (o[1] > z[1]) z = o; }); q.push(...(a[0] < z[0] ? [a, z] : [z, a])); } }
     const gaps = []; for (let i = 1; i < Math.min(p.length, 400); i++) gaps.push(p[i][0] - p[i - 1][0]); gaps.sort((a, b) => a - b);
     const hole = Math.max(gaps[gaps.length >> 1] * 4, (x1 - x0) / 150), parts = [[]]; q.forEach((o, i) => { if (i && o[0] - q[i - 1][0] > hole) parts.push([]); parts[parts.length - 1].push(o); });
-    parts.forEach(s => { g += `<polyline fill="none" stroke="#e10600" stroke-width="${q.length > 900 ? .8 : 1.7}" stroke-linejoin="round" points="${s.map(o => X(o[0]).toFixed(1) + "," + Y(o[1]).toFixed(1)).join(" ")}"/>`; });
+    parts.forEach(s => { g += `<polyline fill="none" stroke="#f0502d" stroke-width="${q.length > 900 ? .8 : 1.7}" stroke-linejoin="round" points="${s.map(o => X(o[0]).toFixed(1) + "," + Y(o[1]).toFixed(1)).join(" ")}"/>`; });
     let a = p[0], z = p[0]; p.forEach(o => { if (o[1] < a[1]) a = o; if (o[1] > z[1]) z = o; });
     const l = all[all.length - 1], u = col.unit ? " " + col.unit : "";
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(col.name)}">${g}</svg><p class="note"><b>${esc(col.name)}</b>${div > 1 ? ", million" + u : u ? "," + u : ""}. Newest: ${show(l[1])}${u} (${day(l[0])}). ${whole ? "In the whole file" : "In this period"}: lowest ${show(a[1])}${u} (${day(a[0])}), highest ${show(z[1])}${u} (${day(z[0])}).</p>`;

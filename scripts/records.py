@@ -328,7 +328,7 @@ def bars(info, title, name, year, date_text):
     return fig
 
 
-STRIP_COLOURS = ["#7f0d0b", "#e10600", "#f58a4b", "#f7c98b", "#e3e8ec", "#b9d3ea", "#6fa3d2", "#2f6fa8", "#123c69"]
+STRIP_COLOURS = ["#7f0d0b", "#d7261c", "#f58a4b", "#f7c98b", "#e3e8ec", "#b9d3ea", "#6fa3d2", "#2f6fa8", "#123c69"]
 STRIP_LABELS = ["Lowest", "2nd lowest", "3rd lowest", "4th or 5th lowest", "In between", "4th or 5th highest", "3rd highest", "2nd highest", "Highest"]
 
 

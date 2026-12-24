@@ -6,7 +6,7 @@
 <title>Why the numbers differ | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
-<link rel="stylesheet" href="style.css?v=20261225v">
+<link rel="stylesheet" href="style.css?v=20261225w">
 <script src="nice.js?v=1"></script>
 </head>
 <body>
@@ -101,7 +101,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="rows.js?v=3"></script>
+<script src="rows.js?v=4"></script>
 <script>
   // What each source is: a row that opens. Every sentence comes from the links under it, from the sources lower on this page, or from our own numbers
   (() => {
@@ -201,13 +201,13 @@
       MASIE: "Drawn by people, who also use sharper images than microwaves. They can see wet ice that microwaves miss. But the images and the analysts change from day to day, so its distance to the others jumps more.",
       HYCOM: "A model, not a measurement. It calculates the ice, and is corrected with measurements. We have only had this version since August 2024, so its months here are the mean of one to three years." };
     const GO = { NSIDC: ["charts.html#nsidc-extent", "The NSIDC charts"], JAXA: ["charts.html#jaxa-extent", "The JAXA charts"], "OSI SAF": ["charts.html#osisaf-extent", "The OSI SAF charts"], Bremen: ["charts.html#bremen", "The Bremen charts"], MASIE: ["charts.html#masie", "The MASIE chart"], HYCOM: ["hycom.html", "The HYCOM maps"] };
-    const INK = { NSIDC: ["#13293d", ""], JAXA: ["#c46a00", "7 4"], "OSI SAF": ["#0b6e4f", ""], Bremen: ["#1f7fc0", "8 3 2 3"], MASIE: ["#7a4fb0", "2 4"], HYCOM: ["#b0306a", "4 3"] };
+    const INK = { NSIDC: ["#0e2233", ""], JAXA: ["#c46a00", "7 4"], "OSI SAF": ["#0b6e4f", ""], Bremen: ["#1f7fc0", "8 3 2 3"], MASIE: ["#7a4fb0", "2 4"], HYCOM: ["#b0306a", "4 3"] };
     // how far this source lies from each of the others, month by month: above the line it is higher than that source
     const yearly = k => { const P = pairs[k], names = Object.keys(P), all = names.flatMap(n => P[n].months).filter(v => v != null).map(v => -v), lo = Math.min(-.25, Math.floor(Math.min(...all) * 4) / 4), hi = Math.max(.25, Math.ceil(Math.max(...all) * 4) / 4), W = 580, H = 300, x = i => 46 + i / 11 * (W - 130), y = v => 12 + (hi - v) / (hi - lo) * (H - 44), step = hi - lo > 1.2 ? .5 : .25; let g = "";
-      for (let v = Math.ceil(lo / step) * step; v <= hi + .001; v += step) g += `<line x1="46" x2="${W - 84}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v) < .001 ? "#13293d" : "#9fb7c6"}"${Math.abs(v) < .001 ? ' stroke-width="1.6"' : ' stroke-dasharray="3 4" opacity=".7"'}/><text x="40" y="${y(v) + 4}" text-anchor="end">${Math.abs(v) < .001 ? "0" : sign(v, step === .5 ? 1 : 2)}</text>`;
+      for (let v = Math.ceil(lo / step) * step; v <= hi + .001; v += step) g += `<line x1="46" x2="${W - 84}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v) < .001 ? "#0e2233" : "#c0d2df"}"${Math.abs(v) < .001 ? ' stroke-width="1.6"' : ' stroke-dasharray="3 4" opacity=".7"'}/><text x="40" y="${y(v) + 4}" text-anchor="end">${Math.abs(v) < .001 ? "0" : sign(v, step === .5 ? 1 : 2)}</text>`;
       M.forEach((m, i) => { if (i % 2 === 0) g += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${m}</text>`; });
       const ends = names.map(n => ({ n, y: y(-P[n].months[11]) })).sort((a, b) => a.y - b.y); for (let r = 0; r < 20; r++) for (let i = 1; i < ends.length; i++) { const need = 15 - (ends[i].y - ends[i - 1].y); if (need > 0) { ends[i].y += need / 2; ends[i - 1].y -= need / 2; } }
-      return `<svg class="df-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k} minus every other source, per month"><rect x="46" y="12" width="${W - 130}" height="${H - 44}" fill="#eaf3f8"/>${g}${names.map(n => `<path fill="none" stroke="${INK[n][0]}" stroke-width="2.4"${INK[n][1] ? ` stroke-dasharray="${INK[n][1]}"` : ""} d="${P[n].months.map((v, i) => v == null ? "" : (i && P[n].months[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(-v).toFixed(1)).join("")}"/>`).join("")}${ends.map(e => `<text class="end" x="${W - 78}" y="${e.y + 4}" style="fill:${INK[e.n][0]}">${e.n}</text>`).join("")}</svg>`; };
+      return `<svg class="df-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k} minus every other source, per month"><rect x="46" y="12" width="${W - 130}" height="${H - 44}" fill="#f7fafc"/>${g}${names.map(n => `<path fill="none" stroke="${INK[n][0]}" stroke-width="2.4"${INK[n][1] ? ` stroke-dasharray="${INK[n][1]}"` : ""} d="${P[n].months.map((v, i) => v == null ? "" : (i && P[n].months[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(-v).toFixed(1)).join("")}"/>`).join("")}${ends.map(e => `<text class="end" x="${W - 78}" y="${e.y + 4}" style="fill:${INK[e.n][0]}">${e.n}</text>`).join("")}</svg>`; };
     const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const story = k => { const P = pairs[k], names = d_order.filter(n => P[n]), line = n => { const p = P[n], m = p.months.map(v => v == null ? null : -v), abs = m.map(v => v == null ? null : Math.abs(v)), known = abs.filter(v => v != null), far = abs.indexOf(Math.max(...known)), near = abs.indexOf(Math.min(...known)), u = p.usual && [-p.usual[2], -p.usual[1], -p.usual[0]], t = -p.today, odd = u && (t < u[0] - .005 ? "lower than usual" : t > u[2] + .005 ? "higher than usual" : "normal");
         return `<tr><td class="df-name"><b>${n}</b></td><td class="num">${sign(t)}${odd ? `<span class="sub">${odd}</span>` : ""}</td><td class="num">${u ? sign(u[1]) : "–"}</td><td class="num">${sign(m[near])}<span class="sub">${LONG[near]}</span></td><td class="num">${sign(m[far])}<span class="sub">${LONG[far]}</span></td></tr>`; };

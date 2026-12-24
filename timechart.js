@@ -102,7 +102,7 @@
     return box.clientWidth < 560 ? [true, 420, tall ? 300 : 270] : [false, 1000, tall ? 440 : 380]; };
   // zoom: [a, b], the part of the period that is shown, from 0 to 1. Both draw functions give back the length of the whole period in days
   // the newest value: a ball at the end of the line, and the number in red on the scale beside it
-  const flag = (g, x, y, R, text) => g.replace(new RegExp(`<text x="${R + 5}" y="([\\d.]+)">[^<]*</text>`, "g"), (m, at) => Math.abs(at - 3.5 - y) < 16 ? "" : m) + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#e10600"/><rect x="${R + 2}" y="${(y - 9).toFixed(1)}" width="${Math.min(44, text.length * 6.6 + 7).toFixed(1)}" height="18" rx="4" fill="#e10600"/><text x="${R + 5}" y="${(y + 4).toFixed(1)}" style="fill:#fff;font-weight:700">${text}</text>`;
+  const flag = (g, x, y, R, text) => g.replace(new RegExp(`<text x="${R + 5}" y="([\\d.]+)">[^<]*</text>`, "g"), (m, at) => Math.abs(at - 3.5 - y) < 16 ? "" : m) + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.8" fill="#f0502d"/><rect x="${R + 2}" y="${(y - 9).toFixed(1)}" width="${Math.min(44, text.length * 6.6 + 7).toFixed(1)}" height="18" rx="4" fill="#f0502d"/><text x="${R + 5}" y="${(y + 4).toFixed(1)}" style="fill:#fff;font-weight:700">${text}</text>`;
   const draw = (box, s, data, range, zoom) => {
     const { pts, normal } = data, end0 = pts[pts.length - 1][0], from0 = range === "all" ? pts[0][0] : Math.max(pts[0][0], back(end0, range));
     const from = from0 + zoom[0] * (end0 - from0), end = from0 + zoom[1] * (end0 - from0);
@@ -116,10 +116,10 @@
     const p10 = 10 ** Math.floor(Math.log10((hi - lo) / 5)), step = [1, 2, 5, 10].map(k => k * p10).find(q => (hi - lo) / q <= 7), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
     const X = t => L + (t - from) / Math.max(D, end - from) * (R - L), Y = v => B - (v - lo) / (hi - lo) * (B - T), f = x => x.toFixed(1), edge = y => Math.max(T, Math.min(B, y));
     const num = (v, n) => (v < 0 && +v.toFixed(n) !== 0 ? "−" : "") + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: n, maximumFractionDigits: n });
-    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
-    if (band.length) g += `<polygon fill="#b9dbea" points="${band.map(b => f(X(b[0])) + "," + f(edge(Y(b[3])))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(edge(Y(b[2]))))).join(" ")}"/>`;
+    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f7fafc"/>`;
+    if (band.length) g += `<polygon fill="#cfe0ec" points="${band.map(b => f(X(b[0])) + "," + f(edge(Y(b[3])))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(edge(Y(b[2]))))).join(" ")}"/>`;
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid-line" x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L - 5}" y="${f(Y(v) + 3.5)}" text-anchor="end">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text><text x="${R + 5}" y="${f(Y(v) + 3.5)}">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text>`;
-    if (s.zero && lo < 0 && hi > 0) g += `<line x1="${L}" x2="${R}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#5b1a8c" stroke-dasharray="4 3"/>`;
+    if (s.zero && lo < 0 && hi > 0) g += `<line x1="${L}" x2="${R}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#7a5bd0" stroke-dasharray="4 3"/>`;
     // dates along the bottom: months for short periods, years for long ones
     const months = years < 1.6 ? (small ? 2 : 1) : years < 3.6 ? (small ? 6 : 3) : 0, every = months ? 0 : [1, 2, 5, 10, 20].find(k => years / k <= (small ? 7 : 13)) || 25;
     const a = new Date(from); let t = months ? Date.UTC(a.getUTCFullYear(), Math.ceil((a.getUTCMonth() + 1) / months) * months, 1) : Date.UTC(Math.ceil((a.getUTCFullYear() + .001) / every) * every, 0, 1);
@@ -130,21 +130,21 @@
       g += `<line class="grid-line" x1="${f(X(t))}" x2="${f(X(t))}" y1="${T}" y2="${B}"/>` + (X(t) < R - 14 && X(t) > L + 8 ? `<text x="${f(X(t))}" y="${H - 7}" text-anchor="middle">${label}</text>` : "");
       t = months ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + months, 1) : Date.UTC(d.getUTCFullYear() + every, 0, 1);
     }
-    if (band.length) g += `<polyline fill="none" stroke="#13293d" stroke-width="1.3" points="${band.filter(b => Y(b[1]) >= T && Y(b[1]) <= B).map(b => f(X(b[0])) + "," + f(Y(b[1]))).join(" ")}"/>`;
+    if (band.length) g += `<polyline fill="none" stroke="#0e2233" stroke-width="1.3" points="${band.filter(b => Y(b[1]) >= T && Y(b[1]) <= B).map(b => f(X(b[0])) + "," + f(Y(b[1]))).join(" ")}"/>`;
     // the line: broken where data is missing; more points than pixels: only the lowest and highest of each pixel
     const parts = [[]]; see.forEach((p, i) => { if (i && p[0] - see[i - 1][0] > (s.gap || 10) * D) parts.push([]); parts[parts.length - 1].push(p); });
     parts.forEach(q => {
       let show = q;
       if (see.length > 2200) { show = []; for (let i = 0; i < q.length;) { const x = Math.floor(X(q[i][0])); let mn = q[i], mx = q[i]; while (i < q.length && Math.floor(X(q[i][0])) === x) { if (q[i][1] < mn[1]) mn = q[i]; if (q[i][1] > mx[1]) mx = q[i]; i++; } show.push(...(mn === mx ? [mn] : mn[0] < mx[0] ? [mn, mx] : [mx, mn])); } }
-      if (show.length > 1) g += `<polyline fill="none" stroke="#e10600" stroke-width="${years > 12 ? 1.1 : 1.8}" stroke-linejoin="round" points="${show.map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`;
-      if (s.dots || show.length === 1) g += show.map(p => `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="2.6" fill="#e10600"/>`).join("");
+      if (show.length > 1) g += `<polyline fill="none" stroke="#f0502d" stroke-width="${years > 12 ? 1.1 : 1.8}" stroke-linejoin="round" points="${show.map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`;
+      if (s.dots || show.length === 1) g += show.map(p => `<circle cx="${f(X(p[0]))}" cy="${f(Y(p[1]))}" r="2.6" fill="#f0502d"/>`).join("");
     });
     const newest = see[see.length - 1]; if (zoom[1] > .995) g = flag(g, X(newest[0]), Y(newest[1]), R, num(newest[1], s.n));
     const mn = see.reduce((x, p) => p[1] < x[1] ? p : x, see[0]), mx = see.reduce((x, p) => p[1] > x[1] ? p : x, see[0]), last = pts[pts.length - 1];
     const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + s.unit : ""}`;
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#e10600" stroke-width="2"/></g></svg>
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#0e2233" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#f0502d" stroke-width="2"/></g></svg>
       <p class="tc-read"><b>${when(last)}: ${say(last)}</b></p>
-      <p class="tc-note"><i style="background:#e10600"></i>${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${band.length ? '<i style="background:#13293d"></i>normal 1991-2020<i class="band" style="background:#b9dbea"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+      <p class="tc-note"><i style="background:#f0502d"></i>${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${band.length ? '<i style="background:#0e2233"></i>normal 1991-2020<i class="band" style="background:#cfe0ec"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-point"), out = box.querySelector(".tc-read");
     const at = e => { const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W, t = from + (x - L) / (R - L) * (end - from);
       let i = 0, j = see.length - 1; while (j - i > 1) { const m = (i + j) >> 1; see[m][0] < t ? i = m : j = m; }
@@ -158,13 +158,13 @@
   };
 
   // --- compare years: one line for every chosen year
-  const COLOURS = ["#1d4f91", "#d98c1f", "#2a7f62", "#7a3fa0", "#0aa3b8", "#8a5a2b", "#d6448f", "#6f8f1f", "#13293d", "#7d8f9c"];
+  const COLOURS = ["#d99a00", "#1b6a9f", "#0f9d94", "#7a5bd0", "#c9578f", "#5b9e3a", "#0b3c62", "#8a5a2b", "#7fb2d6", "#7d8f9c"];
   // a year keeps its colour while others come and go: it holds the first free place in the list
   const places = (sel, cur, held) => { Object.keys(held).forEach(y => { if (!sel.includes(+y)) delete held[y]; });
     sel.forEach(y => { if (y !== cur && held[y] == null) { const used = Object.values(held); let i = 0; while (used.includes(i)) i++; held[y] = i; } }); };
   // more than fourteen years at once: no colour of their own, but from light blue (long ago) to dark blue (recent)
   const MANY = 14, shade = { on: false, first: 0, last: 0 }, mix = k => [[143, 190, 215], [19, 41, 61]].reduce((a, b) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join()})`);
-  const colourOf = (y, held, cur) => y === cur ? "#e10600" : shade.on ? mix((y - shade.first) / Math.max(1, shade.last - shade.first)) : COLOURS[held[y] % COLOURS.length];
+  const colourOf = (y, held, cur) => y === cur ? "#f0502d" : shade.on ? mix((y - shade.first) / Math.max(1, shade.last - shade.first)) : COLOURS[held[y] % COLOURS.length];
   // ready-made choices for "Compare with", worked out from the numbers themselves. warm: for temperatures
   const choices = (data, warm) => {
     if (data.choices) return data.choices;
@@ -204,8 +204,8 @@
     const pad = (hi - lo) * .04 || 1; lo -= pad; hi += pad;
     const p10 = 10 ** Math.floor(Math.log10((hi - lo) / 5)), step = [1, 2, 5, 10].map(k => k * p10).find(q => (hi - lo) / q <= 8), dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
     const X = i => L + i / len * (R - L), Y = v => B - (v - lo) / (hi - lo) * (B - T), f = x => x.toFixed(1), edge = y => Math.max(T, Math.min(B, y)), num = (v, n) => (v < 0 && +v.toFixed(n) !== 0 ? "−" : "") + Math.abs(v).toFixed(n);
-    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
-    if (band.length) g += `<polygon fill="#c9e3ee" points="${band.map(b => f(X(b[0])) + "," + f(edge(Y(b[3])))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(edge(Y(b[2]))))).join(" ")}"/>`;
+    let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f7fafc"/>`;
+    if (band.length) g += `<polygon fill="#dbe7f0" points="${band.map(b => f(X(b[0])) + "," + f(edge(Y(b[3])))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(edge(Y(b[2]))))).join(" ")}"/>`;
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid-line" x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L - 5}" y="${f(Y(v) + 3.5)}" text-anchor="end">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text><text x="${R + 5}" y="${f(Y(v) + 3.5)}">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text>`;
     const months = len < 580 ? 1 : len < 1300 ? 3 : 12, sayAll = !small || len < 150;
     for (let i = 0; i <= len; i++) { const t = new Date(when(i)), m = t.getUTCMonth(); if (len < 75) { if ([1, 8, 15, 22].includes(t.getUTCDate())) g += `<line class="grid-line" x1="${f(X(i))}" x2="${f(X(i))}" y1="${T}" y2="${B}"/>` + (X(i) > R - 18 || X(i) < L + 18 ? "" : `<text x="${f(X(i))}" y="${H - 7}" text-anchor="middle">${day(t, { year: undefined })}</text>`); continue; }
@@ -220,13 +220,13 @@
       const again = l.y !== cur && held[l.y] >= COLOURS.length ? ' stroke-dasharray="7 3"' : "";
       parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${(l.y === cur ? 2.8 : shade.on ? .9 : 1.6) * (len > 400 ? .7 : 1)}"${shade.on ? "" : again} stroke-linejoin="round" points="${thin(q).map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; });
       const z = l.pts[l.pts.length - 1]; if (l.y === cur && z[0] === idx(last[0]) - base) g = flag(g, X(z[0]), Y(z[1]), R, num(z[1], s.n)); });
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#13293d" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
-      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#c9e3ee"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#0e2233" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
+      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#dbe7f0"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
     const tell = i => {                                     // the chosen years on this day, highest first
       const v = lines.map(l => { const q = l.at.get(i), a = l.at.get(i - 1), b = l.at.get(i + 1); return q != null ? [l.y, q] : a != null && b != null ? [l.y, (a + b) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
       const ago = long ? Math.round((whole - skip - i) / 365 * 10) / 10 : 0;
-      out.innerHTML = `<b>${day(when(i), { year: undefined })}${long && ago >= .1 ? ", " + ago + " years before the end" : ""}</b> ` + (v.length > MANY ? [["highest", v[0]], ["lowest", v[v.length - 1]], ...v.slice(1, -1).filter(q => q[0] === cur).map(q => ["", q])].map(([w, q]) => `<span>${w} <b${q[0] === cur ? ' style="color:#e10600"' : ""}>${q[0]}</b> ${num(q[1], s.n)}</span>`) : v).map(q => typeof q === "string" ? q : `<span style="color:${colourOf(q[0], held, cur)}"><b>${q[0]}</b> ${num(q[1], s.n)}</span>`).join(" ") + (normal ? ` <span>normal ${num(normal[doy(when(i))][0], s.n)}</span>` : ""); };
+      out.innerHTML = `<b>${day(when(i), { year: undefined })}${long && ago >= .1 ? ", " + ago + " years before the end" : ""}</b> ` + (v.length > MANY ? [["highest", v[0]], ["lowest", v[v.length - 1]], ...v.slice(1, -1).filter(q => q[0] === cur).map(q => ["", q])].map(([w, q]) => `<span>${w} <b${q[0] === cur ? ' style="color:#f0502d"' : ""}>${q[0]}</b> ${num(q[1], s.n)}</span>`) : v).map(q => typeof q === "string" ? q : `<span style="color:${colourOf(q[0], held, cur)}"><b>${q[0]}</b> ${num(q[1], s.n)}</span>`).join(" ") + (normal ? ` <span>normal ${num(normal[doy(when(i))][0], s.n)}</span>` : ""); };
     const rest = Math.max(0, Math.min(len, idx(last[0]) - base)); tell(rest);
     const at = e => { const q = svg.getBoundingClientRect(), i = Math.max(0, Math.min(len, Math.round(((e.clientX - q.left) / q.width * W - L) / (R - L) * len))); mark.setAttribute("visibility", "visible"); mark.setAttribute("x1", X(i)); mark.setAttribute("x2", X(i)); tell(i); };
     svg.addEventListener("pointermove", at); svg.addEventListener("pointerdown", at);

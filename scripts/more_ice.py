@@ -24,7 +24,7 @@ INK, BG, GRID, RED = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600"
 NSIDC = "https://noaadata.apps.nsidc.org/NOAA/G02135/{h}/daily/data/{H}_seaice_extent_daily_v4.0.csv"
 BREMEN = "https://data.seaice.uni-bremen.de/amsr2/today/{q}_Arctic_combined_19781025-now.txt"
 MASIE = "https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv"
-DECADES = {"1980s": (1980, 1989, "#b0c1ce"), "1990s": (1990, 1999, "#8fa6b8"), "2000s": (2000, 2009, "#6f8ba0"),
+DECADES = {"1980s": (1980, 1989, "#b4d2e7"), "1990s": (1990, 1999, "#7fb2d6"), "2000s": (2000, 2009, "#468fc0"),
            "2010s": (2010, 2019, "#3f5e78")}
 
 
@@ -76,7 +76,7 @@ def year_chart(s, title, credit, name, status_key, status):
         if d.year.nunique() >= 5:
             m = d.groupby("x")["v"].mean().rolling(5, center=True, min_periods=1).mean()
             ax.plot(m.index, m.values, color=c, lw=2.2, label=f"{nm} average")
-    pal = ["#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf", "#9467bd", "#2ca02c", "#ff7f0e", "#d4a017", "#1f77b4"]
+    pal = ["#b9dcd8", "#a5d2cd", "#91c8c2", "#7dbeb7", "#69b4ac", "#55aaa1", "#419f96", "#2d958b", "#198a80", "#d99a00"]
     for i, y in enumerate(range(this - 10, this)):
         d = df[df.year == y].sort_values("x")
         ax.plot(d.x, d.v, color=pal[i], lw=2 if y == this - 1 else 1.1, label=str(y))

@@ -14,8 +14,8 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 TITLE, BG, GRID, RED = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600"
-DECADES = {"1980s": (1980, 1989, "#b0c1ce"), "1990s": (1990, 1999, "#8fa6b8"),
-           "2000s": (2000, 2009, "#6f8ba0"), "2010s": (2010, 2019, "#3f5e78")}
+DECADES = {"1980s": (1980, 1989, "#b4d2e7"), "1990s": (1990, 1999, "#7fb2d6"),
+           "2000s": (2000, 2009, "#468fc0"), "2010s": (2010, 2019, "#1b6a9f")}
 SERIES = [  # data file, chart file, label, credit
     ("NSIDC_Extent", "NSIDC Extent", "NSIDC Arctic sea ice extent", "Data: NSIDC Sea Ice Index v4"),
     ("NSIDC_Area", "NSIDC Area", "NSIDC Arctic sea ice area", "Data: NSIDC Sea Ice Index v4 (5-day trailing average)"),
@@ -68,13 +68,13 @@ def chart(data_name, out_name, label, credit):
     full = df[(df["year"] < this) & (df["year"] > df["year"].min())]
     low_year = int(full.loc[full.groupby("year")["val"].idxmin()].sort_values("val").iloc[0]["year"])
     recent = list(range(this - 10, this))
-    palette = ["#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
-               "#9467bd", "#2ca02c", "#ff7f0e", "#d4a017", "#1f77b4"]
+    palette = ["#b9dcd8", "#a5d2cd", "#91c8c2", "#7dbeb7", "#69b4ac",
+               "#55aaa1", "#419f96", "#2d958b", "#198a80", "#d99a00"]
     years = ([low_year] if low_year not in recent else []) + recent
     for y in years:
         d = df[df["year"] == y].sort_values("x")
         if y == low_year:
-            style = dict(color="#4b0082", ls=":", lw=2.2)
+            style = dict(color="#7a5bd0", ls=":", lw=2.2)
         else:
             style = dict(color=palette[recent.index(y)], ls="-", lw=2.0 if y == prev else 1.2)
         ax.plot(d["x"], d["val"], label=f"{y}" + (" (lowest minimum)" if y == low_year else ""), **style)

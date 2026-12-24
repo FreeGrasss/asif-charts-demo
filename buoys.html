@@ -6,7 +6,7 @@
 <title>Drifting buoys | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
-<link rel="stylesheet" href="style.css?v=20261225v">
+<link rel="stylesheet" href="style.css?v=20261225w">
 <script src="nice.js?v=1"></script>
 </head>
 <body>
@@ -56,7 +56,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="rows.js?v=3"></script>
+<script src="rows.js?v=4"></script>
 <script>
   fetch("charts/buoys/buoys.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys, num = (v, n) => v == null ? "" : (v < 0 && +v.toFixed(n) ? "−" : "") + Math.abs(v).toFixed(n);
@@ -91,9 +91,9 @@
       const t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts[pts.length - 1][0]) || t0 + 1, vs = pts.map(p => p[1]);
       let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 1) { hi += .5; lo -= .5; }
       const X = t => 38 + (Date.parse(t) - t0) / Math.max(1, t1 - t0) * 276, Y = v => 84 - (v - lo) / (hi - lo) * 66;
-      const zero = lo < 0 && hi > 0 ? `<line x1="38" x2="314" y1="${Y(0)}" y2="${Y(0)}" stroke="#5b1a8c" stroke-dasharray="3 3" stroke-width=".7"/>` : "";
+      const zero = lo < 0 && hi > 0 ? `<line x1="38" x2="314" y1="${Y(0)}" y2="${Y(0)}" stroke="#7a5bd0" stroke-dasharray="3 3" stroke-width=".7"/>` : "";
       return `<figure class="spark"><figcaption>${title}<span>${vs[vs.length - 1].toFixed(1)} ${unit} on ${day(pts[pts.length - 1][0])}</span></figcaption>
-        <svg viewBox="0 0 320 104" role="img" aria-label="${title}"><rect x="38" y="14" width="276" height="74" fill="#eaf3f8"/>${zero}
+        <svg viewBox="0 0 320 104" role="img" aria-label="${title}"><rect x="38" y="14" width="276" height="74" fill="#f7fafc"/>${zero}
         <polyline fill="none" stroke="${colour}" stroke-width="1.6" stroke-linejoin="round" points="${pts.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}"/>
         <text x="34" y="22" text-anchor="end">${hi.toFixed(0)}</text><text x="34" y="88" text-anchor="end">${lo.toFixed(0)}</text>
         <text x="38" y="101">${day(pts[0][0])}</text><text x="314" y="101" text-anchor="end">${day(pts[pts.length - 1][0])}</text></svg></figure>`;
@@ -116,9 +116,9 @@
           <image href="charts/buoys/${encodeURIComponent(base.file)}" x="${base.col0}" y="${base.row0}" width="${base.col1 - base.col0}" height="${base.row1 - base.row0}" preserveAspectRatio="none"/>
           ${[85, 80, 75, 70].map(la => { const r = C * Math.tan((90 - la) * Math.PI / 360) / 25; return `<circle cx="154" cy="234" r="${r.toFixed(2)}" fill="none" stroke="#5d7389" stroke-width="${(u * .18).toFixed(3)}" opacity=".55"/>` + [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(q => `<text x="${(154 + q[0] * r * .7071).toFixed(2)}" y="${(234 + q[1] * r * .7071).toFixed(2)}" font-size="${(u * 3.2).toFixed(2)}" fill="#4a5b6a" text-anchor="middle">${la}°N</text>`).join(""); }).join("")}
           ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(lo => { const q = grid(60, lo); return `<line x1="154" y1="234" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#5d7389" stroke-width="${(u * .18).toFixed(3)}" opacity=".45"/>`; }).join("")}
-          ${others}<polyline fill="none" stroke="#e10600" stroke-width="${(u * 1.1).toFixed(3)}" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ")}"/>
-          <circle cx="${xy[0][0].toFixed(2)}" cy="${xy[0][1].toFixed(2)}" r="${(u * 1.4).toFixed(3)}" fill="#fff" stroke="#e10600" stroke-width="${(u * .6).toFixed(3)}"/>
-          <circle cx="${xy[xy.length - 1][0].toFixed(2)}" cy="${xy[xy.length - 1][1].toFixed(2)}" r="${(u * 2).toFixed(3)}" fill="#e10600" stroke="#13293d" stroke-width="${(u * .5).toFixed(3)}"/></svg>
+          ${others}<polyline fill="none" stroke="#f0502d" stroke-width="${(u * 1.1).toFixed(3)}" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ")}"/>
+          <circle cx="${xy[0][0].toFixed(2)}" cy="${xy[0][1].toFixed(2)}" r="${(u * 1.4).toFixed(3)}" fill="#fff" stroke="#f0502d" stroke-width="${(u * .6).toFixed(3)}"/>
+          <circle cx="${xy[xy.length - 1][0].toFixed(2)}" cy="${xy[xy.length - 1][1].toFixed(2)}" r="${(u * 2).toFixed(3)}" fill="#f0502d" stroke="#0e2233" stroke-width="${(u * .5).toFixed(3)}"/></svg>
           <figcaption>Open circle: ${day(g[0].date)}. Red dot: ${day(g[g.length - 1].date)}. Grey dots: the other buoys. Thin circles: every five degrees of latitude. The picture is ${Math.round(size * 25)} km wide; Greenland is towards the bottom.</figcaption></figure>`;
       }
       const temp = g.map(p => [p.date, p.ta != null ? p.ta : p.ts]);
@@ -126,7 +126,7 @@
         <p class="note"><b>${esc(b.name || "Buoy " + b.id)}</b> · number ${esc(b.id)}${b.type ? " · " + esc(b.type) : ""}${b.owner ? " · " + esc(b.owner) : ""}<br>
           ${g.length} daily positions from ${day(g[0].date)} to ${day(g[g.length - 1].date)}: ${Math.round(total)} km travelled, ${Math.round(dist(g[0], g[g.length - 1]))} km from where it started.
           ${b.active ? "" : `<br><span class="dot off"></span>Not heard from since ${day(b.last)}.`}</p>
-        <div class="sparks">${chart("Temperature", "°C", temp, "#e10600")}${chart("Air pressure", "hPa", g.map(p => [p.date, p.bp]), "#1d4f91")}${chart("Drift", "km a day", steps, "#2a7f62")}</div>
+        <div class="sparks">${chart("Temperature", "°C", temp, "#f0502d")}${chart("Air pressure", "hPa", g.map(p => [p.date, p.bp]), "#1d4f91")}${chart("Drift", "km a day", steps, "#2a7f62")}</div>
       </div></div>`;
     };
     const show = () => {

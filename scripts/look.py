@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """One look for our own charts: python ../scripts/look.py ../scripts/<script>.py runs a script unchanged and, just before a picture is saved,
   - sets the letters in Inter, the letters of the site (the package fonts-inter; without it nothing changes)
+  - changes the colours after the list in colours.py
   - writes dates as 22 Dec 2026 (not 22-Dec-2026), real minus signs, km², and CO₂, CH₄, N₂O, SF₆
 The season charts and the whole-year charts get it through sharp.py, the report cards directly (since 24 December 2026, with the OK of Freegrass)."""
 import re, runpy, sys
@@ -11,6 +12,8 @@ import matplotlib.font_manager as fm
 from matplotlib.figure import Figure
 from matplotlib.table import Table
 from matplotlib.text import Text
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import colours
 HAVE = any(f.name == "Inter" for f in fm.fontManager.ttflist)
 CHEM = {"CO2": "CO₂", "CH4": "CH₄", "N2O": "N₂O", "SF6": "SF₆"}
 def say(t):
@@ -28,7 +31,7 @@ def tidy(fig):
         if t and "$" not in t and (n := say(t)) != t: x.set_text(n)
 real = Figure.savefig
 def savefig(self, *a, **k):
-    tidy(self); return real(self, *a, **k)
+    tidy(self); colours.repaint(self); return real(self, *a, **k)
 Figure.savefig = savefig
 if __name__ == "__main__":
     print("[look]", "Inter" if HAVE else "no Inter here: the usual letters"); sys.argv = sys.argv[1:]; sys.path.insert(0, str(Path(sys.argv[0]).resolve().parent)); runpy.run_path(sys.argv[0], run_name="__main__")

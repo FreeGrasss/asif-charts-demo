@@ -104,7 +104,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - Scripts are run from inside `charts/` and write their output there (or in a subfolder of it).
 - **File names never change** (for example `NSIDC Extent 1.png`), so pages can always link to the latest version. Dates go in the chart title, not the file name.
 - Put the latest data date in the chart title, so stale data is always visible.
-- House style: title in bold dark blue `#13293d`, light blue plot background `#eaf3f8`, dashed grid, current year in red `#e10600`, credit line in small italics. Save at `dpi=150` with a white background.
+- House style: title in bold. The colours are changed for all charts at once by `scripts/colours.py`, which `look.py` calls just before a picture is saved (Freegrass, 24 Dec 2026): paper `#f7fafc`, ink `#0e2233`, blue for the past (light is long ago, dark is recent), last year gold `#d99a00`, this year and only this year orange-red `#f0502d`. So a new script may use the old names (`#eaf3f8`, `#13293d`, `#e10600`, `#9fb7c6`); charts drawn in the page use the new ones. Never use a colour of the list inside a map or colour strip (`imshow`): only the key would change. Credit line in small italics. Save at `dpi=150` with a white background.
 - A script must never crash the run: catch download errors, print a clear message, and keep the previous output.
 - If a source refuses automatic downloads, stop and say so. Don't work around it.
 

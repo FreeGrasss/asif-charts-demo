@@ -3,6 +3,18 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "New colours for all charts",
+    "note": "The background is almost white, blue is for the past, last year is gold, and only this year is a warm orange-red.",
+    "more": "Light blue is long ago and dark blue is recent, so you see the decades go by. The pictures are drawn again one by one, so for half an hour you may see both sets of colours.",
+    "page": "charts.html"
+   },
+   {
+    "what": "Choose your own dates for the weather films",
+    "note": "Under Period you find Choose the dates: any piece of the last thirty days.",
+    "more": "The page remembers your dates in your own browser. Today at a glance also has a new number: how many days until the Sun comes back at the North Pole, or goes down.",
+    "page": "weather.html"
+   },
+   {
     "what": "Look back at the weather of the last month",
     "note": "With Period on the weather page you play the last week, two weeks or whole month, for all films of the Arctic and Antarctica.",
     "more": "The films of the past have a picture for every hour and are made once a day. You see the storms come and go, and the edge of the ice move.",

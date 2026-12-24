@@ -8,8 +8,8 @@
     const L = land[s.region], north = s.region === "Arctic", rad = Math.PI / 180, k = 100 / Math.tan((90 - L.edge) / 2 * rad);
     const at = (lat, lon) => { const q = k * Math.tan((90 - Math.abs(lat)) / 2 * rad), a = (north ? lon + 45 : lon) * rad; return [q * Math.sin(a), (north ? 1 : -1) * q * Math.cos(a)]; };
     const xy = (lat, lon) => at(lat, lon).map(v => v.toFixed(1)), circle = k * Math.tan((90 - 66.56) / 2 * rad), [x, y] = xy(s.lat, s.lon), clip = "stc" + Math.random().toString(36).slice(2, 8);
-    return `<svg class="st-where" viewBox="-101 -101 202 202" role="img" aria-label="Map: ${s.name}, ${s.place}"><clipPath id="${clip}"><circle r="100"/></clipPath><g clip-path="url(#${clip})"><circle r="100" fill="#d3e6f2"/><path d="${L.path}" fill="#fff" stroke="#9fb7c6" stroke-width=".5"/><circle r="${circle.toFixed(1)}" fill="none" stroke="#7fa3ba" stroke-width=".6" stroke-dasharray="3 2.5"/>
-      ${all.filter(q => q.region === s.region && q !== s).map(q => { const [a, b] = xy(q.lat, q.lon); return `<circle cx="${a}" cy="${b}" r="1.5" fill="#8fb4cb"/>`; }).join("")}${LABELS[s.region].map(([n, la, lo]) => { const [a, b] = xy(la, lo); return n === "Pole" ? `<path d="M-2.5 0H2.5M0 -2.5V2.5" stroke="#4a6075" stroke-width=".8"/><text x="4" y="2.2">Pole</text>` : `<text x="${a}" y="${b}" text-anchor="middle">${n}</text>`; }).join("")}</g><circle r="100" fill="none" stroke="#9fb7c6"/><circle cx="${x}" cy="${y}" r="8" fill="#e10600" opacity=".22"/><circle cx="${x}" cy="${y}" r="3.6" fill="#e10600" stroke="#fff" stroke-width="1"/></svg>`; };
+    return `<svg class="st-where" viewBox="-101 -101 202 202" role="img" aria-label="Map: ${s.name}, ${s.place}"><clipPath id="${clip}"><circle r="100"/></clipPath><g clip-path="url(#${clip})"><circle r="100" fill="#d3e6f2"/><path d="${L.path}" fill="#fff" stroke="#c0d2df" stroke-width=".5"/><circle r="${circle.toFixed(1)}" fill="none" stroke="#7fa3ba" stroke-width=".6" stroke-dasharray="3 2.5"/>
+      ${all.filter(q => q.region === s.region && q !== s).map(q => { const [a, b] = xy(q.lat, q.lon); return `<circle cx="${a}" cy="${b}" r="1.5" fill="#8fb4cb"/>`; }).join("")}${LABELS[s.region].map(([n, la, lo]) => { const [a, b] = xy(la, lo); return n === "Pole" ? `<path d="M-2.5 0H2.5M0 -2.5V2.5" stroke="#4a6075" stroke-width=".8"/><text x="4" y="2.2">Pole</text>` : `<text x="${a}" y="${b}" text-anchor="middle">${n}</text>`; }).join("")}</g><circle r="100" fill="none" stroke="#c0d2df"/><circle cx="${x}" cy="${y}" r="8" fill="#f0502d" opacity=".22"/><circle cx="${x}" cy="${y}" r="3.6" fill="#f0502d" stroke="#fff" stroke-width="1"/></svg>`; };
   fetch("charts/stations/stations.json", { cache: "no-store" }).then(r => r.json()).then(async d => {
     await Promise.race([landed, new Promise(ok => setTimeout(ok, 2500))]);
     const all = d.stations, live = all.filter(s => s.now != null);
@@ -74,7 +74,7 @@
     const silent = s => !s.late && s.now == null && (!s.last_report || utc(d.newest_report) - utc(s.last_report) > 864e5);
     const since = s => s.last_report ? "silent since " + new Date(utc(s.last_report)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "not heard from yet";
     // --- one station: its last days, its last twelve months and its whole record, from the files the site keeps
-    const DAY = 864e5, RED = "#e10600", NAVY = "#13293d", dir_ = "charts/stations/";
+    const DAY = 864e5, RED = "#f0502d", NAVY = "#0e2233", dir_ = "charts/stations/";
     let files = null;
     const csv = f => fetch(dir_ + f + ".csv", { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f); return r.text(); }).then(x => {
       const by = {};
@@ -91,10 +91,10 @@
       const pad = Math.max(.5, (hi - lo) * .05); lo -= pad; hi += pad;
       const step = [.5, 1, 2, 5, 10, 20].find(q => (hi - lo) / q <= 6) || 25;
       const X = x => (L + (x - o.x0) / (o.x1 - o.x0) * (R - L)).toFixed(1), Y = v => (B - (v - lo) / (hi - lo) * (B - T)).toFixed(1);
-      let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#eaf3f8"/>`;
-      if (o.band && o.band.length) g += `<polygon fill="#b9dbea" points="${o.band.map(b => X(b[0]) + "," + Y(b[2])).concat(o.band.slice().reverse().map(b => X(b[0]) + "," + Y(b[1]))).join(" ")}"/>`;
+      let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f7fafc"/>`;
+      if (o.band && o.band.length) g += `<polygon fill="#cfe0ec" points="${o.band.map(b => X(b[0]) + "," + Y(b[2])).concat(o.band.slice().reverse().map(b => X(b[0]) + "," + Y(b[1]))).join(" ")}"/>`;
       for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
-        g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#5b1a8c" : "#b8c7d2"}" stroke-width=".7" stroke-dasharray="3 3"/><text x="${L - 4}" y="${+Y(v) + 3}" text-anchor="end">${(v < -1e-9 ? "−" : "") + Math.abs(v).toFixed(step < 1 ? 1 : 0)}</text>`;
+        g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#7a5bd0" : "#b8c7d2"}" stroke-width=".7" stroke-dasharray="3 3"/><text x="${L - 4}" y="${+Y(v) + 3}" text-anchor="end">${(v < -1e-9 ? "−" : "") + Math.abs(v).toFixed(step < 1 ? 1 : 0)}</text>`;
       o.ticks.forEach(k => { g += `<line x1="${X(k[0])}" x2="${X(k[0])}" y1="${T}" y2="${B}" stroke="#b8c7d2" stroke-width=".7" stroke-dasharray="3 3"/><text x="${X(k[0])}" y="${H - 6}" text-anchor="middle">${k[1]}</text>`; });
       o.lines.forEach(l => {                                // a line breaks where data is missing
         let part = []; const parts = [part];
@@ -142,7 +142,7 @@
         for (let x = from; x <= today + DAY; x += DAY) { if (has) { const q = n[doy(x)]; band.push([x, q[1], q[2]]); mean.push([x, q[0]]); } if (new Date(x).getUTCDate() === 1) ticks.push([x, say(x, { day: undefined })]); }
         const lines = [{ pts: days, colour: RED, w: 1.6, gap: DAY }, { pts: dot, colour: RED, w: 1, gap: DAY, big: true }];
         if (has) lines.unshift({ pts: mean, colour: NAVY, w: 1.2, gap: Infinity });
-        out.push(plot("The last twelve months, day by day", mark(RED, "daily mean, °C") + (dot.length ? `<i class="dot now"></i>last 24 hours: ${t(dot[0][1])} °C` : "") + (has ? mark(NAVY, "normal 1991-2020") + mark("#b9dbea", "four days in five", true) : ""),
+        out.push(plot("The last twelve months, day by day", mark(RED, "daily mean, °C") + (dot.length ? `<i class="dot now"></i>last 24 hours: ${t(dot[0][1])} °C` : "") + (has ? mark(NAVY, "normal 1991-2020") + mark("#cfe0ec", "four days in five", true) : ""),
           { wide: true, x0: from, x1: today + DAY, ticks: window.innerWidth <= 760 ? ticks.filter((k, i) => i % 2 === 0) : ticks, band, lines }));
         const last = days.length ? days[days.length - 1][0] : 0;
         if (today - last > 4 * DAY) notes.push(days.length ? `The daily values stop on ${say(last, { month: "long" })}: nothing newer has been published yet.` : s.late ? `The daily values stop on ${say(Date.parse(s.last_day), { month: "long", year: "numeric" })}.` : "No daily values of the past year could be found for this station yet; the site builds up its own.");

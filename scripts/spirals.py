@@ -26,7 +26,7 @@ import pandas as pd
 import history
 
 OUT = Path("spirals")
-INK, BG, GRID, RED, ORANGE = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600", "#d98c1f"
+INK, BG, GRID, RED, ORANGE = "#13293d", "#f7fafc", "#d5e1ea", "#f0502d", "#d98c1f"
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 CO2 = "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv"
 
