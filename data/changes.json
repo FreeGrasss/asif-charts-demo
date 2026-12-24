@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-25",
+  "items": [
+   {
+    "what": "A card for every weather station on the map",
+    "note": "Click a station: first its numbers, and with a second click its charts, forecast and records.",
+    "more": "The card shows the temperature now, the last 24 hours, what is normal for the date, and how warm this month and this year are so far. The name of a station can be clicked too, not only its dot. The compass has moved to the bar at the bottom, beside the value under your mouse.",
+    "page": "weather.html#temp/-45,90,1.25/72/air-spots"
+   }
+  ]
+ },
+ {
   "date": "2026-12-24",
   "items": [
    {

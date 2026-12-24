@@ -1,0 +1,36 @@
+name: Films for YouTube (by hand)
+# Draws four films with the weather map of the site itself (scripts/film.py), puts them on the branch "films" to download, and uploads them when the YouTube keys are there (scripts/youtube.py).
+on:
+  workflow_dispatch:
+    inputs:
+      upload: { description: "Upload to YouTube too", type: boolean, default: false }
+concurrency: { group: films, cancel-in-progress: true }
+permissions: { contents: write }
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { film: [storms, jet, river, vortex] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q playwright && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)); sudo apt-get install -y -qq fonts-inter >/dev/null || true
+      - run: mkdir out && cd out && python ../scripts/film.py ${{ matrix.film }} 1920 1080 480 24 mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "film-${{ matrix.film }}", path: out, retention-days: 3 }
+  keep:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: films, merge-multiple: true, pattern: "film-*" }
+      - if: inputs.upload
+        env: { YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}", YT_PRIVACY: "${{ vars.YT_PRIVACY }}" }
+        run: python3 scripts/youtube.py films
+      - run: |
+          cd films && ls -la && git init -q -b films && git add -A
+          git -c user.name=films -c user.email=actions@github.com commit -qm "The newest films"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" films
