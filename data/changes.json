@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The value under your mouse, on the weather map",
+    "note": "A small label goes along with the mouse, and keeps counting while the weather passes by.",
+    "more": "Hold the mouse still on one place and watch a storm go over it. The label is framed, so you can read it on every colour, and it no longer hides behind the menu in full screen. On a phone it shows after a tap.",
+    "page": "weather.html"
+   },
+   {
     "what": "The weather stations on the weather map",
     "note": "Switch them on, and see what the thermometers say now. A click opens the station.",
     "more": "Our 69 stations around the Arctic and on Antarctica. A coloured dot is a thermometer that reported today, in the colours of the temperature map, so you can see at once whether the model agrees. An open dot is a station whose numbers come in later.",
