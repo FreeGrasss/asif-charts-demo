@@ -1,39 +1,29 @@
-name: HYCOM volume backfill (one-time)
-
+name: HYCOM history (by hand)
+# Long jobs at the Navy's slow server, started by hand: the ice export through the straits since August 2024 (scripts/export.py), and the ice volume of
+# every day again (scripts/hycom_redo.py). Both go on where they stopped; the results are saved on a branch of their own (hycom-history), not on the site.
 on:
   workflow_dispatch:
-    inputs:
-      days:
-        description: "How many missing days to compute"
-        default: "1000"
-
 permissions:
   contents: write
-
-concurrency:
-  group: hycom-backfill
-  cancel-in-progress: false
-
+concurrency: { group: hycom-backfill, cancel-in-progress: false }
 jobs:
-  backfill:
+  history:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pandas numpy matplotlib xarray netCDF4
-      - name: Compute missing days
+        with: { python-version: "3.12" }
+      - run: pip install -q pandas numpy matplotlib xarray netCDF4
+      - name: What was done before
+        run: git fetch -q origin hycom-history && git checkout FETCH_HEAD -- charts/export/daily.csv charts/volume/hycom_fixed.csv || echo "a fresh start"
+      - name: Work, and save every 25 minutes
         working-directory: charts
-        env:
-          HYCOM_BACKFILL: ${{ github.event.inputs.days }}
-        run: timeout 330m python ../scripts/hycom.py || echo "::warning::stopped early, the table keeps what was done"
-      - name: Save
         run: |
-          git config user.name "asif-charts-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add charts/volume/hycom_backfill.csv
-          git diff --cached --quiet || git commit -m "HYCOM volume backfill"
-          git pull --rebase
-          git push
+          git config user.name "asif-charts-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for n in 1 2 3 4 5 6 7 8 9 10 11; do
+            timeout 30m python ../scripts/hycom_redo.py --redo 9 2>&1 | tail -4 | tee redo.log || true
+            python ../scripts/export.py --history 16 2>&1 | grep -v "^curl\|^$" | tail -30 | tee export.log || true
+            cd ..; git add -f charts/export/daily.csv charts/volume/hycom_fixed.csv charts/redo.log charts/export.log 2>/dev/null || true; git commit -qm "HYCOM history, part $n" || true; git push -q -f origin HEAD:hycom-history || true; cd charts
+            grep -q complete redo.log && grep -q complete export.log && exit 0
+          done
