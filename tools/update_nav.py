@@ -27,6 +27,7 @@ MENU = [
         ("Arctic temperature", "temperature.html"),
         ("Snow &amp; Greenland", "snow.html"),
         ("Climate", None),
+        ("World temperature", "world.html"),
         ("Greenhouse gases", "climate.html"),
         ("Climate history", "history.html"),
     ]),

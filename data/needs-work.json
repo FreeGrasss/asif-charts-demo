@@ -92,7 +92,7 @@
     {
      "name": "Sea surface temperature anomaly",
      "was": "NOAA PSL",
-     "now": "climate.html",
+     "now": "world.html",
      "note": "NOAA's map, plus our own world ocean temperature chart."
     },
     {

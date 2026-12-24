@@ -161,7 +161,7 @@ def other():
         out.append(hl(85 if s["rank_warm"] == 1 else 70, "Ocean",
                       f"World ocean surface: {rank_words(s['rank_warm'], 'warmest')} for this date{SINCE}",
                       f"{s['value']:.2f} °C (60°S-60°N) on {words_date(s['date'])}, {s['anomaly']:+.2f} °C compared with 1991-2020 (NOAA OISST).",
-                      "climate.html", s["date"], "charts/other/SST%20World.png"))
+                      "world.html", s["date"], "charts/other/SST%20World.png"))
     sn = st.get("snow") or {}
     if isinstance(sn, dict) and sn.get("month_rank_low") and (sn["month_rank_low"] <= 5 or sn["month_rank_low"] > sn["month_years"] - 3):
         low = sn["month_rank_low"] <= 5
@@ -213,7 +213,7 @@ def ocean_enso():
     if na.get("rank_warm") == 1:
         out.append(hl(80, "Ocean", f"North Atlantic: the warmest sea surface for this date{SINCE}",
                       f"{na['sst']:.2f} °C on {words_date(na['date'])}, {na['anomaly']:+.2f} °C compared with 1991-2020, out of {na['years']} years (NOAA OISST).",
-                      "climate.html", na["date"], "charts/climate/North%20Atlantic%20SST.png"))
+                      "world.html", na["date"], "charts/climate/North%20Atlantic%20SST.png"))
     return out
 
 
@@ -226,7 +226,7 @@ def climate():
         out.append(hl(80 if g["rank_warm"] == 1 else 65, "Climate",
                       f"Global air temperature: {rank_words(g['rank_warm'], 'warmest')} for this date{SINCE}",
                       f"{g['value']:.2f} °C on {words_date(g['date'])}, {g['anomaly']:+.2f} °C compared with 1991-2020 (ERA5).",
-                      "climate.html", g["date"], "charts/climate/Global%20temp.png"))
+                      "world.html", g["date"], "charts/climate/Global%20temp.png"))
     c = st.get("co2") or {}
     if c.get("daily"):
         out.append(hl(45, "Climate", f"CO2 at Mauna Loa: {c['daily']:.1f} ppm",

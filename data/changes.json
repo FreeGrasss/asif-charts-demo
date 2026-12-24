@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "New page: World temperature",
+    "note": "The air and the oceans of the whole Earth have a page of their own. They stood at the bottom of Greenhouse gases.",
+    "more": "It is in the menu under Charts, Climate. Greenhouse gases is only about the gases now. The number World sea surface on the front page led to the snow page by mistake; it leads here now.",
+    "page": "world.html"
+   },
+   {
     "what": "All pages looked over",
     "note": "Links in the dark titles that you could not read, tables that were cut off, half-empty rows, dates and minus signs written in different ways: made the same on every page.",
     "more": "Every page was looked at on a computer and on a phone. A chart that stood alone beside an empty half now has the whole width, dates are written as 22 Dec 2026 everywhere, and the front page and the weather page count the same weather stations.",

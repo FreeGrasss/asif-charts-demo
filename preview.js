@@ -23,7 +23,7 @@ window.filePreview = (() => {
     const s = c.match(/^(.+)_(extent|area)_km2$/); if (s) return [s[1].split("_").map(w => w === "of" ? w : w[0].toUpperCase() + w.slice(1)).join(" ") + ", " + s[2], KM, ""]; return [c, "", ""]; };
   const PAGE = [[/^records\/arctic/, "charts.html", "Daily extent and area"], [/^records\/ant/, "antarctica.html", "Antarctica"], [/^records\/glo/, "global.html", "Global sea ice"], [/^more\//, "charts.html", "Daily extent and area"], [/^history\//, "history.html", "Climate history"],
     [/^regional\//, "regional.html", "Regional seas"], [/^(volume\/|thickness\/|PIOMAS)/, "volume.html", "Volume and thickness"], [/^iceage\//, "maps.html", "Ice maps"], [/^ERA5/, "temperature.html", "Arctic temperature"], [/^other\/(snow)/, "snow.html", "Snow and Greenland"], [/^other\/ao/, "weather.html#ao", "Weather"],
-    [/^climate\/(oni|nino)/, "enso.html", "El Niño and La Niña"], [/^(climate\/|other\/sst)/, "climate.html", "Greenhouse gases"], [/^stations\//, "weather.html#stations", "Station temperatures"]];
+    [/^climate\/(oni|nino)/, "enso.html", "El Niño and La Niña"], [/^(climate\/(ERA5|north)|other\/sst)/, "world.html", "World temperature"], [/^climate\//, "climate.html", "Greenhouse gases"], [/^stations\//, "weather.html#stations", "Station temperatures"]];
   const show = v => { if (v === "" || v == null) return "–"; if (!isFinite(+v)) return esc(v); const a = Math.abs(+v); return (+v).toLocaleString("en-GB", { maximumFractionDigits: a >= 1000 ? 0 : a >= 100 ? 1 : 2 }).replace("-", "−"); };
   const day = (t, o) => new Date(t).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }, o));
 
