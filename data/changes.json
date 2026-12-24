@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Borders of the seas on the HYCOM maps",
+    "note": "With Lines, under the map, you choose what lies over it: the circles of latitude, nothing, or the borders of the seas from one of the five masks.",
+    "more": "The five masks are those of the regional page: Cryosphere Today, NSIDC 2007 and 2023, MASIE and the official limits. The borders also come along in the picture and the GIF.",
+    "page": "hycom.html"
+   },
+   {
     "what": "A tidier menu for HYCOM, with the speed in it",
     "note": "Period, speed and forecast stand on one line now, and in full screen they are rows in the menu.",
     "more": "All periods are in one list: the latest days at the top, the months and the melting season below. In full screen, with the menu closed, a small speed button stays beside the slider.",
