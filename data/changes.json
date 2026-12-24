@@ -10,8 +10,8 @@
    },
    {
     "what": "The value under your mouse, on the weather map",
-    "note": "A framed label in the corner, which keeps counting while the weather passes by.",
-    "more": "Hold the mouse still on one place and watch a storm go over it. You can read the label on every colour now, and it no longer hides behind the menu in full screen. Do you want it next to your mouse instead? There is a switch in the menu, and your browser remembers it. On a phone it shows after a tap.",
+    "note": "It stands next to the scale now, and keeps counting while the weather passes by.",
+    "more": "Hold the mouse still on one place and watch a storm go over it. You can read it on every colour, and it no longer hides behind the menu in full screen. Do you want it next to your mouse instead? There is a switch in the menu, and your browser remembers it. On a phone it shows after a tap.",
     "page": "weather.html"
    },
    {
