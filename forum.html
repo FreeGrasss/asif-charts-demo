@@ -6,7 +6,7 @@
 <title>Forum search | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Search every thread of the Arctic Sea Ice Forum by title, see the most read and most discussed ones, and the newest posts.">
-<link rel="stylesheet" href="style.css?v=20261225h">
+<link rel="stylesheet" href="style.css?v=20261225i">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
 </header>
 
 <main>
-  <div class="paper-tools ff-find"><input type="search" id="find" placeholder="What are you looking for?" aria-label="Search the forum" autofocus></div>
+  <div class="paper-tools ff-find"><input type="search" id="find" placeholder="What are you looking for?" aria-label="Search the forum"></div>
   <nav class="tabs" id="views"></nav>
   <div class="tc-chips" id="boards" style="margin-top:.6rem"></div>
   <p class="feed-src" id="count"></p>
@@ -36,6 +36,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 <script>
+  if (matchMedia("(hover: hover)").matches) document.getElementById("find").focus({ preventScroll: true });      // not on a phone: the keyboard would cover half the page
   const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])), $ = id => document.getElementById(id), STEP = 30, FORUM = "https://forum.arctic-sea-ice.net/index.php/";
   const num = n => n.toLocaleString("en-GB"), day = t => t ? new Date(t.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000); return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) === 1 ? "yesterday" : Math.round(m / 1440) + " days ago"; };
@@ -89,6 +90,6 @@
     show();
   });
 </script>
-<script src="lightbox.js?v=10"></script>
+<script src="lightbox.js?v=11"></script>
 </body>
 </html>

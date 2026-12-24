@@ -6,7 +6,7 @@
 <title>Why the numbers differ | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
-<link rel="stylesheet" href="style.css?v=20261225h">
+<link rel="stylesheet" href="style.css?v=20261225i">
 </head>
 <body>
 
@@ -241,6 +241,6 @@
       return `<p class="df-lead"><b>${LONG[+v.month.slice(5) - 1]} ${v.month.slice(0, 4)}: the days behind the mean.</b> The model had ${Math.abs(Math.round((v.hycom - v.satellite) / v.satellite * 100))}% ${v.hycom < v.satellite ? "less" : "more"} ice than the satellites saw.</p><table class="data plain df-in"><thead><tr><th>Day</th><th class="num">Satellites</th><th class="num">HYCOM</th><th class="num">Difference</th></tr></thead><tbody>${v.list.map(q => `<tr><td>${day(q[0])}</td><td class="num">${q[1].toFixed(1)}</td><td class="num">${q[2].toFixed(1)}</td><td class="num">${sign(q[2] - q[1], 1)}</td></tr>`).join("")}</tbody></table><p class="feed-src">In 1000 km³. Only days that both have a value for. The satellite value of a day is made from the measurements of about a week.</p><p class="ck-links"><a href="volume.html#measured">Thickness and volume from space →</a> <a href="hycom.html">The HYCOM maps →</a></p>`; });
   }).catch(() => { document.querySelector("#df-now tbody").innerHTML = '<tr><td colspan="3">The numbers are being made. Check back soon.</td></tr>'; });
 </script>
-<script src="lightbox.js?v=10"></script>
+<script src="lightbox.js?v=11"></script>
 </body>
 </html>

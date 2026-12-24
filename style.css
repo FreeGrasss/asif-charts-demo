@@ -748,3 +748,4 @@ header p:not(.credit) a { color: #bfe6f7; text-decoration: underline; text-under
 .grid .card table.data.plain th, .grid .card table.data.plain td { padding-left: .35rem; padding-right: .35rem; }
 footer { max-width: 900px; margin: 0 auto; }
 .odd { color: #8a97a3; cursor: help; }
+@media (max-width: 760px) { #ck-table td:first-child { min-width: 10.5rem; } }

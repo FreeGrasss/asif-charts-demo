@@ -6,7 +6,7 @@
 <title>Regional seas | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice extent and area for every sea: Beaufort, Chukchi, Laptev, Kara, Barents and more. Updated daily from NSIDC and OSI SAF.">
-<link rel="stylesheet" href="style.css?v=20261225h">
+<link rel="stylesheet" href="style.css?v=20261225i">
 </head>
 <body>
 
@@ -65,7 +65,7 @@
   const SRC = { nsidc: { prefix: "", status: "regional_status.json", label: "Source: NSIDC Sea Ice Index v4, regional data", overview: "Regional overview.png" },
                 osi:   { prefix: "OSI ", status: "regional_status_osi.json", label: "Source: EUMETSAT OSI SAF Sea Ice Index v3, regional data", overview: "Regional overview OSI.png" } };
   const enc = s => "charts/regional/" + encodeURIComponent(s);
-  const rk = m => !m ? "" : m.rank == null ? "fully ice-covered, as every year on this date" : `${m.rank === 1 ? "lowest" : "#" + m.rank + " lowest"} of ${m.years} years`;
+  const rk = m => !m ? "" : m.rank == null ? "fully ice-covered, as every year on this date" : `${m.rank === 1 ? "lowest" : m.rank + (m.rank % 100 >= 11 && m.rank % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][m.rank % 10] || "th") + " lowest"} of ${m.years} years`;
   let src = new URLSearchParams(location.search).get("source") === "osi" ? "osi" : "nsidc", list = [], current = null;
   function show(r) {
     current = r.id;
@@ -93,6 +93,6 @@
   document.querySelectorAll("#src-tabs .tab").forEach(b => b.onclick = () => { src = b.dataset.src; load(); });
   load();
 </script>
-<script src="lightbox.js?v=10"></script>
+<script src="lightbox.js?v=11"></script>
 </body>
 </html>

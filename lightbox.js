@@ -1,5 +1,7 @@
 // 2026-12-23 23:09 UTC becomes 23 Dec 2026, 23:09 UTC, the same everywhere on the site
 window.niceTime = t => String(t).trim().replace(/(\d{4})-(\d\d)-(\d\d)( (\d\d:\d\d))?/g, (_, y, m, d, x, h) => `${+d} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[m - 1]} ${y}${h ? ", " + h : ""}`);
+// British dates say "Sept", our charts and this site say Sep, like every other month of three letters
+{ const say = Date.prototype.toLocaleDateString; Date.prototype.toLocaleDateString = function (...a) { return say.apply(this, a).replace(/\bSept\b/, "Sep"); }; }
 (function () {
   // Click any chart or map to see it large, as large as fits the screen. The same controls as the animations (player.js): the wheel
   // or the buttons zoom, dragging moves the picture, a double click leaves the zoom and then goes full screen. Arrows (buttons, keyboard or swipe) move to the previous/next image.
