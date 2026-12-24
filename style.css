@@ -529,13 +529,10 @@ html { scroll-padding-top: 1rem; }
 .wx-small button:hover { border-color: var(--accent); } .wx-small button[aria-pressed="true"] { border-color: #f0502d; box-shadow: 0 0 0 1px #f0502d; }
 @media (max-width: 600px) { .wx-small { grid-template-columns: repeat(3, 1fr); gap: .5rem; } .wx-small button { font-size: .72rem; } .wx-small span { padding: .3rem .4rem 0; } }
 
-/* the menu at the very top of the header, in its own light colour (Freegrass, 23 Dec 2026) */
-header { padding-top: 6.4rem; }
-header > div:has(> .site-nav) { position: absolute; top: .9rem; left: 0; right: 0; padding: 0 .8rem; z-index: 5; }
+/* the menu under the title and the text, in its own light colour (Freegrass, 24 Dec 2026; the day before it stood at the very top) */
+header { padding-top: 3.2rem; padding-bottom: 6rem; }
+header > div:has(> .site-nav) { position: relative; z-index: 6; margin-top: 1.7rem; }
 header .site-nav { margin-top: 0; }
-@media (max-width: 900px) { header { padding-top: 9.2rem; } }
-@media (max-width: 600px) { header { padding-top: 11.4rem; } }
-@media (min-width: 880px) { header { padding-top: 6.4rem; } }
 /* HYCOM: the map with the previews beside it, and the colours below */
 .hy-pair { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto 1fr; gap: 1rem 1.1rem; align-items: start; } .hy-pair > .hy-box { grid-row: 1 / 3; } .hy-side .tabs { margin: 0 0 .8rem; }
 .hy-box .intro { margin: .8rem .1rem .3rem; font-size: .95rem; } .hy-box .feed-src { margin: 0 .1rem; }
@@ -818,3 +815,5 @@ footer { max-width: 900px; margin: 0 auto; }
 .se-grid .big { cursor: default; position: relative; padding: 1rem 1.1rem 1.1rem; display: block; } .se-grid .big:hover { border-color: var(--line); } .se-grid .big > b { font-size: 1.25rem; } .se-grid .big > span { font-size: .9rem; } .se-shut { position: absolute; right: .9rem; top: .9rem; width: 2rem; height: 2rem; border: 0; border-radius: 50%; background: #edf3f7; color: var(--ink); font-size: 1.2rem; line-height: 1; cursor: pointer; } .se-shut:hover { background: #dce8f0; }
 .se-read { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; margin: .5rem 0 .4rem; font-size: .92rem; min-height: 1.5em; } .se-grid .se-read b { display: inline; font-size: inherit; } .se-grid .se-read span { display: inline; font-size: inherit; margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; } .se-read i { display: inline-block; width: .9rem; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: .35rem; } .se-draw { min-height: 10rem; touch-action: pan-y; }
 .se-sets { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; margin: .8rem 0 .5rem; font-size: .9rem; } .se-sets select { font: inherit; font-weight: 600; color: var(--ink); background: #edf3f7; border: 0; border-radius: 9px; padding: .4rem .6rem; margin-left: .4rem; cursor: pointer; } .se-grid .se-sets span { display: inline; margin: 0; font-size: .88rem; } .se-years { display: flex; flex-wrap: wrap; gap: .15rem; } .se-years button { font: 500 .85rem/1 inherit; font-family: inherit; border: 0; border-radius: 7px; background: none; color: var(--ink-soft); padding: .38rem .5rem; cursor: pointer; } .se-years button[aria-pressed="false"]:hover { background: #edf3f7; color: var(--ink); } @media (pointer: coarse) { .se-years button { padding: .55rem .6rem; } }
+.wx-edge i { display: inline-block; width: 1.4rem; height: 4px; border-radius: 2px; background: #ff40c7; margin-right: .45rem; vertical-align: 3px; } .wx-edge { font-size: .88rem; } .wx-flat { margin: 0; font-size: .82rem; color: #9fb4c4; } .wx-flat a { color: #8fd0ee; }
+#moving .gl-marks [data-mark="ice"][aria-pressed="true"]::before { background: #ff40c7; border-color: #ff40c7; }

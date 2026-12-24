@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "What the pink line is",
+    "note": "Beside the weather films it now says so: it is the edge of the ice.",
+    "more": "It was only explained under one of the films. On the flat map you can switch the line on and off, in the films it is part of the picture.",
+    "page": "weather.html"
+   },
+   {
     "what": "All seas at a glance: compare a sea with any year",
     "note": "Click a sea, and light up the years you want in the large chart.",
     "more": "Until now the large chart only had this year and the average. Now it opens with 2012, 2020 and last year, every other year is a click away, and a list has ready-made choices such as the lowest on this date or the lowest per decade. The numbers of the day under your pointer stand above the chart. It works for all four sources and all five masks, and your years stay when you open another sea.",

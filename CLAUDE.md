@@ -117,7 +117,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - Use the existing CSS classes (`card`, `grid`, `wide`, `panel-head`, `intro`, `links`, `feed`, `cta`, `btn`). Add new styles to `style.css`, not inline.
 - After changing `style.css`, bump the version in `style.css?v=...` on every page, so browsers load the new file.
 - **The menu goes by subject** (24 Dec 2026): Sea ice, Weather, Climate, News & research, More. Freegrass asked for order: "I can build all the parts, but putting them together is hard. So you do it." So: one place for everything, nothing on two pages (link to it instead), and a new part goes on the page of its subject, not on the front page.
-- The menu stands at the very top of the header, in a light see-through colour, and scrolls away with the page (Freegrass, 23 Dec 2026, after trying it under the title, floating and dark).
+- The menu stands under the title and the text again, above the wave (Freegrass, 24 Dec 2026, a try: he goes back and forth on this. At the very top, in the flow, floating and dark were all tried; the two versions are in the history of `style.css`).
 - After adding a page, add it to the menu list in `tools/update_nav.py` and run `python3 tools/update_nav.py`.
 - Buttons are small and quiet (Freegrass, 24 Dec 2026: "large and ugly" before): `.tabs` with `.tab` is one soft bar in which only the chosen one lights up; no boxes with borders around single choices. The rules are the last block of `style.css`.
 - No buttons at the top of a page that jump to its parts: tried on the Antarctica page on 22 Dec 2026, Freegrass did not like them.
