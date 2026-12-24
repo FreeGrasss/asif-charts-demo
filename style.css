@@ -775,4 +775,4 @@ footer { max-width: 900px; margin: 0 auto; }
 
 /* the weather films: which Pole, and which days */
 .wx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 .8rem; } .wx-bar .tabs { margin: 0; }
-.wx-when { font-size: .82rem; color: var(--muted, inherit); } .wx-when select { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: .25rem .4rem; }
+.wx-when { display: flex; flex-wrap: wrap; gap: .4rem .5rem; font-size: .82rem; color: var(--muted, inherit); } .wx-when label { white-space: nowrap; } .wx-when select { font: inherit; font-weight: 600; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: .25rem .4rem; }
