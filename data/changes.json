@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Charts made: the first time counts",
+    "note": "The line above the season charts says when the newest day was in our charts for the first time.",
+    "more": "The charts are drawn again every few hours, and the time jumped along with that, so a chart that was there early in the morning seemed to be made just now.",
+    "page": "charts.html"
+   },
+   {
     "what": "The globe is out of the menu",
     "note": "The site is about the ice, and the globe took it a step too far for now.",
     "more": "The page still works for who kept the link, and nothing is thrown away. The weather films, HYCOM and the map of the Arctic stay where they are.",

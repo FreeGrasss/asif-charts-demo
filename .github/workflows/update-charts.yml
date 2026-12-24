@@ -108,6 +108,7 @@ jobs:
           date -u +"%Y-%m-%d %H:%M UTC" > updated.txt
           cp updated.txt season_updated.txt
           python ../scripts/arrivals.py || echo "::warning::Release times failed"
+          python ../scripts/arrivals.py --made || echo "::warning::Release times failed"
 
       - name: Find highlights
         working-directory: charts

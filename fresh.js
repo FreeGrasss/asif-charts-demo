@@ -1,6 +1,6 @@
 // How fresh the season charts are, on the front page and on charts.html: a line above them with
 // the newest day of the open one and when the charts were made. The day comes from the report of the series (second line), the time
-// from charts/season_updated.txt, which every update writes. arrivals(): the table of when the institutes bring out new data, from
+// from "made" in data/arrivals.json: when that day was in our charts for the first time (if it is not known, charts/season_updated.txt). arrivals(): the table of when the institutes bring out new data, from
 // data/arrivals.json (scripts/arrivals.py).
 window.freshness = (() => {
   const day = d => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
@@ -20,6 +20,7 @@ window.freshness = (() => {
       const when = t => { const x = new Date(t), now = new Date(), away = Math.round((new Date(x.toDateString()) - new Date(now.toDateString())) / 864e5); return away === 0 ? "today" : away === -1 ? "yesterday" : away === 1 ? "tomorrow" : "on " + short(t); };
       const src = a && Object.keys(a).find(k => name.startsWith(k)), v = src && a[src], m = v && usual(v), wd = x => new Date(x).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
       if (d) { const e = v && v.find(x => x.day === new Date(d).toISOString().slice(0, 10)); fact("Newest day", wd(d), e ? `came out ${when(e.out)} at ${clock(e.out)}` : "in these charts"); }
+      const has = d && v && v.find(x => x.day === new Date(d).toISOString().slice(0, 10)); if (has && has.made) u = new Date(has.made);      // when we had this day for the first time, not when the picture was last drawn again
       if (u && !isNaN(u)) fact("Charts made", `${when(u).replace(/^on /, "").replace(/^./, c => c.toUpperCase())}, ${clock(u)}`, ago((Date.now() - u) / 6e4));
       if (d && m) { const next = +d + 864e5, due = next + 864e5 + m * 6e4, late = Date.now() - due > 3 * 36e5; fact("Next day", wd(next), late ? `is late: usually out around ${clock(due)}` : `expected ${when(due)} around ${clock(due)}`, late);
         const l = v.slice(-45), n = l.filter(x => (Date.parse(x.out) - Date.parse(x.day)) / 6e4 - 1440 > m + 60).length; fact("On time?", l.length < 7 ? "Not known yet" : n ? `${l.length - n} of ${l.length} days` : "Always", l.length < 7 ? `we watch ${src} since ${short(v[0].out).replace(/^\w+,? /, "")}` : n ? `${n} more than an hour late` : `the last ${l.length} days`); }

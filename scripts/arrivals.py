@@ -3,6 +3,8 @@
 
   python scripts/arrivals.py --check    changes nothing; prints go=true when a source has a newer day than our charts
   python scripts/arrivals.py            writes the new days down
+  python scripts/arrivals.py --made     after the charts: writes down when a day was in our charts for the FIRST time ("made"). The page shows that time:
+                                        the charts are drawn again every few hours, and that must not hide how early we had them (Freegrass, 24 December 2026)
 
 "out" is the time the institute's server gives for the file (Last-Modified), so it is right even when we look later. NSIDC's days
 before 23 December 2026 were read from the times of its daily picture files (geotiff): that is the last time the file was saved
@@ -54,6 +56,19 @@ def ours(name):
         return None
 
 
+def save(data):
+    FILE.write_text("{\n" + ",\n".join(f' {json.dumps(k)}: [\n  ' + ",\n  ".join(json.dumps(x) for x in v) + "\n ]" for k, v in data.items()) + "\n}\n")
+
+
+def made():
+    data = json.loads(FILE.read_text())
+    for name, (_, _, file) in SOURCES.items():
+        for x in data.get(name, [])[-5:]:
+            if x["day"] == str(ours(file)) and "made" not in x:
+                x["made"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"); print(f"[arrivals] {name}: {x['day']} is in our charts now")
+    save(data)
+
+
 def main():
     check = "--check" in sys.argv
     now = dt.datetime.now(dt.timezone.utc)
@@ -85,8 +100,8 @@ def main():
     if check:
         print(f"go={'true' if go else 'false'}")
     elif changed:
-        FILE.write_text("{\n" + ",\n".join(f' {json.dumps(k)}: [\n  ' + ",\n  ".join(json.dumps(x) for x in v) + "\n ]" for k, v in data.items()) + "\n}\n")
+        save(data)
 
 
 if __name__ == "__main__":
-    main()
+    made() if "--made" in sys.argv else main()

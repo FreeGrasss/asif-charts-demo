@@ -55,6 +55,7 @@ jobs:
           python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
           python ../scripts/look.py ../scripts/report_cards.py || echo "::warning::Report cards failed"
           date -u +"%Y-%m-%d %H:%M UTC" > season_updated.txt
+          python ../scripts/arrivals.py --made || echo "::warning::Release times failed"
       - name: Save
         run: |
           git config user.name "asif-charts-bot"
