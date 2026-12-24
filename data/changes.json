@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "Waves that look like waves",
+    "note": "On the map of the waves, little crests roll the way the waves go.",
+    "more": "They were drawn with the same lines as the wind, so it looked as if the map showed the wind. In a big storm the crests are longer and further apart. The colours are the height, as before.",
+    "page": "weather.html#wave/-30,55,1.3/72/air-hl-ice"
+   },
+   {
     "what": "More pressure numbers on the weather map",
     "note": "The number now pops up every time a storm turns, not once in its life.",
     "more": "A storm can deepen, weaken and deepen again. Every time it is at its deepest, or a high at its highest, the pressure shows, as long as it differs by at least 3 hPa.",
