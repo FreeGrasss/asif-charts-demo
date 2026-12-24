@@ -3,6 +3,24 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The weather stations on the weather map",
+    "note": "Switch them on, and see what the thermometers say now. A click opens the station.",
+    "more": "Our 69 stations around the Arctic and on Antarctica. A coloured dot is a thermometer that reported today, in the colours of the temperature map, so you can see at once whether the model agrees. An open dot is a station whose numbers come in later.",
+    "page": "weather.html"
+   },
+   {
+    "what": "A shorter menu on the weather map",
+    "note": "The basics are always there; the rest opens with a click.",
+    "more": "The menu had grown so long that the map seemed to hang when you scrolled down the page. Now one group is open at a time. A double click on the compass always puts north up.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Eleven more maps on the weather map",
+    "note": "Clouds, humidity, dew point, what it feels like, gusts, wind power, the heat from the sky, and more, under “More weather”.",
+    "more": "The heat from the sky is the one to watch in winter: warm, damp clouds send much more warmth down to the ice than a clear sky, and then it grows more slowly. The air at three kilometres came in with the levels high in the sky. The new maps are in NOAA's forecast; looking back works for the main ones.",
+    "page": "weather.html#down/-45,90,1.25/72/air-hl-ice"
+   },
+   {
     "what": "The weather map goes back in time",
     "note": "Play the last week, two weeks, a month or days of your own choice, on the map itself.",
     "more": "These were finished films. Now they are numbers that your browser draws, so you can push last month's storms around, zoom in on one, and make a GIF of what you see. The edge of the ice is the one of that day. The archive grows by itself until it holds three months.",

@@ -826,3 +826,5 @@ footer { max-width: 900px; margin: 0 auto; }
 .gl-film video { height: auto; aspect-ratio: 16 / 9; border-radius: 0; } .gl-film .anim { min-width: 0; }
 @media (max-width: 960px) { #moving.filming:not(:fullscreen) .gl-stage { height: auto; min-height: 0; padding-bottom: .5rem; } #moving.filming:not(:fullscreen) .gl-film { position: relative; inset: auto; } }
 .filming .gl-stage > canvas { visibility: hidden; }
+#moving .gl-more { justify-self: start; display: block; background: none; border: 0; padding: 0; cursor: pointer; color: #ffa477; font: inherit; font-size: .72rem; font-weight: 700; text-align: left; } #moving .gl-more:hover { background: none; color: #ffd0b5; } .gl-more::after { content: " ▸"; } .gl-more[aria-expanded="true"]::after { content: " ▾"; }
+.gl-fold { display: grid; gap: .5rem; } .gl-fold[hidden] { display: none; }
