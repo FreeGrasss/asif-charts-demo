@@ -123,7 +123,7 @@
 ["land", "ZI", "Zachariae Isstrøm", "A glacier in the north-east of Greenland, one of the outlets of NEGIS.", "glaciers.html"],
 ["land", "NEGIS", "Northeast Greenland Ice Stream", "A river of ice from the middle of Greenland to the coast, 600 km long.", "glaciers.html"],
 ["land", "SMB", "Surface mass balance", "Snow that falls minus what melts away on top. Icebergs are not in it.", "glaciers.html"],
-["land", "SWE", "Snow water equivalent", "How deep the water would be if the snow melted.", "snow.html"],
+["land", "SWE", "Snow water equivalent", "How deep the water would be if the snow melted.", "temperature.html#snow"],
 ["land", "MISI", "Marine ice sheet instability", "Ice that stands below sea level, on ground that slopes down inland: once it goes back, it may keep going.", "glaciers.html"],
 ["land", "MICI", "Marine ice cliff instability", "The idea that very high cliffs of ice break under their own weight. Not proven.", "glaciers.html"],
 ["land", "GRACE", "Gravity Recovery and Climate Experiment", "Two satellites that weigh the ice sheets by their pull. GRACE-FO is the second pair.", "glaciers.html"],

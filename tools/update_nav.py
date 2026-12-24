@@ -9,48 +9,53 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 # (label, page) for a plain link, or (label, [(label, page), ...]) for a drop-down group
 MENU = [
-    ("This season", "index.html"),
-    ("Highlights", "highlights.html"),
-    ("Weather", "weather.html"),
-    ("Charts", [
-        ("Sea ice", None),                                  # None: a small heading in the menu
+    ("Home", "index.html"),
+    ("Sea ice", [
+        ("Numbers", None),                                  # None: a small heading in the menu
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
-        ("Global sea ice", "global.html"),
         ("Lows &amp; highs", "records.html"),
-        ("Volume &amp; thickness", "volume.html"),
+        ("Antarctica", "antarctica.html"),
+        ("Global sea ice", "global.html"),
+        ("Maps &amp; thickness", None),
         ("Ice maps", "maps.html"),
         ("HYCOM", "hycom.html"),
+        ("Volume &amp; thickness", "volume.html"),
         ("Drifting buoys", "buoys.html"),
-        ("Temperature &amp; snow", None),
-        ("Arctic temperature", "temperature.html"),
-        ("Snow &amp; Greenland", "snow.html"),
-        ("Climate", None),
-        ("World temperature", "world.html"),
-        ("Greenhouse gases", "climate.html"),
-        ("Climate history", "history.html"),
     ]),
-    ("Topics", [
-        ("Map of the Arctic", "map.html"),
-        ("Antarctica", "antarctica.html"),
-        ("Glaciers &amp; ice sheets", "glaciers.html"),
-        ("El Niño &amp; La Niña", "enso.html"),
-        ("Drought, fire &amp; floods", "drought.html"),
-        ("Tara Polar Station", "tara.html"),
+    ("Weather", [
+        ("Films &amp; forecast", "weather.html"),
+        ("Arctic temperature &amp; snow", "temperature.html"),
         ("Webcams", "webcams.html"),
     ]),
+    ("Climate", [
+        ("World temperature", "world.html"),
+        ("Greenhouse gases", "climate.html"),
+        ("El Niño &amp; La Niña", "enso.html"),
+        ("Climate history", "history.html"),
+        ("Glaciers &amp; ice sheets", "glaciers.html"),
+        ("Rivers &amp; fire", "drought.html"),
+    ]),
     ("News &amp; research", "news.html"),
-    ("About", [
+    ("More", [
+        ("To explore", None),
+        ("Highlights", "highlights.html"),
+        ("Map of the Arctic", "map.html"),
+        ("Tara Polar Station", "tara.html"),
+        ("Glossary", "glossary.html"),
+        ("Forum search", "forum.html"),
+        ("About this site", None),
         ("Recent changes", "changes.html"),
         ("Checks &amp; corrections", "check.html"),
         ("Why the numbers differ", "differences.html"),
-        ("Glossary", "glossary.html"),
         ("Help out &amp; requests", "contribute.html"),
         ("Download the data", "data.html"),
         ("Links &amp; sources", "links.html"),
-        ("Forum search", "forum.html"),
     ]),
 ]
+
+# pages that get the menu but are not in it
+HIDDEN = ["globe.html"]
 
 
 def href(page):
@@ -81,6 +86,7 @@ def pages():
             yield target
         else:
             yield from (p for _, p in target if p)
+    yield from HIDDEN
 
 
 def main():

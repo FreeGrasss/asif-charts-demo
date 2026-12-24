@@ -3,6 +3,24 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "A small front page, and a new menu",
+    "note": "The front page shows today in short and the way to everything else. The menu goes by subject: sea ice, weather, climate, news.",
+    "more": "The season charts, the daily report and the chart with every year have their place on Daily extent & area, the page to bookmark for the ice. The weather films are on Weather, HYCOM has its own page, and the leads are on Ice maps. Old links to parts of the front page go to the new place by themselves.",
+    "page": "./"
+   },
+   {
+    "what": "Nothing twice any more",
+    "note": "Maps and charts that stood on two pages now stand on one.",
+    "more": "All maps of the thickness are on Volume & thickness. Snow moved to Arctic temperature & snow, and Greenland to Glaciers & ice sheets. Drought, fire & floods is called Rivers & fire now: the world maps of drought and the list of floods are gone, because they were too far from the ice.",
+    "page": "volume.html"
+   },
+   {
+    "what": "The site says when an institute corrects its numbers",
+    "note": "OSI SAF changes one day about two weeks back every day. The line above its charts tells which one.",
+    "more": "Every update lays the new numbers beside the old ones. When a number changes during the day, the line says when and how much. Since 19 December only OSI SAF corrected something, and only together with a new day.",
+    "page": "charts.html#osisaf-extent"
+   },
+   {
     "what": "Charts made: the first time counts",
     "note": "The line above the season charts says when the newest day was in our charts for the first time.",
     "more": "The charts are drawn again every few hours, and the time jumped along with that, so a chart that was there early in the morning seemed to be made just now.",
@@ -244,7 +262,7 @@
    {
     "what": "Daily report: the same years every day",
     "note": "\"On the same date\" now always shows last year, 2020, 2016 and 2012, and one more year that was low on that date.",
-    "page": "./#season",
+    "page": "charts.html#season",
     "more": "2012 and 2020 had the two lowest minimums in extent, and 2016 had a very low winter as well as a low summer. The extra year is the lowest of all the others for the date, so it can change from day to day. Before this, the years were chosen by their maximum in winter and by their minimum in summer."
    },
    {

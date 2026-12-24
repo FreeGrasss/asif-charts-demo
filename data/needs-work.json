@@ -80,14 +80,14 @@
     {
      "name": "Snow cover",
      "was": "Rutgers, CCIN (offline)",
-     "now": "snow.html",
+     "now": "temperature.html#snow",
      "note": "Rutgers Global Snow Lab data."
     },
     {
      "name": "Greenland melt",
      "was": "NSIDC Greenland Today (stopped)",
-     "now": "snow.html",
-     "note": "DMI Polar Portal surface mass balance. NSIDC's maps come back here by themselves if they ever update again."
+     "now": "glaciers.html#greenland",
+     "note": "DMI Polar Portal surface mass balance."
     },
     {
      "name": "Sea surface temperature anomaly",
@@ -117,7 +117,7 @@
      "name": "NIC IMS sea ice and snow map",
      "was": "natice.noaa.gov (moved)",
      "note": "Drawn daily from the IMS data: snow and ice over the whole Northern Hemisphere.",
-     "now": "snow.html"
+     "now": "temperature.html#snow"
     },
     {
      "name": "Concentration maps for this date in past years",

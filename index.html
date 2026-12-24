@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASIF Charts: Arctic sea ice this season</title>
+<title>ASIF Charts: Arctic sea ice, day by day</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="description" content="Everything about the current Arctic sea ice season: freezing or melting, with charts, maps and the latest from the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261225j">
+<meta name="description" content="Arctic sea ice today: extent, volume, temperature and weather at a glance, and the way to all charts and maps of the Arctic Sea Ice Forum.">
+<link rel="stylesheet" href="style.css?v=20261225k">
 <script src="nice.js?v=1"></script>
+<script>
+  // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
+  { const to = { season: "charts.html#season", "hycom-head": "hycom.html", hycom: "hycom.html", "weather-head": "weather.html", "weather-anim": "weather.html", leads: "maps.html#leads", shared: "news.html#shared", live: "maps.html#institutes" }[location.hash.slice(1)] || (/^#(jaxa|nsidc|osisaf)-/.test(location.hash) ? "charts.html" + location.hash : ""); if (to) location.replace(to); }
+</script>
 </head>
 <body>
 
@@ -16,7 +20,7 @@
   <h1 id="season-h1">This season</h1>
   <p id="season-sub">Charts, maps and the latest from the forum, all in one place.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="map.html">Map of the Arctic</a><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="drought.html">Drought, fire &amp; floods</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="glossary.html">Glossary</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Films &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
   <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html">see the film</a></div>
 </header>
 
@@ -25,59 +29,27 @@
   <div class="glance" id="glance"></div>
   <div class="card glance-new" id="glance-new" hidden></div>
 
-  <div class="panel-head" style="margin-top:2rem" id="season"><h2 id="season-title">Season charts</h2><span class="src" id="season-note"></span></div>
-  <p class="intro tabs-hint">Every button has its own daily report and charts.</p>
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-  <section id="panel" role="tabpanel"></section>
+  <div class="panel-head" style="margin-top:2rem"><h2>The ice today</h2><a class="src" href="charts.html">All daily charts, tables and reports →</a></div>
+  <div class="grid" id="today"></div>
 
-  <div class="night">
-  <div class="panel-head" style="margin-top:2rem" id="weather-head" hidden><h2>Weather forecasts</h2><a class="src" href="weather.html">The forecast in words, and the weather stations →</a></div>
-  <div class="wx-pair"><div id="weather-anim"></div><div id="weather-list"></div></div>
-
-  <div class="panel-head" style="margin-top:2rem" id="hycom-head"><h2>The ice and the ocean in HYCOM</h2><a class="src" href="hycom.html">More about this model of the US Navy →</a></div>
-  <div id="hycom" data-front></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>Find your way</h2></div>
+  <div class="doors">
+    <section class="card door"><a class="door-pic" href="maps.html" tabindex="-1" aria-hidden="true"><img src="charts/maps/NSIDC%20concentration.png" alt="" loading="lazy" style="object-position: 50% 46%"></a><h3>Sea ice</h3>
+      <p><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="antarctica.html">Antarctica</a></p></section>
+    <section class="card door"><a class="door-pic" href="weather.html" tabindex="-1" aria-hidden="true"><img id="door-weather" src="assets/banner.jpg" alt="" loading="lazy"></a><h3>Weather</h3>
+      <p><a href="weather.html">Films &amp; forecast</a><a href="weather.html#stations">Weather stations</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></p></section>
+    <section class="card door"><a class="door-pic" href="world.html" tabindex="-1" aria-hidden="true"><img src="charts/climate/Global%20temp.png" alt="" loading="lazy"></a><h3>Climate</h3>
+      <p><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></p></section>
+    <section class="card door"><a class="door-pic" href="map.html" tabindex="-1" aria-hidden="true"><img src="assets/door-map.webp" alt="" loading="lazy"></a><h3>To explore</h3>
+      <p><a href="map.html">Map of the Arctic</a><a href="buoys.html">Drifting buoys</a><a href="tara.html">Tara Polar Station</a><a href="news.html">News &amp; research</a><a href="glossary.html">Glossary</a></p></section>
   </div>
 
-  <section class="cta card" id="leads">
-    <figure class="leads-pic"><img src="charts/maps/leads.jpg" alt="Leads in the pack ice, seen in infrared from space" loading="lazy"><figcaption><span id="leads-when">Leads in the pack ice</span>. Infrared, NASA Worldview (MODIS on Aqua), contrast raised</figcaption></figure>
-    <div class="leads-text">
-      <h2>Watch the leads open and close</h2>
-      <p>A forum favourite, made and kept up to date by Lars Kaleschke: the Central Arctic seen by the AMSR2 satellite, with the leads in the pack ice day by day. It opens on his own site, seaice.de.</p>
-      <div class="cta-buttons">
-      <a class="btn" href="https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif">Watch the animation (13 MB)</a>
-      <a class="btn ghost" href="https://seaice.de/amsr3_test/viewer.html">His interactive viewer (test)</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="timechart" data-chart="extent" style="margin-top:2rem"></div>
-
-  <div class="panel-head" style="margin-top:2rem"><h2>News shared on the forum</h2><span class="src">Articles that members posted in the ice, climate and nature threads</span></div>
-  <div class="shares" id="shared"><p class="feed-src">Loading…</p></div>
-
-  <div class="panel-head" style="margin-top:1.75rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
   <div class="highlights compact" id="front-highlights"></div>
-  <section class="cta card">
-    <div>
-      <h2>Join the discussion</h2>
-      <p id="season-cta">The forum follows every day of the season. Join the conversation in the season thread.</p>
-    </div>
-    <div class="cta-buttons">
-      <a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,4550.0.html">Freezing season thread</a>
-      <a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">All Arctic sea ice topics</a>
-    </div>
-  </section>
 
-
-  <div class="panel-head" style="margin-top:1.75rem"><h2>Latest from the forum</h2><a class="src" href="forum.html">Search the forum →</a></div>
+  <div class="panel-head" style="margin-top:1rem"><h2>Latest from the forum</h2><a class="src" href="forum.html">Search the forum →</a></div>
   <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
-
-  <div class="panel-head" style="margin-top:2rem"><h2>The ice right now</h2></div>
-  <div class="grid" id="live">
-    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 Arctic sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
-    <figure class="card" style="margin:0" data-watch="nsidc_arctic_maps"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration.png" data-full="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration_hires.png" alt="NSIDC Arctic sea ice concentration today" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
-  </div>
-  <p class="extras" style="margin-top:1rem"><a href="maps.html">More ice maps →</a> &nbsp; <a href="antarctica.html">Antarctica →</a> &nbsp; <a href="news.html">News and research →</a></p>
+  <p class="cta-buttons" style="margin-top:1rem"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,4550.0.html">Freezing season thread</a> <a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">All Arctic sea ice topics</a> <a class="btn ghost" href="news.html#shared">Articles shared on the forum</a></p>
 </main>
 
 <footer>
@@ -88,113 +60,28 @@
 </footer>
 
 
-<script src="forumpost.js?v=5"></script>
-<script src="fresh.js?v=6"></script>
 <script>
-  // which leads the picture shows (scripts/leads.py puts a new one there when the sky is clear)
-  fetch("charts/maps/leads.json", { cache: "no-store" }).then(r => r.json()).then(d => { document.getElementById("leads-when").textContent = d.place + ", " + new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); document.querySelector("#leads img").src = "charts/maps/leads.jpg?" + d.date; }).catch(() => {});
   const month = new Date().getMonth() + 1;
   const melting = month >= 3 && month <= 9;
-  // Show forum codes ([b], [i], [u], [color]) as real formatting; "Copy for the forum" keeps the codes.
-  const bb = t => t.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))
-    .replace(/\[b\]([\s\S]*?)\[\/b\]/gi, "<strong>$1</strong>")
-    .replace(/\[i\]([\s\S]*?)\[\/i\]/gi, "<em>$1</em>")
-    .replace(/\[u\]([\s\S]*?)\[\/u\]/gi, "<u>$1</u>")
-    .replace(/\[color=([#a-z0-9]+)\]([\s\S]*?)\[\/color\]/gi, '<span style="color:$1">$2</span>')
-    .replace(/\[\/?(size|font|center|quote|code)[^\]]*\]/gi, "");
-  const datasets = [
-    { id: "jaxa-extent",  label: "JAXA Extent",  file: "JAXA Extent",  data: "JAXA_Extent",  source: "JAXA / ADS-NIPR VISHOP" },
-    { id: "nsidc-extent", label: "NSIDC Extent", file: "NSIDC Extent", data: "NSIDC_Extent", source: "NSIDC Sea Ice Index v4" },
-    { id: "nsidc-area",   label: "NSIDC Area",   file: "NSIDC Area",   data: "NSIDC_Area",   source: "NSIDC Sea Ice Index v4, 5-day trailing average" },
-    { id: "osisaf-extent",label: "OSI SAF Extent", file: "OSI SAF Extent", data: "OSI_SAF_Extent", report: "OSI SAF_Extent", source: "EUMETSAT OSI SAF Sea Ice Index v3" },
-    { id: "osisaf-area",  label: "OSI SAF Area", file: "OSI SAF Area", data: "OSI_SAF_Area", report: "OSI SAF_Area", source: "EUMETSAT OSI SAF Sea Ice Index v3" }
-  ];
-  const captions = {1: "Daily loss and gain", 2: "Extent compared with past decades and recent years", 3: "Ranking: this date in every year", 4: "Projection of the September minimum", 5: "The whole year, January to December", 6: "Daily report"};
-  const order = [6, 2, 1, 4, 3, 5];
   const now = new Date(), yr = now.getFullYear(), mo = now.getMonth() + 1;
   const seasonName = melting ? `The ${yr} melting season` : `The ${mo >= 10 ? yr : yr - 1}/${String((mo >= 10 ? yr : yr - 1) + 1).slice(2)} freezing season`;
   document.getElementById("season-h1").textContent = seasonName;
   document.title = seasonName + " | ASIF Charts";
   document.getElementById("season-sub").textContent = melting
-    ? "From the first melt ponds to the September minimum: charts, maps and the latest from the forum."
-    : "From the September minimum to the March maximum: charts, maps and the latest from the forum.";
-  document.getElementById("season-cta").textContent = melting
-    ? "The forum follows every day of the melting season, from the first melt ponds to the September minimum."
-    : "The forum follows every day of the freezing season, from the September minimum to the March maximum. The melting season thread opens in spring.";
-  document.getElementById("season-title").textContent = melting ? "Melting season charts" : "Freezing season charts";
-  document.getElementById("season-note").textContent = melting ? "March to September" : "The melting season charts take over in March";
-  if (!melting) { captions[4] = "Projection of the March maximum"; captions[1] = "Daily gain and loss"; }
-  const tabs = document.getElementById("tabs");
-  const panel = document.getElementById("panel");
-  const enc = s => (melting ? "charts/melt/" : "charts/") + encodeURIComponent(s);
-
-  function show(ds) {
-    for (const b of tabs.children) b.setAttribute("aria-selected", b.dataset.id === ds.id);
-    const cards = order.map(n => `
-      <figure class="card" style="margin:0">
-        <img src="${(n === 5 ? "charts/" + encodeURIComponent(ds.file + " 5.png") : enc(ds.file + " " + n + ".png"))}" alt="${ds.label}: ${captions[n]}" loading="lazy" data-full="${n === 5 ? "charts/" + encodeURIComponent(ds.file + " 5.svg") : enc(ds.file + " " + n + ".svg")}"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))">
-        <figcaption>${n === 6 ? `Daily report of ${ds.label}` : / Area$/.test(ds.label) ? captions[n].replace(/^Extent/, "Area") : captions[n]}${n === 6 ? ' <span class="report-actions" id="report-actions">· <button class="linkbtn" id="copy-report">Copy for the forum</button> · <button class="linkbtn" id="copy-short" title="A few lines about JAXA, NSIDC and OSI SAF together" hidden>Copy the short version</button><span id="short-dot" hidden> · </span><a id="dl-report" download>Download text</a></span>' : ""}</figcaption>
-      </figure>`).join("");
-    panel.innerHTML = `
-      <div class="card fresh" id="fresh"></div>
-      <div class="grid">${cards}</div>
-      <div class="extras"><a href="${enc(ds.data + ".csv")}" download>Download the data (CSV)</a></div>`;
-    fetch(enc((ds.report || ds.data) + "_Report.txt"), { cache: "no-store" })
-      .then(r => r.ok ? r.text() : Promise.reject())
-      .then(t => {
-                panel.querySelector("#dl-report").href = enc((ds.report || ds.data) + "_Report.txt");
-        const b = panel.querySelector("#copy-report");
-        b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy for the forum", 2000); });
-      })
-      .catch(() => { const a = panel.querySelector("#report-actions"); if (a) a.remove(); });
-    freshness.line(panel.querySelector("#fresh"), enc((ds.report || ds.data) + "_Report.txt"), ds.label, ds.source);
-    // a few lines about JAXA, NSIDC and OSI SAF together, the same under every tab
-    fetch(enc("Daily_Summary.txt"), { cache: "no-store" }).then(r => r.ok ? r.text() : Promise.reject()).then(t => {
-      const b = panel.querySelector("#copy-short"); if (!b) return; b.hidden = panel.querySelector("#short-dot").hidden = false;
-      b.onclick = () => navigator.clipboard.writeText(t).then(() => { b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy the short version", 2000); });
-    }).catch(() => {});
-    
-  }
-
-  datasets.forEach(ds => {
-    const b = document.createElement("button");
-    b.className = "tab"; b.role = "tab"; b.dataset.id = ds.id; b.textContent = ds.label;
-    b.onclick = () => show(ds);
-    tabs.appendChild(b);
-  });
-  show(datasets.find(d => "#" + d.id === location.hash) || datasets[0]);
-
-  // a link to a part of this page (./#season, from the short daily version on the forum): parts above it fill in later and push
-  // it down, so keep it in place until the visitor does something, for five seconds at most
-  const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-  if (goal) {
-    const stay = new ResizeObserver(() => goal.scrollIntoView({ behavior: "instant" })), stop = () => stay.disconnect();
-    stay.observe(document.body);
-    for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, stop, { once: true, passive: true });
-    setTimeout(stop, 5000);
-  }
+    ? "From the first melt ponds to the September minimum: the ice day by day."
+    : "From the September minimum to the March maximum: the ice day by day.";
+  // the daily report and the whole year of JAXA, the source that is out first
+  const pic = (n, text) => { const at = (n === 5 || !melting ? "charts/" : "charts/melt/") + encodeURIComponent("JAXA Extent " + n); return `<figure class="card" style="margin:0"><img src="${at}.png" data-full="${at}.svg" alt="${text}" loading="lazy"><figcaption>${text}</figcaption></figure>`; };
+  document.getElementById("today").innerHTML = pic(6, "The daily report") + pic(5, "This year against all other years");
+  // the picture of the weather: the newest film
+  const FILMS = "https://freegrasss.github.io/asif-gifs/";
+  fetch(FILMS + "index.json", { cache: "no-store" }).then(r => r.json()).then(d => { const f = d.items.find(a => a.name === "Temperature and wind"); if (f) document.getElementById("door-weather").src = FILMS + (f.thumb || f.still).split("/").map(encodeURIComponent).join("/") + "?v=" + encodeURIComponent(f.updated || ""); }).catch(() => {});
 
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
     .catch(() => document.getElementById("updated").hidden = true);
 
-  const shareCard = a => `
-      <article class="card share">
-        ${a.image ? `<a href="${esc(a.url)}" target="_blank" rel="noopener" class="share-img"><img src="${esc(a.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
-        <div class="share-body">
-          <span class="post-meta"><b>${esc(a.site)}</b><br>shared ${howOld(a.date)}</span>
-          <a class="share-title" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
-          ${a.summary ? `<span class="post-text">${esc(a.summary)}</span>` : ""}
-          <span class="share-from">Shared in <a href="${esc(a.post)}">${esc(a.topic)}</a> · <a href="${esc(a.post)}">Discuss on the forum →</a></span>
-        </div>
-      </article>`;
-  fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(all => {
-    const list = all.filter(a => a.article !== false && a.title && a.title !== a.site);
-    const ice = list;                  // scripts/reading.py keeps only what is about the ice, the climate or nature
-    document.getElementById("shared").innerHTML = ice.slice(0, 9).map(shareCard).join("") || '<p class="feed-src">No articles shared yet.</p>';
-  }).catch(() => document.getElementById("shared").innerHTML = '<p class="feed-src">The shared articles are being collected. Check back soon.</p>');
   const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
     return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
   const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
@@ -208,7 +95,7 @@
   }).catch(() => { const el = document.getElementById("front-highlights"); if (el) el.remove(); });
   const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const posts = (d.arctic_sea_ice || []).slice(0, 6);
+    const posts = (d.arctic_sea_ice || []).slice(0, 3);
     document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
       <div class="post card">
         <span class="post-meta">${ago(p.date)}</span>
@@ -274,12 +161,6 @@
     el.querySelector("p").textContent = say.join(" "); el.hidden = false;
   }).catch(() => {});
 </script>
-<script src="player.js?v=5"></script>
-<script src="films.js?v=2"></script>
-<script src="floatmenu.js?v=1"></script>
-<script src="gif.js?v=1"></script>
-<script src="hycom.js?v=45"></script>
-<script src="timechart.js?v=18"></script>
 <script src="lightbox.js?v=12"></script>
 </body>
 </html>

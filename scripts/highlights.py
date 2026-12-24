@@ -152,7 +152,7 @@ def greenland():
         out.append(hl(65, "Greenland",
                       f"Greenland's surface mass balance is the {'highest' if high else 'lowest'} for this date in the Polar Portal data",
                       f"{st['acc']:.0f} Gt gained since 1 September (season {st['season']}), compared with {st['acc_seasons'] - 1} earlier seasons (DMI).",
-                      "snow.html", st["date"], "charts/greenland/Greenland%20SMB%20accumulated.png"))
+                      "glaciers.html#greenland", st["date"], "charts/greenland/Greenland%20SMB%20accumulated.png"))
     return out
 
 
@@ -173,7 +173,7 @@ def other():
         out.append(hl(70 - (rr - 1) * 5, "Snow",
                       f"Northern Hemisphere snow cover: {rank_words(rr, 'lowest' if low else 'highest')} for {sn['snow_month']}{SINCE}",
                       f"{sn['month_value']:.1f} million km², against an average of {sn['month_avg']:.1f} (Rutgers Global Snow Lab).",
-                      "snow.html", sn["snow_month"], "charts/other/Snow%20cover%202.png"))
+                      "temperature.html#snow", sn["snow_month"], "charts/other/Snow%20cover%202.png"))
     ao = st.get("ao") or {}
     if isinstance(ao, dict) and ao.get("value") is not None and abs(ao["value"]) >= 3:
         out.append(hl(55, "Weather", f"Strongly {'positive' if ao['value'] > 0 else 'negative'} Arctic Oscillation",

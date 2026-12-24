@@ -307,7 +307,7 @@ def forum(r, name, lead, parts, tab):
         out += [f"[b]{h}[/b]", t, ""]
     out.append("[b]On the same date[/b]")
     out += [f"{n}: {km(k)} {'less' if k < 0 else 'more'} now" for n, k in r["compare"]]
-    return "\n".join(out + ["", f"[url={SITE}#{tab}]The charts and tables on ASIF Charts[/url]", ""])
+    return "\n".join(out + ["", f"[url={SITE}charts.html#{tab}]The charts and tables on ASIF Charts[/url]", ""])
 
 
 def summary(done):
@@ -334,7 +334,7 @@ def summary(done):
     n = first[2].get("shift")
     if n and abs(n) >= 2:
         out += ["", f"The {'melting' if first[1]['melting'] else 'freezing'} season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} the average of the 2010s."]
-    return "\n".join(out + ["", f"[url={SITE}#season]All charts, tables and the full report[/url]", ""])
+    return "\n".join(out + ["", f"[url={SITE}charts.html#season]All charts, tables and the full report[/url]", ""])
 
 
 def lines(fig, text, size, width):

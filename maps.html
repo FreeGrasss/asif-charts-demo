@@ -6,7 +6,7 @@
 <title>Ice maps | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness measured by satellites.">
-<link rel="stylesheet" href="style.css?v=20261225j">
+<link rel="stylesheet" href="style.css?v=20261225k">
 <script src="nice.js?v=1"></script>
 </head>
 <body>
@@ -16,7 +16,7 @@
   <h1>Ice maps</h1>
   <p>Daily maps drawn straight from the data: change, drift, ice age and thickness.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./">This season</a><a href="highlights.html">Highlights</a><a href="weather.html">Weather</a><details class="nav-group active"><summary>Charts</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Sea ice</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="global.html">Global sea ice</a><a href="records.html">Lows &amp; highs</a><a href="volume.html">Volume &amp; thickness</a><a href="maps.html" class="active">Ice maps</a><a href="hycom.html">HYCOM</a><a href="buoys.html">Drifting buoys</a></div><div class="nav-col"><span class="nav-head">Temperature &amp; snow</span><a href="temperature.html">Arctic temperature</a><a href="snow.html">Snow &amp; Greenland</a><span class="nav-head">Climate</span><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="history.html">Climate history</a></div></div></details><details class="nav-group"><summary>Topics</summary><div class="nav-menu"><a href="map.html">Map of the Arctic</a><a href="antarctica.html">Antarctica</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="enso.html">El Niño &amp; La Niña</a><a href="drought.html">Drought, fire &amp; floods</a><a href="tara.html">Tara Polar Station</a><a href="webcams.html">Webcams</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>About</summary><div class="nav-menu"><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="glossary.html">Glossary</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a><a href="forum.html">Forum search</a></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group active"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html" class="active">Ice maps</a><a href="hycom.html">HYCOM</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Films &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
   <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html">see the film</a></div>
 </header>
 
@@ -46,27 +46,29 @@
     <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20history.png" alt="Sea ice by age since 1984" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice of every age at the end of winter and at the end of summer, every year since 1984</figcaption></figure>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem" id="thickness"><h2>Thickness measured from space, every day</h2><span class="src">Source: CryoSat-2, Sentinel-3 and SMOS, <a href="https://spaces.awi.de/confluence/x/DwVmEQ">Alfred Wegener Institute</a> / ESA</span></div>
-  <p class="intro">Seven days of radar measurements (CryoSat-2, Sentinel-3) joined with SMOS for the thin ice. Mid October to mid April only. The volume and every winter since 2010 are on the <a href="volume.html#measured">volume page</a>. The thickness in the US Navy's model, with a forecast, is on the <a href="hycom.html">HYCOM page</a>.</p>
-  <div class="grid">
-    <figure class="card" style="margin:0" data-watch="cs2smos" data-watch-mode="note"><img src="charts/thickness/Thickness.png" alt="Sea ice thickness measured by CryoSat-2, Sentinel-3 and SMOS" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Ice thickness, the newest seven days</figcaption></figure>
-    <figure class="card" style="margin:0" data-watch="cs2smos" data-watch-mode="note"><img src="charts/thickness/Thickness%20anomaly.png" alt="Thicker or thinner than usual" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Thicker (blue) or thinner (red) than the mean of this date over sixteen winters</figcaption></figure>
-    <figure class="card" style="margin:0" data-watch="bremen_smos"><img src="https://data.seaice.uni-bremen.de/smos/curent_SIT.png" alt="SMOS thin ice thickness" loading="lazy" referrerpolicy="no-referrer"><figcaption>Thin ice thickness from the SMOS satellite (up to about 50 cm) · <a href="https://seaice.uni-bremen.de/thin-ice-thickness/">University of Bremen</a></figcaption></figure>
-  </div>
-  <div class="panel-head" style="margin-top:2rem"><h2>Thickness measured from space (ICESat-2)</h2><span class="src">Source: NASA ICESat-2, via NSIDC</span></div>
-  <p class="intro">NASA's ICESat-2 measures the height of the ice with a laser. Monthly maps, September to April only: over melting ice the method doesn't work. New months appear a few months after the fact.</p>
-  <div class="grid">
-    <figure class="card" style="margin:0"><img src="charts/volume/ICESat-2%20thickness.png" alt="ICESat-2 sea ice thickness map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice thickness, latest month available</figcaption></figure>
-    <div class="timechart" data-chart="icesat2"></div>
-  </div>
+  <div class="panel-head" style="margin-top:2rem" id="thickness"><h2>How thick is the ice?</h2></div>
+  <p class="intro">The maps of the thickness have a page of their own: <a href="volume.html#measured">measured from space</a>, and every day in the model on the <a href="hycom.html">HYCOM page</a>.</p>
+
   <div class="panel-head" style="margin-top:2rem"><h2>From space</h2><span class="src">Source: NASA Worldview (MODIS on the Aqua satellite)</span></div>
   <p class="intro">In the polar night there is no daylight to photograph, but the satellite still sees the heat coming off the surface. Click the picture to enlarge it and look for leads: thin light lines where the pack ice has opened. Explore any day yourself on <a href="https://worldview.earthdata.nasa.gov/?p=arctic">NASA Worldview</a>.</p>
   <div class="grid">
     <figure class="card wide" style="margin:0"><img src="charts/maps/Arctic%20infrared.jpg" alt="The Arctic in infrared, from space" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yesterday's infrared picture of the whole Arctic, put together from the night passes of NASA's Aqua satellite</figcaption></figure>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>From the institutes</h2><span class="src">Shown straight from the source</span></div>
-  <p class="intro">These come directly from the websites that make them. If a source stops updating, its image is hidden here until it's back. The AMSR2 leads animation at <a href="https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif">seaice.de</a> (about 13 MB) is a forum favourite: we're asking its maker if we may show it here.</p>
+  <section class="cta card" id="leads">
+    <figure class="leads-pic"><img src="charts/maps/leads.jpg" alt="Leads in the pack ice, seen in infrared from space" loading="lazy"><figcaption><span id="leads-when">Leads in the pack ice</span>. Infrared, NASA Worldview (MODIS on Aqua), contrast raised</figcaption></figure>
+    <div class="leads-text">
+      <h2>Watch the leads open and close</h2>
+      <p>A forum favourite, made and kept up to date by Lars Kaleschke: the Central Arctic seen by the AMSR2 satellite, with the leads in the pack ice day by day. It opens on his own site, seaice.de.</p>
+      <div class="cta-buttons">
+      <a class="btn" href="https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif">Watch the animation (13 MB)</a>
+      <a class="btn ghost" href="https://seaice.de/amsr3_test/viewer.html">His interactive viewer (test)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel-head" style="margin-top:2rem" id="institutes"><h2>From the institutes</h2><span class="src">Shown straight from the source</span></div>
+  <p class="intro">These come directly from the websites that make them. If a source stops updating, its image is hidden here until it's back.</p>
   <div class="grid">
     <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 concentration at 6 km · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
     <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_visual.png" alt="AMSR2 high-resolution view" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 high-resolution view · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
@@ -89,6 +91,8 @@
 </footer>
 
 <script>
+  // which leads the picture shows (scripts/leads.py puts a new one there when the sky is clear)
+  fetch("charts/maps/leads.json", { cache: "no-store" }).then(r => r.json()).then(d => { document.getElementById("leads-when").textContent = d.place + ", " + new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); document.querySelector("#leads img").src = "charts/maps/leads.jpg?" + d.date; }).catch(() => {});
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
@@ -99,7 +103,6 @@
     if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
   });
 </script>
-<script src="timechart.js?v=18"></script>
 <script src="lightbox.js?v=12"></script>
 </body>
 </html>
