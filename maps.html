@@ -41,6 +41,10 @@
 
   <div class="panel-head" style="margin-top:2rem" id="ice-age"><h2>How old is the ice?</h2><span class="src">Source: NSIDC Sea Ice Age (Tschudi et al.)</span></div>
   <p class="intro">NSIDC follows every parcel of ice from week to week as it drifts, and counts how many summers it has survived. Old ice is thick ice. In the 1980s a quarter of the ice at the end of winter was older than four years; now it is a sliver along Greenland and the Canadian islands. The newest weeks come from a quicklook version that runs about two months behind.</p>
+  <figure class="card anim age-film" style="margin:0 0 1.2rem" data-fps="15">
+    <video src="charts/iceage/Ice%20age%20film.mp4" poster="charts/iceage/Ice%20age%20film.jpg" muted playsinline preload="none"></video>
+    <figcaption><strong>Forty-two years of ice, every second week</strong><br>Click to play (75 seconds, 7 MB). Red is ice older than four years. <button class="linkbtn" data-speed>speed 1×</button> · GIFs for the forum: <a href="charts/iceage/March.gif">every March</a>, <a href="charts/iceage/September.gif">every September</a></figcaption>
+  </figure>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20map.png" alt="Sea ice age map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The newest weekly map of the age of the ice</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20history.png" alt="Sea ice by age since 1984" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice of every age at the end of winter and at the end of summer, every year since 1984</figcaption></figure>
@@ -103,6 +107,8 @@
     if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
   });
 </script>
+<script src="player.js?v=5"></script>
 <script src="lightbox.js?v=12"></script>
+<script>document.querySelectorAll(".age-film").forEach(animPlayer);</script>
 </body>
 </html>

@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The age of the ice as a film",
+    "note": "Forty-two years of ice, every second week since 1984, in 75 seconds: the ice older than four years nearly disappears.",
+    "more": "The bars beside the map show how much ice there is of every age, with a line for the same time in 1984. There are two GIFs for the forum: every March and every September.",
+    "page": "maps.html"
+   },
+   {
     "what": "The volume chart opens with the measured ice",
     "note": "The chart of any year and any period starts with CryoSat-2 + SMOS now: every winter since 2010, up to this week.",
     "more": "PIOMAS comes second, because it has brought out nothing new since 28 February 2026, and the Navy's model last, because it only goes back to August 2024.",
