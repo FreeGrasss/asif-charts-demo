@@ -5,7 +5,7 @@
    {
     "what": "What the pink line is",
     "note": "Beside the weather films it now says so: it is the edge of the ice.",
-    "more": "It was only explained under one of the films. On the flat map you can switch the line on and off, in the films it is part of the picture.",
+    "more": "It was only explained under one of the films. On the weather map you can switch the line on and off, in the films it is part of the picture.",
     "page": "weather.html"
    },
    {
@@ -15,9 +15,9 @@
     "page": "regional.html"
    },
    {
-    "what": "Flat Earth, locally: a weather map without edges",
-    "note": "Drag it anywhere, also over the poles. The place you look at always has its true shape.",
-    "more": "It comes in place of the globe and has everything the globe had: weather from four models, the sea, gases, smoke and dust, a week long. But it is flat and fills the whole screen. The map is drawn again for every place you look at, so only things far away get stretched. The wheel zooms in on the place you point at. Old links to the globe open the same view here.",
+    "what": "A weather map without edges",
+    "note": "Drag it anywhere, also over the poles, and it never turns by itself. The place you look at always has its true shape.",
+    "more": "It comes in place of the globe and has everything the globe had: weather from four models, the sea, gases, smoke and dust, a week long. But this one is flat and fills the whole screen. The map is drawn again for every place you look at, so only things far away get stretched. The wheel zooms in on the place you point at. Old links to the globe open the same view here.",
     "page": "moving.html"
    },
    {

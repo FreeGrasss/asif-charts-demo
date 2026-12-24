@@ -25,7 +25,7 @@ MENU = [
     ]),
     ("Weather", [
         ("Films &amp; forecast", "weather.html"),
-        ("Flat Earth, locally", "moving.html"),
+        ("Weather map", "moving.html"),
         ("Arctic temperature &amp; snow", "temperature.html"),
         ("Webcams", "webcams.html"),
     ]),
