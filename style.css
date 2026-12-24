@@ -761,3 +761,8 @@ footer { max-width: 900px; margin: 0 auto; }
 .door p a:hover { text-decoration: underline; }
 @media (max-width: 1000px) { .doors { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 420px) { .door h3 { margin: .6rem .7rem .2rem; } .door p { margin: 0 .7rem; font-size: .92rem; } .door p a { padding: .38rem 0; } }
+
+/* HYCOM: a month from the past year, beside the periods */
+#hy-past { font: inherit; font-size: .85rem; padding: .3rem .5rem; border-radius: 999px; border: 1px solid transparent; background: rgba(255,255,255,.1); color: inherit; cursor: pointer; max-width: 12.5rem; }
+#hy-past.on { background: rgba(255,255,255,.92); color: #13293d; font-weight: 600; }
+#hy-past option { background: #fff; color: #13293d; }

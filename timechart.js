@@ -32,6 +32,15 @@
       { name: "US Navy model (HYCOM)", file: "volume/hycom_volume_all.csv", y: "volume", unit: "thousand km³", n: 1, source: "ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
       { name: "CryoSat-2 + SMOS (measured)", file: "thickness/volume.csv", y: "volume", unit: "thousand km³", n: 1, gap: 20, fill: 1, about: "October to April only, the mean of seven days", source: "AWI/ESA, CS2SMOS v300" },
       { name: "PIOMAS", file: "PIOMAS_Volume.csv", y: "volume", unit: "thousand km³", n: 1, normal: 1, source: "PIOMAS, University of Washington" }] },
+    export: { title: "Ice export: any year, any period", start: "1y", years: 1, pick: [2025, 2024], series: [
+      { name: "Fram Strait", file: "export/week.csv", y: "fram", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "Nares Strait", file: "export/week.csv", y: "nares", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "Bering Strait", file: "export/week.csv", y: "bering", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "Svalbard to Franz Josef Land", file: "export/week.csv", y: "barents", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "Queen Elizabeth Islands", file: "export/week.csv", y: "qei", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "M'Clure Strait", file: "export/week.csv", y: "mclure", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "Davis Strait", file: "export/week.csv", y: "davis", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" },
+      { name: "All of the Arctic Ocean", file: "export/week.csv", y: "all", unit: "km³ a day", n: 1, zero: 1, about: "mean of seven days", source: "US Navy ESPC-D V02 (HYCOM + CICE), via HYCOM.org" }] },
     thickness: { title: "Ice thickness measured from space: any winter", start: "near", years: 1, pick: [2025, 2024, 2023, 2017, 2013], series: [
       { name: "CryoSat-2 + SMOS", file: "thickness/volume.csv", y: "thickness", unit: "m", n: 2, gap: 20, fill: 1, about: "the mean over all ice, seven days together", source: "AWI/ESA, CS2SMOS v300" }] },
     icesat2: { title: "Average ice thickness from space, month by month", start: "all", ranges: ["1y", "3y", "5y", "all"], picture: ["Winters compared", "volume/ICESat-2 mean thickness.png"], series: [
