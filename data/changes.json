@@ -3,6 +3,12 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The season charts: full lines, with the year at the end of every line",
+    "note": "The dots are gone, and you no longer have to look up the colours under the chart.",
+    "more": "The daily gain and loss shows every day of this year as a bar, and all lines there are the mean of seven days now: with single days it was a knot of zigzags. The grey-blue band is what happens on four days in five. In the other chart the scale follows the ice you see, so the lines lie further apart. Last year is always gold.",
+    "page": "charts.html"
+   },
+   {
     "what": "The ranking and the outlook are live",
     "note": "Choose any day since 1979, and see where the ice stood and where it could end.",
     "more": "The two data sheets were pictures of today. Now you can choose the day, sort every column, and open a year to see its line. The outlook takes the ice of the day you chose and lets it do what every earlier year still did after that date. For a day in the past it also shows what really happened. The pictures are still there for posts on the forum.",

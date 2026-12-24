@@ -74,7 +74,8 @@ def chart(data_name, out_name, label, credit):
     for y in years:
         d = df[df["year"] == y].sort_values("x")
         if y == low_year:
-            style = dict(color="#7a5bd0", ls=":", lw=2.2)
+            style = dict(color="#7a5bd0", ls="-", lw=2.2)
+            k = d["val"].idxmin(); ax.annotate(str(y), (d.loc[k, "x"], d.loc[k, "val"]), xytext=(0, -14), textcoords="offset points", ha="center", color="#7a5bd0", fontsize=10.5, fontweight="bold")
         else:
             style = dict(color=palette[recent.index(y)], ls="-", lw=2.0 if y == prev else 1.2)
         ax.plot(d["x"], d["val"], label=f"{y}" + (" (lowest minimum)" if y == low_year else ""), **style)

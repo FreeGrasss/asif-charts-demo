@@ -11,6 +11,7 @@ JAXA Ultimate Single-Engine (Extent) - Freezing Season
 
 import pandas as pd
 import numpy as np
+import season_lines
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.ticker as ticker
@@ -286,153 +287,8 @@ def generate_text_report(df, iso_today, metric):
 # CHARTS GENERATION
 # ============================================================
 def generate_charts(df, metric):
-    curr_date = df.iloc[-1]['date']
-    current_season = df.iloc[-1]['season']
-    date_formatted = curr_date.strftime('%d-%b-%Y')
-    
-    df['day_of_season_dt'] = pd.to_datetime(
-        np.where(df['month'] >= 7, '2023-' + df['date'].dt.strftime('%m-%d'), '2024-' + df['date'].dt.strftime('%m-%d')), 
-        errors='coerce'
-    )
-    
-    curr_plot_year = 2023 if curr_date.month >= 7 else 2024
-    curr_plot_date = datetime.date(curr_plot_year, curr_date.month, curr_date.day)
-    start_window = curr_plot_date - datetime.timedelta(days=60)
-    end_window = curr_plot_date + datetime.timedelta(days=60)
-
-    base_dates = pd.date_range("2023-07-01", "2024-06-30")
-
-    def decadal_mean(sub_df, value_col):
-        avg_series = sub_df.groupby('day_of_season_dt')[value_col].mean()
-        avg_df = pd.DataFrame({'date_dt': base_dates}).merge(
-            avg_series.rename('val'), left_on='date_dt', right_index=True, how='left')
-        return avg_df
-
-    decades = {
-        "1980's Average": (1980, 1989, DECADE_COLORS[0]),
-        "1990's Average": (1990, 1999, DECADE_COLORS[1]),
-        "2000's Average": (2000, 2009, DECADE_COLORS[2]),
-        "2010's Average": (2010, 2019, DECADE_COLORS[3]),
-        f"2020-{curr_date.year - 1} Average": (2020, curr_date.year - 1, DECADE_COLORS[4]),
-    }
-    
-    decadal_series = {}
-    for label, (start_y, end_y, color) in decades.items():
-        dec_df = df[(df['year'] >= start_y) & (df['year'] <= end_y)]      # calendar years, the same as in the table and the report
-        avg_df = decadal_mean(dec_df, 'val_daily')
-        decadal_series[label] = (avg_df['date_dt'], avg_df['val'], color)
-
-    record_low_years = get_record_low_years(df, current_season)
-    prev_season = current_season - 1
-    key_years = {}
-    for i, y in enumerate(sorted(record_low_years)):
-        key_years[y] = (RECORD_LOW_PALETTE[i % len(RECORD_LOW_PALETTE)], ':')
-    if prev_season not in key_years:
-        key_years[prev_season] = (PREV_YEAR_COLOR, '-')
-
-    curr_data = df[df['season'] == current_season].sort_values('day_of_season_dt')
-
-    # --------------------------------------------------------
-    # [IMAGE 1] Daily Gain/Loss Waveform
-    # --------------------------------------------------------
-    print(f"[{SOURCE_NAME}] -> Generating Image 1: Waveform...")
-    plt.figure(figsize=(12, 8))
-    ax = plt.gca()
-    ax.set_facecolor(CHART_BG)
-    ax.set_xlim([start_window, end_window])
-
-    ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15])); ax.xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))  # same ticks on every chart: 1st and 15th
-    avg_df = decadal_mean(df[(df['season'] >= current_season - 10) & (df['season'] < current_season)], 'daily_change')
-    plt.plot(avg_df['date_dt'], avg_df['val'], label="Average Daily Change of Last 10 years", color=HEADER_GRADIENT_LINE, linewidth=3)
-
-    # the trend of what the chart shows (60 days either side), not of the whole year: over a year the gains and losses cancel out and the line lies at zero
-    valid_avg = avg_df[(avg_df['date_dt'] >= pd.Timestamp(start_window)) & (avg_df['date_dt'] <= pd.Timestamp(end_window))].dropna().copy()
-    if not valid_avg.empty:
-        x_numeric = (valid_avg['date_dt'] - valid_avg['date_dt'].min()).dt.days
-        z = np.polyfit(x_numeric, valid_avg['val'], 1)
-        p = np.poly1d(z)
-        plt.plot(valid_avg['date_dt'], p(x_numeric), label="Trend - Average daily change", color=HEADER_GRADIENT_LINE, linewidth=1, linestyle='--')
-
-    for y, (color, style) in key_years.items():
-        year_data = df[df['season'] == y].sort_values('day_of_season_dt')
-        if not year_data.empty:
-            label_yr = f"{y-1}-{str(y)[-2:]}"
-            plt.plot(year_data['day_of_season_dt'], year_data['daily_change'], label=f"Daily Change {label_yr}", color=color, linestyle=style, linewidth=2)
-
-    curr_label_yr = f"{current_season-1}-{str(current_season)[-2:]}"
-    plt.plot(curr_data['day_of_season_dt'], curr_data['daily_change'], label=f"Daily Change {curr_label_yr}", color=CURRENT_SEASON_COLOR, linewidth=3.5, zorder=10)
-
-    plt.axhline(0, color=TEXT_COLOR, linestyle='-', linewidth=1)
-
-    plt.title(f"{SOURCE_NAME} - Arctic Sea Ice {metric}\nDaily Gain(+) & Loss(-) in km² | As at {date_formatted}", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)
-    plt.ylabel("Daily Change (km²)", fontsize=11, color=TEXT_COLOR)
-
-    def plus_minus_format(x, pos):
-        if x > 0: return f"+{int(x):,}"
-        return f"{int(x):,}"
-    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(plus_minus_format))
-    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
-    plt.xticks(rotation=45)
-    plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
-    for spine in ax.spines.values():
-        spine.set_color(GRID_COLOR)
-
-    plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=4, fontsize=9, frameon=False, labelcolor=TEXT_COLOR)
-    plt.tight_layout()
-
-    fig = plt.gcf()
-    fig.canvas.draw()
-    for tick in ax.yaxis.get_major_ticks():
-        if tick.get_loc() < 0:
-            tick.label1.set_color(NEGATIVE_COLOR)
-
-    chart1_filename = f"{SOURCE_NAME} {metric} 1.png"
-    plt.savefig(chart1_filename, dpi=150, bbox_inches='tight', facecolor='white')
-    plt.close()
-    print(f"[{SOURCE_NAME}] ✅ Saved: {chart1_filename}")
-
-    # --------------------------------------------------------
-    # [IMAGE 2] Freeze Season Decadal Overlay
-    # --------------------------------------------------------
-    print(f"[{SOURCE_NAME}] -> Generating Image 2: Seasonal Overlay...")
-    plt.figure(figsize=(12, 8))
-    ax = plt.gca()
-    ax.set_facecolor(CHART_BG)
-    ax.set_xlim([start_window, end_window])
-
-    ax.xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15])); ax.xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))  # same ticks on every chart: 1st and 15th
-    for label, (x_dates, y_vals, color) in decadal_series.items():
-        plt.plot(x_dates, y_vals, label=label, color=color, linewidth=2.5)
-
-    for y, (color, style) in key_years.items():
-        year_data = df[df['season'] == y].sort_values('day_of_season_dt')
-        if not year_data.empty:
-            label_yr = f"{y-1}-{str(y)[-2:]}"
-            plt.plot(year_data['day_of_season_dt'], year_data['val_daily'], label=label_yr, color=color, linestyle=style, linewidth=2)
-
-    # Range shadow: lowest and highest of every earlier season, day by day (added at Freegrass's request, 21 Dec 2026)
-    _past = df[df['season'] < current_season].groupby('day_of_season_dt')['val_daily'].agg(['min', 'max']).sort_index()
-    _past['min'] = _past['min'].rolling(7, center=True, min_periods=1).min()
-    _past['max'] = _past['max'].rolling(7, center=True, min_periods=1).max()
-    plt.fill_between(_past.index, _past['min'], _past['max'], color="#c7e3ef", linewidth=0, zorder=0, label="Range of all earlier seasons")
-    plt.plot(curr_data['day_of_season_dt'], curr_data['val_daily'], label=curr_label_yr, color=CURRENT_SEASON_COLOR, linewidth=3.5, zorder=10)
-
-    plt.title(f"{SOURCE_NAME} Arctic Sea Ice {metric} in km² | As at {date_formatted}", fontsize=14, fontweight='bold', pad=15, color=TEXT_COLOR)
-    plt.ylabel(f"{metric} (km²)", fontsize=12, color=TEXT_COLOR)
-    plt.gca().yaxis.set_major_formatter(ticker.FuncFormatter(lambda x, p: format(int(x), ',')))
-    plt.gca().xaxis.set_major_formatter(mdates.DateFormatter('%d %b'))
-    plt.gca().xaxis.set_major_locator(mdates.DayLocator(bymonthday=[1, 15]))
-    plt.grid(True, linestyle='--', color=GRID_COLOR, alpha=0.6)
-    for spine in ax.spines.values():
-        spine.set_color(GRID_COLOR)
-
-    plt.legend(loc='lower center', bbox_to_anchor=(0.5, -0.22), ncol=5, fontsize=9, frameon=False, labelcolor=TEXT_COLOR)
-    plt.tight_layout()
-
-    chart2_filename = f"{SOURCE_NAME} {metric} 2.png"
-    plt.savefig(chart2_filename, dpi=150, bbox_inches='tight', facecolor='white')
-    plt.close()
-    print(f"[{SOURCE_NAME}] ✅ Saved: {chart2_filename}")
+    # both line charts are drawn in season_lines.py, the same for all four season scripts (Freegrass, 24 December 2026)
+    season_lines.draw(df, SOURCE_NAME, metric, freezing=True)
 
 # ============================================================
 # TABLE 1: ARCTIC RANKING TABLE [IMAGE 3]
