@@ -3,6 +3,30 @@
   "date": "2026-12-24",
   "items": [
    {
+    "what": "The weather map goes back in time",
+    "note": "Play the last week, two weeks, a month or days of your own choice, on the map itself.",
+    "more": "These were finished films. Now they are numbers that your browser draws, so you can push last month's storms around, zoom in on one, and make a GIF of what you see. The edge of the ice is the one of that day. The archive grows by itself until it holds three months.",
+    "page": "weather.html#temp/-45,90,1.25/m/air-hl-ice"
+   },
+   {
+    "what": "High in the sky, on the weather map",
+    "note": "The air at 1.5 kilometres, the wind at 5.5, and the polar vortex at 18 and 30 kilometres.",
+    "more": "These levels were films too. Now you can look at them anywhere on Earth, also over Antarctica. The polar vortex is the ring of wind that keeps the cold locked in; when it breaks, winter can come south weeks later.",
+    "page": "weather.html#w10/-45,90,1/72/air"
+   },
+   {
+    "what": "Borders and capitals",
+    "note": "Two new switches on the weather map, both off when it opens.",
+    "more": "The best known capitals show first, and more appear when you zoom in. Borders that are disputed or not fixed are fainter. Everything comes from Natural Earth.",
+    "page": "weather.html"
+   },
+   {
+    "what": "GIFs from the weather map: slower",
+    "note": "A GIF now runs as fast as the map itself.",
+    "more": "It ran about three times too fast. The speed button on the map counts for the GIF too: choose ½× first if you want it slower still.",
+    "page": "weather.html"
+   },
+   {
     "what": "One weather map for everything",
     "note": "The map without edges and the weather films are one now, with one menu and the same colours.",
     "more": "Two maps of the same weather was one too many. The map is drawn live in your browser. What only exists as a film plays in the same box: the levels high in the sky, the ice with the wind, and looking back a week, two weeks or a month. Snow and rain have their own colours now, and the menu says what the pink line is: the edge of the ice. Old links go to the same place.",
