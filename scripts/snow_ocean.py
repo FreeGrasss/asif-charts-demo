@@ -18,6 +18,7 @@ import urllib.request
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
@@ -102,8 +103,8 @@ def snow():
     rank = int((sub < sub.iloc[-1]).sum()) + 1
     style(ax, f"Northern Hemisphere snow cover in {name}, 1967-{int(lm['year'])} (million km²) | "
               f"{int(lm['year'])}: {sub.iloc[-1]:.1f}, {'' if rank == 1 else ordinal(rank) + ' '}lowest of {len(sub)}", credit)
-    ax.set_ylim(sub.min() * 0.9, sub.max() * 1.04)
-    ax.legend(frameon=False, loc="upper left")
+    ax.set_ylim(sub.min() * 0.9, sub.max() * 1.1)
+    ax.legend(handles=[Patch(color=CURRENT, label=str(sub.index.max())), Patch(color="#2f7ca3", label="Above the average"), Patch(color="#d98c1f", label="Below the average"), ax.lines[0]], ncol=4, frameon=False, loc="upper left")
     save(fig, "Snow cover 2.png")
     return {"snow_week": f"{cur} week {int(last['week'])}", "snow_month": f"{name} {int(lm['year'])}",
             "month_value": round(float(sub.iloc[-1]), 2), "month_rank_low": rank, "month_years": int(len(sub)),

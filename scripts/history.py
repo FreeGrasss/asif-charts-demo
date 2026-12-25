@@ -228,7 +228,7 @@ def since_1850(status, had, running):
     fig, ax = plt.subplots(figsize=(12, 6))
     style(ax)
     ax.bar(had.year, had.pre, width=0.9, color=np.where(had.pre >= 0, "#d9534f", "#2f7ca3"))
-    ax.bar(had.year.iloc[-1:], had.pre.iloc[-1:], width=0.9, color=RED)
+    ax.bar(had.year.iloc[-1:], had.pre.iloc[-1:], width=0.9, color=RED, label=f"{int(had.year.iloc[-1])}, the newest whole year")
     ax.plot(had.year, had.pre.rolling(10, min_periods=5).mean(), color=INK, lw=2.2, label="Average of the 10 years before")
     if running:
         ax.bar([running["year"]], [running["pre"]], width=0.9, facecolor="none", edgecolor=RED, hatch="////", lw=1,

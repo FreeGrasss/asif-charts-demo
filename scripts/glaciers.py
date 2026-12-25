@@ -65,7 +65,7 @@ def world_glaciers(status):
     fig, ax = plt.subplots(figsize=(12, 6.2))
     style(ax)
     ax.bar(df.year, df.mb, width=0.85, color=np.where(df.mb >= 0, "#2f7ca3", "#d9534f"), label="Each year")
-    ax.bar([last.year], [last.mb], width=0.85, color=RED)
+    ax.bar([last.year], [last.mb], width=0.85, color=RED, label=f"{int(last.year)}, the newest year")
     ax.axhline(0, color=INK, lw=0.8)
     ax.set_ylabel("Metres of water gained or lost in the year", color=INK)
     ax2 = ax.twinx()

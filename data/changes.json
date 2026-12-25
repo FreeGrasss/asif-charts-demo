@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Bar charts: what the red bars mean",
+    "note": "Nine bar charts gave some years another colour without saying why. Now it is in the chart.",
+    "more": "In the chart of the yearly rise of CO₂ the red bars are the strongest tenth of all years. For methane, nitrous oxide and SF₆ red is the strongest rise, for the yearly lowest and highest sea ice it is the lowest year, and for snow, glaciers and the temperature since 1850 it is the newest year.",
+    "page": "climate.html"
+   },
+   {
     "what": "Map of the Arctic: a legend on the map",
     "note": "What the colours mean is now on the map itself, also in full screen.",
     "more": "Dark blue is water that hardly moves, pale green is fast: 30 cm a second or more. Red is a warm current, light blue a cold one, purple goes along with the drift of the ice. With Moving water and Currents switched off, the legend shows the depth of the sea.",

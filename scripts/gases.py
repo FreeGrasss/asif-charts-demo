@@ -14,6 +14,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import pandas as pd
 
 TITLE, BG, GRID, RED = "#13293d", "#eaf3f8", "#9fb7c6", "#e10600"
@@ -69,6 +70,8 @@ def chart(key, name, unit):
     top = gr[inc].max()
     a2.bar(gr["year"], gr[inc], color=[RED if v == top else "#3f5e78" for v in gr[inc]], width=0.8)
     a2.set_ylabel(f"Rise per year ({unit})", color=TITLE)
+    a2.set_ylim(top=top * 1.22)
+    a2.legend(handles=[Patch(color=RED, label=f"The strongest rise: {int(gr.loc[gr[inc].idxmax(), 'year'])}"), Patch(color="#3f5e78", label="All other years")], loc="upper left", ncol=2, frameon=False, fontsize=9)
     a2.annotate(CREDIT, xy=(1, 0), xycoords="axes fraction", xytext=(0, -34), textcoords="offset points",
                 ha="right", fontsize=8, style="italic", color=TITLE)
     fig.tight_layout()

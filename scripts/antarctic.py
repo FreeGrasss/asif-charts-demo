@@ -16,6 +16,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
@@ -96,7 +97,8 @@ def min_max_chart(s, status):
         style(ax)
         low = v.idxmin()
         ax.bar(v.index, v.values, color=[RED if y == low else "#f0a8a2" if y == v.index[-1] else "#3f5e78" for y in v.index], width=.8)
-        ax.set_ylim(v.min() * 0.82, v.max() * 1.03)
+        ax.set_ylim(v.min() * 0.82, v.max() + (v.max() - v.min() * 0.82) * .13)
+        ax.legend(handles=[Patch(color=RED, label="Lowest")] + ([] if v.index[-1] == low else [Patch(color="#f0a8a2", label=f"Latest: {v.index[-1]}")]) + [Patch(color="#3f5e78", label="Other years")], loc="upper center", ncol=3, frameon=False, fontsize=9)
         ax.set_title(f"{name}\nlowest: {low} ({v[low]:.2f}) · latest: {v.index[-1]} ({v.iloc[-1]:.2f}, "
                      f"{more_ordinal(int((v < v.iloc[-1]).sum()) + 1)} lowest of {len(v)})",
                      fontsize=10.5, fontweight="bold", color=INK, pad=8)

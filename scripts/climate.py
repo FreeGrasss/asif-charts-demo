@@ -16,6 +16,7 @@ import urllib.request
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
@@ -104,6 +105,7 @@ def co2():
     ax.bar(growth.index, growth.values, color=np.where(growth.values >= growth.quantile(0.9), CURRENT, "#2f7ca3"), width=0.8)
     style(ax, f"How much CO2 rises each year at Mauna Loa (ppm per year) | {growth.index[-1]}: +{growth.iloc[-1]:.2f}", CO2_CREDIT)
     ax.set_ylabel("Increase (ppm per year)", color=INK)
+    ax.legend(handles=[Patch(color=CURRENT, label=f"The strongest rises: the top tenth, {int((growth >= growth.quantile(0.9)).sum())} of {len(growth)} years"), Patch(color="#2f7ca3", label="All other years")], loc="upper left", frameon=False, fontsize=10)
     save(fig, "CO2 3.png")
     return {"date": f"{last['date']:%Y-%m-%d}", "daily": round(float(last['co2']), 2), "month": f"{last_m['date']:%Y-%m}",
             "monthly": round(float(last_m['average']), 2), "growth_year": int(growth.index[-1]),
