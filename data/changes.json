@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Ice maps: the leads moved up",
+    "note": "The card with the leads and the link to the animation of Lars Kaleschke now stands right under the first maps.",
+    "more": "It stood far down the page, while many people use it every day.",
+    "page": "maps.html#leads"
+   },
+   {
     "what": "Map of the Arctic: blue only means cold",
     "note": "The sea is grey now, so that red, blue and purple stand for the currents and nothing else.",
     "more": "Slow water used to be blue as well, the same colour as a cold current, and that was confusing. Now dark grey is slow water and light grey is fast water. Red is a warm current, blue a cold one, and purple is water that drifts along with the ice.",
