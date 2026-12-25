@@ -1,0 +1,39 @@
+name: OSI SAF history (by hand)
+# All daily maps of OSI SAF since 1978, counted with the five masks (scripts/osisaf_history.py). Run once by hand; in January again for one year: blocks = [[2026, 2026]].
+# The blocks come one after the other, never two at the same time, so OSI SAF's server has one visitor. The numbers go to the branch osisaf-history,
+# the maps to the release "osisaf-maps" (outside the history of the repository). A year that is there already is skipped, so it can always be started again.
+on:
+  workflow_dispatch:
+    inputs:
+      blocks:
+        description: First and last year of every block
+        default: "[[2012,2015],[1978,1983],[1984,1987],[1988,1990],[1991,1994],[1995,1998],[1999,2002],[2003,2006],[2007,2011],[2016,2020],[2021,2024],[2025,2026]]"
+concurrency: { group: osisaf-history, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  years:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { block: "${{ fromJSON(inputs.blocks) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy scipy netCDF4
+      - name: Count
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          git config --global user.name "asif-charts"; git config --global user.email "actions@users.noreply.github.com"
+          git clone -q --depth 1 -b osisaf-history "$remote" /tmp/o 2>/dev/null || { mkdir /tmp/o; git -C /tmp/o init -q -b osisaf-history; git -C /tmp/o remote add origin "$remote"; }
+          echo maps/ > /tmp/o/.gitignore
+          gh release view osisaf-maps >/dev/null 2>&1 || gh release create osisaf-maps --latest=false --title "Daily ice maps of OSI SAF since 1978" --notes "Sea ice concentration, Northern Hemisphere, 25 km (EASE2), one file a year, in half percents (0 to 200; 255 is land or nothing). Made from OSI-450-a1, OSI-430-a and OSI-438. Copyright EUMETSAT OSI SAF, CC BY 4.0; the originals, with their uncertainties, are at osi-saf.eumetsat.int. Kept here so that the site does not have to fetch them again."
+          code=0
+          for y in $(seq ${{ matrix.block[0] }} ${{ matrix.block[1] }}); do
+            [ -f /tmp/o/years/$y.json ] && [ "${{ matrix.block[0] }}" != "${{ matrix.block[1] }}" ] && continue
+            rm -f /tmp/o/years/$y.json; python scripts/osisaf_history.py /tmp/o $y $y || { code=1; break; }
+            [ -f /tmp/o/years/$y.json ] || continue
+            gh release upload osisaf-maps /tmp/o/maps/osisaf_$y.npz --clobber
+            (cd /tmp/o && git add -A && git commit -qm "OSI SAF $y" && git push -q origin osisaf-history)
+          done
+          exit $code
