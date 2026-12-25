@@ -5,7 +5,7 @@
    {
     "what": "See El Niño on the weather map",
     "note": "A new map on the weather map: the sea temperature anomaly, warmer or colder than normal, over a whole year.",
-    "more": "Open Sea, and click Temperature anomaly. The red band along the equator in the Pacific is El Niño, and you can watch it grow since last winter. The numbers are NOAA's daily sea temperatures (OISST), a map every three days, each the mean of nine days; normal is the mean of 1971 to 2000. You can also play three or six months, and make a GIF of it.",
+    "more": "Open Sea, and click Temp. anomaly. The red band along the equator in the Pacific is El Niño, and you can watch it grow since last winter. The numbers are NOAA's daily sea temperatures (OISST), a map every three days, each the mean of nine days; normal is the mean of 1971 to 2000. You can also play three or six months, and make a GIF of it.",
     "page": "weather.html#anom/-150,0,0.8/y/none"
    },
    {
