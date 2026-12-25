@@ -5,7 +5,7 @@
    {
     "what": "Metric or American: you choose",
     "note": "On your first visit the site asks how you measure. After that it is °C, metres and kilometres, or °F, feet and miles, on every page.",
-    "more": "You can change it at the bottom of every page, and it stays that way in your browser. The numbers, the texts, the weather map, the weather stations and the charts with a choice of period all follow. The area and the volume of the ice stay in km² and km³, because the whole world of sea ice uses those. The charts that are pictures, HYCOM, Under the sea and the depths on the Map of the Arctic stay metric too.",
+    "more": "You can change it at the bottom of every page, and it stays that way in your browser. The numbers, the texts, the weather stations, the charts with a choice of period and all the maps that move follow: the weather map, HYCOM, Under the sea, the Map of the Arctic and the drifting buoys. The area and the volume of the ice stay in km² and km³, because the whole world of sea ice uses those. The charts that are pictures stay metric too.",
     "page": "index.html"
    },
    {
