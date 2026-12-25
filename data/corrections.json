@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-25",
+  "where": "Regional seas, the numbers of OSI SAF",
+  "what": "On 151 days between 1984 and 1988 the ice of every sea stood at zero.",
+  "found": "By looking at the charts while testing how the site gets through a January: the blue band dropped to zero in straight blocks.",
+  "why": "On days without a measurement the file of OSI SAF says −999. For the charts per sea we read that as no ice.",
+  "effect": "The bottom of the band of all earlier years, the average of the 1980s, the place among all years (one or two places too high) and the file to download. The numbers of today and the total for the Arctic were right, and so was All seas at a glance.",
+  "fix": "A day without a measurement is left out now, as it already was in the other charts.",
+  "page": [
+   "Regional seas",
+   "regional.html"
+  ],
+  "code": [
+   "scripts/regional.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/regional.py"
+  ]
+ },
+ {
+  "date": "2026-12-25",
   "where": "Weather map, ice edge",
   "what": "The pink line of the ice edge ran over land, and along some coasts it lay in the wrong place.",
   "found": "By looking at the map: a line on land makes people doubt the line on the sea too.",

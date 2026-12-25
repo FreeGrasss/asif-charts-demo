@@ -101,7 +101,7 @@
       pick.innerHTML = r.series.map(x => `<button class="tab" role="tab" data-k="${x.key}" aria-selected="${x.key === s.key}">${x.key.replace(/ (extent|area)$/, ": $1")}</button>`).join("");
       pick.querySelectorAll("button").forEach(b => b.addEventListener("click", () => show(r.key, b.dataset.k)));
       body.innerHTML = series(s, d, r.name)
-        + (r.strip ? `<div class="panel-head" style="margin-top:2rem"><h2>All sources side by side</h2><span class="src">${r.name}, ${d.year}</span></div><div class="grid">${img(r.strip, r.name + " sea ice this year, day by day: its place among all years")}</div>` : "");
+        + (r.strip ? `<div class="panel-head" style="margin-top:2rem"><h2>All sources side by side</h2><span class="src">${r.name}, ${r.strip_year || d.year}</span></div><div class="grid">${img(r.strip, r.name + " sea ice this year, day by day: its place among all years")}</div>` : "");
       const M = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
       body.querySelectorAll("table.data").forEach(t => openRows(t, row => {
         if (row.dataset.y) { const q = s.per_year.find(x => x.year === +row.dataset.y), n = q.low_m.reduce((a, b) => a + b, 0), top = q.low_m.indexOf(Math.max(...q.low_m)), any = q.high_m.some(v => v);

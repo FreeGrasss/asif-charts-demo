@@ -394,6 +394,8 @@ def main():
                 fig = bars(info, f"{names[region]} sea ice {metric}, {source}: days that were the lowest or highest for the date", key, year, date_text)
                 fig.savefig(os.path.join(OUT, info["chart"]), dpi=150, facecolor="white")
                 plt.close(fig)
+                if pd.Timestamp(info["last_date"]).dayofyear < 32 and (old := analyse(s[: f"{year - 1}-12-31"], year - 1)):
+                    low, high, n = old[1:]               # in January the strip still shows the whole year before
                 ranks[key] = (low.to_dict(), high.to_dict(), n)
                 last_dates.append(info["last_date"])
                 block["series"].append(info)
@@ -404,7 +406,8 @@ def main():
             continue
         try:
             block["strip"] = f"{names[region]} this year.png"
-            fig = strip(ranks, names[region], year, pd.Timestamp(max(last_dates)).strftime("%-d %B"))
+            early = pd.Timestamp(max(last_dates)).dayofyear < 32; block["strip_year"] = int(year - early)
+            fig = strip(ranks, names[region], year - early, "31 December" if early else pd.Timestamp(max(last_dates)).strftime("%-d %B"))
             fig.savefig(os.path.join(OUT, block["strip"]), dpi=150, facecolor="white")
             plt.close(fig)
         except Exception as e:

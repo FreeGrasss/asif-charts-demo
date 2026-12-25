@@ -110,6 +110,8 @@ def load_osi():
             for line in raw.splitlines():
                 parts = line.split()
                 if len(parts) >= 5 and not line.startswith("#"):
+                    if float(parts[4]) < 0:
+                        continue                         # -999: no measurement. Until 25 December 2026 it was read as "no ice" (151 days in 1984-1988)
                     y, m, d = int(parts[1]), int(parts[2]), int(parts[3])
                     doy = datetime.date(2000, m, d).timetuple().tm_yday  # leap-year calendar, 1..366
                     rows.append((y, doy, float(parts[4]) / 1e6))
