@@ -68,7 +68,7 @@ def made():
     """After the charts. Another run can have saved its times in the meantime: those of the newest version online count.
     "fixed": the days that the institute changed since our last charts, [day, old, new] in km2 (OSI SAF does that every day with one day about two weeks back)."""
     run = lambda *c: subprocess.run(["git", *c], cwd=ROOT, capture_output=True, text=True).stdout
-    data = json.loads(FILE.read_text()); run("fetch", "-q", "--depth", "1", "origin", "main"); online = run("show", "FETCH_HEAD:data/arrivals.json"); online = json.loads(online) if online else {}
+    data = json.loads(FILE.read_text()); run("fetch", "-q", "--depth", "1", "origin", "site"); online = run("show", "FETCH_HEAD:data/arrivals.json"); online = json.loads(online) if online else {}
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     for name, (_, _, file) in SOURCES.items():
         known = {x["day"]: x for x in online.get(name, [])}

@@ -45,8 +45,8 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["all"]:
         files = sorted(root.glob("charts/**/*.png"))
     else:
-        s = subprocess.run(["git", "status", "--porcelain", "-z", "-uall", "--", "charts"], cwd=root, capture_output=True, text=True).stdout.split("\0")
-        files = sorted(root / x[3:] for x in s if x.endswith(".png") and x[:2].strip() != "D")
+        s = subprocess.run(["bash", "tools/site.sh", "changed"], cwd=root, capture_output=True, text=True).stdout.splitlines()
+        files = sorted(root / x for x in s if x.startswith("charts/") and x.endswith(".png"))
     won = n = 0
     for f in files:
         try:

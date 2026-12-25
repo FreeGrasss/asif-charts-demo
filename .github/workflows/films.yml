@@ -13,6 +13,7 @@ jobs:
     strategy: { fail-fast: false, matrix: { film: [storms, jet, river, vortex] } }
     steps:
       - uses: actions/checkout@v4
+      - run: bash tools/site.sh get
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q playwright && (which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)); sudo apt-get install -y -qq fonts-inter >/dev/null || true
@@ -25,6 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: bash tools/site.sh get
       - uses: actions/download-artifact@v4
         with: { path: films, merge-multiple: true, pattern: "film-*" }
       - if: inputs.upload

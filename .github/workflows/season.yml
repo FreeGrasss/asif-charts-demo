@@ -16,14 +16,7 @@ jobs:
     outputs: { go: "${{ steps.look.outputs.go }}" }
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            scripts/arrivals.py
-            data/arrivals.json
-            charts/JAXA_Extent.csv
-            charts/NSIDC_Extent.csv
-            charts/OSI_SAF_Extent.csv
-          sparse-checkout-cone-mode: false
+      - run: git fetch -q --depth 1 origin site && git archive FETCH_HEAD data/arrivals.json charts/JAXA_Extent.csv charts/NSIDC_Extent.csv charts/OSI_SAF_Extent.csv | tar -x
       - id: look
         run: python3 scripts/arrivals.py --check >> "$GITHUB_OUTPUT"
   charts:
@@ -33,6 +26,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - run: bash tools/site.sh get
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q pandas numpy matplotlib openpyxl
@@ -59,15 +53,5 @@ jobs:
           python ../scripts/arrivals.py --made || echo "::warning::Release times failed"
       - name: Save
         run: |
-          git config user.name "asif-charts-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/slim.py || echo "::warning::Pictures not made lighter"
-          git add charts data/arrivals.json
-          git diff --cached --quiet && exit 0
-          git commit -qm "New data: season charts"
-          for i in 1 2 3 4; do
-            git pull -q --rebase -X theirs && git push -q && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 10))
-          done
-          exit 1
+          bash tools/site.sh put "New data: season charts"

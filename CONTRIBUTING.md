@@ -11,3 +11,5 @@ Thanks for helping! The plain-language version is on the site: https://freegrass
 - Every chart names its data source; contributors are named on the page that shows their work. Contributors' scripts are not changed without their OK.
 - No images without the owner's permission.
 - One change per pull request, with a clear description. Another maintainer reviews it before it goes live.
+
+**Where are the charts?** Not in this branch. `main` holds the pages and the scripts; the charts that the scripts make are in the branch `site`. `bash tools/site.sh get` puts them in your folder. After a change in `main` the website follows by itself, in a minute or two.

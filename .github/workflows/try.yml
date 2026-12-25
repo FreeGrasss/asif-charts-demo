@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+      - run: bash tools/site.sh get
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q matplotlib pandas numpy openpyxl xarray netCDF4 pillow tifffile && (which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null)

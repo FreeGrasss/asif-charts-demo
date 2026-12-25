@@ -23,10 +23,9 @@ jobs:
     outputs: { go: "${{ steps.age.outputs.go }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { sparse-checkout: charts/updated.txt, sparse-checkout-cone-mode: false }
       - id: age
         run: |
-          last=$(date -u -d "$(cat charts/updated.txt)" +%s || echo 0); age=$(( $(date -u +%s) - last )); echo "the last update is $((age / 60)) minutes old"
+          git fetch -q --depth 1 origin site; last=$(date -u -d "$(git show FETCH_HEAD:charts/updated.txt)" +%s || echo 0); age=$(( $(date -u +%s) - last )); echo "the last update is $((age / 60)) minutes old"
           if [ "${{ github.event_name }}" != "schedule" ] || [ "$age" -gt 21600 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
   update:
     needs: due
@@ -35,6 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: The charts of the website
+        run: bash tools/site.sh get
 
       - uses: actions/setup-python@v5
         with:
@@ -124,17 +125,5 @@ jobs:
 
       - name: Save new charts
         run: |
-          git config user.name "asif-charts-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python scripts/slim.py || echo "::warning::Pictures not made lighter"
-          git add charts data
-          git diff --cached --quiet && exit 0
-          git commit -m "Daily chart update"
-          # Generated files may also have been saved by another run in the meantime:
-          # keep this run's (newest) version of them. Retry a few times if needed.
-          for i in 1 2 3 4; do
-            git pull --rebase -X theirs && git push && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep $((i * 10))
-          done
-          exit 1
+          bash tools/site.sh put "Daily chart update"

@@ -1,3 +1,18 @@
 charts/hycom/days/
 charts/maps/cache/_*.nc
 __pycache__/
+# made by the scripts: only in the branch site (tools/site.sh)
+/charts/
+/data/reading.json
+/data/highlights.json
+/data/news_previews.json
+/data/sources.json
+/data/forum.json
+/data/forum-threads.json
+/data/forum-views.json
+/data/threads.json
+/data/research.json
+/data/webcams.json
+/data/shared.json
+/data/arrivals.json
+/data/videos.json

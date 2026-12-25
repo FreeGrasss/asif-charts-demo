@@ -47,7 +47,7 @@
   ],
   "code": [
    "scripts/freezing_nsidc_osisaf.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
   ]
  },
  {
@@ -64,7 +64,7 @@
   ],
   "code": [
    "scripts/freezing_jaxa.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
   ]
  },
  {
@@ -81,7 +81,7 @@
   ],
   "code": [
    "scripts/freezing_jaxa.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
   ]
  },
  {
@@ -98,7 +98,7 @@
   ],
   "code": [
    "scripts/freezing_jaxa.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
   ]
  },
  {
@@ -115,7 +115,7 @@
   ],
   "code": [
    "scripts/report_cards.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/f4509f7ada9487a99c1e6ba77c7688cc1d81bda7"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
   ]
  },
  {
@@ -302,7 +302,7 @@
   ],
   "code": [
    "scripts/more_ice.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/e1beee4853ab8708be48cb41a110e1292c30c99c"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/6ad0ed402de33e5d67241a2ee14a498c3d4e57fc"
   ]
  },
  {
@@ -319,7 +319,7 @@
   ],
   "code": [
    "scripts/ocean_enso.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/d2346862d947147c7df051b3ea624064716b679e"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/8fb24a98ba4590a322ac34805c45a8142dfdcb41"
   ]
  },
  {
@@ -353,7 +353,7 @@
   ],
   "code": [
    "scripts/stations.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/5d83bf65b73d125c6b38b11a8952cf6595632f1a"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/9a67a62dc15547b4414a5c16b77a2a6ada8922d9"
   ]
  },
  {
@@ -387,7 +387,7 @@
   ],
   "code": [
    "scripts/stations.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/9efd2e96884be97fbe9908f58882309d32f06e1b"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/bef5e10fb3efa11290f6694f410d6e82e217f8b8"
   ]
  },
  {
@@ -404,7 +404,7 @@
   ],
   "code": [
    "scripts/stations.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/ea8ced3177ccdd3eb8a427c45eaa19c4bec69e5a"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/b06f29817a0f40b494a1c05ff04ceb671cc64585"
   ]
  },
  {
@@ -438,7 +438,7 @@
   ],
   "code": [
    "scripts/history.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/2995c23fc57c2a0a732dee136f6ad8d8a7bb7821"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/7bce30c978a4294f3868941d6d330f9cd114bb5c"
   ]
  },
  {
@@ -455,7 +455,7 @@
   ],
   "code": [
    "scripts/buoys.py",
-   "https://github.com/FreeGrasss/asif-charts-demo/commit/4303163ca37e8e736592e901d4aefbeb8953f7b5"
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2ef7809a09e6d12d5a8d8aa890f8decdfa7b1992"
   ]
  }
 ]
