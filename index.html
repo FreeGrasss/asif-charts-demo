@@ -6,7 +6,7 @@
 <title>ASIF Charts: Arctic sea ice, day by day</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice today: extent, volume, temperature and weather at a glance, and the way to all charts and maps of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261237">
+<link rel="stylesheet" href="style.css?v=20261238">
 <script src="nice.js?v=2"></script>
 <script>
   // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
@@ -20,7 +20,7 @@
   <h1 id="season-h1">This season</h1>
   <p id="season-sub">Charts, maps and the latest from the forum, all in one place.</p>
   <div class="updated" id="updated">Last update: checking…</div>
-  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="atlantification.html">Atlantification</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica &amp; global</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="atlantification.html">Atlantification</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
   <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
 </header>
 
@@ -29,19 +29,27 @@
   <div class="glance" id="glance"></div>
   <div class="card glance-new" id="glance-new" hidden></div>
 
+  <!-- the four favourites, large (Freegrass, 25 December 2026). The pictures are examples, not of today: assets/hits -->
+  <div class="hits" id="favourites">
+    <a class="hit" href="weather.html#map"><img src="assets/hits/weather.webp?v=1" alt="" width="960" height="600"><span><b>Weather map</b><small>The wind of the whole Earth, now and for the days to come</small></span></a>
+    <a class="hit" href="hycom.html#maps"><img src="assets/hits/hycom.webp?v=1" alt="" width="960" height="600"><span><b>HYCOM</b><small>How thick the ice is and where it goes, with the forecast</small></span></a>
+    <a class="hit" href="map.html"><img src="assets/hits/map.webp?v=1" alt="" width="960" height="600"><span><b>Map of the Arctic</b><small>The currents move, and every place has a story</small></span></a>
+    <a class="hit" href="charts.html#years"><img src="assets/hits/years.webp?v=1" alt="" width="960" height="600"><span><b>Every year in one graph</b><small>Pick any year, and see how this one compares</small></span></a>
+  </div>
+
   <div class="panel-head" style="margin-top:2rem"><h2>The ice today</h2><span class="src">Five institutes, side by side</span></div>
   <div id="ice-today"></div>
   <p class="it-more"><a class="btn" href="charts.html">All daily charts →</a><a class="btn" href="maps.html">All ice maps →</a></p>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Find your way</h2></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>All pages</h2></div>
   <div class="doors">
-    <section class="card door"><a class="door-pic" href="maps.html" tabindex="-1" aria-hidden="true"><img src="charts/maps/NSIDC%20concentration.png" alt="" style="object-position: 50% 46%"></a><h3>Sea ice</h3>
-      <p><a href="charts.html">Daily extent &amp; area</a><a href="regional.html#seas">Regional seas</a><a href="maps.html">Ice maps</a><a href="hycom.html#maps">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="antarctica.html">Antarctica</a></p></section>
-    <section class="card door"><a class="door-pic" href="weather.html#map" tabindex="-1" aria-hidden="true"><img id="door-weather" src="assets/banner.jpg" onerror="this.onerror=null;this.src='assets/banner.jpg'" alt="" loading="lazy"></a><h3>Weather</h3>
+    <section class="card door"><h3>Sea ice</h3>
+      <p><a href="charts.html">Daily extent &amp; area</a><a href="regional.html#seas">Regional seas</a><a href="maps.html">Ice maps</a><a href="hycom.html#maps">HYCOM</a><a href="under.html">Under the sea</a><a href="atlantification.html">Atlantification</a><a href="volume.html">Volume &amp; thickness</a><a href="antarctica.html">Antarctica &amp; global</a></p></section>
+    <section class="card door"><h3>Weather</h3>
       <p><a href="weather.html#map">Weather map &amp; forecast</a><a href="weather.html#stations">Weather stations</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></p></section>
-    <section class="card door"><a class="door-pic" href="world.html" tabindex="-1" aria-hidden="true"><img src="charts/climate/Global%20temp.png" alt=""></a><h3>Climate</h3>
+    <section class="card door"><h3>Climate</h3>
       <p><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></p></section>
-    <section class="card door"><a class="door-pic" href="map.html" tabindex="-1" aria-hidden="true"><img src="assets/door-map.webp" alt=""></a><h3>To explore</h3>
+    <section class="card door"><h3>To explore</h3>
       <p><a href="map.html">Map of the Arctic</a><a href="buoys.html">Drifting buoys</a><a href="tara.html">Tara Polar Station</a><a href="news.html">News &amp; research</a><a href="glossary.html">Glossary</a></p></section>
   </div>
 
@@ -71,8 +79,6 @@
   document.getElementById("season-sub").textContent = melting
     ? "From the first melt ponds to the September minimum: the ice day by day."
     : "From the September minimum to the March maximum: the ice day by day.";
-  // the picture of the weather: how it is now, made four times a day
-  document.getElementById("door-weather").src = "https://freegrasss.github.io/asif-gifs/weather-small.jpg?v=" + new Date().toISOString().slice(0, 13);
 
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())
@@ -129,7 +135,7 @@
           + (d && d.date === s.last_date ? `<br>${sign(d.k, 0)},000 km² in a day` : ""), `${source} · ${day(s.last_date)}`); };
       ice("arctic", "JAXA", "Arctic sea ice extent", "charts.html#jaxa-extent", jaxa);
       ice("antarctic", "NSIDC", "Antarctic sea ice extent", "antarctica.html");
-      ice("global", "NSIDC", "Global sea ice extent", "global.html");
+      ice("global", "NSIDC", "Global sea ice extent", "antarctica.html#global");
       const vols = {}; vol.trim().split("\n").slice(1).forEach(l => { const p = l.split(","); if (+p[1] > 0) vols[p[0].slice(0, 10)] = [+p[1], +p[3]]; });
       const vDay = Object.keys(vols).sort().pop();
       if (vDay) { const v = vols[vDay], y = vols[(vDay.slice(0, 4) - 1) + vDay.slice(4)];

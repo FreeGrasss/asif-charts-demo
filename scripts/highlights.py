@@ -196,7 +196,7 @@ def south_and_global():
                       f"Global sea ice extent: {rank_words(g['rank_low'], 'lowest')} for this date{SINCE}",
                       f"Arctic and Antarctic together: {g['value']:.2f} million km² on {words_date(g['date'])}, out of {g['years']} years (NSIDC)."
                       + (f" That is {g['anomaly']:+.2f} million km² compared with 1991-2020." if g.get("anomaly") is not None else ""),
-                      "global.html", g["date"], "charts/global/Global%20extent.png"))
+                      "antarctica.html#global", g["date"], "charts/global/Global%20extent.png"))
     return out
 
 

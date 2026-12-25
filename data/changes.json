@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "A tidier site",
+    "note": "The four favourites stand large on the front page, and what was double is gone.",
+    "more": "The weather map, HYCOM, the Map of the Arctic and the graph with every year are now the first thing you see under the numbers. Global sea ice moved to the page of Antarctica. The volume page links to HYCOM instead of showing the whole map a second time. The pages for daily extent, volume, weather and world temperature have a clear way to the forum. And on this page the older days are folded.",
+    "page": "./#favourites"
+   },
+   {
     "what": "Ice maps: the leads moved up",
     "note": "The card with the leads and the link to the animation of Lars Kaleschke now stands right under the first maps.",
     "more": "It stood far down the page, while many people use it every day.",
