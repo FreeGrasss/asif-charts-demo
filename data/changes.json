@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: a legend on the map",
+    "note": "What the colours mean is now on the map itself, also in full screen.",
+    "more": "Dark blue is water that hardly moves, pale green is fast: 30 cm a second or more. Red is a warm current, light blue a cold one, purple goes along with the drift of the ice. With Moving water and Currents switched off, the legend shows the depth of the sea.",
+    "page": "map.html"
+   },
+   {
     "what": "Map of the Arctic: a real full screen",
     "note": "Double click the map, or use the button, and it fills the whole screen, on a phone too.",
     "more": "It hardly grew before, and on a phone it became smaller. Now the map takes the shape of your screen. Zoom with the wheel or two fingers, drag to move, and click a name: its story lies over the map and closes with the cross. Escape or another double click brings you back.",
