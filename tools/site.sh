@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The website and its history (25 December 2026).
 #   main   what people write: pages, scripts, texts, lists. Its history is kept.
-#   site   the whole website: main plus everything the scripts make (GEN below). Always one single commit that is replaced, so old charts never pile up.
+#   site   the whole website: main (without .github) plus everything the scripts make (GEN below). Always one single commit that is replaced, so old charts never pile up.
 #          GitHub Pages shows this branch.
 #   backup, backup-month   a copy of site, made every week and every month (backup.yml).
 #
@@ -36,7 +36,7 @@ case "${1:-}" in
     other=$(git status --porcelain | head -5); [ "$1" = put ] && [ -n "$other" ] && echo "::warning::changed, but not a generated file, so not saved (add it to GEN in tools/site.sh?): $other"
     for n in 1 2 3 4 5 6 7 8; do
       fetch "$MAIN"; fetch "$SITE"; old=$(git rev-parse "refs/site/$SITE"); rm -f "$TMP/index"; index read-tree "refs/site/$MAIN"
-      index rm -r -q -f --cached --ignore-unmatch -- "${GEN[@]}"
+      index rm -r -q -f --cached --ignore-unmatch -- .github "${GEN[@]}"      # .github: GitHub does not let a workflow change workflow files, and the website does not need them
       made "$old" | index update-index --index-info
       # ":oldmode newmode oldsha newsha status<tab>path" becomes "newmode newsha 0<tab>path"; mode 0 takes a file away
       awk -F'\t' '{split($1, a, " "); print a[2] " " a[4] " 0\t" $2}' "$TMP/changes" | index update-index --index-info
