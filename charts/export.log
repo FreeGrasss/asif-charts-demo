@@ -1,5 +1,25 @@
-[export] fram: 21 Dec 2026 to 23 Dec 2026, mean 5.29 km3 a day, 15 s
-[export] sih: broken answer, attempt 1: NetCDF: I/O failure
-[export] sih: broken answer, attempt 2: NetCDF: I/O failure
-[export] out of time; the next run goes on
-[export] 3 days of straits added
+ERR: curl error: Timeout was reached
+[export] the server, attempt 1: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 2: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 3: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 4: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 5: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 6: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 7: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+ERR: curl error: Timeout was reached
+[export] the server, attempt 8: [Errno -68] NetCDF: I/O failure: 'https://tds.hycom.org/thredds/dodsC/ESPC-D-V02/ice'
+Traceback (most recent call last):
+  File "/home/runner/work/asif-charts-demo/asif-charts-demo/charts/../scripts/export.py", line 221, in <module>
+    fill(float(sys.argv[sys.argv.index("--history") + 1]))
+  File "/home/runner/work/asif-charts-demo/asif-charts-demo/charts/../scripts/export.py", line 112, in fill
+    m.open(); hours = {h: i for i, h in enumerate(m.hour)}; first, last = m.hour[0] // 24 + 1, m.hour[-1] // 24 - (m.hour[-1] % 24 < 18)
+    ^^^^^^^^
+  File "/home/runner/work/asif-charts-demo/asif-charts-demo/charts/../scripts/export.py", line 63, in open
+    raise RuntimeError("HYCOM.org does not answer")
+RuntimeError: HYCOM.org does not answer

@@ -1,3 +1,4 @@
-[HYCOM] 80 days, 2026-10-05: 4.5421
-[HYCOM] 100 days, 2026-09-15: 4.3453
-[HYCOM] 747 days to go
+                                                                                                 ^^^^^^^^^
+  File "/home/runner/work/asif-charts-demo/asif-charts-demo/charts/../scripts/hycom_redo.py", line 51, in open_ds
+    raise RuntimeError("HYCOM server not reachable")
+RuntimeError: HYCOM server not reachable
