@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: search a name",
+    "note": "Type a few letters, and the map flies to the sea, the island, the current or the glacier.",
+    "more": "All the names are in it, and also the older and Danish names of the glaciers of Greenland. Accents and letters like æ and ø don't matter. A name that is not on the map yet? Tell us on the forum.",
+    "page": "map.html"
+   },
+   {
     "what": "The maps remember your settings",
     "note": "Choose a projection, a navigation, units or lines once, and you find them back the next time.",
     "more": "On the weather map: projection, navigation, units, what lies on the map, period, model and speed. On HYCOM: period, lines, speed and forecast. It is kept in your own browser and nowhere else, so on another computer you choose once more. When somebody sends you a link to a view, you see his view, and your own settings stay as they are.",
