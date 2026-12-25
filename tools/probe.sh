@@ -1,12 +1,7 @@
-cd "$GITHUB_WORKSPACE"; pip install -q playwright; cat > /tmp/l.py <<'P'
-from playwright.sync_api import sync_playwright as P
-B='https://freegrasss.github.io/asif-charts-demo/'
-with P() as p:
-    b=p.chromium.launch(channel='chrome',args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
-    for n,u,q,w in (('hycom','hycom.html#maps','#hycom',9000),('weather','weather.html#map','.gl-stage, .gl-map, #globe, .glb',16000),('map','map.html','.at-stage',9000),('years','charts.html#years','.timechart',6000)):
-        g=b.new_page(viewport={'width':1400,'height':950},device_scale_factor=1.5); g.goto(B+u,wait_until='load'); g.wait_for_timeout(w); g.screenshot(path=f'charts/d_{n}.png')
-        e=g.query_selector(q); print(n,e and e.bounding_box(),g.evaluate("[...document.querySelectorAll('canvas')].map(c=>[c.className,c.id,c.parentElement.className,c.clientWidth,c.clientHeight])"),flush=True)
-        try: e and e.screenshot(path=f'charts/e_{n}.png')
-        except Exception as x: print(x)
-P
-python3 /tmp/l.py
+B=https://thredds.met.no/thredds
+curl -s -m 60 https://thredds.met.no/robots.txt | head -30; echo ---
+curl -s -m 60 $B/catalog/osisaf/met.no/reprocessed/ice/catalog.html | grep -oE 'href="[^"]*"' | head -60; echo ---
+curl -s -m 60 $B/catalog/osisaf/met.no/ice/catalog.html | grep -oE 'href="[^"]*"' | head -60; echo ---
+for k in conc_450a_files conc_cra_files conc_438_files conc_cra1_files; do echo "== $k"; for r in reprocessed/ice; do curl -s -m 60 $B/catalog/osisaf/met.no/$r/$k/catalog.html | grep -oE 'href=.[0-9][^>]*' | tr '\n' ' ' | cut -c1-900; done; done
+curl -s -m 60 $B/catalog/osisaf/met.no/reprocessed/ice/conc_450a_files/2012/09/catalog.html | grep -oE 'ice_conc_nh[^<"]*nc' | sort -u | head -3
+curl -s -m 60 $B/catalog/osisaf/met.no/reprocessed/ice/conc_450a_files/1979/01/catalog.html | grep -oE 'ice_conc_nh[^<"]*nc' | sort -u | head -5
