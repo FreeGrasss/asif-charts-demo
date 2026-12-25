@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "The maps remember your settings",
+    "note": "Choose a projection, a navigation, units or lines once, and you find them back the next time.",
+    "more": "On the weather map: projection, navigation, units, what lies on the map, period, model and speed. On HYCOM: period, lines, speed and forecast. It is kept in your own browser and nowhere else, so on another computer you choose once more. When somebody sends you a link to a view, you see his view, and your own settings stay as they are.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "Weather map: your own units",
     "note": "Wind in m/s, km/h, mph or knots, temperature in °C or °F, and the time in UTC or your own time.",
     "more": "They are in the menu of the map, under Units. The map remembers your choice in your own browser. The scale, the value under your mouse, the weather stations on the map, the pictures and the GIFs all follow. In full screen the menu now starts small: click it, and it opens.",

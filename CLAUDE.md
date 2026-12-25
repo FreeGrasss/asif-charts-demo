@@ -122,6 +122,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - If a source refuses automatic downloads, stop and say so. Don't work around it.
 
 ### Pages
+- **What a visitor chooses, he chooses once** (Freegrass, 25 Dec 2026): settings of a map go into localStorage (`keepIt()` in `moving.js`, `look` in `hycom.js`). A new setting too. A link never changes them.
 - The front page shows the four favourites large (`.hits`, pictures in `assets/hits`, examples cut from the live pages; make them again when a page changes its look). HYCOM is only on `hycom.html`; the volume page has a picture with a link. `changes.html` opens only the newest day (Freegrass, 25 Dec 2026).
 - **Every map of the Arctic has Greenland at the bottom** (45° W down, between America and Europe). Freegrass, 25 Dec 2026: his favourite, never Europe or America at the bottom. Only a map of one sea (Okhotsk) or a map that the visitor turns himself may differ. And never "east" or "west" of the Arctic as a whole: say Siberia, Europe, America.
 - Copy the structure of an existing page (header, menu, `<main>`, footer, `lightbox.js`). Keep everything in English.
