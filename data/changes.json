@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Weather map: the wind under your mouse",
+    "note": "Next to the temperature you now also see how hard it blows, and from where.",
+    "more": "On every weather map with moving wind lines: temperature, pressure, rain and snow and the others. High in the sky it is the wind at that height. On the wind map itself the direction is new.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "A tidier site",
     "note": "The four favourites stand large on the front page, and what was double is gone.",
     "more": "The weather map, HYCOM, the Map of the Arctic and the graph with every year are now the first thing you see under the numbers. Global sea ice moved to the page of Antarctica. The volume page links to HYCOM instead of showing the whole map a second time. The pages for daily extent, volume, weather and world temperature have a clear way to the forum. And on this page the older days are folded.",
