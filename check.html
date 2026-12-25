@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the site is checked | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Every day the site lays its own numbers beside the numbers the institutes publish, and lists the mistakes that were found and fixed.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>How the site is checked</h1>
+  <p>The charts are made by scripts, most of them written with the help of an AI. So who checks them? This page does, every day, in the open.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html" class="active">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <section class="card enso-status cold" id="ck-status">
+    <div class="enso-big"><span class="hl-cat">Today's check</span><strong id="ck-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="ck-n">…</b><span>numbers compared with their source</span></div>
+      <div><b id="ck-ok">…</b><span>agree</span></div>
+      <div><b id="ck-bad">…</b><span>differ</span></div>
+      <div><b id="ck-miss">…</b><span>could not be compared today</span></div>
+    </div>
+  </section>
+  <p class="intro">A fair question was asked on the forum: these charts look good, but who checks that they show what they should? Software written with an AI can run without a hitch and still be wrong. So a few times a day a separate script fetches the institutes' own files again, reads them with its own few lines of code, not the code that draws the charts, and lays the numbers side by side. Whatever it finds is shown here as it is, also when it is red.</p>
+  <p class="intro"><b>What this does not prove.</b> It checks the main ice numbers, not every chart on the site. Maps, forecasts and the newer pages are checked by eye. If you see something that looks wrong, say so in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a>: a pair of eyes that knows the ice is the best check there is. Every script is public on <a href="https://github.com/FreeGrasss/asif-charts-demo/tree/main/scripts">GitHub</a>.</p>
+
+  <div class="panel-head" style="margin-top:1.5rem"><h2>The site's numbers beside the source</h2><span class="src" id="ck-updated"></span></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="ck-table">
+    <thead><tr><th>What</th><th class="num">On this site</th><th class="num">In the source</th><th class="num">Difference</th><th>Allowed</th></tr></thead>
+    <tbody><tr><td colspan="5">Loading…</td></tr></tbody></table>
+    <p class="note" id="ck-note"></p></div></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Mistakes found and fixed</h2><span class="src">Kept by hand</span></div>
+  <p class="intro">Every mistake that made it onto the site. <b>Click a row</b> for what went wrong and why, what was affected, how it was found and fixed, and the change in the code. The list will grow: that is what it is for.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="ck-fixed">
+    <thead><tr><th>Date</th><th>What was wrong</th></tr></thead><tbody></tbody></table></div></div>
+
+  <section class="card cta" style="margin-top:2rem">
+    <div><h2>Seen something that looks wrong?</h2><p>Tell us on the forum. It gets fixed, and it gets listed here.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">The ASIG thread →</a></div>
+  </section>
+</main>
+
+<footer>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script src="rows.js?v=4"></script>
+<script>
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  fetch("charts/check/check.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const bad = d.checks.filter(c => c.diff != null && !c.ok).length, miss = d.checks.filter(c => c.diff == null).length + (d.not_checked || []).length;
+    const set = (id, v) => document.getElementById(id).textContent = v;
+    set("ck-n", d.checked); set("ck-ok", d.agree); set("ck-bad", bad); set("ck-miss", miss);
+    set("ck-phase", bad ? `${bad} ${bad === 1 ? "number differs" : "numbers differ"} from the source` : "Every number compared agrees with its source");
+    document.getElementById("ck-status").className = "card enso-status " + (bad ? "warm" : "cold");
+    set("ck-updated", "Checked " + niceTime(d.updated));
+    const f = v => v == null ? "–" : (Number.isInteger(v) ? v : v.toFixed(3));
+    let group = "";
+    document.querySelector("#ck-table tbody").innerHTML = d.checks.map((c, i) => {
+      const head = c.group !== group ? `<tr><td colspan="5"><b>${esc(group = c.group)}</b></td></tr>` : "";
+      return head + `<tr class="pick" data-i="${i}" tabindex="0" title="Click: how this is checked"><td><span class="dot ${c.diff == null ? "" : c.ok ? "on" : "off"}"${c.diff == null ? ' style="background:#b8c4cf"' : ""}></span>${esc(c.what)}${c.note ? `<span class="sub">${esc(c.note)}</span>` : ""}</td>
+        <td class="num">${f(c.ours)}</td><td class="num">${f(c.theirs)}</td><td class="num">${c.diff == null ? "–" : (c.diff > 0 ? "+" : c.diff < 0 ? "−" : "") + f(Math.abs(c.diff))}</td><td>${c.tolerance ? "±" + c.tolerance : "none"} <span class="sub">${esc(c.unit)}</span></td></tr>`; }).join("");
+    const DAY = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv", SOUTH = DAY.replace("north", "south").replace("N_", "S_"), OSI = q => `https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_${q}_nh_sii-v3p0_daily.txt`;
+    const HOW = { "Daily values": ["The newest day in the file behind our charts.", "The same day in the institute's own file, fetched again.", "Only the last digit may differ, from rounding."],
+      "Monthly means": ["The mean of all the daily values of the month in our file.", "The value for the month that NSIDC publishes itself, in another file.", "NSIDC works out its month a little differently, so a small difference is normal. A missing day or a wrong unit would be far outside this."],
+      "Place among all years": ["The place that the page Lows & highs gives.", "Counted again from the institute's file: how many years since 1979 had less ice on this date.", "Nothing is allowed here: a place is right or wrong."],
+      "Global": ["The number on the page Global sea ice.", "NSIDC's Arctic file and Antarctic file, added up again.", "Only the last digit may differ, from rounding."] };
+    openRows(document.getElementById("ck-table"), row => { const c = d.checks[row.dataset.i], h = HOW[c.group], w = c.what, m = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"].findIndex(x => w.includes(x)) + 1;
+      const files = c.group === "Global" ? [["NSIDC, Arctic", DAY], ["NSIDC, Antarctic", SOUTH]] : c.group === "Monthly means" ? [["NSIDC, by month", `https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/N_${String(m).padStart(2, "0")}_extent_v4.0.csv`]] : w.startsWith("JAXA") ? [["JAXA", "https://ads.nipr.ac.jp/vishop/data/SeaIceExtentGraph/seasonal_n.csv"]] : w.startsWith("OSI") ? [["OSI SAF", OSI(/area/.test(w) ? "area" : "extent")]] : [["NSIDC", DAY]];
+      return `<dl class="ck-story">${h ? `<dt>On this site</dt><dd>${esc(h[0])}</dd><dt>In the source</dt><dd>${esc(h[1])}</dd><dt>What is allowed</dt><dd>${esc(h[2])}</dd>` : ""}</dl><p class="ck-links">${files.map(f => `<a href="${f[1]}">The file itself: ${f[0]} →</a>`).join("")}<a href="https://github.com/FreeGrasss/asif-charts-demo/blob/main/scripts/check.py">The code of the check →</a></p>`; });
+    set("ck-note", "Click a row to see how it is checked, and to open the source file yourself. Green: within what is allowed. Red: not. Grey: could not be compared today. A small difference is allowed where the site rounds or where NSIDC works out its monthly value a little differently." + ((d.not_checked || []).length ? " Not reached today: " + d.not_checked.join("; ") + "." : ""));
+  }).catch(() => { document.getElementById("ck-status").remove(); document.querySelector("#ck-table tbody").innerHTML = '<tr><td colspan="5">The first check is being made. Check back soon.</td></tr>'; });
+  fetch("data/corrections.json", { cache: "no-store" }).then(r => r.json()).then(list => {
+    const body = document.querySelector("#ck-fixed tbody"), day = x => new Date(x + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    body.innerHTML = list.map((x, i) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td class="ck-day">${day(x.date)}</td><td><b>${esc(x.where)}</b><br>${esc(x.what)}</td></tr>`).join("");
+    openRows(document.getElementById("ck-fixed"), row => { const x = list[row.dataset.i], part = (name, t) => t ? `<dt>${name}</dt><dd>${esc(t)}</dd>` : "";
+      return `<dl class="ck-story">${part("Why it went wrong", x.why)}${part("What was affected", x.effect)}${part("How it was found", x.found)}${part("How it was fixed", x.fix)}</dl>
+        <p class="ck-links">${x.page ? `<a href="${esc(x.page[1])}">See it now: ${esc(x.page[0])} →</a>` : ""}${x.code ? `<a href="${esc(x.code[1])}">The change in the code (${esc(x.code[0])}) →</a>` : ""}</p>`; });
+  }).catch(() => {});
+</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

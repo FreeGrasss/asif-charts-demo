@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drifting buoys | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Drifting buoys</h1>
+  <p>The buoys frozen into the Arctic pack ice, and where they are taking it. Updated automatically.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group active"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html" class="active">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <section class="card enso-status cold" id="by-status">
+    <div class="enso-big"><span class="hl-cat">Buoys on the ice right now</span><strong id="by-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="by-count">…</b><span>buoys reporting from the ice</span></div>
+      <div><b id="by-drift">…</b><span>km a typical buoy travelled in 30 days</span></div>
+      <div><b id="by-fast">…</b><span>km: the longest 30-day journey</span></div>
+      <div><b id="by-cold">…</b><span>°C: the coldest report</span></div>
+    </div>
+  </section>
+  <p class="intro">Dozens of buoys are frozen into the pack ice and drift with it. Every few minutes they report where they are, the air pressure and the temperature. Where the buoys go, the ice goes: this is the drift you can't see on an extent chart. The satellites see it too: <a href="maps.html">the drift on the ice maps</a>. What hangs under the ice is on <a href="under.html">Under the sea</a>. They come from the <a href="https://iabp.apl.uw.edu/">International Arctic Buoy Programme</a>, in which research institutes from many countries work together. Talk about it on the <a href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">Arctic sea ice board of the forum</a>.</p>
+
+  <div class="panel-head" style="margin-top:1.5rem"><h2>Where the ice is going</h2><span class="src">Source: IABP, University of Washington</span></div>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/buoys/Buoy%20tracks%2030%20days.png" alt="Buoy tracks of the last 30 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The last 30 days: the dot is where a buoy is now, the line where it came from</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/buoys/Buoy%20tracks%2090%20days.png" alt="Buoy tracks of the last 90 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The last 90 days</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/IABP%20buoys.png" alt="Drifting buoys and the temperature they report" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The temperature every buoy reports today</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Every buoy, one by one</h2><span class="src" id="by-date">Source: IABP</span></div>
+  <p class="intro"><b>Click a buoy</b> to see where it has been and what it measured in the last 100 days. Click a column to sort. "Travelled" is the whole path of the last 30 days, "moved" the straight line from start to end: a buoy that went round in circles travelled far and moved little.
+    <span class="dot on"></span>heard from in the last two days · <span class="dot off"></span>silent since then (it reported in the last 30 days).<br>
+    <label style="white-space:nowrap"><input type="checkbox" id="by-ice" checked> only buoys with ice under them</label> (the others float in open water or sit on a ship) ·
+    <label style="white-space:nowrap"><input type="checkbox" id="by-silent" checked> also the silent ones</label> ·
+    <button class="linkbtn" id="by-download">Download all the data (CSV)</button></p>
+  <div class="card table-wrap"><table class="data" id="by-table"><thead><tr>
+    <th data-k="name">Buoy</th><th data-k="owner">Owner</th><th data-k="lat" class="num">Latitude</th><th data-k="lon" class="num">Longitude</th>
+    <th data-k="path_km" class="num">Travelled (km)</th><th data-k="net_km" class="num">Moved (km)</th><th data-k="temp" class="num">Temp. (°C)</th><th data-k="pressure" class="num">Pressure (hPa)</th>
+  </tr></thead><tbody><tr><td colspan="8">Loading…</td></tr></tbody></table></div>
+</main>
+
+<footer>
+  Data: <a href="https://iabp.apl.uw.edu/">International Arctic Buoy Programme</a>, University of Washington · <a href="https://nsidc.org/">NSIDC</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a><br>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script src="rows.js?v=4"></script>
+<script>
+  fetch("charts/buoys/buoys.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys, num = (v, n) => v == null ? "" : (v < 0 && +v.toFixed(n) ? "−" : "") + Math.abs(v).toFixed(n);
+    const esc = x => String(x == null ? "" : x).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    rows.forEach(b => { if (b.active == null) b.active = true; });
+    const onIce = rows.filter(b => b.ice !== false && b.active);
+    const far = onIce.reduce((a, b) => b.path_km > a.path_km ? b : a, onIce[0]);
+    const temps = onIce.filter(b => b.temp != null).map(b => b.temp);
+    set("by-phase", "Positions to " + new Date(s.through + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
+    set("by-count", onIce.length);
+    set("by-drift", s.median_km_30_ice != null ? s.median_km_30_ice : (s.median_km_30 == null ? "–" : s.median_km_30));
+    set("by-fast", far ? far.path_km : "–");
+    set("by-cold", temps.length ? num(Math.min(...temps), 1) : "–");
+    document.getElementById("by-date").textContent = "Source: IABP · positions of " + niceTime(s.through);
+    const body = document.querySelector("#by-table tbody");
+    let key = "name", dir = 1;
+    // --- one buoy: its track on a small map and what it measured, from the daily positions the site keeps
+    let tracks = null, open = null;
+    const loadTracks = () => tracks ? Promise.resolve(tracks) : fetch("charts/buoys/tracks.csv", { cache: "no-store" }).then(r => r.text()).then(t => {
+      tracks = {};
+      t.trim().split("\n").slice(1).forEach(l => { const p = l.split(","); (tracks[p[1]] = tracks[p[1]] || []).push({ date: p[0], lat: +p[2], lon: +p[3],
+        bp: p[4] === "" ? null : +p[4], ts: p[5] === "" ? null : +p[5], ta: p[6] === "" ? null : +p[6] }); });
+      return tracks; });
+    const C = 6371 * (1 + Math.sin(70 * Math.PI / 180));
+    const grid = (lat, lon) => { const r = C * Math.tan((90 - lat) * Math.PI / 360), a = (lon + 45) * Math.PI / 180; return [(r * Math.sin(a) + 3850) / 25, (5850 + r * Math.cos(a)) / 25]; };
+    const dist = (a, b) => { const p1 = a.lat * Math.PI / 180, p2 = b.lat * Math.PI / 180, h = Math.sin((p2 - p1) / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin((b.lon - a.lon) * Math.PI / 360) ** 2;
+      return 2 * 6371 * Math.asin(Math.sqrt(h)); };
+    const day = t => new Date(t + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    const chart = (title, unit, pts, colour) => {           // pts: [[date, value], ...]
+      pts = pts.filter(p => p[1] != null && isFinite(p[1]));
+      if (pts.length < 3) return "";
+      const t0 = Date.parse(pts[0][0]), t1 = Date.parse(pts[pts.length - 1][0]) || t0 + 1, vs = pts.map(p => p[1]);
+      let lo = Math.min(...vs), hi = Math.max(...vs); if (hi - lo < 1) { hi += .5; lo -= .5; }
+      const X = t => 38 + (Date.parse(t) - t0) / Math.max(1, t1 - t0) * 276, Y = v => 84 - (v - lo) / (hi - lo) * 66;
+      const zero = lo < 0 && hi > 0 ? `<line x1="38" x2="314" y1="${Y(0)}" y2="${Y(0)}" stroke="#7a5bd0" stroke-dasharray="3 3" stroke-width=".7"/>` : "";
+      return `<figure class="spark"><figcaption>${title}<span>${vs[vs.length - 1].toFixed(1)} ${unit} on ${day(pts[pts.length - 1][0])}</span></figcaption>
+        <svg viewBox="0 0 320 104" role="img" aria-label="${title}"><rect x="38" y="14" width="276" height="74" fill="#f7fafc"/>${zero}
+        <polyline fill="none" stroke="${colour}" stroke-width="1.6" stroke-linejoin="round" points="${pts.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ")}"/>
+        <text x="34" y="22" text-anchor="end">${hi.toFixed(0)}</text><text x="34" y="88" text-anchor="end">${lo.toFixed(0)}</text>
+        <text x="38" y="101">${day(pts[0][0])}</text><text x="314" y="101" text-anchor="end">${day(pts[pts.length - 1][0])}</text></svg></figure>`;
+    };
+    const detail = (b, tr) => {
+      const g = (tr[b.id] || []).slice().sort((x, y) => x.date < y.date ? -1 : 1);
+      if (g.length < 2) return `<p class="note">No more than one position of this buoy is kept.</p>`;
+      const base = s.base, xy = g.map(p => grid(p.lat, p.lon));
+      const steps = g.slice(1).map((p, i) => { const days = Math.max(1, Math.round((Date.parse(p.date) - Date.parse(g[i].date)) / 864e5)); return [p.date, dist(g[i], p) / days]; });
+      const total = g.slice(1).reduce((a, p, i) => a + dist(g[i], p), 0);
+      let map = "";
+      if (base) {
+        const xs = xy.map(p => p[0]), ys = xy.map(p => p[1]);
+        const size = Math.max(56, (Math.max(...xs) - Math.min(...xs)) * 1.5, (Math.max(...ys) - Math.min(...ys)) * 1.5);
+        let x0 = (Math.max(...xs) + Math.min(...xs)) / 2 - size / 2, y0 = (Math.max(...ys) + Math.min(...ys)) / 2 - size / 2;
+        x0 = Math.min(Math.max(x0, base.col0), base.col1 - size); y0 = Math.min(Math.max(y0, base.row0), base.row1 - size);
+        const u = size / 100;                                 // one hundredth of the picture, to size dots and lines
+        const others = rows.filter(o => o.id !== b.id && o.active).map(o => { const q = grid(o.lat, o.lon); return `<circle cx="${q[0].toFixed(2)}" cy="${q[1].toFixed(2)}" r="${u}" fill="#6b7f92"/>`; }).join("");
+        map = `<figure class="buoy-map"><svg viewBox="${x0.toFixed(2)} ${y0.toFixed(2)} ${size.toFixed(2)} ${size.toFixed(2)}" role="img" aria-label="Track of the buoy">
+          <image href="charts/buoys/${encodeURIComponent(base.file)}" x="${base.col0}" y="${base.row0}" width="${base.col1 - base.col0}" height="${base.row1 - base.row0}" preserveAspectRatio="none"/>
+          ${[85, 80, 75, 70].map(la => { const r = C * Math.tan((90 - la) * Math.PI / 360) / 25; return `<circle cx="154" cy="234" r="${r.toFixed(2)}" fill="none" stroke="#5d7389" stroke-width="${(u * .18).toFixed(3)}" opacity=".55"/>` + [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(q => `<text x="${(154 + q[0] * r * .7071).toFixed(2)}" y="${(234 + q[1] * r * .7071).toFixed(2)}" font-size="${(u * 3.2).toFixed(2)}" fill="#4a5b6a" text-anchor="middle">${la}°N</text>`).join(""); }).join("")}
+          ${[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map(lo => { const q = grid(60, lo); return `<line x1="154" y1="234" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#5d7389" stroke-width="${(u * .18).toFixed(3)}" opacity=".45"/>`; }).join("")}
+          ${others}<polyline fill="none" stroke="#f0502d" stroke-width="${(u * 1.1).toFixed(3)}" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p => p[0].toFixed(2) + "," + p[1].toFixed(2)).join(" ")}"/>
+          <circle cx="${xy[0][0].toFixed(2)}" cy="${xy[0][1].toFixed(2)}" r="${(u * 1.4).toFixed(3)}" fill="#fff" stroke="#f0502d" stroke-width="${(u * .6).toFixed(3)}"/>
+          <circle cx="${xy[xy.length - 1][0].toFixed(2)}" cy="${xy[xy.length - 1][1].toFixed(2)}" r="${(u * 2).toFixed(3)}" fill="#f0502d" stroke="#0e2233" stroke-width="${(u * .5).toFixed(3)}"/></svg>
+          <figcaption>Open circle: ${day(g[0].date)}. Red dot: ${day(g[g.length - 1].date)}. Grey dots: the other buoys. Thin circles: every five degrees of latitude. The picture is ${Math.round(size * 25)} km wide; Greenland is towards the bottom.</figcaption></figure>`;
+      }
+      const temp = g.map(p => [p.date, p.ta != null ? p.ta : p.ts]);
+      return `<div class="buoy-detail">${map}<div>
+        <p class="note"><b>${esc(b.name || "Buoy " + b.id)}</b> · number ${esc(b.id)}${b.type ? " · " + esc(b.type) : ""}${b.owner ? " · " + esc(b.owner) : ""}<br>
+          ${g.length} daily positions from ${day(g[0].date)} to ${day(g[g.length - 1].date)}: ${Math.round(total)} km travelled, ${Math.round(dist(g[0], g[g.length - 1]))} km from where it started.
+          ${b.active ? "" : `<br><span class="dot off"></span>Not heard from since ${day(b.last)}.`}</p>
+        <div class="sparks">${chart("Temperature", "°C", temp, "#f0502d")}${chart("Air pressure", "hPa", g.map(p => [p.date, p.bp]), "#1d4f91")}${chart("Drift", "km a day", steps, "#2a7f62")}</div>
+      </div></div>`;
+    };
+    const show = () => {
+      const pool = (document.getElementById("by-ice").checked ? rows.filter(b => b.ice !== false) : rows).filter(b => b.active || document.getElementById("by-silent").checked);
+      const sorted = pool.slice().sort((a, b) => { const x = a[key], y = b[key];
+        if (key === "name") return (!x - !y) || String(x || a.id).localeCompare(String(y || b.id), "en", { numeric: true, sensitivity: "base" }) * dir;
+        if (x == null || x === "") return 1; if (y == null || y === "") return -1;
+        return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
+      body.innerHTML = sorted.map(b => `<tr class="pick" data-id="${esc(b.id)}" tabindex="0" title="Click for the track and the measurements"><td><span class="dot ${b.active ? "on" : "off"}" title="${b.active ? "Heard from in the last two days" : "Silent"}"></span>${esc(b.name || b.id)}<span class="sub">${esc(b.type)}${b.active ? "" : (b.type ? " · " : "") + "silent since " + day(b.last)}</span></td><td>${esc(b.owner)}</td>
+        <td class="num">${num(b.lat, 2)}</td><td class="num">${num(b.lon, 2)}</td><td class="num">${b.path_km}</td><td class="num">${b.net_km}</td>
+        <td class="num">${b.odd != null ? `<span class="odd" title="Far from what the buoys around it measure: the thermometer is probably broken">${num(b.odd, 1)}?</span>` : num(b.temp, 1)}</td><td class="num">${num(b.pressure, 1)}</td></tr>`).join("");
+      if (open) { const row = body.querySelector(`tr.pick[data-id="${CSS.escape(open)}"]`); open = null; if (row) toggle(row); }
+    };
+    const toggle = row => {
+      const id = row.dataset.id, was = open === id;
+      body.querySelectorAll("tr.detail").forEach(x => x.remove()); body.querySelectorAll("tr.pick.open").forEach(x => x.classList.remove("open"));
+      open = was ? null : id;
+      if (was) return;
+      row.classList.add("open");
+      row.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="8"><p class="note">Loading the track…</p></td></tr>`);
+      loadTracks().then(tr => { const cell = body.querySelector("tr.detail td"); if (cell && open === id) cell.innerHTML = detail(rows.find(b => b.id === id), tr); })
+        .catch(() => { const cell = body.querySelector("tr.detail td"); if (cell) cell.innerHTML = '<p class="note">The track could not be loaded.</p>'; });
+    };
+    body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
+    body.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const row = e.target.closest("tr.pick"); if (row) { e.preventDefault(); toggle(row); } } });
+    document.getElementById("by-silent").addEventListener("change", show);
+    // one file with everything the site keeps: a position a day for every buoy, 100 days, with names where IABP lists them
+    document.getElementById("by-download").addEventListener("click", () => fetch("charts/buoys/tracks.csv", { cache: "no-store" }).then(r => r.text()).then(t => {
+      const info = Object.fromEntries(rows.map(b => [b.id, b])), q = x => '"' + String(x || "").replace(/"/g, '""') + '"';
+      const lines = t.trim().split("\n").slice(1).map(l => { const p = l.split(","), b = info[p[1]] || {};
+        return [p[0], p[1], q(b.name), q(b.owner), q(b.type), p[2], p[3], p[4], p[5], p[6]].join(","); });
+      const csv = "date,buoy_id,name,owner,type,latitude,longitude,air_pressure_hPa,surface_temperature_C,air_temperature_C\n" + lines.join("\n") + "\n";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "arctic_buoys_" + s.through + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+    }));
+    document.getElementById("by-ice").addEventListener("change", show);
+    document.querySelectorAll("#by-table th").forEach(th => th.addEventListener("click", () => {
+      dir = key === th.dataset.k ? -dir : (["name", "owner"].includes(th.dataset.k) ? 1 : -1); key = th.dataset.k; show(); }));
+    show();
+  }).catch(() => document.getElementById("by-status").remove());
+</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

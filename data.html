@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download the data | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The data behind the charts as CSV files: sea ice, temperature, greenhouse gases, drifting buoys, and the full daily records of weather stations in the Arctic and Antarctic.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Download the data</h1>
+  <p>The numbers behind the charts, for everyone. Every file is a CSV, which opens in Excel, LibreOffice or any program for data.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html" class="active">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <p class="intro"><b>Click a row</b> to look inside a file first: a chart, the newest lines and what the columns mean. The files are renewed together with the charts; most sources add one value a day. The numbers come from the institutes named with each file: if you use them, name that source and follow its rules. For a publication, go to the source itself, which also says how the data were made.</p>
+
+  <div class="panel-head" id="stations" style="margin-top:1.5rem"><h2>Weather stations</h2><span class="src">Source: NOAA GHCN-Daily, NOAA NWS, DMI</span></div>
+  <p class="intro">The whole daily record of every station on our <a href="weather.html#stations">station page</a>, one line a day: lowest, highest and mean temperature, and precipitation and snow depth where the station measured them. For Greenland, days that NOAA does not have come from the open data of the <a href="https://www.dmi.dk/friedata">Danish Meteorological Institute</a> (CC BY 4.0). The newest days, not yet in the long records, are worked out from the station's hourly reports and have a mean only; the last column says where each line comes from.</p>
+  <div class="card table-wrap"><table class="data plain" id="dl-stations"><thead><tr><th>Station</th><th>Download</th><th>Record since</th><th class="num">Days</th></tr></thead>
+    <tbody><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+  <div class="extras">
+    <button class="linkbtn" id="dl-all" hidden>All stations in one file (CSV)</button>
+    <a href="charts/stations/monthly.csv" download="stations_monthly_means.csv">Monthly means (CSV)</a>
+    <a href="charts/stations/annual.csv" download="stations_yearly_means.csv">Yearly means (CSV)</a>
+    <a href="charts/stations/normals.csv" download="stations_normals_1991-2020.csv">Normals 1991-2020 (CSV)</a>
+    <a href="charts/stations/obs.csv" download="stations_last_days_hourly.csv">Hourly reports of the last days (CSV)</a>
+  </div>
+  <p class="intro" style="margin-top:1rem"><b>Good to know.</b> A mean in NOAA's record is often the middle of the lowest and highest temperature of the day; ours is the average of the hourly reports, so the two can differ a little. Values that failed one of NOAA's own checks are left out. Where the long record stops earlier, there is a gap until the days this site has from the hourly reports. For Kulusuk / Tasiilaq, the record is from Tasiilaq; only the hourly reports of the last days are from Kulusuk airport. The monthly, yearly and normal files use the station code (icao) from the table above. Every other station in the world is at <a href="https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily">NOAA</a>.</p>
+
+  <div id="dl-groups"></div>
+
+  <div class="panel-head" id="buoys" style="margin-top:2rem"><h2>Drifting buoys</h2><span class="src">Source: IABP</span></div>
+  <p class="intro">One position a day for every buoy, for the last 100 days, with air pressure and temperature: <a href="buoys.html#by-table">on the buoys page</a>, with the button "Download all the data".</p>
+  <p class="intro">Missing something? If it is on a chart here, it can probably be a file too. <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Ask on the forum →</a></p>
+</main>
+
+<footer>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script src="rows.js?v=4"></script>
+<script src="downloads.js?v=3"></script>
+<script src="preview.js?v=100"></script>
+<script>
+  fetch("charts/downloads.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const size = b => b < 95000 ? Math.max(1, Math.round(b / 1000)) + " KB" : (b / 1e6).toFixed(1) + " MB";
+    const when = x => { const p = x.split("-"); return new Date(Date.UTC(p[0], (p[1] || 1) - 1, p[2] || 1)).toLocaleDateString("en-GB", { year: "numeric", month: p[1] ? "short" : undefined, day: p[2] ? "numeric" : undefined, timeZone: "UTC" }); };
+    const body = document.querySelector("#dl-stations tbody"), all = document.getElementById("dl-all");
+    body.innerHTML = d.stations.map((s, i) => `<tr class="pick" data-s="${i}" tabindex="0" title="Click to look inside"><td><b>${s.name}</b><span class="sub">${s.place} · ${s.icao.replace(/^W(\d)/, "WMO $1")}</span></td><td><button class="linkbtn" data-i="${i}">CSV</button><span class="sub">${size(s.bytes)}</span></td><td>${s.file ? s.first.slice(0, 4) + `<span class="sub">the long record runs to ${when(s.noaa_last)}</span>` : when(s.first) + '<span class="sub">no long record at NOAA</span>'}</td><td class="num">${s.lines.toLocaleString("en-GB")}</td></tr>`).join("") || '<tr><td colspan="4">The station files are being made. Check back soon.</td></tr>';
+    body.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (b) stationData.one(b, d.stations[b.dataset.i]); });
+    if (d.stations.length) { all.hidden = false; all.textContent = `All ${d.stations.length} stations in one file (CSV, about ${Math.round(d.stations.reduce((t, s) => t + s.bytes + s.lines * 45, 0) / 1e6)} MB)`; all.addEventListener("click", () => stationData.all(all, d.stations)); }
+    document.getElementById("dl-groups").innerHTML = d.groups.map((g, i) => `<div class="panel-head" id="${g.title.toLowerCase().replace(/[^a-z]+/g, "-")}" style="margin-top:2rem"><h2>${g.title}</h2></div>
+      <div class="card table-wrap"><table class="data plain"><thead><tr><th>What</th><th>Download</th><th>Period</th><th>Source</th></tr></thead><tbody>${g.files.map((f, j) => `<tr class="pick" data-g="${i}" data-f="${j}" tabindex="0" title="Click to look inside"><td class="dl-what"><b>${f.name}</b><span class="sub">${f.what}</span></td><td><a href="charts/${f.file}" download>CSV</a><span class="sub">${size(f.bytes)}</span></td><td class="dl-when">${when(f.first)}<span class="sub">to ${when(f.last)}</span></td><td>${f.sources.map(s => `<a href="${s[1]}">${s[0]}</a>`).join("<br>")}</td></tr>`).join("")}</tbody></table></div>`).join("");
+    const main = document.querySelector("main"), toggle = row => {
+      const was = row.classList.contains("open");
+      main.querySelectorAll("tr.detail").forEach(x => x.remove()); main.querySelectorAll("tr.open").forEach(x => x.classList.remove("open"));
+      if (was) return;
+      row.classList.add("open"); row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="4"><div class="pv-box"></div></td></tr>');
+      const box = row.nextElementSibling.querySelector(".pv-box"); box.style.width = Math.min(row.clientWidth, row.closest(".table-wrap").clientWidth) - 24 + "px";
+      if (row.dataset.s) { const s = d.stations[row.dataset.s]; filePreview(box, "stations/" + s.icao, () => stationData.text(s), `<button class="linkbtn" data-i="${row.dataset.s}">Download ${s.name} (CSV)</button>`); }
+      else { const f = d.groups[row.dataset.g].files[row.dataset.f]; filePreview(box, f.file, () => fetch("charts/" + f.file, { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f.file); return r.text(); }), `<a href="charts/${f.file}" download>Download the file (CSV)</a>`); }
+    };
+    main.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row && !e.target.closest("a, button")) toggle(row); });
+    main.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches("tr.pick")) { e.preventDefault(); toggle(e.target); } });
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+  }).catch(e => { console.error(e); document.querySelector("#dl-stations tbody").innerHTML = '<tr><td colspan="4">The list of files could not be loaded.</td></tr>'; });
+</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

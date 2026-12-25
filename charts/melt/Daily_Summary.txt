@@ -1,0 +1,11 @@
+[b]Arctic sea ice, 22 December 2026[/b]
+
+JAXA extent: [b]11.15 million km²[/b] (+98,000 in a day), lowest for the date
+NSIDC extent: [b]11.73 million km²[/b] (+126,000 in a day), second lowest for the date
+NSIDC area: [b]9.86 million km²[/b] (+66,000 in a day, 5-day average), lowest for the date
+OSI SAF extent: [b]11.73 million km²[/b] (+63,000 in a day), lowest for the date
+OSI SAF area: [b]10.39 million km²[/b] (+53,000 in a day), lowest for the date
+
+In the last week most ice was gained in Hudson Bay (242,000 km²) and the Bering Sea (165,000 km²). It shrank in the Greenland Sea (25,000 km²). Compared with the 2010s most is missing in Hudson Bay: 353,000 km².
+
+[url=https://freegrasss.github.io/asif-charts-demo/#season]All charts, tables and the full report[/url]

@@ -1,0 +1,9 @@
+{
+  "_how": "Put the YouTube channel id (starts with UC...) of each channel whose videos should appear on the Videos page. Find it on YouTube: your channel > About > Share channel > Copy channel ID.",
+  "channels": [
+    {
+      "name": "Freegrass",
+      "channel_id": "UCulShhVvl6j5lgqKkyyKSng"
+    }
+  ]
+}

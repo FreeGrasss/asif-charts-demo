@@ -1,0 +1,230 @@
+{
+ "intro": "Everything the old <a href=\"https://sites.google.com/view/asigraphs\">Arctic Sea Ice Graphs</a> page showed, and where it stands now. Many of the original sources have gone offline. Some charts are back, some we can rebuild from the data, and some need your help: a source, a script, or the person who made the original.",
+ "groups": [
+  {
+   "key": "back",
+   "title": "Back on the site",
+   "items": [
+    {
+     "name": "NSIDC daily extent graph (Charctic)",
+     "was": "nsidc.org",
+     "now": "charts.html",
+     "note": "Rebuilt from the NSIDC data, with your season charts and the whole-year chart."
+    },
+    {
+     "name": "JAXA / ADS VISHOP extent graph",
+     "was": "ads.nipr.ac.jp",
+     "now": "charts.html#jaxa-extent",
+     "note": "Rebuilt from the VISHOP data."
+    },
+    {
+     "name": "DMI ice cover graph",
+     "was": "ocean.dmi.dk (offline)",
+     "now": "charts.html#osisaf-extent",
+     "note": "DMI's ice products moved to EUMETSAT OSI SAF, which we chart daily."
+    },
+    {
+     "name": "DMI temperature north of 80°N",
+     "was": "ocean.dmi.dk (offline)",
+     "now": "temperature.html",
+     "note": "Same DMI data, from DMI's new download server."
+    },
+    {
+     "name": "DMI ice drift animation",
+     "was": "ocean.dmi.dk (offline)",
+     "now": "maps.html",
+     "note": "Replaced by our own daily drift map from OSI SAF satellite data."
+    },
+    {
+     "name": "Arctic-ROOS extent and area graphs",
+     "was": "arctic-roos.org (offline)",
+     "now": "charts.html",
+     "note": "Covered by the NSIDC, OSI SAF and JAXA charts, extent and area."
+    },
+    {
+     "name": "PIOMAS volume graphs",
+     "was": "psc.apl.washington.edu",
+     "now": "volume.html",
+     "note": "Rebuilt from the PIOMAS data. PIOMAS hasn't updated since February 2026."
+    },
+    {
+     "name": "HYCOM thickness map",
+     "was": "US Navy (offline)",
+     "now": "hycom.html",
+     "note": "Rebuilt from the Navy model data, with the classic colours and a 30-day animation."
+    },
+    {
+     "name": "SMOS thin ice thickness",
+     "was": "University of Bremen",
+     "now": "maps.html",
+     "note": "Live image from Bremen."
+    },
+    {
+     "name": "CryoSat-2 / satellite thickness",
+     "was": "cpom.ucl.ac.uk (offline)",
+     "now": "maps.html",
+     "note": "NASA ICESat-2 thickness maps instead, monthly October to April."
+    },
+    {
+     "name": "NSIDC concentration map",
+     "was": "nsidc.org",
+     "now": "maps.html",
+     "note": "Live image, plus our own maps of where the ice grew and retreated."
+    },
+    {
+     "name": "Regional extent and area",
+     "was": "Wipneus, Cryosphere Today (offline)",
+     "now": "regional.html",
+     "note": "Rebuilt per sea from NSIDC and OSI SAF data."
+    },
+    {
+     "name": "Snow cover",
+     "was": "Rutgers, CCIN (offline)",
+     "now": "temperature.html#snow",
+     "note": "Rutgers Global Snow Lab data."
+    },
+    {
+     "name": "Greenland melt",
+     "was": "NSIDC Greenland Today (stopped)",
+     "now": "glaciers.html#greenland",
+     "note": "DMI Polar Portal surface mass balance."
+    },
+    {
+     "name": "Sea surface temperature anomaly",
+     "was": "NOAA PSL",
+     "now": "world.html",
+     "note": "NOAA's map, plus our own world ocean temperature chart."
+    },
+    {
+     "name": "Multi-year ice",
+     "was": "NSIDC ice age",
+     "now": "maps.html",
+     "note": "Daily first-year and multi-year ice map from OSI SAF. NSIDC ice age charts are next."
+    },
+    {
+     "name": "MASIE extent graphs (NSIDC/NIC)",
+     "was": "nsidc.org/data/masie",
+     "note": "Rebuilt from the MASIE data: Arctic extent every year since 2006.",
+     "now": "charts.html#masie"
+    },
+    {
+     "name": "Global sea ice (Arctic + Antarctic)",
+     "was": "Wipneus",
+     "note": "Back with its own page: global extent and area, the difference from normal, and which pole it comes from.",
+     "now": "global.html"
+    },
+    {
+     "name": "NIC IMS sea ice and snow map",
+     "was": "natice.noaa.gov (moved)",
+     "note": "Drawn daily from the IMS data: snow and ice over the whole Northern Hemisphere.",
+     "now": "temperature.html#snow"
+    },
+    {
+     "name": "Concentration maps for this date in past years",
+     "was": "ASIG concentration-maps pages",
+     "note": "Back as one picture: this date in nine years from 1980 to now, with this year's ice edge drawn in.",
+     "now": "maps.html"
+    },
+    {
+     "name": "IABP buoy map",
+     "was": "iabp.apl.washington.edu (moved)",
+     "note": "Back as a daily map: every buoy north of 60°N and the temperature it reports.",
+     "now": "maps.html"
+    },
+    {
+     "name": "University of Bremen AMSR2 time series",
+     "was": "seaice.uni-bremen.de (moved)",
+     "note": "Back, from Bremen's own extent and area series: every year since 1978.",
+     "now": "charts.html#bremen"
+    },
+    {
+     "name": "Satellite images of the Arctic",
+     "was": "DMI MODIS mosaics (offline)",
+     "note": "Back as a daily infrared picture of the whole Arctic from NASA's Aqua satellite. A true-colour picture can join it when the sun returns in March.",
+     "now": "maps.html"
+    },
+    {
+     "name": "Jet stream map",
+     "was": "SFSU (offline)",
+     "note": "Back as an animation: the jet stream over the whole hemisphere, the last 2 days and the next 5, renewed three times a day.",
+     "now": "weather.html"
+    },
+    {
+     "name": "Arctic weather and pressure maps",
+     "was": "DMI, NOAA PSL, Environment Canada, UW",
+     "note": "Back as animations: sea level pressure, wind, temperature and more, renewed three times a day.",
+     "now": "weather.html"
+    },
+    {
+     "name": "Forecast maps",
+     "was": "Climate Reanalyzer",
+     "note": "Back as animations: every one runs five days into the forecast.",
+     "now": "weather.html"
+    },
+    {
+     "name": "Arctic Oscillation forecast",
+     "was": "NOAA CPC",
+     "note": "Back: the last 90 days and the two-week forecast of all 31 runs of NOAA's GEFS model.",
+     "now": "weather.html#ao"
+    },
+    {
+     "name": "NSIDC sea ice age",
+     "was": "nsidc.org",
+     "note": "Back: the newest weekly ice age map, and how much ice of every age there was each year since 1984.",
+     "now": "maps.html#ice-age"
+    }
+   ]
+  },
+  {
+   "key": "rebuild",
+   "title": "We can rebuild these (on our list)",
+   "items": []
+  },
+  {
+   "key": "help",
+   "title": "Help wanted",
+   "items": [
+    {
+     "name": "Wipneus' AMSR2 graphs and 'melting momentum'",
+     "was": "arctischepinguin (Google Site)",
+     "note": "Wipneus' daily AMSR2 graphs were a forum favourite. Does anyone have the scripts, or know how they were made? We can rebuild them from the Bremen data with the right method."
+    },
+    {
+     "name": "Cryosphere Computing (Nico Sun)",
+     "was": "cryospherecomputing.tk, now cryospherecomputing.com",
+     "note": "Nico Sun's site is online at a new address: see our links page. We'd like to show his charts here with his permission. Does anyone have contact with him?"
+    },
+    {
+     "name": "Pettit climate graphs",
+     "was": "sites.google.com/view/pettitclimategraphs",
+     "note": "Still online, but run by one person. We'd like to show them with the maker's permission."
+    },
+    {
+     "name": "Mar climate graphs",
+     "was": "sites.google.com/site/marclimategraphs",
+     "note": "Long-term graphs from a forum member's site. Who made them, and may we show them?"
+    },
+    {
+     "name": "Karsten Haustein's temperature maps",
+     "was": "karstenhaustein.com",
+     "note": "Still online. Shown on the old page; we'd need his permission to show them here."
+    },
+    {
+     "name": "Webcams: North Pole, O-Buoys, Barrow, Summit, Tiksi",
+     "was": "NPEO, O-Buoy, various",
+     "note": "The North Pole webcams and O-Buoys ended years ago. Know any live Arctic webcams that still work? Tell us in the ASIG thread."
+    },
+    {
+     "name": "Wetterzentrale charts (ECMWF forecasts, snow)",
+     "was": "wetterzentrale.de",
+     "note": "A commercial site: we link to it, but can't show its images. Open forecast data could replace these; who wants to build it?"
+    },
+    {
+     "name": "Your favourite chart that isn't listed here",
+     "was": "",
+     "note": "Missing something from the old ASIG, or from the forum? Post it in the ASIG thread and we'll look for the data."
+    }
+   ]
+  }
+ ]
+}

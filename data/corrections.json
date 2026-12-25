@@ -1,0 +1,461 @@
+[
+ {
+  "date": "2026-12-25",
+  "where": "Regional seas, the numbers of OSI SAF",
+  "what": "On 151 days between 1984 and 1988 the ice of every sea stood at zero.",
+  "found": "By looking at the charts while testing how the site gets through a January: the blue band dropped to zero in straight blocks.",
+  "why": "On days without a measurement the file of OSI SAF says −999. For the charts per sea we read that as no ice.",
+  "effect": "The bottom of the band of all earlier years, the average of the 1980s, the place among all years on those dates (one place too high: on 23 December the Kara Sea was the lowest, not the second lowest) and the file to download. The numbers of today and the total for the Arctic were right, and so was All seas at a glance.",
+  "fix": "A day without a measurement is left out now, as it already was in the other charts.",
+  "page": [
+   "Regional seas",
+   "regional.html"
+  ],
+  "code": [
+   "scripts/regional.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/regional.py"
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "where": "Weather map, ice edge",
+  "what": "The pink line of the ice edge ran over land, and along some coasts it lay in the wrong place.",
+  "found": "By looking at the map: a line on land makes people doubt the line on the sea too.",
+  "why": "The ice came from a map of one degree, about 110 km, and land counted as water without ice. So the line followed the coast instead of the ice.",
+  "effect": "The line on the weather map since 24 December. The colours and the numbers of the map were right.",
+  "fix": "The ice is now a map of a quarter of a degree. Land no longer counts, and no line is drawn there.",
+  "page": [
+   "Weather map",
+   "weather.html#temp/-45,85,1.6/72/ice"
+  ],
+  "code": [
+   "moving.js",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/moving.js"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "NSIDC area, 1987",
+  "what": "The area from 21 August to the end of 1987 was 0.88 million km² too high.",
+  "found": "By looking at the charts: the highest area for early December was a flat line.",
+  "why": "The satellites cannot see a hole around the Pole, and it has to be added to the area. A new satellite with a much smaller hole took over in August 1987. The script kept the large hole until the end of the year.",
+  "effect": "The top of the band of all earlier years, and the average of the 1980s, in the charts and the table for the end of August to December.",
+  "fix": "The smaller hole counts from the day the new satellite's numbers begin, 21 August 1987. The sizes are those in NSIDC's user guide (version 4, table 8).",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_nsidc_osisaf.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Table with projections, daily report",
+  "what": "The average date of the maximum was always 15 March.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "The date was typed in, and not calculated from the years in the table.",
+  "effect": "For JAXA the real average of the last ten years is 9 March. The number of days until the maximum was one too high in winters without a 29 February.",
+  "fix": "The date and the days are now calculated from the same years as the rest of the table. The same was done for the minimum in September.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_jaxa.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Chart with the daily gain and loss",
+  "what": "The trend line lay almost flat near zero.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "The line was fitted over a whole year, in which gains and losses cancel out, while the chart shows four months.",
+  "effect": "The dashed line did not follow the average beside it.",
+  "fix": "The line is fitted over the four months in the chart.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_jaxa.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Season charts, averages of ten years",
+  "what": "The averages in the chart were not the same as those in the table for the autumn.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "The chart grouped the years by winter (2009-10 counted as 2010), and the table by calendar year.",
+  "effect": "Small differences between the lines in the chart and the numbers in the table and the report, from October to December.",
+  "fix": "Both use calendar years now.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/freezing_jaxa.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Table and daily report",
+  "what": "The ranking was given among too many years.",
+  "found": "By reading the scripts and calculating the numbers again.",
+  "why": "There are gaps in the first years of the record: the satellites measured every other day until 1987, and there is nothing between 3 December 1987 and 12 January 1988. The script counted all years, also those without a number for the date.",
+  "effect": "For 22 December the report said 49 years. There are 48 for NSIDC's area and for OSI SAF, 43 for NSIDC's extent and 42 for JAXA. The ranks were right.",
+  "fix": "Only years with a number for the date are counted, and the report says so.",
+  "page": [
+   "Daily extent & area",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/report_cards.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2aa4fccd9998f4f6fa3fac4c22082e471a3115ac"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Front page, whole-year charts, Lows & highs",
+  "what": "The newest day could be missing for some hours: the report already had 23 December for JAXA, the number at the top and the whole-year chart still had 22 December.",
+  "found": "While looking over every page in the night of 24 December: two numbers on one page did not agree.",
+  "why": "In the big update the new files got their final names at the very end. The charts in between read the files of the update before.",
+  "effect": "The charts and counts were right, but one update old, until the next one some hours later. The daily report and the season charts were up to date.",
+  "fix": "The files get their names right after they are made, before the other charts read them.",
+  "page": [
+   "This season",
+   "index.html"
+  ],
+  "code": [
+   "update-charts.yml",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/.github/workflows/update-charts.yml"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "Drifting buoys",
+  "what": "The coldest report on the page, −43 °C, came from a broken thermometer. Four longitudes were written as 221 to 235 degrees instead of 125 to 139 degrees west.",
+  "found": "While looking over every page in the night of 24 December.",
+  "why": "The page took over every number that a buoy sends, also when it could not be true.",
+  "effect": "The coldest report at the top of the page, some temperatures and pressures in the table, and a few dots on the map of the buoys. The tracks and distances were right.",
+  "fix": "Every thermometer is compared with the buoys around it. One that is far off is shown in grey with a question mark and is not counted. Longitudes always go from 180 west to 180 east now.",
+  "page": [
+   "Drifting buoys",
+   "buoys.html"
+  ],
+  "code": [
+   "scripts/buoys.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/buoys.py"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "HYCOM",
+  "what": "The map of the water temperature of 22 December had a dark red circle of rubbish around the Pole, north of about 75°.",
+  "found": "It was seen on the page, some two hours after the map was made.",
+  "why": "The Navy's server broke off in the middle of its answer. The program that reads it only wrote a warning and gave back random numbers as if nothing was wrong, and our script drew them.",
+  "effect": "Everything inside the circle was wrong on that map. Other maps made in that same slow night are being checked again.",
+  "fix": "Every answer is now checked for warnings and for impossible numbers, and asked again when something is wrong. All maps are also searched for jumps that no sea has; such a map is thrown out and made again.",
+  "page": [
+   "HYCOM",
+   "hycom.html"
+  ],
+  "code": [
+   "hycom.py",
+   "https://github.com/FreeGrasss/asif-hycom/commits/main/hycom.py"
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "where": "The globe",
+  "what": "The last hour of six gases, smoke and dust was in the list, but its map did not exist. In the night of 23 to 24 December all gases were gone from the globe for about half an hour.",
+  "found": "A run that wanted to use the maps of the evening again could not find the last one.",
+  "why": "NASA keeps these gases in two files. One has a value on the whole hour, the other a mean at half past, and it ends a little earlier. The script did not see that the last hour was missing there.",
+  "effect": "Only the very end of the period was empty, five days ahead. The maps that were shown were at the right hour.",
+  "fix": "The script now looks up the place of every hour in both files and leaves out an hour that is not in both.",
+  "page": [
+   "The globe",
+   "globe.html"
+  ],
+  "code": [
+   "flow/globe.py",
+   "https://github.com/FreeGrasss/asif-gifs/commits/main/flow/globe.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "where": "El Niño page and Highlights",
+  "what": "We called the Oceanic Niño Index (ONI) NOAA's official measure. Since 1 February 2026 that is the relative index (RONI). By the ONI this El Niño is the strongest since 1950; by the RONI it is second for the time of year, after 1997.",
+  "found": "A forum member asked why the curve stopped in October. While looking for more data, NOAA's notice about the new index turned up.",
+  "why": "The page was made with the index everybody knew, and nobody checked whether it was still the official one.",
+  "effect": "The numbers were right. Only the word official was not, and the other index was missing.",
+  "fix": "The page leads with the relative index, shows both side by side and says what the difference is.",
+  "page": [
+   "El Niño & La Niña",
+   "enso.html"
+  ],
+  "code": [
+   "scripts/ocean_enso.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/ocean_enso.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "where": "Sea ice volume, the thickness map of the US Navy model",
+  "what": "The date in the title of the map was wrong: 1 January 2000.",
+  "found": "While the page was being rebuilt.",
+  "why": "The script took the last moment in the Navy's file. The time of that last moment was still zero, and zero is the first day of the model's calendar.",
+  "effect": "Only that one map. The chart and the numbers of the volume use the values of noon with their own date, and were right.",
+  "fix": "The map is gone. In its place stands the HYCOM map that can be played, which reads the date of every day.",
+  "page": [
+   "Sea ice volume",
+   "volume.html"
+  ],
+  "code": [
+   "scripts/hycom.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/hycom.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "where": "Regional seas, All seas at a glance",
+  "what": "Small spikes on 29 February in the blue line of the 2010s and in the shaded band.",
+  "found": "While the charts were being rebuilt.",
+  "why": "29 February exists only in leap years, so the average of that one day came from two years instead of ten.",
+  "effect": "One day a year, only in the overview of all seas. Every other day was right.",
+  "fix": "In years without a 29 February the middle of the days before and after is used.",
+  "page": [
+   "Regional seas",
+   "regional.html"
+  ],
+  "code": [
+   "scripts/masks_more.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/masks_more.py"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "where": "Daily charts and Why the numbers differ, Bremen's satellite",
+  "what": "The text said that Bremen's series now comes from the new satellite AMSR3 too. We have no proof of that: Bremen makes AMSR3 maps beside its AMSR2 maps, and its long series names AMSR2.",
+  "found": "A forum member pointed out that the page said nothing about the new satellite. Then every source was looked up again, in its own notices and data files.",
+  "why": "There is a folder with AMSR3 maps on Bremen's server, and from that it was concluded that the long series had changed as well.",
+  "effect": "Only the text. The numbers were Bremen's own and were right.",
+  "fix": "The text names AMSR2 now, and Why the numbers differ has a part about who changed to the new satellite, with the proof for each source.",
+  "page": [
+   "The new satellite",
+   "differences.html#amsr3"
+  ],
+  "code": [
+   "charts.html",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/charts.html"
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "where": "Daily charts, text about Bremen",
+  "what": "The text said that Bremen's extent is lower than the others because its sharp sensor sees more open water between the floes. That is not the main reason.",
+  "found": "While writing the page about why the numbers differ, by laying Bremen's long series beside a published comparison.",
+  "why": "The explanation sounded logical and was never checked. In a study of 2015 to 2017 Bremen's own AMSR2 data gave a winter maximum of 14.64 million km² in 2015, as high as the others. In the long series that we show it is 13.66.",
+  "effect": "Only the explanation. The numbers in the charts are Bremen's own and were right.",
+  "fix": "The text now says what Bremen itself writes: newer data are fitted to the older data to make one long series, and that sets the level.",
+  "page": [
+   "Why the numbers differ",
+   "differences.html"
+  ],
+  "code": [
+   "charts.html",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/charts.html"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "where": "News, top stories",
+  "what": "The number of outlets was too high for some stories: articles about different things were counted as one. The words of the headlines are compared more strictly now.",
+  "found": "By making the number clickable, so that the articles behind it could be seen.",
+  "why": "The computer put headlines together when they shared half of their words. \"Climate change\" alone was enough, because those words are in half of all headlines here.",
+  "effect": "The order of the top stories, and the number beside them. A story about Christmas trees in Oregon stood first with 7 outlets; the other six wrote about something else. The articles themselves were right.",
+  "fix": "Two headlines must share at least two words that say what the story is about. Words like climate, change, ice and study hardly count.",
+  "page": [
+   "News & research",
+   "news.html"
+  ],
+  "code": [
+   "scripts/reading.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/scripts/reading.py"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "where": "Daily charts, Bremen area",
+  "what": "The line of 2026 had two deep spikes, in October and December: days on which Bremen's file misses part of the ice. Such days are now left out.",
+  "found": "While looking at every chart on the site, one by one.",
+  "why": "Bremen's file has a value for every day, also when part of the satellite picture did not come in. The ice in the missing part then counts as open water, and the total falls by millions of km² for one day.",
+  "effect": "Three days in the area series since 1978: 2 December 2011, 19 October and 8 December 2026. The same day in 2011 was also wrong in the extent. Today's value and its rank were right.",
+  "fix": "A day that is more than 1 million km² away from the days around it is left out. Ice does not come and go that fast.",
+  "page": [
+   "Daily charts",
+   "charts.html"
+  ],
+  "code": [
+   "scripts/more_ice.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/6ad0ed402de33e5d67241a2ee14a498c3d4e57fc"
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "where": "El Niño page and Greenhouse gases page, Niño 3.4 week by week",
+  "what": "Weeks in which one of the four Niño regions was colder than normal were left out: in NOAA's file the minus sign sticks to the number before it, and the script skipped those lines. The newest value was right.",
+  "found": "On a new chart of the same numbers, which showed holes where the picture had drawn straight across.",
+  "why": "NOAA's file has columns separated by spaces, but a minus sign takes the place of the space: \"26.5-0.3\" is a temperature and a difference. The script split the line on spaces, counted too few columns and skipped the line.",
+  "effect": "Every week with at least one of the four regions colder than normal, so mostly weeks during La Niña. The picture drew a straight line across the holes, which hid them.",
+  "fix": "The script now looks for numbers instead of spaces. All 2,364 weeks since September 1981 are there.",
+  "page": [
+   "El Niño & La Niña",
+   "enso.html"
+  ],
+  "code": [
+   "scripts/ocean_enso.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/8fb24a98ba4590a322ac34805c45a8142dfdcb41"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Weather page, wind maps",
+  "what": "The arrows were upside down: a wind towards the top of the map was drawn towards the bottom. The colours, which show how hard it blows, were right. Wrong since the maps went live that afternoon.",
+  "found": "On the first map of the whole hemisphere: east of a deep low the arrows went against the wind that belongs there.",
+  "why": "In the grid of the map, rows are counted from the top down, while the northward wind is counted from the bottom up. The arrows needed a minus sign for the up-down direction and did not have one.",
+  "effect": "The direction of the arrows on every wind map, for about six hours. The colours, the numbers and the forecast in words do not use the arrows and were right.",
+  "fix": "The minus sign is in. Checked against the rule that in the north the wind blows anticlockwise around a low.",
+  "page": [
+   "Weather, wind map",
+   "weather.html#fc-arctic-wind"
+  ],
+  "code": [
+   "forecast.py",
+   "https://github.com/FreeGrasss/asif-gifs/commit/495d6c622c6b45183f13262076c6ba33a8a9183b"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Station temperatures, Frei (long record)",
+  "what": "The mean of 2025 was shown as the warmest year, but its last weeks came from the other, much warmer place that now uses this station's number in NOAA's record. That year is left out.",
+  "found": "While adding the monthly means.",
+  "why": "NOAA's record under Frei's number switched to another place during 2025. An earlier fix refused those values for the last twelve months, but the means per year still used them.",
+  "effect": "One dot in one picture: the mean of 2025 at Frei.",
+  "fix": "The same cut now also applies to the means of the months and years. The past year of Frei comes from Bellingshausen, the station next door.",
+  "page": [
+   "Station temperatures",
+   "weather.html#stations"
+  ],
+  "code": [
+   "scripts/stations.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/9a67a62dc15547b4414a5c16b77a2a6ada8922d9"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Weather and glacier forecast maps",
+  "what": "On the snow-and-rain maps nothing was shown over land: the grey land colour was drawn on top of the snow and rain. Wrong for about four hours.",
+  "found": "By looking at the first map of the Himalaya, which came out empty.",
+  "why": "The map is built up in layers, and the grey tint of the land was laid on after the snow and rain instead of before.",
+  "effect": "Every snow-and-rain map, over land only. Over the sea and the ice the maps were right.",
+  "fix": "The land tint is now the lowest layer.",
+  "page": [
+   "Weather, snow and rain",
+   "weather.html#fc-arctic-precip"
+  ],
+  "code": [
+   "forecast.py",
+   "https://github.com/FreeGrasss/asif-gifs/commit/ab74f36bc6622978c8beb9d8d8807df457bbdba0"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Station temperatures, long records",
+  "what": "The running year 2026 was shown as a whole year for three stations, although its last weeks were missing.",
+  "found": "By looking at the first picture.",
+  "why": "A year counted as whole from 330 days. In late December a year has more than that, although the coldest weeks may still be missing, and then its mean comes out too warm.",
+  "effect": "The last dot at three stations in the picture of the long records.",
+  "fix": "A year now needs 350 days. Since 22 December the running year is never counted as a whole year, whatever the number of days.",
+  "page": [
+   "The long records",
+   "weather.html#stations"
+  ],
+  "code": [
+   "scripts/stations.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/bef5e10fb3efa11290f6694f410d6e82e217f8b8"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Station temperatures, Frei (Antarctic Peninsula)",
+  "what": "NOAA's long record under this station's number now holds another, much warmer place. The page showed December 11.6 °C above normal.",
+  "found": "The number was impossible. The script now refuses recent values that sit far from a station's own normal.",
+  "why": "Station numbers are sometimes used again for another place. The number of Frei, on King George Island, now brings values from somewhere far warmer.",
+  "effect": "The difference from normal at Frei. The temperature of the moment comes from another source and was right.",
+  "fix": "The newest values of every long record are compared with the station's own normal. If they are more than 8 degrees away on average, they are not used.",
+  "page": [
+   "Station temperatures",
+   "weather.html#stations"
+  ],
+  "code": [
+   "scripts/stations.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/b06f29817a0f40b494a1c05ff04ceb671cc64585"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Weather animations",
+  "what": "Animations ended on one to three empty grey pictures when Nullschool did not have the last hours yet. A first rule to cut them looked for black pictures and never worked.",
+  "found": "Reported by Freegrass.",
+  "why": "The animations look a week ahead, a little further than Nullschool sometimes has data for. It then draws an empty grey map with \"not available for this date\".",
+  "effect": "The last moments of the animations. Everything before that was right.",
+  "fix": "The script measures how much colour a picture has. An empty map has almost none, and is left off the end.",
+  "page": [
+   "Weather, animations",
+   "weather.html"
+  ],
+  "code": [
+   "make_gifs.py",
+   "https://github.com/FreeGrasss/asif-gifs/commit/9d01b71520309dc00331fb63b1503d34f523559c"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Climate history, since 1850",
+  "what": "2025 was shown as the warmest year from two months of data: the Met Office had frozen the file the script read. The script now finds the newest version and counts only whole years.",
+  "found": "The number contradicted what is known; checked against the Met Office's own page.",
+  "why": "The Met Office gives every version of its temperature series its own folder, and an old folder stops being updated. The script read an old one that had stopped in February 2025, and took those two months for the year.",
+  "effect": "The last point of the chart since 1850.",
+  "fix": "The script looks up the newest version on the Met Office's own page, and only twelve whole months make a year.",
+  "page": [
+   "Climate history",
+   "history.html"
+  ],
+  "code": [
+   "scripts/history.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/7bce30c978a4294f3868941d6d330f9cd114bb5c"
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "where": "Drifting buoys",
+  "what": "Ships and buoys in open water were counted as buoys on the ice.",
+  "found": "By reading the table.",
+  "why": "The buoy programme's list also holds ships and buoys that float in open water. The script did not look at what was under them.",
+  "effect": "The number of buoys on the ice, and the typical distance they had drifted.",
+  "fix": "The script looks up the ice concentration at each buoy's last position: from 15% it counts as on the ice. The others can still be shown with a tick box.",
+  "page": [
+   "Drifting buoys",
+   "buoys.html"
+  ],
+  "code": [
+   "scripts/buoys.py",
+   "https://github.com/FreeGrasss/asif-charts-demo/commit/2ef7809a09e6d12d5a8d8aa890f8decdfa7b1992"
+  ]
+ }
+]

@@ -1,0 +1,113 @@
+{
+ "updated": "2026-12-25 14:07 UTC",
+ "items": [
+  {
+   "score": 90,
+   "category": "Ocean",
+   "headline": "Very strong El Niño: the middle of the Pacific was never this warm at this time of year",
+   "detail": "+3.6 °C above normal in the week of 16 December 2026. Mean of three months around October 2026: +2.73 °C, place 1 of 77 years. Against the rest of the tropics (NOAA's official relative index): +2.15 °C, place 2 (NOAA CPC).",
+   "link": "enso.html",
+   "date": "2026-12-16",
+   "image": "charts/climate/ENSO%20events.png"
+  },
+  {
+   "score": 85,
+   "category": "Ocean",
+   "headline": "World ocean surface: the warmest for this date since measurements began",
+   "detail": "21.09 °C (60°S-60°N) on 23 December 2026, +0.87 °C compared with 1991-2020 (NOAA OISST).",
+   "link": "world.html",
+   "date": "2026-12-23",
+   "image": "charts/other/SST%20World.png"
+  },
+  {
+   "score": 80,
+   "category": "Climate",
+   "headline": "Global air temperature: the warmest for this date since measurements began",
+   "detail": "13.33 °C on 19 December 2026, +0.71 °C compared with 1991-2020 (ERA5).",
+   "link": "world.html",
+   "date": "2026-12-19",
+   "image": "charts/climate/Global%20temp.png"
+  },
+  {
+   "score": 80,
+   "category": "Ocean",
+   "headline": "North Atlantic: the warmest sea surface for this date since measurements began",
+   "detail": "22.16 °C on 7 December 2026, +0.97 °C compared with 1991-2020, out of 46 years (NOAA OISST).",
+   "link": "world.html",
+   "date": "2026-12-07",
+   "image": "charts/climate/North%20Atlantic%20SST.png"
+  },
+  {
+   "score": 80,
+   "category": "Regional",
+   "headline": "Barents Sea: the lowest sea ice extent for 24 December since measurements began",
+   "detail": "0.080 million km² on 24 December 2026, out of 48 years (NSIDC regional data).",
+   "link": "regional.html#Barents",
+   "date": "2026",
+   "image": "charts/regional/Barents%20Extent.png"
+  },
+  {
+   "score": 80,
+   "category": "Regional",
+   "headline": "Kara Sea: the lowest sea ice extent for 24 December since measurements began",
+   "detail": "0.654 million km² on 24 December 2026, out of 48 years (NSIDC regional data).",
+   "link": "regional.html#Kara",
+   "date": "2026",
+   "image": "charts/regional/Kara%20Extent.png"
+  },
+  {
+   "score": 76,
+   "category": "Sea ice",
+   "headline": "Arctic sea ice extent: the 3rd lowest for 24 December since measurements began",
+   "detail": "11.87 million km² on 24 December 2026 (NSIDC), out of 48 years of satellite data.",
+   "link": "charts.html",
+   "date": "2026-12-24",
+   "image": "charts/NSIDC%20Extent%202.png"
+  },
+  {
+   "score": 70,
+   "category": "Sea ice",
+   "headline": "Global sea ice extent: the 2nd lowest for this date since measurements began",
+   "detail": "Arctic and Antarctic together: 18.61 million km² on 24 December 2026, out of 47 years (NSIDC). That is -2.90 million km² compared with 1991-2020.",
+   "link": "global.html",
+   "date": "2026-12-24",
+   "image": "charts/global/Global%20extent.png"
+  },
+  {
+   "score": 65,
+   "category": "Regional",
+   "headline": "Hudson Bay: the 2nd lowest sea ice extent for 24 December since measurements began",
+   "detail": "0.841 million km² on 24 December 2026, out of 48 years (NSIDC regional data).",
+   "link": "regional.html#Hudson",
+   "date": "2026",
+   "image": "charts/regional/Hudson%20Extent.png"
+  },
+  {
+   "score": 65,
+   "category": "Greenland",
+   "headline": "Greenland's surface mass balance is the highest for this date in the Polar Portal data",
+   "detail": "324 Gt gained since 1 September (season 2026/27), compared with 9 earlier seasons (DMI).",
+   "link": "glaciers.html#greenland",
+   "date": "2026-12-24",
+   "image": "charts/greenland/Greenland%20SMB%20accumulated.png"
+  },
+  {
+   "score": 60,
+   "category": "Sea ice",
+   "headline": "Big jump in Arctic sea ice on 19 December",
+   "detail": "Extent changed +168,000 km² in a single day (NSIDC).",
+   "link": "charts.html",
+   "date": "2026-12-19",
+   "image": "charts/NSIDC%20Extent%201.png"
+  },
+  {
+   "score": 45,
+   "category": "Climate",
+   "headline": "CO₂ at Mauna Loa: 431.0 ppm",
+   "detail": "Measured on 24 December 2026. In 2025 CO₂ rose 2.74 ppm, the 5th largest yearly rise since measurements began.",
+   "link": "climate.html",
+   "date": "2026-12-24",
+   "image": "charts/climate/CO2%201.png"
+  }
+ ]
+}

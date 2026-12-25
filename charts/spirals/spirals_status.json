@@ -1,0 +1,26 @@
+{
+ "Temperature spiral": {
+  "through": "2026-10",
+  "latest": 1.77,
+  "frames": 213,
+  "fps": 12,
+  "from": 1850,
+  "mb_gif": 5.9
+ },
+ "Sea ice spiral": {
+  "through": "2026-11",
+  "latest": 8.93,
+  "frames": 63,
+  "fps": 5,
+  "from": 1979,
+  "mb_gif": 3.6
+ },
+ "CO2 spiral": {
+  "through": "2026-11",
+  "latest": 429.18,
+  "frames": 87,
+  "fps": 6,
+  "from": 1958,
+  "mb_gif": 6.0
+ }
+}

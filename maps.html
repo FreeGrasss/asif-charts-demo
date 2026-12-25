@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ice maps | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness measured by satellites.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Ice maps</h1>
+  <p>Daily maps drawn straight from the data: change, drift, ice age and thickness.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group active"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html" class="active">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <p class="intro">Our own maps, drawn every day straight from the satellite and model data. Click a map to see it large, then use the arrows to step through them all. Talk about what you see in the <a href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">Arctic sea ice board</a> on the forum.</p>
+
+  <div class="panel-head"><h2>Where the ice is, and where it changed</h2><span class="src">Source: NSIDC Sea Ice Index (25 km)</span></div>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20change%207%20days.png" alt="Where the ice grew and retreated in the last 7 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Where the ice grew (blue) and retreated (red) in the last 7 days</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20vs%20last%20year.png" alt="Sea ice compared with the same date last year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Today compared with the same date last year</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20concentration.png" alt="Sea ice concentration today" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration today</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/OSI%20SAF%20ice%20drift.png" alt="Sea ice drift over two days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice drift over the last two days, measured from space (OSI SAF)</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20past%20years.png" alt="The ice on this date in earlier years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>This date in earlier years, from 1980 to now</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/maps/IABP%20buoys.png" alt="Drifting buoys in the Arctic" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Drifting buoys today, and the temperature they report (IABP) · <a href="buoys.html">all buoys and their tracks →</a></figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Old ice and young ice</h2><span class="src">Source: EUMETSAT OSI SAF</span></div>
+  <p class="intro">Multi-year ice has survived at least one summer. It is thicker and tougher than first-year ice, which grew since the last minimum. The satellites tell them apart by how they reflect microwaves.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/maps/OSI%20SAF%20ice%20type.png" alt="First-year and multi-year sea ice today" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>First-year and multi-year ice today</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem" id="ice-age"><h2>How old is the ice?</h2><span class="src">Source: NSIDC Sea Ice Age (Tschudi et al.)</span></div>
+  <p class="intro">NSIDC follows every parcel of ice from week to week as it drifts, and counts how many summers it has survived. Old ice is thick ice. In the 1980s a quarter of the ice at the end of winter was older than four years; now it is a sliver along Greenland and the Canadian islands. The newest weeks come from a quicklook version that runs about two months behind.</p>
+  <figure class="card anim age-film" style="margin:0 0 1.2rem" data-fps="15">
+    <video src="charts/iceage/Ice%20age%20film.mp4" poster="charts/iceage/Ice%20age%20film.jpg" muted playsinline preload="none"></video>
+    <figcaption><strong>Forty-two years of ice, every second week</strong><br>Click to play (75 seconds, 7 MB). Red is ice older than four years. <button class="linkbtn" data-speed>speed 1×</button> · GIFs for the forum: <a href="charts/iceage/March.gif">every March</a>, <a href="charts/iceage/September.gif">every September</a></figcaption>
+  </figure>
+  <div class="grid">
+    <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20map.png" alt="Sea ice age map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The newest weekly map of the age of the ice</figcaption></figure>
+    <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20history.png" alt="Sea ice by age since 1984" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice of every age at the end of winter and at the end of summer, every year since 1984</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem" id="thickness"><h2>How thick is the ice?</h2></div>
+  <p class="intro">The maps of the thickness have a page of their own: <a href="volume.html#measured">measured from space</a>, and every day in the model on the <a href="hycom.html">HYCOM page</a>.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>From space</h2><span class="src">Source: NASA Worldview (MODIS on the Aqua satellite)</span></div>
+  <p class="intro">In the polar night there is no daylight to photograph, but the satellite still sees the heat coming off the surface. Click the picture to enlarge it and look for leads: thin light lines where the pack ice has opened. Explore any day yourself on <a href="https://worldview.earthdata.nasa.gov/?p=arctic">NASA Worldview</a>.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/maps/Arctic%20infrared.jpg" alt="The Arctic in infrared, from space" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yesterday's infrared picture of the whole Arctic, put together from the night passes of NASA's Aqua satellite</figcaption></figure>
+  </div>
+
+  <section class="cta card" id="leads">
+    <figure class="leads-pic"><img src="charts/maps/leads.jpg" alt="Leads in the pack ice, seen in infrared from space" loading="lazy"><figcaption><span id="leads-when">Leads in the pack ice</span>. Infrared, NASA Worldview (MODIS on Aqua), contrast raised</figcaption></figure>
+    <div class="leads-text">
+      <h2>Watch the leads open and close</h2>
+      <p>A forum favourite, made and kept up to date by Lars Kaleschke: the Central Arctic seen by the AMSR2 satellite, with the leads in the pack ice day by day. It opens on his own site, seaice.de.</p>
+      <div class="cta-buttons">
+      <a class="btn" href="https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif">Watch the animation (13 MB)</a>
+      <a class="btn ghost" href="https://seaice.de/amsr3_test/viewer.html">His interactive viewer (test)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel-head" style="margin-top:2rem" id="institutes"><h2>From the institutes</h2><span class="src">Shown straight from the source</span></div>
+  <p class="intro">These come directly from the websites that make them. If a source stops updating, its image is hidden here until it's back.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png" alt="AMSR2 sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 concentration at 6 km · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_visual.png" alt="AMSR2 high-resolution view" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 high-resolution view · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="nsidc_arctic_maps"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration.png" data-full="https://nsidc.org/data/seaice_index/images/daily_images/N_daily_concentration_hires.png" alt="NSIDC sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="nsidc_graphs"><img src="https://nsidc.org/data/seaice_index/images/daily_images/N_stddev_timeseries.png" alt="NSIDC Arctic extent graph" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent compared with the 1981-2010 average · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Radar (ASCAT)</h2><span class="src">Source: NOAA OSPO</span></div>
+  <p class="intro">Satellite radar sees through clouds and polar night. Brighter areas are usually older, rougher multi-year ice; darker areas are usually younger first-year ice.</p>
+  <div class="grid">
+    <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/NHe.gif" alt="ASCAT radar, Arctic" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Arctic <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>
+    <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/ALA.gif" alt="ASCAT radar, Alaska" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Alaska <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>
+  </div>
+</main>
+
+<footer>
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC Sea Ice Index</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> · <a href="https://seaice.uni-bremen.de/">University of Bremen</a> · <a href="https://nsidc.org/data/is2sitmogr4">NASA ICESat-2 / NSIDC</a><br>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  // which leads the picture shows (scripts/leads.py puts a new one there when the sky is clear)
+  fetch("charts/maps/leads.json", { cache: "no-store" }).then(r => r.json()).then(d => { document.getElementById("leads-when").textContent = d.place + ", " + new Date(d.date + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); document.querySelector("#leads img").src = "charts/maps/leads.jpg?" + d.date; }).catch(() => {});
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
+    .catch(() => document.getElementById("updated").hidden = true);
+</script>
+<script>
+  fetch("charts/ascat/ascat_date.txt", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(t => {
+    if (t) document.querySelectorAll(".ascat-date").forEach(e => e.textContent = "(" + new Date(t.trim() + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) + ")");
+  });
+</script>
+<script src="player.js?v=9"></script>
+<script src="lightbox.js?v=14"></script>
+<script>document.querySelectorAll(".age-film").forEach(animPlayer);</script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

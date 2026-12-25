@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help out and requests | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="How to help with this site, what forum members asked for and where it stands, and the old Arctic Sea Ice Graphs charts that still need a source.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Help out &amp; requests</h1>
+  <p>This site is made by members of the forum. You don't need to know anything about websites to help.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html" class="active">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <div class="links">
+    <section class="card">
+      <h2>1. Ask for something</h2>
+      <p>The easiest way to help. Missing a chart, a map, a paper or a good forum post? Found a mistake or a broken link? Just post it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum, in plain words.</p>
+      <p class="feed-src">For example: "please add ASCAT", "make the charts bigger", "add a page about the Nares Strait".</p>
+    </section>
+    <section class="card">
+      <h2>2. Share a chart</h2>
+      <p>Do you already make charts for the forum? Your script can run here automatically, every day, with your name on the page that shows it.</p>
+      <p class="feed-src">Post it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a>, or explain how you make it. Any language works: Python, R, a spreadsheet. Nothing goes on the site without your OK, and you stay in charge of your own work.</p>
+    </section>
+    <section class="card">
+      <h2>3. Help maintain the site</h2>
+      <p>There is work for everybody: correcting a text, adding a link or a paper, checking a chart, or writing code. You don't have to be a programmer. As soon as there are more maintainers, every change is checked by a second one before it goes live. And every earlier version is kept, so a mistake can always be undone.</p>
+      <p class="feed-src">You need a free <a href="https://github.com/signup">GitHub account</a>, and that is all. Texts and lists can be changed right on the GitHub website. If you like to work with an AI, you can: most of this site was made that way. Ask to be added in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a>.</p>
+    </section>
+  </div>
+
+  <div class="panel-head" id="requests" style="margin-top:2.2rem"><h2>What was asked for</h2><a class="src" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Ask in the ASIG thread →</a></div>
+  <p class="intro" id="rq-intro"></p>
+  <div id="rq"></div>
+
+  <div class="panel-head" id="old-asig" style="margin-top:2.2rem"><h2>The old ASIG charts</h2><span class="src">Arctic Sea Ice Graphs</span></div>
+  <p class="intro" id="nw-intro"></p>
+  <div id="nw"></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>How it works behind the scenes</h2></div>
+  <div class="links">
+    <section class="card">
+      <h2>Free and automatic</h2>
+      <ul>
+        <li>The site is hosted for free on <a href="https://github.com/FreeGrasss/asif-charts-demo">GitHub</a>.</li>
+        <li>A few times a day, the scripts download the newest data and redraw every chart by themselves.</li>
+        <li>News, new research and the latest forum posts are collected automatically too.</li>
+        <li>All scripts are public, so anyone can read, reuse or improve them.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>The house rules</h2>
+      <ul>
+        <li>The forum comes first. The site brings people in, the discussion happens on the forum.</li>
+        <li>Every chart names its data source. Members who contribute are named on the page that shows their work.</li>
+        <li>No images or photos without the owner's permission.</li>
+        <li>No politics, no opinion pieces. Science and data.</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script src="rows.js?v=4"></script>
+<script>
+  // Two lists on one page: data/requests.json (asked for on the forum) and data/needs-work.json (the charts of the old ASIG page).
+  // What is still open is shown; what is done sits behind a click.
+  (() => {
+    const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const fill = (file, id, words, before) => fetch(file, { cache: "no-store" }).then(r => r.json()).then(d => {
+      document.getElementById(id + "-intro").innerHTML = d.intro;   // our own file: may hold links
+      const cards = gs => `<div class="nw-list">${gs.flatMap(g => g.items.map(it => `
+        <div class="card nw nw-${g.key}">
+          <span class="nw-tag">${words[g.key]}</span>
+          <h3>${it.now ? `<a href="${esc(it.now)}">${esc(it.name)}</a>` : esc(it.name)}</h3>
+          ${it.was ? `<p class="nw-was">${before}: ${esc(it.was)}</p>` : ""}
+          <p>${esc(it.note)}</p>
+        </div>`)).join("")}</div>`;
+      const groups = d.groups.filter(g => g.items.length);
+      document.getElementById(id).innerHTML = cards(["help", "rebuild"].flatMap(k => groups.filter(g => g.key === k)))
+        + groups.filter(g => g.key === "back").map(g => `<details class="nw-done"><summary>${words.back}: ${g.items.length} ${g.items.length === 1 ? "item" : "items"}</summary>${cards([g])}</details>`).join("");
+    });
+    Promise.allSettled([fill("data/requests.json", "rq", { back: "Done", rebuild: "Planned", help: "Help wanted" }, "Asked"),
+      fill("data/needs-work.json", "nw", { back: "Back on the site", rebuild: "On our list", help: "Help wanted" }, "Originally")])
+      .then(() => { const el = location.hash && document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); });
+  })();
+</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# Works once the site has its own address (a robots.txt counts only at the top of a domain).
+# Search engines are welcome. Please leave out the big data files: they are for people. All data comes from the institutes named on data.html.
+User-agent: *
+Disallow: /charts/stations/full/
+Disallow: /charts/hycom/
+Disallow: /data/
+
+User-agent: GPTBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: ClaudeBot
+User-agent: meta-externalagent
+User-agent: SemrushBot
+User-agent: AhrefsBot
+User-agent: PetalBot
+Disallow: /charts/
+Disallow: /data/

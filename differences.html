@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why the numbers differ | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for Arctic sea ice: methods, sizes of the differences, and sources.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>Why the numbers differ</h1>
+  <p>Five sources follow the same ice and give five different numbers. None of that is a mistake. Here is where the differences come from, how large they are, and what you can safely compare.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group active"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html" class="active">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>In short</h2></div>
+  <p class="intro">No satellite measures the extent of the ice directly. It measures microwaves, a method turns those into a percentage of ice for every grid cell, and a rule turns the percentages into one number. Every institute makes its own choices on the way. The published spread between products is 0.5 to 1 million km², depending on the season and the hemisphere (<a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a>). That sounds like a lot, but around the whole Arctic a million km² is only an ice edge that lies 25 to 75 km further out.</p>
+  <p class="intro"><b>The rule to remember: compare a source with itself, never one source with another.</b> The level differs from source to source. The ups and downs hardly do.</p>
+
+  <div class="panel-head" style="margin-top:1.8rem"><h2>The same day, six numbers</h2><span class="src" id="df-day"></span></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-now"><thead><tr><th>Source</th><th class="num">Arctic extent<span class="sub">million km²</span></th><th class="num">Against NSIDC<span class="sub">million km²</span></th></tr></thead><tbody><tr><td colspan="3">Loading…</td></tr></tbody></table></div><p class="note">Click a source to see how far it lies from each of the others, through the year, and why.</p></div>
+
+  <div class="panel-head" style="margin-top:1.8rem"><h2 id="amsr3">The new satellite: who changed in 2026?</h2><span class="src">Checked on 23 December 2026</span></div>
+  <p class="intro">Almost all of these numbers lean on one Japanese instrument: AMSR2, in space since 2012. Its successor AMSR3 was launched at the end of June 2025, on the satellite GOSAT-GW, and its data have been free to use since 30 June 2026. JAXA then stopped the fast delivery of its AMSR2 research data on 2 September 2026, and NOAA stopped its AMSR2 products on the same day.</p>
+  <p class="intro"><b>Not everybody has changed.</b> As far as we can see only OSI SAF has, and only for its newest 16 days. NSIDC still uses AMSR2. <b>And the step is small:</b> in OSI SAF's own test, 1 June to 15 August 2026, AMSR3 gave about 0.2% less extent than AMSR2 (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/validation_reports/osisaf_rp_prelim-validation-seaice-amsr3_1.0.pdf">OSI SAF test report</a>). That is some 20,000 km² on a day like today, about thirty times less than the gap between NSIDC and JAXA. The change of 1 January 2025, from the old American satellites to AMSR2, looks like the bigger one: see "One thing to watch" further down.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-sat"><thead><tr><th>Source</th><th>Newest days come from</th><th>AMSR3?</th></tr></thead><tbody></tbody></table></div><p class="note">Click a source for what changed, how we know it, and what it does to the numbers.</p></div>
+
+  <div class="panel-head" style="margin-top:1.8rem"><h2>The difference has a season</h2></div>
+  <p class="intro">NSIDC is the zero line here because most people know it, not because it is the right one. <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a> found no product that is clearly correct.</p>
+  <p class="intro">OSI SAF and NSIDC almost agree in winter and lie about 0.6 million km² apart in July. A likely reason is that NSIDC's method loses more of the wet ice in summer (see 2 below). We found no study that takes that gap apart for today's versions, so take it as likely, not as proven.</p>
+  <figure class="card" style="margin:0 0 1rem"><img src="charts/differences/By%20season.png" alt="Arctic extent of OSI SAF, MASIE, JAXA and Bremen minus NSIDC through the year" loading="lazy"><figcaption>Our own calculation from the daily values. Click to enlarge.</figcaption></figure>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-ext"></table></div><p class="note">Mean difference in <b>extent</b> from NSIDC, million km², all days of 2016-2025. The last row is the mean distance between the highest and the lowest of the five. Click a row to see if the distance is steady.</p></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Where the differences come from</h2></div>
+  <div class="links">
+    <section class="card"><h2>1. The method</h2><p>Each method compares the microwaves with fixed or daily examples of "all ice" and "open water". NSIDC uses the NASA Team method, JAXA Bootstrap, OSI SAF a hybrid with examples that are renewed every day, Bremen ASI. In winter NSIDC gives its concentrations an accuracy of 5 percentage points; in summer, with melt ponds, 15 (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>).</p></section>
+    <section class="card"><h2>2. Melting ice</h2><p>To a microwave sensor a pond of meltwater on the ice looks the same as open water, and wet snow looks different from dry snow. In a test of ten products against optical satellite images, NASA Team gave 5 to 10% too little ice in the Arctic summer and Bootstrap 5 to 10% too much. The OSI SAF family was within 2 to 5%. This is about the percentage of ice; extent suffers less, because a cell with 60% or 80% counts in full either way. The authors still call all ten "highly inaccurate during summer melt" (<a href="https://doi.org/10.5194/tc-14-2469-2020">Kern et al. 2020</a>).</p></section>
+    <section class="card"><h2>3. How sharp the sensor sees</h2><p>One measurement covers many kilometres; at 19 GHz it was 72 by 44 km on the older sensors (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). At the ice edge such a spot is partly ice and partly sea, so the edge is smeared outward and the extent grows. JAXA works on a 10 km grid, NSIDC and OSI SAF on 25 km. <a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a> think the finer view is the likely reason that JAXA is the lowest, though it may also miss thin or melting ice.</p></section>
+    <section class="card"><h2>4. Coasts, false ice and the Pole</h2><p>Land next to water can look like ice, and so can wind and clouds over open sea. Every institute has its own land map and its own filters for that. The satellites also don't see a small circle around the Pole. For extent NSIDC counts it as ice; for area NSIDC leaves it out (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). OSI SAF fills it in (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>).</p></section>
+    <section class="card"><h2>5. The rule for counting</h2><p><b>Extent:</b> every cell with at least 15% ice counts in full. <b>Area:</b> a cell with 60% ice counts for 60%. NSIDC leaves cells below 15% out of the area too (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>); OSI SAF counts every bit of ice (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>). That pushes OSI SAF's area up.</p></section>
+    <section class="card"><h2>6. One day, two days, five days</h2><p>NSIDC's daily extent is one day (<a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>). JAXA's is the mean of the last two (<a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>). The NSIDC area on this site is a mean of five days, because that is how NSIDC gives its regional numbers. In a week of fast growth or melt that alone moves a number.</p></section>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2 id="who">What each source is</h2></div>
+  <p class="intro">Click a source for the whole story: who makes it, how it works, what it is good at, and what it is not.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-who"><thead><tr><th>Source</th><th>In short</th><th>Method</th><th>Grid</th></tr></thead><tbody></tbody></table></div></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Different levels, the same story</h2></div>
+  <figure class="card" style="margin:0 0 1rem"><img src="charts/differences/September.png" alt="Mean September extent since 1979 from five sources" loading="lazy"><figcaption>The lines lie apart, but they go up and down together. Click a source in the table for its own story.</figcaption></figure>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-sep"></table></div><p class="note">Mean extent of September. The trend is a straight line through all years.</p></div>
+  <p class="intro" style="margin-top:.9rem">Take the straight line out, and the Septembers of NSIDC, JAXA, OSI SAF and Bremen still move together: the correlation between any two of them is about 0.98 or higher (1979-2026). For NSIDC the uncertainty from one year to another is about 30,000 to 70,000 km² (<a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a>), far smaller than the spread between the institutes. So a ranking within one source means something. When two years are closer together than that, call it a tie.</p>
+  <p class="intro"><b>One thing to watch.</b> Even within a source, a new satellite can move the level a little. In September JAXA was on average 0.19 million km² <i>above</i> NSIDC in 1979-1987, 0.04 above in 1988-2001, and 0.16 <i>below</i> it in 2013-2024. So a part of JAXA's steeper trend is not ice, but a change between the two series. Sharper sensors since 2002 would fit, but we have not tested that. NSIDC and OSI SAF both changed to AMSR2 on 1 January 2025. Since then OSI SAF has been further above NSIDC in May and June than before (0.24 and 0.42 million km², against 0.09 and 0.23 in 2016-2024). Two summers are too few to say if that is the sensor or the ice, but OSI SAF itself asks for caution when comparing before and after that day (<a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">user manual</a>).</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Area differs in another way</h2></div>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-area"></table></div><p class="note">Mean difference in <b>area</b> from NSIDC, million km², all days of 2016-2025. The NSIDC area on this site has the hole around the Pole added (63,779 km² since 2025) and is a mean of five days. Click a row for every year.</p></div>
+  <p class="intro" style="margin-top:.9rem">Area depends on the percentage in every single cell, so melt ponds and the method count much more than for extent. For July to September, methods like OSI SAF's give about 0.4 million km² more area than NASA Team, and Bootstrap gives about 0.6 million km² more again (<a href="https://doi.org/10.5194/tc-14-2469-2020">Kern et al. 2020</a>, who tested earlier editions of these products). Bremen is the lowest in extent, but not in area.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>And the older numbers you may remember?</h2></div>
+  <p class="intro">Institutes improve their methods and then recalculate the past. In the version of OSI SAF that was tested over 2015-2017, summer extent was up to 1.5 million km² above NSIDC. The authors point to false ice over open sea that was not filtered out (<a href="https://doi.org/10.1088/1748-9326/aaf52c">Meier &amp; Stewart 2019</a>). In today's version 3 the same summers are much closer: the minimum of 2016 went from 5.01 to 4.57 million km². So an old post or an old chart can be right and still not fit today's file.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>HYCOM and thickness: a model is something else</h2></div>
+  <p class="intro">For volume the gap can be wider, up to a third of all the ice in November. The satellites (CryoSat-2, Sentinel-3 and SMOS) work out the thickness from what they see at the surface. HYCOM calculates how the ice grows, melts and moves, and is corrected with measurements. In the two winters that we can compare, HYCOM starts the winter with less ice than the satellites see. It catches up towards spring, and in February and March 2026 it even had more.</p>
+  <div class="card"><div class="table-wrap"><table class="data plain" id="df-vol"></table></div><p class="note">Mean of the days that both have a value. The satellites can't measure thickness in summer. The two do not cover exactly the same area. Click a month for the days behind it.</p></div>
+  <p class="intro" style="margin-top:.9rem">Neither of the two is the truth. For HYCOM the same rule holds, and more strictly: <a href="hycom.html#history">the model was replaced in 2018 and in 2024</a>, so compare years only within one model.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Which one should I use?</h2></div>
+  <div class="links">
+    <section class="card"><h2>For trends and rankings</h2><p>NSIDC or OSI SAF: long series, made to stay the same over time. Use one from beginning to end.</p></section>
+    <section class="card"><h2>For the ice edge today</h2><p>MASIE, drawn by people. For its history, one of the others.</p></section>
+    <section class="card"><h2>In a post or a paper</h2><p>Name the source, the version and the date you took the file. "Extent was 4.57" says little. "OSI SAF Sea Ice Index v3" says it all.</p></section>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem" id="sources"><h2>Sources</h2></div>
+  <div class="links"><section class="card"><h2>Used on this page</h2><ul>
+    <li>Meier, W. N. &amp; Stewart, J. S. (2019). Assessing uncertainties in sea ice extent climate indicators. <i>Environmental Research Letters</i> 14. <a href="https://doi.org/10.1088/1748-9326/aaf52c">doi:10.1088/1748-9326/aaf52c</a></li>
+    <li>Kern, S. et al. (2020). Satellite passive microwave sea-ice concentration data set inter-comparison for Arctic summer conditions. <i>The Cryosphere</i> 14. <a href="https://doi.org/10.5194/tc-14-2469-2020">doi:10.5194/tc-14-2469-2020</a></li>
+    <li>The documentation of the institutes: <a href="https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf">NSIDC user guide</a>, <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf">OSI SAF user manual</a>, <a href="https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html">JAXA/NIPR notes</a>, <a href="https://seaice.uni-bremen.de/sea-ice-concentration/time-series">Bremen</a>, <a href="https://nsidc.org/data/masie/masie-faqs">MASIE questions and answers</a></li>
+    <li>The new satellite: <a href="https://osi-saf.eumetsat.int/community/stories/implications-amsr2-being-replaced-amsr3-osi-saf-products">OSI SAF about AMSR3</a>, <a href="https://osisaf-hl.met.no/sites/osisaf-hl/files/validation_reports/osisaf_rp_prelim-validation-seaice-amsr3_1.0.pdf">OSI SAF's test of AMSR3 against AMSR2</a>, <a href="https://nsidc.org/data/user-resources/data-announcements/user-notice-amsr2-products-continued-forward-processing">NSIDC's notice about AMSR2</a>, <a href="https://www.eorc.jaxa.jp/AMSR/research/">JAXA: end of the fast AMSR2 research data</a>, <a href="https://www.ospo.noaa.gov/data/messages/2026/09/MSG_20260901_1510.html">NOAA: end of its AMSR2 products</a></li></ul></section>
+    <section class="card"><h2>Read further</h2><ul>
+    <li>Ivanova, N. et al. (2015). Inter-comparison and evaluation of sea ice algorithms. <a href="https://doi.org/10.5194/tc-9-1797-2015">doi:10.5194/tc-9-1797-2015</a></li>
+    <li>Kern, S. et al. (2019). The same comparison for winter ice and against ships. <a href="https://doi.org/10.5194/tc-13-3261-2019">doi:10.5194/tc-13-3261-2019</a></li>
+    <li>Notz, D. (2014). Sea-ice extent and its trend provide limited metrics of model performance. <a href="https://doi.org/10.5194/tc-8-229-2014">doi:10.5194/tc-8-229-2014</a></li>
+    <li>Spreen, G. et al. (2008). The method behind Bremen's series. <a href="https://doi.org/10.1029/2005JC003384">doi:10.1029/2005JC003384</a></li></ul></section></div>
+  <p class="intro" style="margin-top:1rem">The numbers and charts of our own come from <a href="https://github.com/FreeGrasss/asif-charts-demo/blob/main/scripts/differences.py">one public script</a>, and the <a href="data.html#sea-ice-extent-and-area">daily values</a> are free to download, so you can do it again yourself.</p>
+
+  <section class="card cta" style="margin-top:2rem">
+    <div><h2>Do you work with these data?</h2><p>If something here is wrong or could be said better, tell us on the forum. It gets corrected, and it gets listed.</p></div>
+    <div class="cta-buttons"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">The ASIG thread →</a></div>
+  </section>
+</main>
+
+<footer>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script src="rows.js?v=4"></script>
+<script>
+  // What each source is: a row that opens. Every sentence comes from the links under it, from the sources lower on this page, or from our own numbers
+  (() => {
+    const GUIDE = ["NSIDC user guide", "https://nsidc.org/sites/default/files/documents/user-guide/g02135-v004-userguide.pdf"], MANUAL = ["OSI SAF user manual", "https://osisaf-hl.met.no/sites/osisaf-hl/files/user_manuals/osisaf_pum_sea-ice-index_2.2.pdf"], PAPER = ["Meier & Stewart 2019", "https://doi.org/10.1088/1748-9326/aaf52c"], TEST = ["Kern et al. 2020", "https://doi.org/10.5194/tc-14-2469-2020"];
+    const WHO = [
+      { n: "NSIDC", v: "Sea Ice Index v4", s: "One method since 1978, made for comparing years.", m: "NASA Team", g: "25 km", more: [
+        ["Who makes it", "The National Snow and Ice Data Center in Boulder, Colorado."],
+        ["The satellites", "A row of American satellites since October 1978, and the Japanese AMSR2 since 1 January 2025. The switch was made because the old instruments are failing. AMSR2 sees sharper, so its data are brought back to the sharpness of the older ones. AMSR3 is planned for 2027."],
+        ["How it works", "The NASA Team method compares the microwaves of every cell with fixed examples of ice and open water. A cell with 15% ice or more counts. The daily extent is one single day. The small hole around the Pole counts as ice in the extent, and is left out of the area."],
+        ["Good at", "Trends and rankings: the method stayed the same. In winter the concentration is right to within about 5 percentage points."],
+        ["Not so good at", "Ice thinner than about 20 cm, and melting ice: in summer the margin is about 15 percentage points. In a test against satellite photos this method gave 5 to 10% too little ice in the Arctic summer."],
+        ["On this site", "The extent is per day. The area is a mean of five days, and we add the hole around the Pole."]],
+        l: [GUIDE, TEST, ["The NSIDC charts", "charts.html#nsidc-extent"]] },
+      { n: "JAXA", v: "ADS / NIPR", s: "The first number of the day, with a finer view.", m: "Bootstrap", g: "10 km", more: [
+        ["Who makes it", "The Japanese space agency JAXA. The National Institute of Polar Research in Japan publishes it."],
+        ["The satellites", "Several since 1978. Since 2012 it is AMSR2, JAXA's own instrument. We found no page that says if its successor AMSR3 is in use yet."],
+        ["How it works", "The Bootstrap method. A cell with 15% ice or more counts. The number of a day is the mean of the last two days."],
+        ["Good at", "Speed: it comes out in the early morning, hours before the others. And a finer view of the ice edge, which is the likely reason that its extent is lower than NSIDC's."],
+        ["Not so good at", "It may miss thin or melting ice. And because of the two-day mean it runs a little behind when the ice changes fast."],
+        ["Watch out", "In September it was above NSIDC in the 1980s, and is below it now. So a part of its steeper trend is not ice."]],
+        l: [["JAXA/NIPR notes", "https://ads.nipr.ac.jp/vishop.ver1/vishop-extent.html"], PAPER, ["When each number comes out", "charts.html#arrivals"], ["The JAXA charts", "charts.html#jaxa-extent"]] },
+      { n: "OSI SAF", v: "Sea Ice Index v3", s: "The European one. Close to NSIDC in winter, above it in summer.", m: "Hybrid, tuned every day", g: "25 km", more: [
+        ["Who makes it", "The Ocean and Sea Ice centre of EUMETSAT, the European weather satellites. The Norwegian and Danish weather institutes do the work."],
+        ["The satellites", "The older American ones until the end of 2024, and AMSR2 since 1 January 2025. Since 1 September 2026 the first, fast numbers come from its successor AMSR3, and after 16 days AMSR2 takes their place."],
+        ["How it works", "A mix of methods. The examples of ice and water are renewed every day, so it moves along with the season. The hole around the Pole is filled in. For the area every bit of ice counts, also below 15%."],
+        ["Good at", "Summer: in the test against satellite photos the OSI SAF family came closest, within 2 to 5%. And since AMSR2 there is much less false ice along the coasts."],
+        ["Not so good at", "Thin ice, narrow leads and small bays: 25 km is too coarse for those. The mask against false ice changes every month, and that can give a small step in the numbers."],
+        ["Watch out", "The last 15 days are provisional and can still change. OSI SAF itself asks for caution when you compare before and after 1 January 2025."]],
+        l: [MANUAL, TEST, ["The OSI SAF charts", "charts.html#osisaf-extent"]] },
+      { n: "Bremen", v: "Combined series", s: "The sharpest satellite view, fitted to older data.", m: "ASI, at 89 GHz (since 2003)", g: "6.25 km", more: [
+        ["Who makes it", "The University of Bremen, in Germany."],
+        ["The satellites", "AMSR-E from 2003 to 2011, an American satellite for nine months, and AMSR2 since July 2012. The maps from AMSR3 are made beside it."],
+        ["How it works", "The ASI method uses a channel, 89 GHz, that sees much finer detail than the channels the others use."],
+        ["Before 2003", "Those years are not Bremen's own method. They are NASA Team numbers from NSIDC, joined on to make one long series."],
+        ["Good at", "Detail: leads, and the shape of the ice edge on the daily maps."],
+        ["Watch out", "The newer data are shifted and stretched until they fit the older ones, and that sets the level. For AMSR2 Bremen uses the fit made for AMSR-E, and asks for caution with it. So compare this series only with itself, and take a small difference between now and before 2003 with care."],
+        ["Smoothed", "The numbers are a mean of five days, so the newest one or two can still change a little."]],
+        l: [["Bremen: how the series is made", "https://seaice.uni-bremen.de/sea-ice-concentration/time-series"], ["The Bremen charts", "charts.html#bremen"]] },
+      { n: "MASIE", v: "US National Ice Center", s: "Drawn by people: where is the ice today?", m: "Ice analysts", g: "4 km", more: [
+        ["Who makes it", "The analysts of the US National Ice Center. NSIDC turns their maps into MASIE."],
+        ["How it works", "They look at everything they have, from satellite pictures to microwaves, and draw the ice edge themselves."],
+        ["Good at", "The real ice edge. NSIDC calls it the most accurate view of the Arctic for a given day or week."],
+        ["Not so good at", "Trends: for those NSIDC advises its Sea Ice Index. The images and the people change from day to day. In our numbers its distance to NSIDC moves almost twice as much from one day to the next as that of the satellite series."],
+        ["Since when", "October 2006, too short for a long ranking."]],
+        l: [["MASIE questions and answers", "https://nsidc.org/data/masie/masie-faqs"], ["The MASIE chart", "charts.html#masie"]] },
+      { n: "HYCOM", v: "ESPC-D V02, US Navy", s: "Not a measurement but a model, with thickness and a forecast.", m: "Ocean and ice model", g: "about 4 km as we get it", more: [
+        ["Who makes it", "The US Navy."],
+        ["How it works", "It calculates how the water moves, and how the ice grows, melts and drifts. It is corrected with measurements all the time."],
+        ["Good at", "What nobody can measure everywhere, every day: thickness, drift and the water below. And it looks ahead."],
+        ["Not so good at", "Being exactly right in one place: a lead on the map does not have to be there. In the two winters we could compare, it started the winter with less ice than the satellites see, up to a third less in November."],
+        ["Watch out", "The model was replaced in 2018 and in 2024, and both times the thickness changed. Compare years only within one model."],
+        ["On this site", "We work out its extent ourselves, with the same 15% rule."]],
+        l: [["The history of the model", "hycom.html#history"], ["The HYCOM maps", "hycom.html"], ["Ice volume", "volume.html"]] }];
+    // who uses the new satellite: read from the files themselves on 23 December 2026 (NSIDC names the file behind every day, OSI SAF gives every day a code). Check again when a source announces a change
+    const OSIFILE = "https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/nh/ice_extent_nh_sii-v3p0_daily.txt", NSIDCFILE = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/data/N_seaice_extent_daily_v4.0.csv";
+    const SAT = [
+      { n: "OSI SAF", s: "AMSR3, and AMSR2 after 16 days", a: "Yes, since 1 September 2026", more: [
+        ["What changed", "The number that comes out first is made with AMSR3. After 16 days it is replaced by one made with AMSR2. So the long series is still AMSR2 up to two weeks ago, and AMSR3 is only at the very end of the line."],
+        ["How we know", "OSI SAF announced it, and its data file gives every day a code. On 23 December the days since 8 December had the code of the fast version, which is the AMSR3 one. All the days before had the AMSR2 code."],
+        ["Their own test", "About 0.2% less extent on both poles, likely because AMSR3 sees a little sharper. In area there was no clear difference. OSI SAF calls the test preliminary: a full check takes about a year."],
+        ["What we see", "We kept the fast numbers of 4 to 7 December and laid the final ones beside them. The extent changed by 4,000 to 13,000 km², up and down. The area became 27,000 to 42,000 km² smaller. Four days are far too few for a conclusion, but they do say: don't make a story of a small change in the newest two weeks."]],
+        l: [["OSI SAF about the change", "https://osi-saf.eumetsat.int/community/stories/implications-amsr2-being-replaced-amsr3-osi-saf-products"], ["The test report", "https://osisaf-hl.met.no/sites/osisaf-hl/files/validation_reports/osisaf_rp_prelim-validation-seaice-amsr3_1.0.pdf"], MANUAL, ["The data file with the codes", OSIFILE]] },
+      { n: "NSIDC", s: "AMSR2", a: "No. Planned for 2027", more: [
+        ["What changed", "Nothing this year. NSIDC changed on 1 January 2025, from the American SSMIS to AMSR2. On 8 September 2026 it wrote that it goes on with AMSR2 for as long as JAXA keeps making the data, and that it plans to develop AMSR3 products in 2027."],
+        ["How we know", "The notice, and the data file itself: it names the satellite file behind every day. For 22 December 2026 that was still AMSR2."],
+        ["Good to know", "AMSR2 was built for five years and is in its fifteenth. When JAXA stops with it, NSIDC has to change too. That makes this the one to watch."]],
+        l: [["NSIDC's notice of 8 September", "https://nsidc.org/data/user-resources/data-announcements/user-notice-amsr2-products-continued-forward-processing"], ["The data file with the names", NSIDCFILE], GUIDE] },
+      { n: "JAXA", s: "Not stated", a: "We don't know", more: [
+        ["What we found", "It is JAXA's own satellite, so a change would be no surprise. But we found no page that says which of the two is behind the daily extent now. In April 2026 JAXA and NIPR wrote that they were preparing to publish AMSR3 data. The page with the extent chart doesn't name a satellite."],
+        ["What the numbers say", "No jump. JAXA minus NSIDC was −0.10 in September, −0.24 in October, −0.30 in November and −0.49 in December 2026. In every one of those months it lies inside the range of 2018 to 2025. Even if JAXA did change, it can't be seen in the extent."],
+        ["Do you know?", "Tell us in the ASIG thread, with the source. Then it goes here."]],
+        l: [["JAXA and NIPR, April 2026", "https://global.jaxa.jp/press/2026/04/20260417-1_e.html"], ["The ASIG thread", "https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html"]] },
+      { n: "Bremen", s: "AMSR2, as far as we can see", a: "Beside it, in a folder of its own", more: [
+        ["What changed", "Bremen makes its daily maps twice now: one with AMSR2 and one with AMSR3. On 23 December both had a map of the day before."],
+        ["And the long series?", "It stands in the AMSR2 folder, and Bremen's page about it names AMSR2 as the newest satellite. We found nothing that says it changed."],
+        ["Also new", "In 2026 Bremen published a series with one method from 1991 to 2024, in which the older satellites are fitted to AMSR2 instead of the other way round. It ends in 2024, so it is not in our charts."]],
+        l: [["The AMSR3 maps", "https://data.seaice.uni-bremen.de/amsr3/"], ["How the long series is made", "https://seaice.uni-bremen.de/sea-ice-concentration/time-series"], ["The new series, 1991-2024", "https://data.seaice.uni-bremen.de/SeaIceConcentration/ASI_CDR/"]] }];
+    const row = (w, i, cells) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td><b>${w.n}</b></td>${cells.map(c => `<td>${c}</td>`).join("")}</tr>`;
+    const tell = w => `<dl class="ck-story df-story">${w.more.map(([n, t]) => `<div><dt>${n}</dt><dd>${t}</dd></div>`).join("")}</dl><p class="ck-links">${w.l.map(([n, u]) => `<a href="${u}">${n.replace("&", "&amp;")} →</a>`).join(" ")}</p>`;
+    document.querySelector("#df-sat tbody").innerHTML = SAT.map((w, i) => row(w, i, [w.s, w.a])).join(""); openRows(document.getElementById("df-sat"), r => tell(SAT[r.dataset.i]));
+    const body = document.querySelector("#df-who tbody");
+    body.innerHTML = WHO.map((w, i) => `<tr class="pick" data-i="${i}" tabindex="0" aria-expanded="false" title="Click for the whole story"><td><b>${w.n}</b><span class="sub">${w.v}</span></td><td>${w.s}</td><td>${w.m}</td><td>${w.g}</td></tr>`).join("");
+    openRows(document.getElementById("df-who"), r => tell(WHO[r.dataset.i]));
+  })();
+</script>
+<script>
+  fetch("charts/differences/differences.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"], id = x => document.getElementById(x);
+    const sign = (v, n = 2) => v == null ? "–" : (!+v.toFixed(n) ? "" : v > 0 ? "+" : "−") + Math.abs(v).toFixed(n);
+    id("df-day").textContent = "The newest day that all of them have: " + new Date(d.day + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const rows = Object.entries(d.now).sort((a, b) => b[1] - a[1]), body = id("df-now").tBodies[0], pairs = d.pairs || {};
+    body.innerHTML = rows.map(([k, v]) => `<tr${pairs[k] ? ` class="pick" data-k="${k}" tabindex="0" aria-expanded="false" title="Click: how it differs from the others"` : ""}><td><b>${k}</b>${k === "HYCOM" ? " (model)" : ""}</td><td class="num">${(v + 1e-9).toFixed(2)}</td><td class="num">${k === "NSIDC" ? "0" : sign(v - d.now.NSIDC)}</td></tr>`).join("");
+    const WHY = { NSIDC: "The older NASA Team method, on 25 km. It loses more of the wet ice in summer than most others, which is a likely reason why OSI SAF and MASIE rise above it in July and August.",
+      JAXA: "The Bootstrap method, on 10 km. The finer view smears the ice edge out less, and that is the likely reason for the low numbers in winter. Its value is the mean of two days, so it runs a little behind in a week of fast change.",
+      "OSI SAF": "A hybrid method, tuned every day to the ice of that day, on 25 km. In winter it lies close to NSIDC. In summer it keeps more of the wet ice, and becomes the highest of the satellites.",
+      Bremen: "The ASI method at 89 GHz, on 6.25 km. Bremen fits its newer data to the older ones to make one long series, and that sets the low level. Its distance to the others is partly a choice, not ice.",
+      MASIE: "Drawn by people, who also use sharper images than microwaves. They can see wet ice that microwaves miss. But the images and the analysts change from day to day, so its distance to the others jumps more.",
+      HYCOM: "A model, not a measurement. It calculates the ice, and is corrected with measurements. We have only had this version since August 2024, so its months here are the mean of one to three years." };
+    const GO = { NSIDC: ["charts.html#nsidc-extent", "The NSIDC charts"], JAXA: ["charts.html#jaxa-extent", "The JAXA charts"], "OSI SAF": ["charts.html#osisaf-extent", "The OSI SAF charts"], Bremen: ["charts.html#bremen", "The Bremen charts"], MASIE: ["charts.html#masie", "The MASIE chart"], HYCOM: ["hycom.html", "The HYCOM maps"] };
+    const INK = { NSIDC: ["#0e2233", ""], JAXA: ["#c46a00", "7 4"], "OSI SAF": ["#0b6e4f", ""], Bremen: ["#1f7fc0", "8 3 2 3"], MASIE: ["#7a4fb0", "2 4"], HYCOM: ["#b0306a", "4 3"] };
+    // how far this source lies from each of the others, month by month: above the line it is higher than that source
+    const yearly = k => { const P = pairs[k], names = Object.keys(P), all = names.flatMap(n => P[n].months).filter(v => v != null).map(v => -v), lo = Math.min(-.25, Math.floor(Math.min(...all) * 4) / 4), hi = Math.max(.25, Math.ceil(Math.max(...all) * 4) / 4), W = 580, H = 300, x = i => 46 + i / 11 * (W - 130), y = v => 12 + (hi - v) / (hi - lo) * (H - 44), step = hi - lo > 1.2 ? .5 : .25; let g = "";
+      for (let v = Math.ceil(lo / step) * step; v <= hi + .001; v += step) g += `<line x1="46" x2="${W - 84}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v) < .001 ? "#0e2233" : "#c0d2df"}"${Math.abs(v) < .001 ? ' stroke-width="1.6"' : ' stroke-dasharray="3 4" opacity=".7"'}/><text x="40" y="${y(v) + 4}" text-anchor="end">${Math.abs(v) < .001 ? "0" : sign(v, step === .5 ? 1 : 2)}</text>`;
+      M.forEach((m, i) => { if (i % 2 === 0) g += `<text x="${x(i)}" y="${H - 10}" text-anchor="middle">${m}</text>`; });
+      const ends = names.map(n => ({ n, y: y(-P[n].months[11]) })).sort((a, b) => a.y - b.y); for (let r = 0; r < 20; r++) for (let i = 1; i < ends.length; i++) { const need = 15 - (ends[i].y - ends[i - 1].y); if (need > 0) { ends[i].y += need / 2; ends[i - 1].y -= need / 2; } }
+      return `<svg class="df-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k} minus every other source, per month"><rect x="46" y="12" width="${W - 130}" height="${H - 44}" fill="#f7fafc"/>${g}${names.map(n => `<path fill="none" stroke="${INK[n][0]}" stroke-width="2.4"${INK[n][1] ? ` stroke-dasharray="${INK[n][1]}"` : ""} d="${P[n].months.map((v, i) => v == null ? "" : (i && P[n].months[i - 1] != null ? "L" : "M") + x(i).toFixed(1) + " " + y(-v).toFixed(1)).join("")}"/>`).join("")}${ends.map(e => `<text class="end" x="${W - 78}" y="${e.y + 4}" style="fill:${INK[e.n][0]}">${e.n}</text>`).join("")}</svg>`; };
+    const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const story = k => { const P = pairs[k], names = d_order.filter(n => P[n]), line = n => { const p = P[n], m = p.months.map(v => v == null ? null : -v), abs = m.map(v => v == null ? null : Math.abs(v)), known = abs.filter(v => v != null), far = abs.indexOf(Math.max(...known)), near = abs.indexOf(Math.min(...known)), u = p.usual && [-p.usual[2], -p.usual[1], -p.usual[0]], t = -p.today, odd = u && (t < u[0] - .005 ? "lower than usual" : t > u[2] + .005 ? "higher than usual" : "normal");
+        return `<tr><td class="df-name"><b>${n}</b></td><td class="num">${sign(t)}${odd ? `<span class="sub">${odd}</span>` : ""}</td><td class="num">${u ? sign(u[1]) : "–"}</td><td class="num">${sign(m[near])}<span class="sub">${LONG[near]}</span></td><td class="num">${sign(m[far])}<span class="sub">${LONG[far]}</span></td></tr>`; };
+      return `<p class="df-lead"><b>${k} against each of the others.</b> A plus means that ${k} is higher. Million km².</p><div class="df-more"><div>${yearly(k)}<p class="feed-src">Mean of every month, ${d.years.join("-")}${k === "HYCOM" ? " (HYCOM: since August 2024)" : "; HYCOM since August 2024"}. The line at 0 is ${k} itself. The higher a line, the further ${k} lies <b>above</b> that source.</p></div>
+        <div class="table-wrap"><table class="data plain df-in"><thead><tr><th>Against</th><th class="num">This day</th><th class="num">Usual now</th><th class="num">Closest</th><th class="num">Furthest</th></tr></thead><tbody>${names.map(line).join("")}</tbody></table></div></div>
+        <p class="df-why"><b>Why?</b> ${WHY[k]}</p><p class="ck-links"><a href="${GO[k][0]}">${GO[k][1]} →</a></p>`; }, d_order = ["NSIDC", "OSI SAF", "JAXA", "Bremen", "MASIE", "HYCOM"];
+    openRows(id("df-now"), r => story(r.dataset.k));
+    const pick = k => ` class="pick" data-k="${k}" tabindex="0" aria-expanded="false" title="Click for more"`, tall = (el, k) => ((el === "df-ext" ? d.extent_years : d.area_years) || {})[k];
+    const grid = (el, t, extra) => id(el).innerHTML = `<thead><tr><th>Source</th>${M.map(m => `<th class="num">${m}</th>`).join("")}</tr></thead><tbody>` +
+      Object.entries(t).filter(([k]) => k !== "NSIDC").map(([k, v]) => `<tr${tall(el, k) ? pick(k) : ""}><td><b>${k}</b></td>${v.map(x => `<td class="num">${sign(x)}</td>`).join("")}</tr>`).join("") + (extra || "") + "</tbody>";
+    grid("df-ext", d.extent, `<tr${tall("df-ext", "spread") ? pick("spread") : ""}><td>Highest to lowest</td>${d.spread.map(x => `<td class="num">${x.toFixed(2)}</td>`).join("")}</tr>`); grid("df-area", d.area);
+    // behind a row: the same distance in March and in September, for every year. So you see if it is steady
+    const mean = (p, a, b) => { const v = p.filter(q => q[0] >= a && q[0] <= b).map(q => q[1]); return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null; };
+    const TELL = { ext: { JAXA: "In September JAXA went from above NSIDC to below it. That is why its trend is steeper. In March it was always below.", "OSI SAF": "Close to NSIDC in every March, and above it in every September.", Bremen: "Always below NSIDC, in winter by far the most. Bremen fits its series to older data, and that sets the level.", MASIE: "MASIE starts in October 2006. People draw it, so the distance moves more from year to year than that of the satellites.",
+        spread: "The distance between the highest and the lowest of the five sources. It starts with MASIE in October 2006, so that it is always the same five." },
+      area: { "OSI SAF": "Every bit of ice counts in OSI SAF's area, and its method sees more of the wet ice. Both push it up.", Bremen: "In extent Bremen is the lowest. In area it is close to NSIDC in March, and in most Septembers well above it." } };
+    const years = (el, k) => { const p = tall(el, k), area = el === "df-area", all = p.march.concat(p.september), from = Math.min(...all.map(q => q[0])), last = Math.max(...all.map(q => q[0])), wide = q => { const v = q.map(x => x[1]); return `between ${sign(Math.min(...v))} and ${sign(Math.max(...v))}`; };
+      const row = (n, q) => { const a = q[0][0], b = q[q.length - 1][0]; return `<tr><td>${n}</td><td class="num">${sign(mean(q, a, a + 9))}<span class="sub">${a}-${a + 9}</span></td><td class="num">${sign(mean(q, b - 9, b))}<span class="sub">${b - 9}-${b}</span></td></tr>`; };
+      return `<p class="df-lead"><b>${k === "spread" ? "Highest minus lowest" : `${k} minus NSIDC`}, ${area ? "area" : "extent"}, every year since ${from}.</b> ${TELL[area ? "area" : "ext"][k] || ""}</p><div class="df-more"><div>${yearChart([{ name: "March", points: p.march, colour: "#1f6fb0" }, { name: "September", points: p.september, colour: "#c46a00", dash: "7 4" }], { unit: "million km²", zero: 1, label: k + ", every March and September" })}<p class="feed-src">The mean of the whole month. The numbers in the table above are of 2016 to 2025.</p></div>
+        <div><table class="data plain df-in"><thead><tr><th>Mean</th><th class="num">First ten years</th><th class="num">Last ten years</th></tr></thead><tbody>${row("March", p.march)}${row("September", p.september)}</tbody></table><p class="df-why">In March it was ${wide(p.march)}, in September ${wide(p.september)} million km².</p></div></div>`; };
+    openRows(id("df-ext"), r => years("df-ext", r.dataset.k)); openRows(id("df-area"), r => years("df-area", r.dataset.k));
+    id("df-sep").innerHTML = `<thead><tr><th>Source</th><th class="num">Mean ${d.years.join("-")}<span class="sub">million km²</span></th><th class="num">Trend since 1979<span class="sub">million km² in ten years</span></th><th>Lowest three</th></tr></thead><tbody>` +
+      d.september.map((s, i) => `<tr${s.years ? pick(i) : ""}><td><b>${s.name}</b></td><td class="num">${s.mean.toFixed(2)}</td><td class="num">${sign(s.trend)}</td><td>${s.lowest.join(", ")}</td></tr>`).join("") + "</tbody>";
+    id("df-vol").innerHTML = `<thead><tr><th>Month</th><th class="num">Satellites<span class="sub">1000 km³</span></th><th class="num">HYCOM<span class="sub">1000 km³</span></th><th class="num">HYCOM minus satellites</th></tr></thead><tbody>` +
+      (d.volume || []).slice(-14).map(v => `<tr${v.list ? pick(v.month) : ""}><td>${M[+v.month.slice(5) - 1]} ${v.month.slice(0, 4)}</td><td class="num">${v.satellite.toFixed(1)}</td><td class="num">${v.hycom.toFixed(1)}</td><td class="num">${sign(v.hycom - v.satellite, 1)}</td></tr>`).join("") + "</tbody>";
+    const slope = p => { const n = p.length, mx = p.reduce((s, q) => s + q[0], 0) / n, my = p.reduce((s, q) => s + q[1], 0) / n; return p.reduce((s, q) => s + (q[0] - mx) * (q[1] - my), 0) / p.reduce((s, q) => s + (q[0] - mx) ** 2, 0) * 10; };
+    openRows(id("df-sep"), r => { const s = d.september[r.dataset.k], p = s.years, low = [...p].sort((a, b) => a[1] - b[1]), a = mean(p, p[0][0], p[0][0] + 9), z = p[p.length - 1][0], b = mean(p, z - 9, z), late = slope(p.filter(q => q[0] >= 2007)), now = low.findIndex(q => q[0] === z) + 1;
+      return `<p class="df-lead"><b>${s.name}: every September since ${p[0][0]}.</b> The ten Septembers from ${p[0][0]} to ${p[0][0] + 9} had ${a.toFixed(2)} million km² on average, the last ten ${b.toFixed(2)}: ${Math.round((a - b) / a * 100)}% less. ${z} is number ${now} from below.</p><div class="df-more"><div>${yearChart([{ name: "", points: p }], { unit: "million km²", trend: 1, now: z, label: s.name + ", mean extent of every September" })}<p class="feed-src">Red: ${z}. The broken line is the straight line through all years.</p></div>
+        <div><table class="data plain df-in"><thead><tr><th>Lowest ten</th><th class="num">million km²</th><th class="num">Above the lowest</th></tr></thead><tbody>${low.slice(0, 10).map((q, i) => `<tr><td>${i + 1}. <b>${q[0]}</b></td><td class="num">${q[1].toFixed(2)}</td><td class="num">${i ? sign(q[1] - low[0][1]) : ""}</td></tr>`).join("")}</tbody></table></div></div>
+        <p class="df-why"><b>And since 2007?</b> The line through only those years goes ${Math.abs(late) < .1 ? "almost flat" : late < 0 ? "down" : "up"}: ${sign(late)} million km² in ten years, against ${sign(s.trend)} since ${p[0][0]}. That depends a lot on where you start: 2007 was itself a very low year. A short line says less than a long one.</p><p class="ck-links"><a href="${GO[s.name][0]}">${GO[s.name][1]} →</a></p>`; });
+    openRows(id("df-vol"), r => { const v = d.volume.find(x => x.month === r.dataset.k), day = x => new Date(x + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+      return `<p class="df-lead"><b>${LONG[+v.month.slice(5) - 1]} ${v.month.slice(0, 4)}: the days behind the mean.</b> The model had ${Math.abs(Math.round((v.hycom - v.satellite) / v.satellite * 100))}% ${v.hycom < v.satellite ? "less" : "more"} ice than the satellites saw.</p><table class="data plain df-in"><thead><tr><th>Day</th><th class="num">Satellites</th><th class="num">HYCOM</th><th class="num">Difference</th></tr></thead><tbody>${v.list.map(q => `<tr><td>${day(q[0])}</td><td class="num">${q[1].toFixed(1)}</td><td class="num">${q[2].toFixed(1)}</td><td class="num">${sign(q[2] - q[1], 1)}</td></tr>`).join("")}</tbody></table><p class="feed-src">In 1000 km³. Only days that both have a value for. The satellite value of a day is made from the measurements of about a week.</p><p class="ck-links"><a href="volume.html#measured">Thickness and volume from space →</a> <a href="hycom.html">The HYCOM maps →</a></p>`; });
+  }).catch(() => { document.querySelector("#df-now tbody").innerHTML = '<tr><td colspan="3">The numbers are being made. Check back soon.</td></tr>'; });
+</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

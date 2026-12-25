@@ -1,0 +1,28 @@
+[b]OSI SAF Arctic sea ice extent: 11,890,952 km²[/b]
+24 December 2026
+
+[b]The lowest of the 48 years with a measurement on this date. The lowest until now was 2016, with 78,000 km² more. There is 1.95 million km² less than in the 1980s, about the size of Mexico.[/b]
+
+[b]The last day and week[/b]
+The ice grew by 140,000 km² on the last day. The average for this date is a growth of 38,000 km² (last ten years). In a week it grew by 569,000 km², 29% more than usual.
+
+[b]Where[/b]
+In the last week most ice was gained in Hudson Bay (207,000 km²) and the Sea of Okhotsk (131,000 km²). It shrank in the Kara Sea (42,000 km²). Compared with the 2010s most is missing in Hudson Bay: 275,000 km².
+
+[b]This season[/b]
+Since the minimum in September the ice has grown by 6.82 million km²: 816,000 km² (11%) less than usual by now. That is 69% of what a whole winter usually adds. In the 2010s the ice was on average this large on 10 December, so this season is 14 days behind those years.
+
+[b]What comes next[/b]
+The maximum usually comes around 11 March, in 77 days. If the ice grows as it did on average in the last ten years, it will end at 14.17 million km²: the lowest maximum ever measured, 250,000 km² below the one of 2025. With the growth of each of those years it ends between 13.91 and 14.40.
+
+[b]On the same date[/b]
+2025: 201,000 km² less now
+2024 (also low): 285,000 km² less now
+2020: 655,000 km² less now
+2016: 78,000 km² less now
+2012: 737,000 km² less now
+1980s average: 1.95 million km² less now
+2010s average: 631,000 km² less now
+2020 to 2025 average: 624,000 km² less now
+
+[url=https://freegrasss.github.io/asif-charts-demo/charts.html#osisaf-extent]The charts and tables on ASIF Charts[/url]

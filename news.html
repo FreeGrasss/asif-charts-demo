@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News and research | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="News, new research papers and good reads about Arctic sea ice and the cryosphere.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>News &amp; research</h1>
+  <p>The news and the newest scientific papers about sea ice and the rest of the cryosphere, all in one place.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html" class="active">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <p class="intro">The latest research and news are collected automatically every day. The picks are chosen by forum members. Know a paper, article or forum post that belongs here? Share it in the <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">ASIG thread</a> on the forum.</p>
+  <section class="news-box plain">
+    <div class="panel-head" style="margin:0 0 .4rem"><h2 style="margin:0">In the news</h2><span class="src">Collected automatically, every hour</span></div>
+    <nav class="tabs" id="news-tabs" style="margin-bottom:.5rem"></nav>
+    <p class="feed-src" id="news-note"></p>
+    <div id="news" class="shares news-cards"><p class="feed-src">Loading…</p></div>
+  </section>
+  <div class="panel-head" id="research" style="margin-top:2rem"><h2>Latest research</h2><span class="src" id="stamp"></span></div>
+  <p class="intro">New scientific papers about the ice, from more than sixty journals. Click a paper for its summary and authors.</p>
+  <nav class="tabs" id="topics"></nav>
+  <div class="paper-tools"><input type="search" id="find" placeholder="Search in titles, authors and summaries" aria-label="Search">
+    <label><input type="checkbox" id="free"> Only free to read</label><label><input type="checkbox" id="pre" checked> Preprints too</label></div>
+  <p class="feed-src" id="count"></p>
+  <div id="papers"><p class="feed-src">Loading…</p></div>
+  <p class="feed-src" style="margin-top:1.2rem"><b>Preprint:</b> open for discussion, not yet checked by other scientists. <b>Free to read:</b> the paper has an open licence; others may ask for a subscription. The summary is shown when its licence allows it. Papers stay in the list for four months. The topics are sorted by the words in the title, so now and then one is in the wrong place.</p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Worth reading</h2><span class="src">Picked by forum members</span></div>
+  <div id="picks" class="links"></div>
+</main>
+
+<footer>
+  Papers: <a href="https://www.crossref.org/">Crossref</a><br>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+<script src="rows.js?v=4"></script>
+<script src="forumpost.js?v=5"></script>
+<script>
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = d => d ? new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "";
+  const li = it => `<li><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
+      <span>${[esc(it.source), fmt(it.date)].filter(Boolean).join(" · ")}</span>${it.note ? `<em class="note">${esc(it.note)}</em>` : ""}${it.url && !/arctic-sea-ice\.net/.test(it.url) ? `<span class="share-from">${forumButton(Object.assign({}, it, { date: fmt(it.date) }))}</span>` : ""}</li>`;
+  window.__sharedReady = fetch("data/shared.json", { cache: "no-store" }).then(r => r.json()).then(x => window.__shared = x.filter(a => a.article !== false && a.title && a.title !== a.site)).catch(() => window.__shared = []);
+  window.__sharedReady.then(() => fetch("data/reading.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    // "Best of the forum" comes back as soon as there are picks for it in data/picks.json (Freegrass: a list of the most read threads is of no use)
+    document.getElementById("picks").innerHTML = d.picks.filter(s => s.title !== "Best of the forum" || s.items.some(i => i.title)).map(sec => `
+      <section class="card"><h2>${esc(sec.title)}</h2>
+        ${sec.items.filter(i => i.title).length ? `<ul class="feed">${sec.items.filter(i => i.title).map(li).join("")}</ul>`
+          : `<p class="feed-src">Nothing here yet. Suggestions welcome in the <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a>!</p>`}
+      </section>`).join("");
+    // Only what members share in the ice and science boards is shown: the other boards (AI, politics, money) are not this site's subject.
+    const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum" }, d.topics || { news: "Ice & cryosphere" });
+    const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them. Click the number to see them all.",
+                    shared: "Articles that forum members posted in the ice, climate and science threads, newest first." };
+    const asItem = a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10), time: a.date, via: a.post, topic: a.topic, image: a.image, summary: a.summary });
+    d.shared = (window.__shared || []).map(asItem);
+    const ntabs = document.getElementById("news-tabs"), nlist = document.getElementById("news");
+    // every story is a card with the picture the publisher provides for sharing (always linked to the article)
+    const story = it => { const url = esc(it.final || it.url);
+      return `<article class="card share">
+        ${it.image ? `<a href="${url}" target="_blank" rel="noopener" class="share-img"><img src="${esc(it.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : ""}
+        <div class="share-body">
+          <span class="post-meta"><b>${esc(it.source)}</b><br>${[it.via ? "shared " + howOld(it.time) : howOld(it.time, it.date), it.outlets > 1 ? (it.also || []).length ? `<button class="linkbtn outlets" aria-expanded="false" title="Show them all">${it.also.length + 1} outlets ▾</button>` : `<b class="outlets">${it.outlets} outlets</b>` : ""].filter(Boolean).join(" · ")}</span>
+          ${(it.also || []).length ? `<ul class="outs" hidden><li><a href="${url}" target="_blank" rel="noopener">${esc(it.source)}</a><span>${esc(it.title)}</span></li>${it.also.map(a => `<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.source)}</a><span>${esc(a.title)}</span></li>`).join("")}</ul>` : ""}
+          <a class="share-title" href="${url}" target="_blank" rel="noopener">${esc(it.title)}</a>
+          ${it.summary ? `<span class="post-text">${esc(it.via ? it.summary : wholeText(it.summary))}</span>` : ""}
+          <span class="share-from">${it.via ? `Shared in <a href="${esc(it.via)}">${esc(it.topic)}</a> · <a href="${esc(it.via)}">Discuss on the forum →</a>`
+            : forumButton(it)}</span>
+        </div>
+      </article>`; };
+    const shut = () => { nlist.querySelectorAll(".outs").forEach(u => u.hidden = true); nlist.querySelectorAll("button.outlets").forEach(b => b.setAttribute("aria-expanded", false)); };
+    nlist.addEventListener("click", e => { const b = e.target.closest("button.outlets"); if (!b) return; const list = b.closest(".share-body").querySelector(".outs"); const open = list.hidden; shut(); list.hidden = !open; b.setAttribute("aria-expanded", open); });
+    document.addEventListener("click", e => { if (!e.target.closest("button.outlets, .outs")) shut(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+    function showNews(k) {
+      for (const b of ntabs.children) b.setAttribute("aria-selected", b.dataset.k === k);
+      document.getElementById("news-note").textContent = notes[k] || "";
+      const all = (d[k] || []);
+      nlist.innerHTML = all.slice(0, 9).map(story).join("") || '<p class="feed-src">Nothing new right now.</p>';
+      const more = nlist.nextElementSibling; if (more && more.classList.contains("more")) more.remove();
+      if (all.length > 9) { const b = document.createElement("button"); b.className = "tab more"; b.style.marginTop = ".75rem"; b.textContent = "Show more";
+        b.onclick = () => { nlist.innerHTML = all.map(story).join(""); b.remove(); }; nlist.after(b); }
+    }
+    for (const [k, label] of Object.entries(topics)) {
+      if (!(d[k] || []).length) continue;
+      const b = document.createElement("button"); b.className = "tab"; b.dataset.k = k; b.textContent = label; b.onclick = () => showNews(k); ntabs.appendChild(b);
+    }
+    showNews(location.hash === "#shared" && d.shared.length ? "shared" : (d.top || []).length ? "top" : "news");
+  }).catch(() => {
+    for (const k of ["news"]) document.getElementById(k).innerHTML = "<li>Being collected. Check back soon.</li>";
+  }));
+</script>
+<script>
+  // the papers: topics, search and one line per paper that opens with a click (data/research.json)
+  (() => {
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const fmt = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  const $ = id => document.getElementById(id), STEP = 8;
+  let data, topic = "arctic", most = STEP, seen = [];
+  const show = () => {
+    const words = $("find").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const base = data.papers.filter(p => (!$("free").checked || p.licence) && ($("pre").checked || !p.preprint) && words.every(w => p.text.includes(w)));
+    const tabs = { ...data.topics, all: "All" }, of = k => k === "all" ? base : base.filter(p => p.topics.includes(k));
+    $("topics").innerHTML = Object.entries(tabs).map(([k, n]) => `<button class="tab" data-k="${k}" aria-selected="${k === topic}">${esc(n)} <small>${of(k).length}</small></button>`).join("");
+    seen = of(topic); $("count").textContent = seen.length === 1 ? "1 paper" : `${seen.length} papers, newest first`;
+    $("papers").innerHTML = seen.slice(0, most).map((p, i) => `<details class="card paper"><summary><span class="paper-title">${esc(p.title)}</span>
+        <span class="paper-meta">${esc(p.journal)} · ${fmt(p.date)}${p.preprint ? ' <b class="tag pre">preprint</b>' : ""}${p.licence ? ' <b class="tag free">free to read</b>' : ""}</span></summary>
+      ${p.authors.length ? `<p class="paper-meta">${esc(p.authors.join(", "))}${p.more ? ` and ${p.more} more` : ""}</p>` : ""}
+      ${p.summary ? `<p>${esc(p.summary)}</p><p class="paper-meta">Summary by the authors, <a href="${esc(p.licence)}" target="_blank" rel="noopener">Creative Commons licence</a>. It can be shortened, and symbols may be missing.</p>` : '<p class="paper-meta">The summary is on the page of the journal.</p>'}
+      <p class="cta-buttons"><a class="btn" href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">Read the paper</a> <button class="btn ghost" data-i="${i}">Post on the forum</button></p></details>`).join("")
+      + (seen.length > most ? `<button class="tab" id="more">Show more</button>` : "") || '<p class="feed-src">Nothing found. Try another topic or fewer words.</p>';
+  };
+  $("topics").onclick = e => { const b = e.target.closest("button"); if (b) { topic = b.dataset.k; most = STEP; history.replaceState(null, "", "#research-" + topic); show(); } };
+  $("find").oninput = $("free").onchange = $("pre").onchange = () => { most = STEP; show(); };
+  $("papers").onclick = e => { if (e.target.id === "more") { most += 25; return show(); }
+    const p = e.target.dataset.i && seen[e.target.dataset.i]; if (!p) return;
+    forumPost({ title: p.title, url: "https://doi.org/" + p.doi, source: p.journal + (p.preprint ? " (preprint)" : ""), date: fmt(p.date), summary: (p.summary || "").slice(0, 600) }); };
+  fetch("data/research.json", { cache: "no-store" }).then(r => r.json()).then(d => { data = d;
+    d.papers.forEach(p => p.text = [p.title, p.journal, p.authors.join(" "), p.summary].join(" ").toLowerCase());
+    const k = location.hash.replace("#research-", ""); if (d.topics[k] || k === "all") topic = k;
+    $("stamp").textContent = "Updated " + fmt(d.updated.slice(0, 10)); show(); if (location.hash.startsWith("#research")) $("research").scrollIntoView();
+  }).catch(() => $("papers").innerHTML = '<p class="feed-src">The papers are being collected. Check back soon.</p>');
+  })();
+</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

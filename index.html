@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASIF Charts: Arctic sea ice, day by day</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="Arctic sea ice today: extent, volume, temperature and weather at a glance, and the way to all charts and maps of the Arctic Sea Ice Forum.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+<script>
+  // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
+  { const to = { season: "charts.html#season", "hycom-head": "hycom.html", hycom: "hycom.html", "weather-head": "weather.html", "weather-anim": "weather.html", leads: "maps.html#leads", shared: "news.html#shared", live: "maps.html#institutes" }[location.hash.slice(1)] || (/^#(jaxa|nsidc|osisaf)-/.test(location.hash) ? "charts.html" + location.hash : ""); if (to) location.replace(to); }
+</script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1 id="season-h1">This season</h1>
+  <p id="season-sub">Charts, maps and the latest from the forum, all in one place.</p>
+  <div class="updated" id="updated">Last update: checking…</div>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./" class="active">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <div class="panel-head"><h2>Today at a glance</h2><span class="src">Click a number for its charts</span></div>
+  <div class="glance" id="glance"></div>
+  <div class="card glance-new" id="glance-new" hidden></div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>The ice today</h2><span class="src">Five institutes, side by side</span></div>
+  <div id="ice-today"></div>
+  <p class="it-more"><a class="btn" href="charts.html">All daily charts →</a><a class="btn" href="maps.html">All ice maps →</a></p>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Find your way</h2></div>
+  <div class="doors">
+    <section class="card door"><a class="door-pic" href="maps.html" tabindex="-1" aria-hidden="true"><img src="charts/maps/NSIDC%20concentration.png" alt="" style="object-position: 50% 46%"></a><h3>Sea ice</h3>
+      <p><a href="charts.html">Daily extent &amp; area</a><a href="regional.html#seas">Regional seas</a><a href="maps.html">Ice maps</a><a href="hycom.html#maps">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="antarctica.html">Antarctica</a></p></section>
+    <section class="card door"><a class="door-pic" href="weather.html#map" tabindex="-1" aria-hidden="true"><img id="door-weather" src="assets/banner.jpg" onerror="this.onerror=null;this.src='assets/banner.jpg'" alt="" loading="lazy"></a><h3>Weather</h3>
+      <p><a href="weather.html#map">Weather map &amp; forecast</a><a href="weather.html#stations">Weather stations</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></p></section>
+    <section class="card door"><a class="door-pic" href="world.html" tabindex="-1" aria-hidden="true"><img src="charts/climate/Global%20temp.png" alt=""></a><h3>Climate</h3>
+      <p><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></p></section>
+    <section class="card door"><a class="door-pic" href="map.html" tabindex="-1" aria-hidden="true"><img src="assets/door-map.webp" alt=""></a><h3>To explore</h3>
+      <p><a href="map.html">Map of the Arctic</a><a href="buoys.html">Drifting buoys</a><a href="tara.html">Tara Polar Station</a><a href="news.html">News &amp; research</a><a href="glossary.html">Glossary</a></p></section>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Highlights</h2><a class="src" href="highlights.html">All highlights →</a></div>
+  <div class="highlights compact" id="front-highlights"></div>
+
+  <div class="panel-head" style="margin-top:1rem"><h2>Latest from the forum</h2><a class="src" href="forum.html">Search the forum →</a></div>
+  <div class="forum" id="forum"><p class="feed-src">Loading…</p></div>
+  <p class="cta-buttons" style="margin-top:1rem"><a class="btn" href="https://forum.arctic-sea-ice.net/index.php/topic,4550.0.html">Freezing season thread</a> <a class="btn ghost" href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">All Arctic sea ice topics</a> <a class="btn ghost" href="news.html#shared">Articles shared on the forum</a></p>
+</main>
+
+<footer>
+  Forum posts: <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a> ·
+  Data: <a href="https://nsidc.org/data/g02135">NSIDC</a> · <a href="https://osi-saf.eumetsat.int/">EUMETSAT OSI SAF</a> · <a href="https://seaice.uni-bremen.de/">University of Bremen</a><br>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version. Visits are counted <a href="https://www.goatcounter.com/">without cookies</a>.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+
+<script>
+  const month = new Date().getMonth() + 1;
+  const melting = month >= 3 && month <= 9;
+  const now = new Date(), yr = now.getFullYear(), mo = now.getMonth() + 1;
+  const seasonName = melting ? `The ${yr} melting season` : `The ${mo >= 10 ? yr : yr - 1}/${String((mo >= 10 ? yr : yr - 1) + 1).slice(2)} freezing season`;
+  document.getElementById("season-h1").textContent = seasonName;
+  document.title = seasonName + " | ASIF Charts";
+  document.getElementById("season-sub").textContent = melting
+    ? "From the first melt ponds to the September minimum: the ice day by day."
+    : "From the September minimum to the March maximum: the ice day by day.";
+  // the picture of the weather: how it is now, made four times a day
+  document.getElementById("door-weather").src = "https://freegrasss.github.io/asif-gifs/weather-small.jpg?v=" + new Date().toISOString().slice(0, 13);
+
+  fetch("charts/updated.txt", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
+    .catch(() => document.getElementById("updated").hidden = true);
+
+  const replyUrl = u => { const m = /topic,(\d+)\.msg(\d+)/.exec(u || "");
+    return m ? `https://forum.arctic-sea-ice.net/index.php?action=post;topic=${m[1]}.0;quote=${m[2]}` : ""; };
+  const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 60000);
+    return m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " days ago"; };
+  fetch("data/highlights.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const e = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+    const items = d.items.filter(h => h.category !== "News").slice(0, 4);
+    document.getElementById("front-highlights").innerHTML = items.map(h => `
+      <a class="card hl-mini" href="${e(hlLink(h))}"><span class="hl-cat">${e(h.category)}${h.score >= 90 ? " · New extreme" : ""}</span>
+      <strong>${e(h.headline)}</strong><span class="post-text">${e(h.detail)}</span></a>`).join("");
+  }).catch(() => { const el = document.getElementById("front-highlights"); if (el) el.remove(); });
+  const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  fetch("data/forum.json", { cache: "no-store" }).then(r => r.json()).then(d => {
+    const posts = (d.arctic_sea_ice || []).slice(0, 3);
+    document.getElementById("forum").innerHTML = posts.length ? posts.map(p => `
+      <div class="post card">
+        <span class="post-meta">${ago(p.date)}</span>
+        <a class="post-title" href="${esc(p.url)}"><strong>${esc(p.topic)}</strong></a>
+        <span class="post-text">${esc(p.excerpt)}</span>
+        <span class="post-actions">
+          <a class="post-btn" href="${esc(p.url)}">Read on the forum</a>
+          ${replyUrl(p.url) ? `<a class="post-btn reply" href="${esc(replyUrl(p.url))}" title="Opens the forum's reply form with this post quoted">↩ Reply</a>` : ""}
+        </span>
+      </div>`).join("") : '<p class="feed-src">No recent posts found.</p>';
+  }).catch(() => document.getElementById("forum").innerHTML = '<p class="feed-src">The forum feed is being collected. Check back soon.</p>');
+</script>
+<script>
+  // Today at a glance: always the same numbers, read from the files the charts are made from. A number whose file is missing is left out.
+  (() => {
+    const json = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+    const text = u => fetch(u, { cache: "no-store" }).then(r => r.ok ? r.text() : "").catch(() => "");
+    const day = d => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+    const sign = (v, n) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(n);
+    const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+    const place = (r, years, low, high) => { const other = years + 1 - r; return r <= other ? (r === 1 ? low : nth(r) + " " + low) : (other === 1 ? high : nth(other) + " " + high); };
+    const step = csv => {                                  // change against the day before, in thousands of km²
+      const l = csv.trim().split("\n").slice(-2).map(x => x.split(","));
+      return l.length === 2 && Date.parse(l[1][0]) - Date.parse(l[0][0]) === 864e5 ? { date: l[1][0], k: Math.round((l[1][1] - l[0][1]) / 1000) } : null; };
+    Promise.all([json("charts/records/records.json"), text("charts/JAXA_Extent.csv"), json("charts/ERA5_Arctic_status.json"),
+      json("charts/stations/stations.json"), json("charts/other/status.json"), json("charts/climate/climate_status.json"), json("charts/climate/ocean_enso_status.json"),
+      text("charts/volume/hycom_volume_all.csv")])
+    .then(([rec, jaxa, era, st, other, clim, enso, vol]) => {
+      const tiles = [], add = (link, head, big, unit, line, date) => tiles.push(`<a class="card" href="${link}"><span class="hl-cat">${head}</span><strong>${big}<small> ${unit}</small></strong><span class="post-text">${line}</span><span class="gl-date">${date}</span></a>`);
+      const ice = (region, source, head, link, csv) => {
+        const g = rec && rec.regions.find(r => r.key === region), s = g && g.series.find(x => x.source === source && x.metric === "extent"); if (!s) return;
+        const d = csv ? step(csv) : null;
+        add(link, head, s.last_value.toFixed(2), "million km²", place(s.last_rank, s.years, "lowest", "highest") + " for the date since " + s.first_year
+          + (d && d.date === s.last_date ? `<br>${sign(d.k, 0)},000 km² in a day` : ""), `${source} · ${day(s.last_date)}`); };
+      ice("arctic", "JAXA", "Arctic sea ice extent", "charts.html#jaxa-extent", jaxa);
+      ice("antarctic", "NSIDC", "Antarctic sea ice extent", "antarctica.html");
+      ice("global", "NSIDC", "Global sea ice extent", "global.html");
+      const vols = {}; vol.trim().split("\n").slice(1).forEach(l => { const p = l.split(","); if (+p[1] > 0) vols[p[0].slice(0, 10)] = [+p[1], +p[3]]; });
+      const vDay = Object.keys(vols).sort().pop();
+      if (vDay) { const v = vols[vDay], y = vols[(vDay.slice(0, 4) - 1) + vDay.slice(4)];
+        add("volume.html", "Arctic sea ice volume", v[0].toFixed(1), "thousand km³", (y ? `${sign(v[0] - y[0], 1)} thousand km³ against a year ago<br>` : "") + `${(v[0] / v[1]).toFixed(1)} m thick on average`, `US Navy model (HYCOM) · ${day(vDay)}`); }
+      if (era && era.value != null) add("temperature.html", "Arctic air temperature", era.value.toFixed(1).replace("-", "−"), "°C", `${era.anomaly == null ? "" : sign(era.anomaly, 1) + " °C against 1991-2020<br>"}${place(era.rank_warm, era.years, "warmest", "coldest")} for the date in ${era.years} years`, `ERA5, north of 66.5°N · ${day(era.date)}`);
+      if (st) { const a = st.stations.filter(s => s.region === "Arctic" && s.now != null && s.anomaly24 != null), up = a.filter(s => s.anomaly24 > 0).length, w = a.slice().sort((x, y) => y.anomaly24 - x.anomaly24)[0];
+        if (w) add("weather.html#stations", "Arctic weather stations", `${up} of ${a.length}`, "", `warmer than normal in the last 24 hours<br>${w.name}: ${sign(w.anomaly24, 1)} °C`, `NOAA · ${day(st.newest_report.slice(0, 10))}, ${st.newest_report.slice(11)} UTC`); }
+      const sst = other && other.sst_world, nino = enso && enso.enso;
+      if (sst) add("world.html", "World sea surface", sst.value.toFixed(1), "°C", `${sign(sst.anomaly, 2)} °C against 1991-2020${nino && nino.nino34 != null ? `<br>El Niño region: ${sign(nino.nino34, 1)} °C` : ""}`, `NOAA OISST · ${day(sst.date)}`);
+      const co2 = clim && clim.co2;
+      if (co2) add("climate.html", "CO₂ in the air", co2.daily.toFixed(1), "ppm", `${sign(co2.growth, 1)} ppm in the year ${co2.growth_year}`, `NOAA, Mauna Loa · ${day(co2.date)}`);
+      // the Sun at the North Pole: worked out here, from the day (its height is the declination; it comes up when that is above -0.83 degrees, because the air bends the light)
+      { const height = t => { const n = t / 864e5 + 2440587.5 - 2451545, g = (357.529 + .98560028 * n) * Math.PI / 180, l = (280.459 + .98564736 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * Math.PI / 180; return Math.asin(Math.sin(23.439 * Math.PI / 180) * Math.sin(l)) * 180 / Math.PI; };
+        const now = Date.now(), h = height(now), up = h > -.83; let n = 1; while ((height(now + n * 864e5) > -.83) === up) n++;
+        add("webcams.html", "The Sun at the North Pole", n, n === 1 ? "day" : "days", up ? `until it goes down for the winter<br>Now ${h.toFixed(1)}° above the horizon` : `until it comes up again<br>Now ${h < 0 ? Math.abs(h).toFixed(1) + "° below" : "at"} the horizon`, "Worked out from the date"); }
+      const box = document.getElementById("glance");
+      if (tiles.length) box.innerHTML = tiles.join(""); else { box.previousElementSibling.remove(); box.remove(); }
+    });
+  })();
+</script>
+<script>
+  // The Arctic weather ahead, in words: written by words.py in the asif-gifs repository from the forecast models. Left out when it is more than a day and a half old.
+  fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+    if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
+    const lines = Object.fromEntries(((d.words || {}).arctic || { lines: [] }).lines), el = document.getElementById("glance-new");
+    const say = [lines["Pressure and wind"], lines["How sure is it?"]].filter(Boolean);
+    if (!lines["Pressure and wind"]) return;
+    el.innerHTML = '<span class="hl-cat">The weather ahead, north of 70°N</span><p></p><a href="weather.html#words">The whole forecast in words →</a>';
+    el.querySelector("p").textContent = say.join(" "); el.hidden = false;
+  }).catch(() => {});
+</script>
+<script src="rows.js?v=4"></script>
+<script src="icetoday.js?v=5"></script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

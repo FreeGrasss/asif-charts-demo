@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate through history | ASIF Charts</title>
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="description" content="The climate through history: 800,000 years of ice cores, 12,000 and 2,000 years of reconstructions, thermometers since 1850 and Central England since 1659.">
+<link rel="stylesheet" href="style.css?v=20261234">
+<script src="nice.js?v=2"></script>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Arctic Sea Ice Forum</div>
+  <h1>The climate through history</h1>
+  <p>From 800,000 years of ice to this year's thermometers. Updated automatically.</p>
+  <div><nav class="site-nav" aria-label="Site menu"><a href="./">Home</a><details class="nav-group"><summary>Sea ice</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">Numbers</span><a href="charts.html">Daily extent &amp; area</a><a href="regional.html">Regional seas</a><a href="records.html">Lows &amp; highs</a><a href="antarctica.html">Antarctica</a><a href="global.html">Global sea ice</a></div><div class="nav-col"><span class="nav-head">Maps &amp; thickness</span><a href="maps.html">Ice maps</a><a href="hycom.html">HYCOM</a><a href="under.html">Under the sea</a><a href="volume.html">Volume &amp; thickness</a><a href="buoys.html">Drifting buoys</a></div></div></details><details class="nav-group"><summary>Weather</summary><div class="nav-menu"><a href="weather.html">Weather map &amp; forecast</a><a href="temperature.html">Arctic temperature &amp; snow</a><a href="webcams.html">Webcams</a></div></details><details class="nav-group active"><summary>Climate</summary><div class="nav-menu"><a href="world.html">World temperature</a><a href="climate.html">Greenhouse gases</a><a href="enso.html">El Niño &amp; La Niña</a><a href="history.html" class="active">Climate history</a><a href="glaciers.html">Glaciers &amp; ice sheets</a><a href="drought.html">Rivers &amp; fire</a></div></details><a href="news.html">News &amp; research</a><details class="nav-group"><summary>More</summary><div class="nav-menu two"><div class="nav-col"><span class="nav-head">To explore</span><a href="highlights.html">Highlights</a><a href="map.html">Map of the Arctic</a><a href="tara.html">Tara Polar Station</a><a href="glossary.html">Glossary</a><a href="forum.html">Forum search</a></div><div class="nav-col"><span class="nav-head">About this site</span><a href="changes.html">Recent changes</a><a href="check.html">Checks &amp; corrections</a><a href="differences.html">Why the numbers differ</a><a href="contribute.html">Help out &amp; requests</a><a href="data.html">Download the data</a><a href="links.html">Links &amp; sources</a></div></div></details></nav></div>
+  <div class="credit">Behind the title: the wind over the Arctic today · <a href="weather.html#map">see the map</a></div>
+</header>
+
+<main>
+  <section class="card enso-status warm" id="hist-status">
+    <div class="enso-big"><span class="hl-cat">Where we are now</span><strong id="hist-phase">…</strong></div>
+    <div class="enso-nums">
+      <div><b id="hist-co2">…</b><span>CO₂ in the air now (ppm)</span></div>
+      <div><b id="hist-icemax">…</b><span>The most it ever was before, in 800,000 years of ice cores (ppm)</span></div>
+      <div><b id="hist-temp">…</b><span id="hist-temp-label">Global temperature, compared with 1850-1900 (°C)</span></div>
+      <div><b id="hist-ten">…</b><span>Average of the last 10 years (°C)</span></div>
+    </div>
+  </section>
+  <p class="intro">The sea ice charts on this site cover less than fifty years. This page puts those years in their place: from ice that is 800,000 years old to this year's thermometers, each chart zooming in on the one before. For today, see <a href="temperature.html">Temperature</a> and <a href="climate.html">Greenhouse gases</a>. Talk about it on the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>.</p>
+
+  <div class="panel-head" style="margin-top:1.5rem"><h2>Climate spirals</h2><span class="src">Source: HadCRUT5, NSIDC, NOAA GML · after Ed Hawkins</span></div>
+  <p class="intro">Every month of every year, drawn around a clock face. Click a spiral to play it; double-click for full screen. Temperature and CO₂ spiral outward, the Arctic sea ice spirals in. The idea comes from climate scientist Ed Hawkins.</p>
+  <div class="grid spirals">
+    <figure class="card anim" style="margin:0" data-fps="12">
+      <video src="charts/spirals/Temperature%20spiral.mp4" poster="charts/spirals/Temperature%20spiral.png" muted playsinline preload="none"></video>
+      <figcaption><strong>Global temperature since 1850</strong><br><button class="linkbtn" data-step="-1">◀ year</button> · <button class="linkbtn" data-step="1">year ▶</button> · <button class="linkbtn" data-speed>speed 1×</button> · <a href="charts/spirals/Temperature%20spiral.gif">GIF for the forum</a></figcaption>
+    </figure>
+    <figure class="card anim" style="margin:0" data-fps="5">
+      <video src="charts/spirals/Sea%20ice%20spiral.mp4" poster="charts/spirals/Sea%20ice%20spiral.png" muted playsinline preload="none"></video>
+      <figcaption><strong>Arctic sea ice extent since 1979</strong><br><button class="linkbtn" data-step="-1">◀ year</button> · <button class="linkbtn" data-step="1">year ▶</button> · <button class="linkbtn" data-speed>speed 1×</button> · <a href="charts/spirals/Sea%20ice%20spiral.gif">GIF for the forum</a></figcaption>
+    </figure>
+    <figure class="card anim" style="margin:0" data-fps="6">
+      <video src="charts/spirals/CO2%20spiral.mp4" poster="charts/spirals/CO2%20spiral.png" muted playsinline preload="none"></video>
+      <figcaption><strong>CO₂ in the air since 1958</strong><br><button class="linkbtn" data-step="-1">◀ year</button> · <button class="linkbtn" data-step="1">year ▶</button> · <button class="linkbtn" data-speed>speed 1×</button> · <a href="charts/spirals/CO2%20spiral.gif">GIF for the forum</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>800,000 years: the ice ages</h2><span class="src">Source: EPICA Dome C ice core, NOAA Paleoclimatology; Mauna Loa, NOAA GML</span></div>
+  <p class="intro">Snow that fell on Antarctica hundreds of thousands of years ago is still there, pressed into ice, with bubbles of the air of its time. The ice shows eight ice ages. In all that time CO₂ stayed between about 180 and 300 parts per million. The red line at the right edge is the last 150 years.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/history/Ice%20cores%20800000%20years.png" alt="CO2 and Antarctic temperature over 800,000 years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>CO₂ in the air and the temperature in Antarctica, from ice cores, with today's CO₂ measured on Mauna Loa</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>12,000 years: since the last ice age</h2><span class="src">Source: Temp12k (Kaufman et al. 2020), NOAA Paleoclimatology; HadCRUT5, Met Office</span></div>
+  <p class="intro">All of farming, cities and writing fits in this stretch. After the ice age the world warmed, stayed remarkably steady for thousands of years and cooled slowly. The Arctic warmed more than the rest, because northern summers got more sunshine then than they do now.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/history/Last%2012000%20years.png" alt="Global and Arctic temperature over 12,000 years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Global and Arctic temperature reconstructed from hundreds of sediment, ice and other records, and the thermometers since 1850</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>2,000 years: from the Romans to now</h2><span class="src">Source: PAGES 2k Consortium (2019), NOAA Paleoclimatology; HadCRUT5, Met Office</span></div>
+  <p class="intro">Tree rings, corals, ice and lake mud keep a yearly diary. They show a slow cooling for most of two thousand years, colder spells after big volcanic eruptions, and no warm period in that time that comes close to the present.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/history/Last%202000%20years.png" alt="Global temperature over 2,000 years" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Global temperature from natural archives, and the thermometers since 1850</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Since 1850: measured</h2><span class="src">Source: HadCRUT5, Met Office Hadley Centre and University of East Anglia</span></div>
+  <p class="intro">From 1850 there are enough thermometers on land and at sea to work out a global average for every year.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/history/Since%201850.png" alt="Global temperature every year since 1850" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Every year since 1850, compared with 1850-1900. The hatched bar is the running year so far</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem" id="sea-ice-1850"><h2>Arctic sea ice since 1850</h2><span class="src">Source: Walsh et al. (NSIDC G10010); NSIDC Sea Ice Index</span></div>
+  <p class="intro">The satellite record of the ice starts in 1979. For the 130 years before that, researchers went through ship logs, whaling records, coastal reports and the ice charts of several countries, and pieced the ice edge together month by month. The September ice of today is a little over half of what it was before 1950.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/history/Sea%20ice%20since%201850.png" alt="Arctic sea ice extent in March and September since 1850" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Arctic sea ice extent in March and in September, every year since 1850</figcaption></figure>
+  </div>
+
+  <div class="panel-head" style="margin-top:2rem"><h2>Since 1659: one place, one thermometer record</h2><span class="src">Source: HadCET, Met Office Hadley Centre</span></div>
+  <p class="intro">The Central England Temperature is the longest instrument record there is: it starts when Rembrandt was still painting. It is one small region and not the world, but nothing else lets you follow the same thermometers through three and a half centuries.</p>
+  <div class="grid">
+    <figure class="card wide" style="margin:0"><img src="charts/history/Central%20England.png" alt="Central England Temperature since 1659" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Yearly average temperature in central England since 1659</figcaption></figure>
+  </div>
+  <div class="extras"><a href="data.html#sea-ice-extent-and-area">Download the data behind these charts →</a></div>
+</main>
+
+<footer>
+  Data: <a href="https://www.ncei.noaa.gov/products/paleoclimatology">NOAA World Data Service for Paleoclimatology</a> · <a href="https://gml.noaa.gov/ccgg/trends/">NOAA GML</a> · <a href="https://www.metoffice.gov.uk/hadobs/">Met Office Hadley Centre</a><br>
+  Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
+  <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
+</footer>
+
+<script>
+  fetch("charts/history/history_status.json", { cache: "no-store" }).then(r => r.json()).then(s => {
+    const sign = v => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(2);
+    const set = (id, v) => document.getElementById(id).textContent = v;
+    set("hist-phase", "There is " + Math.round(100 * (s.co2_now / s.co2_ice_max - 1)) + "% more CO₂ in the air than at any time in the last 800,000 years");
+    set("hist-co2", Math.round(s.co2_now));
+    set("hist-icemax", Math.round(s.co2_ice_max));
+    set("hist-temp", sign(s.latest));
+    set("hist-temp-label", "Global temperature in " + s.latest_year + ", compared with 1850-1900 (°C)");
+    set("hist-ten", sign(s.ten_year));
+  }).catch(() => document.getElementById("hist-status").remove());
+</script>
+<script src="player.js?v=9"></script>
+<script>document.querySelectorAll("figure.anim").forEach(animPlayer);</script>
+<script src="lightbox.js?v=14"></script>
+<script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
