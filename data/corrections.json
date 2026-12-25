@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-25",
+  "where": "Weather map, ice edge",
+  "what": "The pink line of the ice edge ran over land, and along some coasts it lay in the wrong place.",
+  "found": "By looking at the map: a line on land makes people doubt the line on the sea too.",
+  "why": "The ice came from a map of one degree, about 110 km, and land counted as water without ice. So the line followed the coast instead of the ice.",
+  "effect": "The line on the weather map since 24 December. The colours and the numbers of the map were right.",
+  "fix": "The ice is now a map of a quarter of a degree. Land no longer counts, and no line is drawn there.",
+  "page": [
+   "Weather map",
+   "weather.html#temp/-45,85,1.6/72/ice"
+  ],
+  "code": [
+   "moving.js",
+   "https://github.com/FreeGrasss/asif-charts-demo/commits/main/moving.js"
+  ]
+ },
+ {
   "date": "2026-12-24",
   "where": "NSIDC area, 1987",
   "what": "The area from 21 August to the end of 1987 was 0.88 million km² too high.",

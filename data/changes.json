@@ -3,6 +3,30 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "See El Niño on the weather map",
+    "note": "A new map shows where the sea is warmer or colder than normal, over a whole year.",
+    "more": "Open Sea, and click Warmer or colder. The red band along the equator in the Pacific is El Niño, and you can watch it grow since last winter. The numbers are NOAA's daily sea temperatures (OISST), and normal is the mean of 1971 to 2000. You can also play three or six months.",
+    "page": "weather.html#anom/-150,0,0.8/y/none"
+   },
+   {
+    "what": "The peak wave period",
+    "note": "How long the waves are: short ones from wind close by, long ones from storms far away.",
+    "more": "A big storm sends out long waves that run right across an ocean, ahead of the weather. Colours show the time between two waves, from NOAA's wave model, two days back and five days ahead.",
+    "page": "weather.html#swell/-30,30,0.6/120/hl"
+   },
+   {
+    "what": "Sharper GIFs from the weather map",
+    "note": "The GIF you make yourself is larger, smoother and has finer colours.",
+    "more": "It is drawn twice as large and then made smaller, with eight pictures a second instead of six, and without bands in the colours. The GIFs of HYCOM have the finer colours too.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "The ice edge stays on the sea",
+    "note": "The pink line no longer runs over land.",
+    "more": "The ice under that line was a coarse map of one degree, so the line cut across coasts and islands. The map is four times finer now, and there is no line on land any more.",
+    "page": "weather.html#temp/-45,85,1.6/72/ice"
+   },
+   {
     "what": "Links go straight to the map",
     "note": "A link to a map or a chart now opens on that map, not at the top of the page.",
     "more": "Pages fill in while they load, and that pushed the map away from where the link pointed. Now the page keeps the right place in view until you scroll yourself. Handy for the forum: weather.html#map, hycom.html#maps, regional.html#seas and charts.html#years.",
