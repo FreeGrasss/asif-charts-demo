@@ -20,6 +20,7 @@ MENU = [
         ("Maps &amp; thickness", None),
         ("Ice maps", "maps.html"),
         ("HYCOM", "hycom.html"),
+        ("Under the sea", "under.html"),
         ("Volume &amp; thickness", "volume.html"),
         ("Drifting buoys", "buoys.html"),
     ]),

@@ -3,6 +3,24 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: every glacier of Greenland",
+    "note": "All 733 official names, more of them the closer you come, and a story for the eight best known.",
+    "more": "The names come from the list that Bjørk, Kruse and Michaelsen published in 2015 with the authorities of Greenland. A click also gives the older and the Danish names, and says whether the glacier comes from the ice sheet or stands on its own. In Greenlandic, sermeq and sermia mean glacier. Switch them off with the button Glaciers.",
+    "page": "map.html"
+   },
+   {
+    "what": "New page: Under the sea",
+    "note": "Draw a line on the map and see the Arctic Ocean from the side, from the ice to the bottom.",
+    "more": "Cold, fresh water on top, the halocline as a lid, and the warm Atlantic water below it, in the US Navy's model. Turn the cut round, play the months, or go down to the sea floor. Beside it the real measurements: the instruments of Woods Hole that hang under the ice, with their newest profile and what they saw on their way.",
+    "page": "under.html"
+   },
+   {
+    "what": "Weather map: choose how you move it",
+    "note": "Five ways: paper on a table, Google Earth, Nullschool, a ball in your hand, or as on our charts.",
+    "more": "Open Navigation in the menu of the map. Your choice is remembered in your own browser. With Google Earth and the ball you can throw the map and it glides on, and the right mouse button or two fingers turn it.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "Map of the Arctic: shallow sea no longer looks like ice",
     "note": "At 80, 300 and 1,000 metres the shelves were pale blue, as if there was ice. Now they are grey-blue.",
     "more": "There is no ice on this map. Most of the Siberian shelf and the Barents Sea is less than 300 metres deep, so at that depth there is no water to show. The same colour stands along some coasts at the surface, where the model has no water.",

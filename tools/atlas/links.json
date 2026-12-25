@@ -265,7 +265,15 @@
   "land|Chukotka": "Chukotka Autonomous Okrug",
   "land|Lapland": "Sápmi",
   "sea|Storfjorden": "Storfjorden (Svalbard)",
-  "mountain|Caribou Mountains": "Caribou Mountains (Alberta)"
+  "mountain|Caribou Mountains": "Caribou Mountains (Alberta)",
+  "glacier|Sermeq Kujalleq (Jakobshavn)": "Jakobshavn Glacier",
+  "glacier|Petermann Glacier": "Petermann Glacier",
+  "glacier|Humboldt Glacier": "Humboldt Glacier",
+  "glacier|Helheim Glacier": "Helheim Glacier",
+  "glacier|Kangerlussuaq Glacier": "Kangerlussuaq Glacier",
+  "glacier|Storstrømmen": "Storstrømmen (Greenland)",
+  "glacier|Zachariæ Isstrøm": "Zachariæ Isstrøm",
+  "glacier|Nioghalvfjerdsbræ (79 North)": "Nioghalvfjerdsbræ"
  },
  "weather": {
   "Longyearbyen": "ENSB",
