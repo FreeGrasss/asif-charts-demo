@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: blue only means cold",
+    "note": "The sea is grey now, so that red, blue and purple stand for the currents and nothing else.",
+    "more": "Slow water used to be blue as well, the same colour as a cold current, and that was confusing. Now dark grey is slow water and light grey is fast water. Red is a warm current, blue a cold one, and purple is water that drifts along with the ice.",
+    "page": "map.html"
+   },
+   {
     "what": "New page: Atlantification",
     "note": "Why the warm water under the ice is coming up, why that is a danger for the ice, how far it is, and what nobody knows yet.",
     "more": "With a moving drawing of the lid of fresher water, then and later, and the numbers that were measured on the spot. Every claim has a link to the paper behind it. The chart of the Barents Sea in March is made from the numbers of NSIDC and gets a new point every April.",
