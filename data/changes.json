@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: shallow sea no longer looks like ice",
+    "note": "At 80, 300 and 1,000 metres the shelves were pale blue, as if there was ice. Now they are grey-blue.",
+    "more": "There is no ice on this map. Most of the Siberian shelf and the Barents Sea is less than 300 metres deep, so at that depth there is no water to show. The same colour stands along some coasts at the surface, where the model has no water.",
+    "page": "map.html"
+   },
+   {
     "what": "Map of the Arctic: the full story behind a name",
     "note": "Under the short story there is now a link to the article on Wikipedia, and for towns and seas to our own weather and ice.",
     "more": "Click a name for the short story, then go on to the full one. A town with a weather station links to the weather there now, a sea with its own numbers to the ice in it. The legend became one small line as well.",
