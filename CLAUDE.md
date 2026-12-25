@@ -122,6 +122,7 @@ All discussion about the site itself happens in the ASIG thread: https://forum.a
 - If a source refuses automatic downloads, stop and say so. Don't work around it.
 
 ### Pages
+- **Every map of the Arctic has Greenland at the bottom** (45° W down, between America and Europe). Freegrass, 25 Dec 2026: his favourite, never Europe or America at the bottom. Only a map of one sea (Okhotsk) or a map that the visitor turns himself may differ. And never "east" or "west" of the Arctic as a whole: say Siberia, Europe, America.
 - Copy the structure of an existing page (header, menu, `<main>`, footer, `lightbox.js`). Keep everything in English.
 - Use the existing CSS classes (`card`, `grid`, `wide`, `panel-head`, `intro`, `links`, `feed`, `cta`, `btn`). Add new styles to `style.css`, not inline.
 - After changing `style.css`, bump the version in `style.css?v=...` on every page, so browsers load the new file.

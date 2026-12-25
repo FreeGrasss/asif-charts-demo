@@ -10,7 +10,7 @@
    },
    {
     "what": "Under the sea: full screen with a double click",
-    "note": "Double click the map or the side view. On the map, the map itself becomes large. A click on a dot opens the profile of that instrument over the side view.",
+    "note": "Double click the map or the side view. On the map, the map itself becomes large. A click on a dot opens the profile of that instrument over the side view. Dots that lie close together pop open first.",
     "more": "There is also a new ready-made cut from the Laptev Sea to the Pole, through the region where scientists have measured the warm water for more than twenty years.",
     "page": "under.html"
    },
