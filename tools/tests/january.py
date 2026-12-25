@@ -42,7 +42,7 @@ def cut(url, raw):
             for k in ks:
                 if k < len(r) and (int(rows[0][k]), int(r[0]), int(r[1])) > (LAST.year, LAST.month, LAST.day): r[k] = "-9999"
         return "\n".join(",".join(r) for r in rows).encode()
-    how = {"extent_daily_v4.0.csv": r"^\s*(\d{4}),\s*(\d+),\s*(\d+)", "_daily.txt": r"^\S+\s+(\d{4})\s+(\d+)\s+(\d+)", "19781025-now.txt": r"^\D*(\d{4})\D?(\d\d)\D?(\d\d)", "masie_4km": r"^\s*(\d{4})(\d{3})\b"}
+    how = {"extent_daily_v4.0.csv": r"^\s*(\d{4}),\s*(\d+),\s*(\d+)", "_daily.txt": r"^\S+\s+(\d{4})\s+(\d+)\s+(\d+)", "19781025-now.txt": r"^\s*(\d{4})\s+(\d+)\s+(\d+)", "masie_4km": r"^\s*(\d{4})(\d{3})\b"}
     for k, rule in how.items():
         if k in url:
             keep = []
