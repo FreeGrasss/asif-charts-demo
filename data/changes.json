@@ -3,6 +3,18 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: the real currents, no more drawn arrows",
+    "note": "The great currents are now painted in the moving water itself, red where it is warm and blue where it is cold.",
+    "more": "The thick arrows were a rough sketch on top of the real thing. Now every current shows as it is in the Navy's model: narrow along Greenland, broad and broken up off Norway, with its eddies. Zoom in, click a current for its story, and pick a depth: at 300 metres the warm Atlantic water runs round under the ice.",
+    "page": "map.html"
+   },
+   {
+    "what": "HYCOM: clear circles of latitude",
+    "note": "The lines were so thin that you hardly saw them, least of all on the ice.",
+    "more": "They have a dark edge now and larger numbers, also in the picture and the GIF you save. Under Lines you can still choose the borders of the seas, or nothing.",
+    "page": "hycom.html#maps"
+   },
+   {
     "what": "See El Niño on the weather map",
     "note": "A new map on the weather map: the sea temperature anomaly, warmer or colder than normal, over a whole year.",
     "more": "Open Sea, and click Temp. anomaly. The red band along the equator in the Pacific is El Niño, and you can watch it grow since last winter. The numbers are NOAA's daily sea temperatures (OISST), a map every three days, each the mean of nine days; normal is the mean of 1971 to 2000. You can also play three or six months, and make a GIF of it.",

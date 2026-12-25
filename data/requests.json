@@ -6,6 +6,12 @@
    "title": "Done",
    "items": [
     {
+     "name": "Atmospheric rivers",
+     "was": "December 2026",
+     "now": "weather.html#river/-20,60,1.4/72/air-hl-ice",
+     "note": "A layer of the weather map: where the wind carries the most water vapour."
+    },
+    {
      "name": "ASCAT radar images",
      "was": "December 2026",
      "now": "maps.html",
@@ -33,7 +39,7 @@
      "name": "Temperature at weather stations",
      "was": "December 2026",
      "now": "weather.html#stations",
-     "note": "42 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
+     "note": "69 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
     },
     {
      "name": "Is this the warmest year at the polar stations?",

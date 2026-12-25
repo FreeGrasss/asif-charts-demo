@@ -293,7 +293,7 @@
       yearBox.hidden = !byYear;
       if (byYear) {
         const ys = [...new Set(p.map(q => new Date(q[0]).getUTCFullYear()))], cur = ys[ys.length - 1];
-        if (!sel) sel = [cur, ...c.pick];
+        if (!sel) sel = [...new Set([cur, cur - 1, ...c.pick])];
         const on = sel.filter(y => ys.includes(y)); shade.on = on.length > MANY; shade.first = Math.min(...on); shade.last = cur - 1; places(on, cur, held); const same = q => q.length === on.filter(y => y !== cur).length && q.every(y => on.includes(y)) && on.includes(cur); const chip = y => { const k = on.includes(y); return `<button data-y="${y}" aria-pressed="${k}"${k ? ` style="background:${colourOf(y, held, cur)};border-color:${colourOf(y, held, cur)}"` : ""}>${y}</button>`; };
         const list = choices(s.data, "warm" in s ? s.warm : c.warm), mine = list.find(q => q.key === last && same(q.years)) || list.find(q => same(q.years)); last = mine && mine.key;
         yearBox.innerHTML = `<div class="tc-light"><span>Light up</span><button data-go="-1" aria-label="The one before" title="The one before">◀</button><select aria-label="Which years light up">${mine ? "" : '<option value="" selected>My own years</option>'}${[...new Set(list.map(q => q.g))].map(g => `<optgroup label="${g}">${list.filter(q => q.g === g).map(q => opt(q.key, q === mine, q.name)).join("")}</optgroup>`).join("")}</select><button data-go="1" aria-label="The next one" title="The next one">▶</button><button class="tc-dice" data-go="0" title="Any of them">Surprise me</button><p>${mine ? mine.tip : "Click any year to switch it on or off"}</p></div><div class="tc-chips">${ys.slice().reverse().map(chip).join("")}</div>`;
