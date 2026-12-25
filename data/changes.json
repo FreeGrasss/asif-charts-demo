@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: the full story behind a name",
+    "note": "Under the short story there is now a link to the article on Wikipedia, and for towns and seas to our own weather and ice.",
+    "more": "Click a name for the short story, then go on to the full one. A town with a weather station links to the weather there now, a sea with its own numbers to the ice in it. The legend became one small line as well.",
+    "page": "map.html"
+   },
+   {
     "what": "Bar charts: what the red bars mean",
     "note": "Nine bar charts gave some years another colour without saying why. Now it is in the chart.",
     "more": "In the chart of the yearly rise of CO₂ the red bars are the strongest tenth of all years. For methane, nitrous oxide and SF₆ red is the strongest rise, for the yearly lowest and highest sea ice it is the lowest year, and for snow, glaciers and the temperature since 1850 it is the newest year.",

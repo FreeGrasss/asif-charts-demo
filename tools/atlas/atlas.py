@@ -107,5 +107,5 @@ for q in names:
     if q[2] in more: q[5] = (q[5] + "\n" if q[5] else "") + more[q[2]]; q[1] = min(q[1], 5)
 import importlib.util as iu; _s = iu.spec_from_file_location('tr', HERE / 'trace.py'); tr = iu.module_from_spec(_s); _s.loader.exec_module(tr)      # the currents follow the water of the model (trace.py)
 flow = tr.currents()
-(ROOT / "data/atlas.json").write_text(json.dumps({"names": names, "currents": flow}, ensure_ascii=False, separators=(",", ":")))
+(ROOT / "data/atlas.json").write_text(json.dumps({"names": names, "currents": flow, "links": json.loads((HERE / "links.json").read_text())}, ensure_ascii=False, separators=(",", ":")))
 print(len(names), "names", len(flow), "currents", (ROOT / "assets/atlas.webp").stat().st_size // 1000, "KB")
