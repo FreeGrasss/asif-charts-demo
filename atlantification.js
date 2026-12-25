@@ -4,7 +4,7 @@
 (() => {
   const box = document.getElementById("lid"); if (!box) return;
   const S = [{ name: "Then: 2003 to 2008", top: 140, heat: "3 to 4 watts", cm: "about 3 cm", flux: 3.5, mix: 42, ice: 1 }, { name: "Later: 2016 to 2018", top: 80, heat: "more than 10 watts", cm: "more than 8 cm", flux: 10.5, mix: 26, ice: .5 }];
-  box.innerHTML = `<div class="tabs">${S.map((s, i) => `<button class="tab" data-s="${i}" aria-selected="${!i}">${s.name}</button>`).join("")}</div><canvas class="al-pic" role="img" aria-label="Drawing of the water under the ice of the eastern Arctic. Later the warm water stands higher, more heat comes up and the ice is thinner."></canvas>
+  box.innerHTML = `<div class="tabs">${S.map((s, i) => `<button class="tab" data-s="${i}" aria-selected="${!i}">${s.name}</button>`).join("")}</div><canvas class="al-pic" role="img" aria-label="Drawing of the water under the ice north of Siberia. Later the warm water stands higher, more heat comes up and the ice is thinner."></canvas>
     <div class="al-nums"><div><b data-n="top"></b><span>is where the warm water begins</span></div><div><b data-n="heat"></b><span>of heat a square metre reach the ice in winter</span></div><div><b data-n="cm"></b><span>of ice a month that this heat takes away</span></div></div>`;
   const cv = box.querySelector("canvas"), c = cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, DEEP = 230, dots = Array.from({ length: 150 }, () => ({ x: Math.random(), y: Math.random(), v: .6 + Math.random() * .8, w: Math.random() * 6 }));
   let want = 0, q = 0, hand = false, seen = true, last = 0, since = 0, W = 0, H = 0;
