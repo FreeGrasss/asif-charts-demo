@@ -18,7 +18,7 @@
     warm: { name: "Where the warm water begins", text: "How deep you have to go before the water is above 0 °C: the top of the warm Atlantic water.", unit: "m", ticks: [0, 100, 200, 300, 450], scale: [[0, [122, 12, 46]], [60, [208, 52, 40]], [120, [244, 128, 58]], [170, [252, 206, 120]], [220, [226, 236, 226]], [280, [128, 186, 214]], [360, [38, 96, 160]], [450, [16, 42, 92]]] },
     peak: { name: "The warmest water below 100 m", text: "How warm the Atlantic water is at its warmest, somewhere between 100 metres and the bottom.", unit: "°C", ticks: [0, 1, 2, 4, 8], scale: KIND.t.scale },
     floor: { name: "The sea floor", text: "How deep the sea is.", unit: "m", ticks: [0, 200, 1000, 2000, 3000, 4000], scale: [[0, [222, 238, 244]], [200, [178, 212, 228]], [1000, [120, 172, 204]], [2000, [78, 134, 178]], [3000, [46, 96, 146]], [4500, [18, 48, 96]]] } };
-  const LINES = { pole: ["Pacific to Atlantic", [66.2, -168.8], [62.5, 3]], beau: ["Alaska to Siberia", [70.4, -148], [74.2, 118]], fram: ["Across Fram Strait", [79, -18], [78.6, 13]], bar: ["Barents Sea to the Pole", [70.8, 31], [89, 40]], can: ["Canada to Severnaya Zemlya", [80.3, -101], [79.5, 104]] };
+  const LINES = { pole: ["Pacific to Atlantic", [66.2, -168.8], [62.5, 3]], beau: ["Alaska to Siberia", [70.4, -148], [74.2, 118]], fram: ["Across Fram Strait", [79, -18], [78.6, 13]], bar: ["Barents Sea to the Pole", [70.8, 31], [89, 40]], lap: ["Laptev Sea to the Pole", [76.5, 126], [89.4, 126]], can: ["Canada to Severnaya Zemlya", [80.3, -101], [79.5, 104]] };
   const VIEW = { 300: "The top 300 m", 1000: "The top 1,000 m", 5000: "To the bottom" };
 
   box.innerHTML = `<div class="us-row"><div class="us-left"><div class="us-map"><canvas></canvas><svg></svg><div class="us-maplegend"></div></div><label class="us-pick">Colours of the map <select data-map>${Object.entries(MAPS).map(([k, m]) => `<option value="${k}">${m.name}</option>`).join("")}</select></label><p class="us-maptext"></p></div>
@@ -44,7 +44,7 @@
       if (v != null) { const p = mix(m.scale, v); im.data.set([p[0], p[1], p[2], 255], o); } }
     if (any || shown === "floor") { const q = document.createElement("canvas"); q.width = q.height = n; q.getContext("2d").putImageData(im, 0, 0); c.drawImage(q, 0, 0, w, w); }
     if (land) c.drawImage(land, 0, 0, w, w);
-    $(".us-maplegend").innerHTML = scaleBar(m); $(".us-maptext").innerHTML = m.text + (shown === "floor" ? "" : " Grey: the sea is too shallow, or there is no warm water.") + " Drag the line or its ends, or draw a new one."; };
+    $(".us-maplegend").innerHTML = scaleBar(m); $(".us-maptext").innerHTML = m.text + (shown === "floor" ? "" : " Grey: the sea is too shallow, or there is no warm water.") + " Drag the line or its ends, or draw a new one. Double click for the full screen."; };
   let land = null;
   const landLayer = im => { const n = 1000, q = document.createElement("canvas"); q.width = q.height = n; const x = q.getContext("2d", { willReadFrequently: true }), s = im.naturalWidth, k = SIDE / ATLAS; x.drawImage(im, s * (1 - k) / 2, s * (1 - k) / 2, s * k, s * k, 0, 0, n, n); const p = x.getImageData(0, 0, n, n), d = p.data; for (let i = 0; i < d.length; i += 4) { const sea = d[i + 2] - d[i] > 14; if (sea) d[i + 3] = 0; else { d[i] = d[i] * .34 + 18; d[i + 1] = d[i + 1] * .36 + 24; d[i + 2] = d[i + 2] * .4 + 30; } } x.putImageData(p, 0, 0); land = q; };      // the land of the Map of the Arctic, made dark
   const scaleBar = m => { const lo = m.ticks[0], hi = m.ticks[m.ticks.length - 1], n = m.ticks.length - 1, st = []; for (let i = 0; i <= 40; i++) { const f = i / 40 * n, k = Math.min(n - 1, Math.floor(f)), v = m.ticks[k] + (m.ticks[k + 1] - m.ticks[k]) * (f - k), p = mix(m.scale, v); st.push(`rgb(${p.map(Math.round)})`); } return `<span class="us-bar"><i style="background:linear-gradient(90deg,${st.join(",")})"></i>${m.ticks.map((t, i) => `<em style="left:${i / n * 100}%">${String(t).replace("-", "−")}${i === n && m.unit ? " " + m.unit : ""}</em>`).join("")}</span>`; };
@@ -100,7 +100,12 @@
   box.addEventListener("change", e => { const q = e.target; if (q.matches("[data-map]")) { shown = q.value; draw(1); } else if (q.matches("[data-line]")) { stop(); const l = LINES[q.value]; if (l) { A = toXY(...l[1]); B = toXY(...l[2]); deep = q.value === "fram" || deep === 5000 ? 5000 : deep; $("[data-view]").value = deep; draw(6); } } else if (q.matches("[data-view]")) { deep = +q.value; draw(4); } else if (q.matches("[data-day]")) { stop(); setDay(q.value); } });
   box.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.kind) setKind(b.dataset.kind); else if ("turn" in b.dataset) { if (turning) return stop(); stop(); const r = 3050; let a = Math.atan2(A[0], A[1]); b.textContent = "Stop"; own(); const me = turning = Math.random(); let last = 0; const step = t => { if (turning !== me) return; requestAnimationFrame(step); if (t - last < 45) return; last = t; a += .012; A = [Math.sin(a) * r, Math.cos(a) * r]; B = [-A[0], -A[1]]; draw(6); }; requestAnimationFrame(step); }
     else if ("months" in b.dataset) { if (playing) return stop(); stop(); b.textContent = "Stop"; const me = playing = Math.random(), days = info.days; let i = days.indexOf(today) >= days.length - 1 ? 0 : days.indexOf(today) + 1; (async () => { while (playing === me) { await Promise.all([setDay(days[i]), new Promise(r => setTimeout(r, 900))]); if (i === days.length - 1) await new Promise(r => setTimeout(r, 1300)); i = (i + 1) % days.length; } })(); }
-    else if ("full" in b.dataset) { const row = $(".us-row"); document.fullscreenElement ? document.exitFullscreen() : row.requestFullscreen ? row.requestFullscreen() : row.classList.toggle("us-big"); } });
+    else if ("full" in b.dataset) screen(false); });
+  // full screen: with the button or a double click on the side view; a double click on the map gives the map half of the screen
+  const screen = wide => { const row = $(".us-row"), on = document.fullscreenElement || row.classList.contains("us-big"); if (!on) row.classList.toggle("us-wide", wide); if (document.fullscreenElement) document.exitFullscreen(); else if (!on && row.requestFullscreen) row.requestFullscreen().catch(() => big(true)); else big(!on); };
+  const big = on => { $(".us-row").classList.toggle("us-big", on); document.documentElement.classList.toggle("at-still", on); $("[data-full]").textContent = on ? "Leave full screen" : "Full screen"; draw(7); };
+  $(".us-map").addEventListener("dblclick", e => { e.preventDefault(); screen(true); }); $(".us-cut").addEventListener("dblclick", e => { e.preventDefault(); screen(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && $(".us-row").classList.contains("us-big")) big(false); });
   document.addEventListener("fullscreenchange", () => { const on = document.fullscreenElement === $(".us-row"); $("[data-full]").textContent = on ? "Leave full screen" : "Full screen"; draw(7); });
   new ResizeObserver(() => draw(7)).observe(box);
 
@@ -121,6 +126,8 @@
     c.strokeStyle = "#fff"; c.lineWidth = 1.8; c.setLineDash([6, 4]); c.beginPath(); let pen = false; for (const [d, , , , wt] of m.path) { if (!wt) { pen = false; continue; } const x = L + (d + .5) / q.w * w, y = 6 + wt / (max * dz) * h; pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; } c.stroke(); };
   let dz = 2.5, info2 = { now: Date.now() / 864e5 };
 
+  // a link to a cut of ours: under.html#cut-lap
+  const wish = () => { const k = (location.hash.match(/^#cut-(\w+)$/) || [])[1]; if (!LINES[k]) return; A = toXY(...LINES[k][1]); B = toXY(...LINES[k][2]); $("[data-line]").value = k; document.getElementById("cut").scrollIntoView(); draw(6); }; wish(); addEventListener("hashchange", wish);
   // --- start: the numbers, the sea floor, the names, the instruments; what fails is left out
   const json = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
   const im = new Image(); im.src = "assets/atlas.webp?v=1"; im.decode().then(() => { landLayer(im); draw(1); }).catch(() => { });

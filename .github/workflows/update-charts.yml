@@ -71,6 +71,7 @@ jobs:
           python ../scripts/ascat.py || echo "::warning::ASCAT script failed"
           python ../scripts/look.py ../scripts/tara.py || echo "::warning::Tara script failed"
           python ../scripts/look.py ../scripts/regional.py || echo "::warning::Regional script failed"
+          python ../scripts/barents_march.py || echo "::warning::Barents Sea in March failed"
           python ../scripts/look.py ../scripts/sunlight.py || echo "::warning::Extra sunlight failed"
           python ../scripts/masks.py || echo "::warning::Extra masks failed"
           python ../scripts/masks_more.py || echo "::warning::All seas at a glance failed"

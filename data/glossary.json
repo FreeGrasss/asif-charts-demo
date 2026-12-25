@@ -100,6 +100,7 @@
 ["weather", "CR", "Climate Reanalyzer", "A page of the University of Maine with weather maps.", "links.html"],
 ["weather", "Reanalysis", "The weather of the past, worked out again", "All old measurements put through one modern weather model.", "temperature.html"],
 ["weather", "CONUS", "Contiguous United States", "America without Alaska and Hawaii.", ""],
+["ocean", "Atlantification", "", "The Arctic Ocean is starting to look like the Atlantic: the warm water from below comes higher, and the lid of fresher water above it gets weaker.", "atlantification.html"],
 ["ocean", "SST", "Sea surface temperature", "SSTA is the difference from normal.", "world.html"],
 ["ocean", "ENSO", "El Niño-Southern Oscillation", "The Pacific at the equator turns warmer (El Niño) or colder (La Niña) every few years, and the weather of the world follows.", "enso.html"],
 ["ocean", "SOI", "Southern Oscillation Index", "The side of ENSO that you see in the air pressure: Tahiti against Darwin.", "enso.html"],
