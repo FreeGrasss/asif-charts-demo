@@ -145,8 +145,9 @@
 
 // A link to a part of a page (weather.html#map, charts.html#sheets): what stands above it fills in later and pushes it down, so keep it in place until the visitor does something, six seconds at most
 (function () {
-  if (!/^#[\w-]+$/.test(location.hash)) return;
-  const id = location.hash.slice(1), go = () => { const el = document.getElementById(id); if (!el) return; for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; el.scrollIntoView({ behavior: "instant" }); };
+  const view = /^#[\w-]+\//.test(location.hash) && document.getElementById("map");      // a view of the weather map (#temp/-45,90,1.2/72/air): go to the map
+  if (!view && !/^#[\w-]+$/.test(location.hash)) return;
+  const id = view ? "map" : location.hash.slice(1), go = () => { const el = document.getElementById(id); if (!el) return; for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true; el.scrollIntoView({ behavior: "instant" }); };
   const stay = new ResizeObserver(go), stop = () => stay.disconnect(); go(); stay.observe(document.body);
   for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, stop, { once: true, passive: true });
   setTimeout(stop, 6000);
