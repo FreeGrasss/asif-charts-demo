@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Save a picture of the map",
+    "note": "The Map of the Arctic has a button that saves what you see, with the names, the legend and the sources.",
+    "more": "Zoom in to the place you want, choose the depth and the names you like, and click Save picture. The picture has the same shape as the map on your screen, so in full screen it is wide. The names stay sharp, and the strip below says what the colours mean and where everything comes from, ready to post on the forum.",
+    "page": "map.html"
+   },
+   {
     "what": "Map of the Arctic: every glacier of Greenland",
     "note": "All 733 official names, more of them the closer you come, and a story for the eight best known.",
     "more": "The names come from the list that Bjørk, Kruse and Michaelsen published in 2015 with the authorities of Greenland. A click also gives the older and the Danish names, and says whether the glacier comes from the ice sheet or stands on its own. In Greenlandic, sermeq and sermia mean glacier. Switch them off with the button Glaciers.",
