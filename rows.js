@@ -19,6 +19,7 @@ window.openRows = (table, html) => {
 
 // lines: [{ name, points: [[year, value]], colour, dash, dots }]; options: unit, zero (draw the zero line), trend (a straight line through the first), now (year in red), label
 window.yearChart = (lines, o = {}) => {
+  if (window.asifUnits?.us && o.unit === "°C") { lines = lines.map(l => ({ ...l, points: l.points.map(p => [p[0], p[1] == null ? null : Math.round((o.zero ? asifUnits.dT : asifUnits.T)(p[1]) * 10) / 10]) })); o = { ...o, unit: "°F" }; }      // units.js
   const phone = innerWidth < 700, W = phone ? 400 : 620, H = phone ? 250 : 270, L = 44, R = W - (lines.length > 1 ? o.right || 82 : 12), T = 22, B = H - 24;
   const all = lines.flatMap(l => l.points).filter(p => p[1] != null), xs = all.map(p => p[0]), ys = all.map(p => p[1]).concat(o.zero || o.floor ? [0] : []);
   if (!all.length) return "";

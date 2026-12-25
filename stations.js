@@ -1,5 +1,6 @@
 // The weather stations on weather.html: tables, the details that open with a click, and "is this the warmest year". Reads charts/stations/ (scripts/stations.py).
 (() => {
+  const U = window.asifUnits, DEG = U.t;      // °C or °F, see units.js: only what is written and drawn changes, all comparing is done in °C
   // where a station is: a small map of the Arctic or Antarctica with a red dot (data/polar-land.json, Natural Earth)
   let land = null;
   const landed = fetch("data/polar-land.json").then(r => r.json()).then(l => land = l).catch(() => {});
@@ -13,8 +14,8 @@
   fetch("charts/stations/stations.json", { cache: "no-store" }).then(r => r.json()).then(async d => {
     await Promise.race([landed, new Promise(ok => setTimeout(ok, 2500))]);
     const all = d.stations, live = all.filter(s => s.now != null);
-    const sign = v => v == null ? "…" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
-    const t = v => v == null ? "…" : (v <= -0.05 ? "−" : "") + Math.abs(v).toFixed(1);
+    const sign = q => { const v = U.dT(q); return v == null ? "…" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(1); };
+    const t = q => { const v = U.T(q); return v == null ? "…" : (v <= -0.05 ? "−" : "") + Math.abs(v).toFixed(1); };
     const withAn = live.filter(s => s.anomaly24 != null);
     const cold = live.slice().sort((a, b) => a.now - b.now)[0];
     const warm = withAn.slice().sort((a, b) => b.anomaly24 - a.anomaly24)[0], below = withAn.slice().sort((a, b) => a.anomaly24 - b.anomaly24)[0];
@@ -24,9 +25,9 @@
     document.getElementById("st-status").className = "card enso-status " + (arctic.length && up * 2 >= arctic.length ? "warm" : "cold");
     document.getElementById("st-count").textContent = live.length;
     const nameOf = (what, s) => `${what}<br><a class="st-go" href="#${s.icao}" data-s="${s.icao}">${s.name}</a><br>${s.place.split(":")[0]}`;
-    if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " °C"; document.getElementById("st-cold-name").innerHTML = nameOf("coldest", cold); }
-    if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " °C"; document.getElementById("st-warm-name").innerHTML = nameOf("furthest above normal", warm); }
-    if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " °C"; document.getElementById("st-below-name").innerHTML = nameOf("furthest below normal", below); }
+    if (cold) { document.getElementById("st-cold").textContent = t(cold.now) + " " + DEG; document.getElementById("st-cold-name").innerHTML = nameOf("coldest", cold); }
+    if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " " + DEG; document.getElementById("st-warm-name").innerHTML = nameOf("furthest above normal", warm); }
+    if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " " + DEG; document.getElementById("st-below-name").innerHTML = nameOf("furthest below normal", below); }
     document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + niceTime(d.newest_report) + " UTC · NOAA");
     document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
     document.getElementById("st-many").textContent = all.length;
@@ -45,7 +46,7 @@
         <td class="num">${s.low24 == null ? "…" : t(s.low24) + " to " + t(s.high24)}</td>
         <td class="num">${t(s.normal)}${s.normal != null && s.record_years && s.record_years < 25 ? `<span class="sub">from ${s.record_years} years</span>` : ""}</td>
         <td class="num"${colour(s.anomaly24)}>${sign(s.anomaly24)}</td>
-        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} °C over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
+        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} ${DEG} over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
       const late = lateRows.filter(s => s.late && s.last_day), old = s => utc(d.newest_report) - Date.parse(s.last_day) > 60 * 864e5, long_ = x => new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
             body.querySelectorAll("table[data-late]").forEach(tb => tb.tBodies[0].innerHTML = late.filter(s => s.region === tb.dataset.late).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the record of this station"><td>${old(s) ? '<span class="dot off" title="Nothing new for more than two months"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td><td class="num">${long_(s.last_day)}</td><td class="num"><b>${t(s.last_mean)}</b></td><td class="num">${t(s.last30)}</td><td class="num"${colour(s.last30_anomaly)}>${sign(s.last30_anomaly)}</td></tr>`).join(""));
@@ -67,7 +68,7 @@
         if (k < 1) return '<p class="note">The months of this year are not complete here yet.</p><p class="ck-links"><a href="#' + s.icao + '">Everything about ' + s.name + ' →</a></p>';
         const pts = mine.filter(l => l[1].slice(0, k).every(v => v != null)).map(l => [l[0], Math.round(l[1].slice(0, k).reduce((a, b) => a + b, 0) / k * 10) / 10]), full = []; for (let v = pts[0][0]; v <= pts[pts.length - 1][0]; v++) full.push(pts.find(p => p[0] === v) || [v, null]);
         const top = [...pts].sort((a, b) => b[1] - a[1]).slice(0, 5), ten = (a, b) => { const v = pts.filter(p => p[0] >= a && p[0] <= b); return v.length > 6 ? v.reduce((q, p) => q + p[1], 0) / v.length : null; }, e = ten(1961, 1990), l = ten(y.year - 9, y.year);
-        return `<p class="df-lead"><b>${s.name}: ${k === 12 ? "every whole year" : k === 1 ? "every January" : `January to ${LONG[k - 1]} of every year`}.</b> The warmest five: ${top.map(p => `${p[0]} (${t(p[1])})`).join(", ")}.${e != null && l != null ? ` The last ten years were ${Math.abs(l - e).toFixed(1)} degrees ${l > e ? "warmer" : "colder"} than 1961-1990.` : ""}</p>${yearChart([{ name: "", points: full }], { unit: "°C", now: y.year, label: s.name + ", mean temperature of every year" })}<p class="note">The mean of whole months only${k < 12 ? `, so the place can differ a little from the table, which goes on to ${till}` : ""}. Red: ${y.year}. A gap is a year with a month missing.</p><p class="ck-links"><a href="#${s.icao}">Everything about ${s.name} →</a></p>`; }));
+        return `<p class="df-lead"><b>${s.name}: ${k === 12 ? "every whole year" : k === 1 ? "every January" : `January to ${LONG[k - 1]} of every year`}.</b> The warmest five: ${top.map(p => `${p[0]} (${t(p[1])})`).join(", ")}.${e != null && l != null ? ` The last ten years were ${Math.abs(U.dT(l - e)).toFixed(1)} degrees ${l > e ? "warmer" : "colder"} than 1961-1990.` : ""}</p>${yearChart([{ name: "", points: full }], { unit: "°C", now: y.year, label: s.name + ", mean temperature of every year" })}<p class="note">The mean of whole months only${k < 12 ? `, so the place can differ a little from the table, which goes on to ${till}` : ""}. Red: ${y.year}. A gap is a year with a month missing.</p><p class="ck-links"><a href="#${s.icao}">Everything about ${s.name} →</a></p>`; }));
     }
     // silent: nothing heard for more than a day (the South Pole is normally quiet for six hours at a time)
     const utc = x => Date.parse(x.replace(" ", "T") + "Z");
@@ -85,6 +86,7 @@
       return m === 1 && n === 29 ? 59 : Math.round((Date.UTC(2001, m, n) - Date.UTC(2001, 0, 1)) / DAY) + 1; };
     const say = (ms, o) => new Date(ms).toLocaleDateString("en-GB", Object.assign({ day: "numeric", month: "short", timeZone: "UTC" }, o));
     const plot = (title, note, o) => {                      // o: x0, x1, ticks [[x, label]], lines [{pts, colour, w, gap, dots}], band [[x, low, high]]
+      if (U.us) o = { ...o, lines: o.lines.map(l => ({ ...l, pts: l.pts.map(p => [p[0], U.T(p[1])]) })), band: (o.band || []).map(b => [b[0], U.T(b[1]), U.T(b[2])]) };
       const W = o.wide && window.innerWidth > 760 ? 960 : 440, H = 190, L = 34, R = W - 8, T = 8, B = H - 20;
       const vs = o.lines.flatMap(l => l.pts.map(p => p[1])).concat((o.band || []).flatMap(b => [b[1], b[2]]));
       let lo = Math.min(...vs), hi = Math.max(...vs);
@@ -94,7 +96,8 @@
       let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f7fafc"/>`;
       if (o.band && o.band.length) g += `<polygon fill="#cfe0ec" points="${o.band.map(b => X(b[0]) + "," + Y(b[2])).concat(o.band.slice().reverse().map(b => X(b[0]) + "," + Y(b[1]))).join(" ")}"/>`;
       for (let v = Math.ceil(lo / step) * step; v <= hi; v += step)
-        g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v) < 1e-9 ? "#7a5bd0" : "#b8c7d2"}" stroke-width=".7" stroke-dasharray="3 3"/><text x="${L - 4}" y="${+Y(v) + 3}" text-anchor="end">${(v < -1e-9 ? "−" : "") + Math.abs(v).toFixed(step < 1 ? 1 : 0)}</text>`;
+        g += `<line x1="${L}" x2="${R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v - U.T(0)) < 1e-9 ? "#7a5bd0" : "#b8c7d2"}" stroke-width=".7" stroke-dasharray="3 3"/><text x="${L - 4}" y="${+Y(v) + 3}" text-anchor="end">${(v < -1e-9 ? "−" : "") + Math.abs(v).toFixed(step < 1 ? 1 : 0)}</text>`;
+      if (U.us && lo < 32 && hi > 32) g += `<line x1="${L}" x2="${R}" y1="${Y(32)}" y2="${Y(32)}" stroke="#7a5bd0" stroke-width=".7" stroke-dasharray="3 3"/>`;      // freezing
       o.ticks.forEach(k => { g += `<line x1="${X(k[0])}" x2="${X(k[0])}" y1="${T}" y2="${B}" stroke="#b8c7d2" stroke-width=".7" stroke-dasharray="3 3"/><text x="${X(k[0])}" y="${H - 6}" text-anchor="middle">${k[1]}</text>`; });
       o.lines.forEach(l => {                                // a line breaks where data is missing
         let part = []; const parts = [part];
@@ -115,9 +118,9 @@
       ys.forEach(p => { const w = ys.filter(q => q[0] > p[0] - 10 && q[0] <= p[0]); if (w.length > 6) ten.push([p[0], w.reduce((a, q) => a + q[1], 0) / w.length]); });
       for (let x = Math.ceil(x0 / every) * every; x <= x1; x += every) ticks.push([x, x]);
       const rank = ys.slice().sort((a, b) => b[1] - a[1]), hot = rank[0], cold = rank[rank.length - 1];
-      return plot((k === "year" ? "Every year" : "Every " + LABEL[k]) + " since " + x0, mark("#7f9bb3", "mean, °C") + mark(RED, "ten years"), { x0: x0 - 1, x1: x1 + 1, ticks,
+      return plot((k === "year" ? "Every year" : "Every " + LABEL[k]) + " since " + x0, mark("#7f9bb3", "mean, " + DEG) + mark(RED, "ten years"), { x0: x0 - 1, x1: x1 + 1, ticks,
         lines: [{ pts: ys, colour: "#7f9bb3", w: 1, gap: 1, dots: true }, { pts: ten, colour: RED, w: 2, gap: 1 }] })
-        + `<p class="note">Warmest: ${hot[0]} (${t(hot[1])} °C). Coldest: ${cold[0]} (${t(cold[1])} °C). ${ys.length} years with data, the last one ${x1}.</p>`;
+        + `<p class="note">Warmest: ${hot[0]} (${t(hot[1])} ${DEG}). Coldest: ${cold[0]} (${t(cold[1])} ${DEG}). ${ys.length} years with data, the last one ${x1}.</p>`;
     };
     const detail = (s, [obs, own, long, norm, year, month]) => {
       const now = Date.parse(d.newest_report.replace(" ", "T") + "Z"), today = Math.floor(now / DAY) * DAY, out = [], notes = [];
@@ -130,7 +133,7 @@
         for (let x = Math.ceil(x0 / every) * every; x <= x1; x += every) ticks.push([x, x % DAY ? "12:00" : say(x)]);
         const lines = [{ pts: hours, colour: RED, w: 1.6, gap: 4 * 36e5 }];
         if (has) lines.unshift({ pts: [[x0, n[doy(x0)][0]], [x1, n[doy(x1)][0]]], colour: NAVY, w: 1, gap: Infinity });
-        out.push(plot("The last days, every report", mark(RED, "°C, times in UTC") + (has ? mark(NAVY, "normal for the date") : ""), { x0, x1, ticks, lines }));
+        out.push(plot("The last days, every report", mark(RED, DEG + ", times in UTC") + (has ? mark(NAVY, "normal for the date") : ""), { x0, x1, ticks, lines }));
       }
       // the last twelve months: the site's own daily means go before NOAA's long record, as in the big picture
       const from = today - 365 * DAY, m = {};
@@ -142,7 +145,7 @@
         for (let x = from; x <= today + DAY; x += DAY) { if (has) { const q = n[doy(x)]; band.push([x, q[1], q[2]]); mean.push([x, q[0]]); } if (new Date(x).getUTCDate() === 1) ticks.push([x, say(x, { day: undefined })]); }
         const lines = [{ pts: days, colour: RED, w: 1.6, gap: DAY }, { pts: dot, colour: RED, w: 1, gap: DAY, big: true }];
         if (has) lines.unshift({ pts: mean, colour: NAVY, w: 1.2, gap: Infinity });
-        out.push(plot("The last twelve months, day by day", mark(RED, "daily mean, °C") + (dot.length ? `<i class="dot now"></i>last 24 hours: ${t(dot[0][1])} °C` : "") + (has ? mark(NAVY, "normal 1991-2020") + mark("#cfe0ec", "four days in five", true) : ""),
+        out.push(plot("The last twelve months, day by day", mark(RED, "daily mean, " + DEG) + (dot.length ? `<i class="dot now"></i>last 24 hours: ${t(dot[0][1])} ${DEG}` : "") + (has ? mark(NAVY, "normal 1991-2020") + mark("#cfe0ec", "four days in five", true) : ""),
           { wide: true, x0: from, x1: today + DAY, ticks: window.innerWidth <= 760 ? ticks.filter((k, i) => i % 2 === 0) : ticks, band, lines }));
         const last = days.length ? days[days.length - 1][0] : 0;
         if (today - last > 4 * DAY) notes.push(days.length ? `The daily values stop on ${say(last, { month: "long" })}: nothing newer has been published yet.` : s.late ? `The daily values stop on ${say(Date.parse(s.last_day), { month: "long", year: "numeric" })}.` : "No daily values of the past year could be found for this station yet; the site builds up its own.");
@@ -176,7 +179,7 @@
           const warmer = all_.filter(p => p[1] > v + 1e-9).length + 1, colder = all_.filter(p => p[1] < v - 1e-9).length + 1, hot = warmer <= colder, place = hot ? warmer : colder;
           const nth = place === 1 ? "" : place + (place % 10 === 1 && place % 100 !== 11 ? "st " : place % 10 === 2 && place % 100 !== 12 ? "nd " : place % 10 === 3 && place % 100 !== 13 ? "rd " : "th ");
           list.push(`<tr><td>${MONTHS[i]} ${y}</td><td class="num">${t(v)}</td><td class="num">${t(usual)}</td><td class="num"${colour(v - usual)}>${sign(v - usual)}</td><td>${nth}${hot ? "warmest" : "coldest"} of ${all_.length}</td></tr>`); }
-        if (list.length) table = `<table class="data st-months"><thead><tr><th>Month</th><th class="num">Mean °C</th><th class="num">Normal</th><th class="num">Difference</th><th>Among all the same months since ${years[0]}</th></tr></thead><tbody>${list.join("")}</tbody></table>`;
+        if (list.length) table = `<table class="data st-months"><thead><tr><th>Month</th><th class="num">Mean ${DEG}</th><th class="num">Normal</th><th class="num">Difference</th><th>Among all the same months since ${years[0]}</th></tr></thead><tbody>${list.join("")}</tbody></table>`;
       }
       if (silent(s)) notes.unshift(`<span class="dot off"></span>${since(s)[0].toUpperCase() + since(s).slice(1)}.`);
       return `<div class="st-detail">${whereMap(s, all)}<p class="note"><b>${s.name}</b> · ${s.place} · ${Math.abs(s.lat).toFixed(2)}° ${s.lat >= 0 ? "N" : "S"}, ${Math.abs(s.lon).toFixed(2)}° ${s.lon >= 0 ? "E" : "W"} · ${s.late ? "WMO number " + s.wmo : "station code " + s.icao} · <button class="linkbtn" data-dl="${s.icao}">${s.record_years ? "Download the whole record" : "Download the daily means"} (CSV)</button><br>${notes.join(" ")}</p><div class="st-fc" hidden><h3>The next ten days</h3><div class="tc-box"></div></div>${pick}<div class="sparks">${out.join("")}</div><div class="timechart st-any"></div>${table}</div>`;
@@ -238,7 +241,7 @@
     const card = document.getElementById("st-status"), pop = document.createElement("div"); pop.className = "st-pop"; pop.hidden = true; document.body.append(pop);
     const hide = () => pop.hidden = true;
     const peek = e => { const a = e.target.closest(".st-go"); if (!a) return; const s = all.find(q => q.icao === a.dataset.s), map = whereMap(s, all); if (!map) return;
-      pop.innerHTML = `${map}<b>${s.name}</b><span>${s.place}</span><span>${t(s.now)} °C now${s.normal != null ? `, normal ${t(s.normal)}` : ""}</span>`; pop.hidden = false;
+      pop.innerHTML = `${map}<b>${s.name}</b><span>${s.place}</span><span>${t(s.now)} ${DEG} now${s.normal != null ? `, normal ${t(s.normal)}` : ""}</span>`; pop.hidden = false;
       const q = a.getBoundingClientRect(), h = pop.offsetHeight, w = pop.offsetWidth; pop.style.left = Math.max(8, Math.min(innerWidth - w - 8, q.left + q.width / 2 - w / 2)) + "px"; pop.style.top = (q.bottom + 8 + h < innerHeight ? q.bottom + 8 : Math.max(8, q.top - h - 8)) + "px"; };
     card.addEventListener("pointerover", e => { if (e.pointerType === "mouse") peek(e); }); card.addEventListener("pointerout", e => { if (e.target.closest(".st-go")) hide(); });
     card.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) peek(e); }); card.addEventListener("focusout", hide); addEventListener("scroll", hide, { passive: true });

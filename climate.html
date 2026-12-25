@@ -6,8 +6,9 @@
 <title>Greenhouse gases | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="CO₂, methane, nitrous oxide and SF₆ in the air, at Mauna Loa, around the world and in the Arctic. Updated automatically.">
-<link rel="stylesheet" href="style.css?v=20261240">
+<link rel="stylesheet" href="style.css?v=20261241">
 <script src="nice.js?v=2"></script>
+<script src="units.js?v=1"></script>
 </head>
 <body>
 
@@ -62,7 +63,7 @@
     .then(t => document.getElementById("updated").textContent = "Last update: " + niceTime(t))
     .catch(() => document.getElementById("updated").hidden = true);
 </script>
-<script src="timechart.js?v=26"></script>
+<script src="timechart.js?v=27"></script>
 <script src="lightbox.js?v=14"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

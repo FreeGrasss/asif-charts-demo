@@ -6,8 +6,9 @@
 <title>ASIF Charts: Arctic sea ice, day by day</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Arctic sea ice today: extent, volume, temperature and weather at a glance, and the way to all charts and maps of the Arctic Sea Ice Forum.">
-<link rel="stylesheet" href="style.css?v=20261240">
+<link rel="stylesheet" href="style.css?v=20261241">
 <script src="nice.js?v=2"></script>
+<script src="units.js?v=1"></script>
 <script>
   // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
   { const to = { season: "charts.html#season", "hycom-head": "hycom.html", hycom: "hycom.html", "weather-head": "weather.html", "weather-anim": "weather.html", leads: "maps.html#leads", shared: "news.html#shared", live: "maps.html#institutes" }[location.hash.slice(1)] || (/^#(jaxa|nsidc|osisaf)-/.test(location.hash) ? "charts.html" + location.hash : ""); if (to) location.replace(to); }
@@ -127,7 +128,7 @@
       json("charts/stations/stations.json"), json("charts/other/status.json"), json("charts/climate/climate_status.json"), json("charts/climate/ocean_enso_status.json"),
       text("charts/volume/hycom_volume_all.csv")])
     .then(([rec, jaxa, era, st, other, clim, enso, vol]) => {
-      const tiles = [], add = (link, head, big, unit, line, date) => tiles.push(`<a class="card" href="${link}"><span class="hl-cat">${head}</span><strong>${big}<small> ${unit}</small></strong><span class="post-text">${line}</span><span class="gl-date">${date}</span></a>`);
+      const U = asifUnits, tiles = [], add = (link, head, big, unit, line, date) => tiles.push(`<a class="card" href="${link}"><span class="hl-cat">${head}</span><strong>${big}<small> ${unit}</small></strong><span class="post-text">${line}</span><span class="gl-date">${date}</span></a>`);
       const ice = (region, source, head, link, csv) => {
         const g = rec && rec.regions.find(r => r.key === region), s = g && g.series.find(x => x.source === source && x.metric === "extent"); if (!s) return;
         const d = csv ? step(csv) : null;
@@ -140,11 +141,11 @@
       const vDay = Object.keys(vols).sort().pop();
       if (vDay) { const v = vols[vDay], y = vols[(vDay.slice(0, 4) - 1) + vDay.slice(4)];
         add("volume.html", "Arctic sea ice volume", v[0].toFixed(1), "thousand km³", (y ? `${sign(v[0] - y[0], 1)} thousand km³ against a year ago<br>` : "") + `${(v[0] / v[1]).toFixed(1)} m thick on average`, `US Navy model (HYCOM) · ${day(vDay)}`); }
-      if (era && era.value != null) add("temperature.html", "Arctic air temperature", era.value.toFixed(1).replace("-", "−"), "°C", `${era.anomaly == null ? "" : sign(era.anomaly, 1) + " °C against 1991-2020<br>"}${place(era.rank_warm, era.years, "warmest", "coldest")} for the date in ${era.years} years`, `ERA5, north of 66.5°N · ${day(era.date)}`);
+      if (era && era.value != null) add("temperature.html", "Arctic air temperature", U.T(era.value).toFixed(1).replace("-", "−"), U.t, `${era.anomaly == null ? "" : sign(U.dT(era.anomaly), 1) + ` ${U.t} against 1991-2020<br>`}${place(era.rank_warm, era.years, "warmest", "coldest")} for the date in ${era.years} years`, `ERA5, north of 66.5°N · ${day(era.date)}`);
       if (st) { const a = st.stations.filter(s => s.region === "Arctic" && s.now != null && s.anomaly24 != null), up = a.filter(s => s.anomaly24 > 0).length, w = a.slice().sort((x, y) => y.anomaly24 - x.anomaly24)[0];
-        if (w) add("weather.html#stations", "Arctic weather stations", `${up} of ${a.length}`, "", `warmer than normal in the last 24 hours<br>${w.name}: ${sign(w.anomaly24, 1)} °C`, `NOAA · ${day(st.newest_report.slice(0, 10))}, ${st.newest_report.slice(11)} UTC`); }
+        if (w) add("weather.html#stations", "Arctic weather stations", `${up} of ${a.length}`, "", `warmer than normal in the last 24 hours<br>${w.name}: ${sign(U.dT(w.anomaly24), 1)} ${U.t}`, `NOAA · ${day(st.newest_report.slice(0, 10))}, ${st.newest_report.slice(11)} UTC`); }
       const sst = other && other.sst_world, nino = enso && enso.enso;
-      if (sst) add("world.html", "World sea surface", sst.value.toFixed(1), "°C", `${sign(sst.anomaly, 2)} °C against 1991-2020${nino && nino.nino34 != null ? `<br>El Niño region: ${sign(nino.nino34, 1)} °C` : ""}`, `NOAA OISST · ${day(sst.date)}`);
+      if (sst) add("world.html", "World sea surface", U.T(sst.value).toFixed(1), U.t, `${sign(U.dT(sst.anomaly), 2)} ${U.t} against 1991-2020${nino && nino.nino34 != null ? `<br>El Niño region: ${sign(U.dT(nino.nino34), 1)} ${U.t}` : ""}`, `NOAA OISST · ${day(sst.date)}`);
       const co2 = clim && clim.co2;
       if (co2) add("climate.html", "CO₂ in the air", co2.daily.toFixed(1), "ppm", `${sign(co2.growth, 1)} ppm in the year ${co2.growth_year}`, `NOAA, Mauna Loa · ${day(co2.date)}`);
       // the Sun at the North Pole: worked out here, from the day (its height is the declination; it comes up when that is above -0.83 degrees, because the air bends the light)
@@ -167,7 +168,7 @@
     el.querySelector("p").textContent = say.join(" "); el.hidden = false;
   }).catch(() => {});
 </script>
-<script src="rows.js?v=4"></script>
+<script src="rows.js?v=5"></script>
 <script src="icetoday.js?v=5"></script>
 <script src="lightbox.js?v=14"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

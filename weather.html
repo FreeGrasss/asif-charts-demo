@@ -6,8 +6,9 @@
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The weather over the Arctic and Antarctica: one map of the whole Earth with the forecast and the past three months, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261240">
+<link rel="stylesheet" href="style.css?v=20261241">
 <script src="nice.js?v=2"></script>
+<script src="units.js?v=1"></script>
 </head>
 <body>
 
@@ -140,11 +141,11 @@
   Made by <b>FreeGrass</b>, with the help of AI, for the <a href="https://forum.arctic-sea-ice.net/">Arctic Sea Ice Forum</a>. Demo version.
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
-<script src="rows.js?v=4"></script>
+<script src="rows.js?v=5"></script>
 <script src="floatmenu.js?v=2"></script>
 <script src="gif.js?v=2"></script>
 <script src="projections.js?v=1"></script>
-<script src="moving.js?v=29"></script>
+<script src="moving.js?v=30"></script>
 <script>
   // The forecast in words: from forecast.py in the asif-gifs repository.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
@@ -161,9 +162,9 @@
   }).catch(() => {});
 </script>
 <script src="downloads.js?v=3"></script>
-<script src="placeforecast.js?v=2"></script>
-<script src="timechart.js?v=26"></script>
-<script src="stations.js?v=12"></script>
+<script src="placeforecast.js?v=3"></script>
+<script src="timechart.js?v=27"></script>
+<script src="stations.js?v=13"></script>
 <script src="lightbox.js?v=14"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

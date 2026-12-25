@@ -74,9 +74,11 @@
   const enc = f => "charts/" + f.split("/").map(encodeURIComponent).join("/"), files = {}, texts = {};
   const text = f => texts[f] = texts[f] || fetch(enc(f), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error(f); return r.text(); });
 
+  // the unit the visitor chose (units.js); a difference from normal has no 32 to add
+  const unitOf = s => window.asifUnits ? asifUnits.of(s.unit, /nino34|roni|oni\.csv|enso_wind/.test(s.file)) : { unit: s.unit, f: v => v };
   const read = s => files[s.file + (s.y || "")] = files[s.file + (s.y || "")] || (s.get ? s.get() : text(s.file)).then(raw => {
-    const rows = raw.trim().split("\n").map(l => l.trim().split(",")), head = rows.shift(), pts = [];
-    const put = (t, v) => { if (v !== "" && v != null && isFinite(t) && isFinite(+v)) pts.push([t, +v / (s.div || 1)]); };
+    const rows = raw.trim().split("\n").map(l => l.trim().split(",")), head = rows.shift(), pts = [], fu = unitOf(s).f;
+    const put = (t, v) => { if (v !== "" && v != null && isFinite(t) && isFinite(+v)) pts.push([t, fu(+v / (s.div || 1))]); };
     if (s.wide) head.slice(1).forEach((y, c) => { const leap = new Date(Date.UTC(+y, 1, 29)).getUTCMonth() === 1; rows.forEach(r => { if (+r[0] < 366 || leap) put(Date.UTC(+y, 0, +r[0]), r[c + 1]); }); });
     else {
       const dc = Math.max(head.indexOf("date"), head.indexOf("month")), vc = s.y ? head.indexOf(s.y) : head.length - 1;
@@ -85,7 +87,7 @@
     pts.sort((a, b) => a[0] - b[0]);
     if (s.fill) for (let i = pts.length - 1; i > 0; i--) {   // a value a week: a straight line between them, so that every day can be read
       const [a, b] = [pts[i - 1], pts[i]], n = Math.round((b[0] - a[0]) / D); if (n > 1 && n <= s.gap) pts.splice(i, 0, ...Array.from({ length: n - 1 }, (_, k) => [a[0] + (k + 1) * D, a[1] + (b[1] - a[1]) * (k + 1) / n])); }
-    let normal = s.normals || null;                                      // for every day of the year: the mean and where four days in five fall, smoothed over 15 days
+    let normal = s.normals ? s.normals.map(q => q && q.map(fu)) : null;                                      // for every day of the year: the mean and where four days in five fall, smoothed over 15 days
     if (s.normal && !normal) {
       const by = Array.from({ length: 365 }, () => []);
       pts.forEach(p => { const y = new Date(p[0]).getUTCFullYear(); if (y >= 1991 && y <= 2020) by[doy(p[0])].push(p[1]); });
@@ -119,7 +121,7 @@
     let g = `<rect x="${L}" y="${T}" width="${R - L}" height="${B - T}" fill="#f7fafc"/>`;
     if (band.length) g += `<polygon fill="#cfe0ec" points="${band.map(b => f(X(b[0])) + "," + f(edge(Y(b[3])))).concat(band.slice().reverse().map(b => f(X(b[0])) + "," + f(edge(Y(b[2]))))).join(" ")}"/>`;
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g += `<line class="grid-line" x1="${L}" x2="${R}" y1="${f(Y(v))}" y2="${f(Y(v))}"/><text x="${L - 5}" y="${f(Y(v) + 3.5)}" text-anchor="end">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text><text x="${R + 5}" y="${f(Y(v) + 3.5)}">${num(Math.abs(v) < step / 1e6 ? 0 : v, dec)}</text>`;
-    if (s.zero && lo < 0 && hi > 0) g += `<line x1="${L}" x2="${R}" y1="${f(Y(0))}" y2="${f(Y(0))}" stroke="#7a5bd0" stroke-dasharray="4 3"/>`;
+    const zero = unitOf(s).f(0); if (s.zero && lo < zero && hi > zero) g += `<line x1="${L}" x2="${R}" y1="${f(Y(zero))}" y2="${f(Y(zero))}" stroke="#7a5bd0" stroke-dasharray="4 3"/>`;
     // dates along the bottom: months for short periods, years for long ones
     const months = years < 1.6 ? (small ? 2 : 1) : years < 3.6 ? (small ? 6 : 3) : 0, every = months ? 0 : [1, 2, 5, 10, 20].find(k => years / k <= (small ? 7 : 13)) || 25;
     const a = new Date(from); let t = months ? Date.UTC(a.getUTCFullYear(), Math.ceil((a.getUTCMonth() + 1) / months) * months, 1) : Date.UTC(Math.ceil((a.getUTCFullYear() + .001) / every) * every, 0, 1);
@@ -141,7 +143,7 @@
     });
     const newest = see[see.length - 1]; if (zoom[1] > .995) g = flag(g, X(newest[0]), Y(newest[1]), R, num(newest[1], s.n));
     const mn = see.reduce((x, p) => p[1] < x[1] ? p : x, see[0]), mx = see.reduce((x, p) => p[1] > x[1] ? p : x, see[0]), last = pts[pts.length - 1];
-    const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + s.unit : ""}`;
+    const when = p => s.gap === 45 || s.gap === 70 ? day(p[0], { day: undefined }) : day(p[0]), say = p => `${num(p[1], s.n)}${s.unit ? " " + unitOf(s).unit : ""}`;
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${LABEL[range]}">${g}<g class="tc-point" visibility="hidden"><line y1="${T}" y2="${B}" stroke="#0e2233" stroke-width=".8"/><circle r="4.5" fill="#fff" stroke="#f0502d" stroke-width="2"/></g></svg>
       <p class="tc-read"><b>${when(last)}: ${say(last)}</b></p>
       <p class="tc-note"><i style="background:#f0502d"></i>${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${band.length ? '<i style="background:#0e2233"></i>normal 1991-2020<i class="band" style="background:#cfe0ec"></i>four days in five' : ""}<br>In this period: lowest ${say(mn)} (${when(mn)}), highest ${say(mx)} (${when(mx)}).<br>Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
@@ -233,7 +235,7 @@
       parts.forEach(q => { g += `<polyline fill="none" stroke="${colourOf(l.y, held, cur)}" stroke-width="${(l.y === cur ? 2.8 : shade.on ? .9 : 1.6) * (len > 400 ? .7 : 1)}"${shade.on ? "" : again} stroke-linejoin="round" points="${thin(q).map(p => f(X(p[0])) + "," + f(Y(p[1]))).join(" ")}"/>`; });
       const z = l.pts[l.pts.length - 1]; if (l.y === cur && z[0] === idx(last[0]) - base) g = flag(g, X(z[0]), Y(z[1]), R, num(z[1], s.n)); });
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.place || ""} ${s.name}, ${sel.join(", ")}">${g}<line class="tc-line" y1="${T}" y2="${B}" stroke="#0e2233" stroke-width=".8" visibility="hidden"/></svg><p class="tc-read tc-values"></p>
-      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#dbe7f0"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + s.unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
+      <p class="tc-note">${band.length ? '<i style="background:#5d7389"></i>normal 1991-2020<i class="band" style="background:#dbe7f0"></i>four days in five<br>' : ""}${jan ? "" : near ? "Each line: 60 days before and after " + day(last[0], { year: undefined }) + " of that year. " : `Each line: the ${LABEL[range].replace(/^1 /, "")} up to ${day(last[0], { year: undefined })} of that year${long ? "; the years along the bottom are those of " + cur : ""}. `}${s.place ? s.place + ", " : ""}${s.name}${s.about ? ` (${s.about})` : ""}${s.unit ? ", " + unitOf(s).unit : ""}. Data to ${day(last[0])}. Source: ${s.source}. Chart: ASIF Charts · <a href="${enc(s.file)}" download>data (CSV)</a></p>`;
     const svg = box.querySelector("svg"), mark = box.querySelector(".tc-line"), out = box.querySelector(".tc-read");
     const tell = i => {                                     // the chosen years on this day, highest first
       const v = lines.map(l => { const q = l.at.get(i), a = l.at.get(i - 1), b = l.at.get(i + 1); return q != null ? [l.y, q] : a != null && b != null ? [l.y, (a + b) / 2] : null; }).filter(Boolean).sort((a, b) => b[1] - a[1]);
