@@ -1,0 +1,1 @@
+bash ../tools/probe.sh > probe.csv 2>&1
