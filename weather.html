@@ -22,7 +22,7 @@
 <main>
   <div class="night">
   <div class="panel-head" id="weather-head"><h2>The weather map</h2><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA</span></div>
-  <p class="intro">Everything in one map. Push it around with your mouse, also over the poles. A double click on the compass puts north up. Rather move it like Google Earth or Nullschool? Choose under Navigation in the menu. A click plays or pauses, a double click is full screen. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
+  <p class="intro">Everything in one map. Push it around with your mouse, also over the poles. A double click on the compass puts north up. Rather move it another way? There are five to choose from, under Navigation in the menu. A click plays or pauses, a double click is full screen. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
   <span id="map" class="spot"></span>
   <div id="moving"></div>
   <details class="wx-about"><summary>How this map works</summary>
@@ -140,7 +140,7 @@
 <script src="floatmenu.js?v=1"></script>
 <script src="gif.js?v=2"></script>
 <script src="projections.js?v=1"></script>
-<script src="moving.js?v=25"></script>
+<script src="moving.js?v=26"></script>
 <script>
   // The forecast in words: from forecast.py in the asif-gifs repository.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
