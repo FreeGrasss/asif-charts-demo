@@ -1,5 +1,2 @@
-curl -s -o c.zip https://download.geonames.org/export/dump/cities15000.zip; unzip -q c.zip; python3 - <<'P'
-import json,csv
-for l in open('cities15000.txt',encoding='utf8'): pass
-P
-cut -f2,3,4,5,6,8,9,15 cities15000.txt > cities15000.csv
+pip install -q netCDF4 numpy requests >/dev/null 2>&1
+for u in "https://psl.noaa.gov/thredds/catalog/Datasets/godas/catalog.html" "https://psl.noaa.gov/thredds/catalog/Datasets/interp_OLR/catalog.html" "https://psl.noaa.gov/thredds/catalog/Datasets/ncep.reanalysis2/Dailies/gaussian_grid/catalog.html" "https://ftp.cpc.ncep.noaa.gov/godas/" "https://ftp.cpc.ncep.noaa.gov/godas/pentad/" "https://cfs.ncep.noaa.gov/cfs/godas/pentad/" "https://www.cpc.ncep.noaa.gov/products/GODAS/pentad.shtml" "https://downloads.psl.noaa.gov/Datasets/godas/" "https://downloads.psl.noaa.gov/Datasets/interp_OLR/" "https://downloads.psl.noaa.gov/Datasets/uninterp_OLR/"; do echo "== $u"; curl -s -m 60 -o o.txt -w "%{http_code} %{size_download}\n" "$u"; sed 's/<[^>]*>/ /g' o.txt | grep -v "^ *$" | tr -s ' ' | grep -i "nc\|pentad\|grb\|godas\|[0-9]\{4\}" | head -25 | cut -c1-140; done
