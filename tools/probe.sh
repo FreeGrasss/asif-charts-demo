@@ -1,7 +1,13 @@
 B=https://ftp.cpc.ncep.noaa.gov/NMME/realtime_anom
-l() { curl -s -m 60 "$1" | grep -oE 'href="[^"?/][^"]*"[^<]*</a>[^<]*(<[^>]*>[^<]*){0,3}' | sed 's/<[^>]*>/ /g; s/href="//' | cut -c1-140; }
-curl -s -m 30 https://ftp.cpc.ncep.noaa.gov/robots.txt | head -20; echo "--- models"; l $B/ | head -40
-for m in CFSv2 CanESM5 GEM5.2_NEMO GEM5_NEMO CanSIPS-IC4 NCAR_CCSM4 NCAR_CESM1 GFDL_SPEAR NASA_GEOS5v2; do echo "== $m"; l $B/$m/ | tail -2; done
-for d in ENSMEAN; do D=$(l $B/$d/ | grep -oE '^20[0-9]{8}' | tail -1); echo "ENSMEAN $D"; l $B/$d/$D/ | grep -i tmpsfc; done
-echo "--- GODAS"; curl -sI -m 40 https://www.cpc.ncep.noaa.gov/products/GODAS/ | head -3; curl -s -m 40 https://www.cpc.ncep.noaa.gov/data/indices/ | grep -oE 'href="[^"]+"' | head -80 | tr '\n' ' '
-echo; echo "--- PSL"; for u in https://psl.noaa.gov/thredds/fileServer/Datasets/godas/pottmp.2026.nc https://downloads.psl.noaa.gov/Datasets/godas/pottmp.2026.nc https://downloads.psl.noaa.gov/Datasets/noaa.oisst.v2.highres/sst.day.anom.2026.nc https://ftp.cpc.ncep.noaa.gov/godas/pentad/ https://www.pmel.noaa.gov/tao/wwv/data/wwv.dat https://www.pmel.noaa.gov/elnino/upper-ocean-heat-content-and-enso; do echo "$u $(curl -sIL -m 40 $u | grep -iE '^HTTP|content-length|last-mod' | tr -d '\r' | tr '\n' ' ')"; done
+for m in CFSv2 CanESM5 GEM5.2_NEMO NCAR_CCSM4 NCAR_CESM1; do echo "== $m"; curl -s -m 60 $B/$m/2026120800/ | grep -oE '>[^<]*tmpsfc[^<]*</a>[^<]*(<[^>]*>[^<]*){0,4}' | sed 's/<[^>]*>/ /g' | head -5; done
+F=$(curl -s $B/CFSv2/2026120800/ | grep -oE 'href="[^"]*tmpsfc[^"]*"' | sed 's/href="//;s/"//' | head -1); curl -s -o a.nc "$B/CFSv2/2026120800/$F"; curl -s -o b.nc $B/ENSMEAN/2026120800/NMME.tmpsfc.202612.ENSMEAN.anom.nc
+curl -s -o g.nc https://downloads.psl.noaa.gov/Datasets/godas/pottmp.2026.nc; curl -s -r 0-0 -o /dev/null -w "%{http_code} 1982\n" https://downloads.psl.noaa.gov/Datasets/godas/pottmp.1982.nc; curl -s https://www.pmel.noaa.gov/tao/wwv/data/wwv.dat | (head -6; tail -3)
+python3 - <<'P'
+import netCDF4 as n
+for f in ('a.nc','b.nc','g.nc'):
+    try:
+        d=n.Dataset(f); print(f,{k:(v.dimensions,v.shape,getattr(v,'units','')) for k,v in d.variables.items()}); print({k:str(d.getncattr(k))[:120] for k in d.ncattrs()})
+        for k in d.variables:
+            if d[k].ndim==1 and d[k].size<60: print(k,d[k][:])
+    except Exception as e: print(f,e,open(f,'rb').read(200))
+P
