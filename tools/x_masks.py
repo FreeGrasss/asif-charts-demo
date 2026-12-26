@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""The same ice, counted with different borders between the seas (regional.html#masks): five masks laid over one and the same ice record.
+"""The same ice, counted with different borders between the seas (regional.html#masks): five masks laid over one and the same ice map.
 
-Ice: NOAA/NSIDC Climate Data Record of sea ice concentration, 25 km (G02202 version 6), and its near-real-time version (G10016) for the last days.
-Masks: data/masks/masks25.npz, made by tools/masks/ (see there): every mask on NSIDC's 25 km grid, all with the same numbers for the seas.
-Extent: cells with at least 15% ice; area: those cells times their concentration. A cell that a mask gives to no sea is left out.
+Ice: the daily concentration map of NSIDC's Sea Ice Index (G02135 version 4, GeoTIFF, 25 km). This is the map behind NSIDC's official numbers, so everything counted here must add up to them:
+every day the total of the whole map is laid beside NSIDC's own daily extent, and a day that is more than 2,000 km2 off is left out (Freegrass, 26 December 2026: "The numbers have to be right").
+Until then we counted the climate record (G02202), which is made in another way and sees more ice. Never go back to it for numbers per sea.
+Extent: the cells with at least 15% ice, and the hole around the Pole. Area: those cells times their concentration, without the hole, as NSIDC does.
+Masks: data/masks/masks25.npz, made by tools/masks/ (see there): every mask on NSIDC's 25 km grid, all with the same numbers for the seas. A cell that a mask gives to no sea is left out.
 
-Run from inside charts/. Writes masks/now.json (every day of this year and the last). `--history` reads all years once (4 GB, about 20 minutes, in the
-test lane) and writes masks/history/<mask>/<sea>.json; do that again in January, when a year is complete, with `--history 2026` for that year only."""
+Run from inside charts/. Writes masks/now.json (every day of this year). `--history` reads all years once (15,000 small files, in the test lane) and writes
+masks/history/<mask>/<sea>.json; do that again in January, when a year is complete, with `--history 2026` for that year only."""
+import concurrent.futures as cf
+import csv
 import datetime as dt
+import io
 import json
-import re
 import subprocess
 import sys
 import tempfile
@@ -17,16 +21,17 @@ import time
 from pathlib import Path
 
 import numpy as np
-import xarray as xr
+import tifffile
 
-ROOT = "https://noaadata.apps.nsidc.org/NOAA/"
-FINAL, FAST = ROOT + "G02202_V6/north/", ROOT + "G10016_V4/north/"
+ROOT = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/"
 OUT, TMP = Path("masks"), Path(tempfile.gettempdir())
-MASKS = np.load(Path(__file__).resolve().parent.parent / "data/masks/masks25.npz")
-KEYS = [k for k in MASKS.files if k not in ("cell", "sea")]
+FILE = np.load(Path(__file__).resolve().parent.parent / "data/masks/masks25.npz")
+MASKS = {k: FILE[k] for k in FILE.files}
+KEYS = [k for k in MASKS if k not in ("cell", "sea")]
 CELL = MASKS["cell"].astype(float)          # thousand km2
 SEAS = range(1, 15)
-BAD = ("1984-09-13", "1984-09-14", "1984-09-15")          # a million km2 too much in the climate record for three days; NSIDC, OSI SAF, Bremen and JAXA show nothing of it (found 26 Dec 2026)
+MONTH = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+ROOM = 2                                    # thousand km2 that the total may differ from NSIDC's, which is rounded to a thousand
 
 
 def get(url, name):
@@ -35,56 +40,61 @@ def get(url, name):
         r = subprocess.run(["curl", "-s", "-f", "-L", "--max-time", "400", "-A", "ASIF Charts (forum.arctic-sea-ice.net companion site)", "-o", str(f), url])
         if r.returncode == 0:
             return f
-        time.sleep(8 * (n + 1))
+        time.sleep(4 * (n + 1))
     raise OSError(f"no answer: {url}")
 
 
-def folder(url):
-    return re.findall(r'href="([^"?]+\.nc)"', get(url, "list.html").read_text(errors="replace"))
+def official():
+    """{day: NSIDC's own extent in thousand km2}"""
+    out = {}
+    for r in csv.reader(io.StringIO(get(ROOT + "data/N_seaice_extent_daily_v4.0.csv", "official.csv").read_text())):
+        try: out[f"{int(r[0])}-{int(r[1]):02d}-{int(r[2]):02d}"] = float(r[3]) * 1000
+        except (ValueError, IndexError): pass
+    return {d: v for d, v in out.items() if v > 0}
 
 
-def count(ice):
-    """{mask: [extent of sea 1, area of sea 1, extent of sea 2, ...]} in thousand km2, or None for a day without a picture."""
-    ice = np.where((ice >= 0) & (ice <= 1), ice, np.nan)
-    if np.isfinite(ice[MASKS["sea"]]).mean() < .97:
-        return None
-    on = np.nan_to_num(ice) >= .1495; a = np.where(on, CELL, 0).ravel(); b = (a.reshape(on.shape) * np.nan_to_num(ice)).ravel(); out = {}
+def count(q):
+    """the map (tenths of a percent; 2510 the hole at the Pole, 2530 coast, 2540 land, 2550 missing) -> {mask: [extent of sea 1, area of sea 1, extent of sea 2, ...]}, and the total extent, in thousand km2"""
+    q = q.astype(float); hole = q == 2510; on = ((q >= 150) & (q <= 1000)) | hole; a = np.where(on, CELL, 0); b = np.where(on & ~hole, CELL * q / 1000, 0); a, b, out = a.ravel(), b.ravel(), {}
     for k in KEYS:
-        m = MASKS[k].ravel(); e, s = np.bincount(m, a, 16), np.bincount(m, b, 16)
-        out[k] = [int(round(v)) for q in SEAS for v in (e[q], s[q])]
-    return out
+        m = MASKS[k].ravel(); e, s = np.bincount(m, a, 16), np.bincount(m, b, 16); out[k] = [int(round(v)) for q_ in SEAS for v in (e[q_], s[q_])]
+    return out, float(a.sum())
 
 
-def read(file):
-    with xr.open_dataset(file) as d:
-        for t in range(d.sizes["time"]):
-            yield str(d["time"].values[t])[:10], count(d["cdr_seaice_conc"].isel(time=t).values)
+def one(job):
+    """(day, NSIDC's number) -> the day counted, or None and why"""
+    d, own = job; name = f"N_{d.replace('-', '')}_concentration_v4.0.tif"
+    try: f = get(f"{ROOT}geotiff/{d[:4]}/{d[5:7]}_{MONTH[int(d[5:7]) - 1]}/{name}", name)
+    except OSError: return d, None, "no map"
+    try: v, total = count(tifffile.imread(f))
+    except Exception as e: return d, None, repr(e)[:80]
+    finally: f.unlink(missing_ok=True)
+    return (d, v, "") if abs(total - own) <= ROOM else (d, None, f"counted {total:.0f}, NSIDC says {own:.0f}")
+
+
+def many(jobs, hands=4):
+    days, out = {}, {}
+    with cf.ProcessPoolExecutor(hands) as pool:
+        for n, (d, v, why) in enumerate(pool.map(one, jobs, chunksize=8)):
+            if v: days[d] = v
+            else: out[d] = why
+            if n % 1000 == 999: print(d, len(days), "counted,", len(out), "left out", flush=True)
+    return days, out
+
+
+def nth(d):
+    return (dt.date(2000, int(d[5:7]), int(d[8:10])) - dt.date(2000, 1, 1)).days          # 29 February has its own place
 
 
 def history(only=None):
-    days = {}
-    for name in folder(FINAL + "aggregate/"):
-        m = re.match(r"sic_psn25_(\d{4})(\d{4})-(\d{4})1231_", name)
-        if m and m[1] == m[3] and (only is None or m[1] == only):
-            f = get(FINAL + "aggregate/" + name, "year.nc"); days.update(read(f)); f.unlink(); print(name, len(days), flush=True)
+    own = official(); now = str(dt.date.today().year); days, out = many([(d, v) for d, v in sorted(own.items()) if (d[:4] == only if only else d[:4] < now)])
+    print(len(days), "days counted, every one equal to NSIDC's number; left out:", out)
     for k in KEYS:
         for i, s in enumerate(SEAS):
             f = OUT / "history" / k / f"{s}.json"; f.parent.mkdir(parents=True, exist_ok=True); old = json.loads(f.read_text()) if only and f.exists() else {}
             for d, v in days.items():
-                y = old.setdefault(d[:4], {"e": [None] * 366, "a": [None] * 366}); n = (dt.date(2000, int(d[5:7]), int(d[8:])) - dt.date(2000, 1, 1)).days       # 29 February has its own place
-                if v: y["e"][n], y["a"][n] = v[k][2 * i], v[k][2 * i + 1]
+                y = old.setdefault(d[:4], {"e": [None] * 366, "a": [None] * 366}); n = nth(d); y["e"][n], y["a"][n] = v[k][2 * i], v[k][2 * i + 1]
             f.write_text(json.dumps(old, separators=(",", ":")))
-
-
-def scrub():
-    """takes the bad days out of the history"""
-    for f in (OUT / "history").glob("*/*.json"):
-        h = json.loads(f.read_text()); hit = False
-        for d in BAD:
-            n = (dt.date(2000, int(d[5:7]), int(d[8:])) - dt.date(2000, 1, 1)).days
-            for q in "ea":
-                if h.get(d[:4], {}).get(q, [None] * 366)[n] is not None: h[d[:4]][q][n] = None; hit = True
-        if hit: f.write_text(json.dumps(h, separators=(",", ":")))
 
 
 def places(keep):
@@ -102,30 +112,13 @@ def places(keep):
 
 
 def recent():
-    f = OUT / "now.json"; old = json.loads(f.read_text()) if f.exists() else {"days": {}, "final": ""}
-    today, days, final = dt.date.today(), old["days"], old["final"]; first = f"{today.year}-01-01"
-    have = {}
-    for base, sure in ((FAST, 0), (FINAL, 1)):          # the final version wins from the fast one
-        for y in {today.year, (today - dt.timedelta(20)).year}:
-            try:
-                for n in folder(f"{base}daily/{y}/"):
-                    d = re.search(r"_(\d{4})(\d\d)(\d\d)_", n)
-                    if d: have["-".join(d.groups())] = (f"{base}daily/{y}/{n}", sure)
-            except OSError as e:
-                print("[masks]", e)
-    new = [d for d in sorted(have) if d >= f"{today.year - (today.month < 2)}-01-01" and (d not in days or (have[d][1] and d > final))]
-    if len(new) > 60:                                    # the first time: the whole year in one file
-        name = [n for n in folder(FINAL + "aggregate/") if re.match(rf"sic_psn25_{today.year}0101-{today.year}", n)][-1]
-        got = {d: v for d, v in read(get(FINAL + "aggregate/" + name, "year.nc")) if v}; days.update(got); final = max(got); new = [d for d in new if d > final]
-    for d in new:
-        try:
-            v = next(read(get(have[d][0], "day.nc")))[1]
-            if v: days[d] = v; final = max(final, d) if have[d][1] else final
-        except Exception as e:
-            print(f"[masks] {d}: {e}")
-    keep = {d: days[d] for d in sorted(days) if d >= first or d >= str(today - dt.timedelta(45))}
-    scrub(); place = places(keep)
-    OUT.mkdir(exist_ok=True); f.write_text(json.dumps({"final": final, "place": place, "days": keep}, separators=(",", ":"))); print(f"[masks] {len(new)} new days, newest {max(keep)}, final to {final}")
+    f = OUT / "now.json"; old = json.loads(f.read_text()) if f.exists() else {}; own = official(); today = dt.date.today(); start = str(min(dt.date(today.year, 1, 1), today - dt.timedelta(45)))
+    have, was = (old.get("days", {}), old.get("own", {})) if old.get("source") == "G02135" else ({}, {})
+    new = [(d, v) for d, v in sorted(own.items()) if d >= start and (d not in have or abs(was.get(d, 0) - v) > .5)]          # new days, and days that NSIDC has changed
+    days, out = many(new) if new else ({}, {}); days = {**{d: v for d, v in have.items() if d >= start and d in own and d not in dict(new)}, **days}
+    if not days: raise OSError(f"no days: {out}")
+    days = dict(sorted(days.items())); f.parent.mkdir(exist_ok=True)
+    f.write_text(json.dumps({"source": "G02135", "place": places(days), "own": {d: own[d] for d in days}, "days": days}, separators=(",", ":"))); print(f"[masks] {len(new)} days read, newest {max(days)}, left out {out}")
 
 
 if __name__ == "__main__":
