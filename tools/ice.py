@@ -91,6 +91,36 @@ def years():
         print(p, {k: len(v) for k, v in got[H].items()}, last, flush=True)
     G = {"n": {"x0": -3850, "y1": 5850, "w": 7600, "h": 11200}, "s": {"x0": -3950, "y1": 4350, "w": 7900, "h": 8300}}; state(years=got, gridy=G)
 
+def level():
+    """The height of the sea against normal (asked for on the forum, 26 December 2026): NOAA CoastWatch, from the radar satellites, near real time, half a degree here, a map every five days for a year.
+    Normal is the DTU15 mean sea surface. The whole ocean has risen since then, so the mean of all the oceans over this year ("rise" in ice.json, metres) is taken off: what is left is where the water piles up and where it is low.
+    Green in the picture: 255 where it was measured, 0 where not (land, and under the ice)."""
+    import netCDF4 as nc
+    L = D / "level"; L.mkdir(exist_ok=True); U = "https://coastwatch.noaa.gov/erddap/griddap/noaacwBLENDEDsshDaily.nc?sla[({t})][(89.875):2:(-89.875)][(-179.875):2:(179.875)]"
+    epoch = dt.datetime(2026, 1, 1); last = (now - epoch).days // 5 * 5; want = [epoch + dt.timedelta(days=last - 5 * k) for k in range(74)]; K = Path("work_level"); K.mkdir(exist_ok=True)      # always the same days, so a map is fetched once; the newest two are asked again, because a day comes in late
+    def one(t):
+        f = K / f"{t:%Y%m%d}.npy"
+        if f.exists() and t not in want[:2]: return t
+        try:
+            raw = fetch(U.format(t=f"{t:%Y-%m-%d}T00:00:00Z"), tries=3, t=200)
+            with lock:
+                x = nc.Dataset("x", memory=raw); a = np.ma.filled(x["sla"][:].astype(np.float32), np.nan)[0]; la = np.array(x["latitude"][:]); real = dt.datetime(1970, 1, 1) + dt.timedelta(seconds=float(x["time"][0])); x.close()
+            if la[0] < la[-1]: a = a[::-1]
+            if abs((real - t).days) > 3 or np.isfinite(a).mean() < .4: raise ValueError(f"{real} {np.isfinite(a).mean():.2f}")
+            np.save(f, np.roll(a, 360, 1)); return t
+        except Exception as e: print("left out", t, repr(e)[:140], flush=True); return t if f.exists() else None
+    with ThreadPoolExecutor(2) as pool: have = [t for t in pool.map(one, want) if t][::-1]
+    if len(have) < 40: raise SystemExit("too few maps of the sea level")
+    A = np.stack([np.load(K / f"{t:%Y%m%d}.npy") for t in have]); w = np.cos(np.radians(90 - (np.arange(360) + .5) / 2))[None, :, None] * (np.abs(90 - (np.arange(360) + .5) / 2) < 60)[None, :, None]; ok = np.isfinite(A); rise = float((np.where(ok, A, 0) * w).sum() / (ok * w).sum())
+    F = []
+    for f in L.glob("*.webp"): f.unlink()
+    for t, a in zip(have, A):
+        bad = ~np.isfinite(a); q = full(np.where(bad, 0, a), bad) - rise; r = np.clip(np.round((q + .8) / 1.6 * 255), 0, 255).astype(np.uint8); n = f"{t:%Y%m%d}"
+        Image.fromarray(np.dstack([r, np.where(bad, 0, 255).astype(np.uint8), r * 0])).save(L / f"{n}.webp", lossless=True, method=6); F.append([f"{t:%Y-%m-%dT%H}:00Z", n])
+    for f in K.glob("*.npy"):
+        if f.stem not in {n for _, n in F}: f.unlink()
+    state(level={"frames": F, "r": [-.8, .8, 1], "rise": round(rise, 3)}); print("sea level", len(F), F[0][1], F[-1][1], "rise", round(rise, 3), "m, Nino 3.4:", [round(float(np.nanmean(a[170:190, 380:480]) - rise), 2) for a in A[::12]], flush=True)
+
 if __name__ == "__main__":
     for a in sys.argv[1:]:
-        t0 = time.time(); {"days": days, "years": years}[a](); print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
+        t0 = time.time(); {"days": days, "years": years, "level": level}[a](); print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
