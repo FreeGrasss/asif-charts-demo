@@ -68,7 +68,7 @@ class Grid:
         self.i, self.j = (slice(None), slice(None)) if src == "bremen" else (np.flatnonzero(np.abs(y) < 5.9e6), np.flatnonzero(np.abs(x) < 5.9e6))
         if src != "bremen": self.i, self.j = slice(self.i[0], self.i[-1] + 1), slice(self.j[0], self.j[-1] + 1)
         X, Y = np.meshgrid(x[self.j], y[self.i]); self.seas, k, la = seas_of(X, Y, *((70, -45) if src == "bremen" else (60, -80)))
-        self.cell = (6.25 ** 2 if src == "bremen" else 16) / k ** 2 / 1000; self.top = la > 88.5; self.in_sea = np.any([v > 0 for v in self.seas.values()], 0)
+        self.cell = (6.25 ** 2 if src == "bremen" else 16) / k ** 2 / 1000; self.top = la > 84; self.in_sea = np.any([v > 0 for v in self.seas.values()], 0)
         self.pick = np.flatnonzero(self.in_sea.ravel()); self.flat = {k: v.ravel()[self.pick] for k, v in self.seas.items()}; self.size = self.cell.ravel()[self.pick]; self.top = self.top.ravel()[self.pick]
 
     def read(self, file):
@@ -91,7 +91,7 @@ class Grid:
         v = self.read(file)
         if self.src == "bremen":
             if not hasattr(self, "on"): self.on = self.cells() | self.top
-            v = np.where((v >= 0) & (v <= 1.001), v, np.nan); v[self.top & np.isnan(v)] = 1                 # the satellite does not see the last half degree
+            v = np.where((v >= 0) & (v <= 1.001), v, np.nan); hole = self.top & np.isnan(v); v[hole] = 1 if self.size[hole].sum() < 200 else np.nan                 # the satellite does not see the last half degree round the Pole, and on some days a little more; there is no land north of 84 degrees
             if np.isfinite(v[self.on]).mean() < .97: return None                                           # a day with holes in it
             v[~self.on] = np.nan
         v = np.nan_to_num(v); a = np.where(v >= .1495, self.size, 0); b = a * v
