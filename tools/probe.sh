@@ -1,1 +1,2 @@
-cp ../tools/elnino_deep.py ../scripts/; python ../scripts/elnino_deep.py 2>&1 | tail -30; for y in climate/elnino/deep-*.webp; do cp $y ${y%.webp}.png; done; ls -la climate/elnino
+for u in https://www.ngdc.noaa.gov/thredds/fileServer/global/ETOPO2022/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_netcdf/ETOPO_2022_v1_60s_N90W180_surface.nc; do curl -sL -m 900 -o e.nc -w "%{http_code} %{size_download} $u\n" $u; [ $(stat -c %s e.nc) -gt 100000000 ] && break; done
+python3 ../tools/depth.py e.nc atlas-depth.webp && cp atlas-depth.webp atlas-depth.png; ls -la atlas-depth*
