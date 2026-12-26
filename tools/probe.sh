@@ -1,19 +1,16 @@
-pip install -q numpy netCDF4 scipy xarray tifffile imagecodecs >/dev/null 2>&1
-mkdir -p ../data/masks ../scripts; cp ../tools/masks25.npz ../data/masks/; cp ../tools/o_masks.py ../scripts/masks.py; cp ../tools/o_masks_more.py ../scripts/masks_more.py
-cat > m1.py <<'P'
-import sys,netCDF4,numpy as np; f,D,o,o2=sys.argv[1:]
-z=netCDF4.Dataset(f); v=np.asarray(z['sea_ice_extent'][:]).squeeze(); X,Y=np.meshgrid(np.array(z['x'][:],float),np.array(z['y'][:],float)); on=v==3; r=np.hypot(X[on],Y[on]); a,e=6378137.,.08181919
-T=lambda p:np.tan(np.pi/4-p/2)/((1-e*np.sin(p))/(1+e*np.sin(p)))**(e/2); m=lambda p:np.cos(p)/np.sqrt(1-(e*np.sin(p))**2); p0=np.radians(60); tt=r*T(p0)/(a*m(p0)); p=np.pi/2-2*np.arctan(tt)
-for _ in range(6): s=e*np.sin(p); p=np.pi/2-2*np.arctan(tt*((1-s)/(1+s))**(e/2))
-w=(16/(r/(a*m(p)))**2).sum(); print(D,'own',o,'ours',round(w),'%.2f%%'%(100*(w/float(o)-1)),flush=True)
-P
+pip install -q pandas >/dev/null 2>&1
+B=https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv
+for f in since1980 last3years; do curl -s -f -L -m 800 -o $f.csv $B/ibtracs.$f.list.v04r01.csv; ls -la $f.csv; done
 python3 - <<'P'
-import sys,datetime as dt,subprocess; sys.path.insert(0,'../scripts')
-import masks_more as mm
-t=mm.get('https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv','m.csv').read_text(); open('masie_all.csv','w').write(t); own={l.split(',')[0].strip():l.split(',')[1:3] for l in t.split('\n')[2:] if l.strip()[:1]=='2'}
-for y in (2006,2009,2012,2015,2018,2021,2024,2026):
-    L=mm.listing('masie',y)
-    for k in (30,110,175,258,320):
-        D=str(dt.date(y,1,1)+dt.timedelta(k-1)); q=f'{y}{k:03d}'
-        if D in L and q in own: f=mm.get(L[D],q+'.nc'); subprocess.run([sys.executable,'m1.py',str(f),D,own[q][0],'0'])
+import pandas as pd,json
+C=['SID','SEASON','BASIN','NAME','ISO_TIME','NATURE','LAT','LON','WMO_WIND','WMO_PRES','USA_WIND','USA_PRES','TRACK_TYPE','BOM_WIND','TOKYO_WIND','NADI_WIND']
+out={}
+for f,a,b in (('since1980','1996-12-10','1997-04-05'),('last3years','2026-03-20','2026-05-05')):
+    d=pd.read_csv(f+'.csv',usecols=C,skiprows=[1],low_memory=False,keep_default_na=False); d=d[(d.ISO_TIME>=a)&(d.ISO_TIME<=b+' 23')]; d['LAT']=d.LAT.astype(float); d['LON']=d.LON.astype(float)%360; d=d[(d.LON>110)&(d.LON<290)]
+    for s,g in d.groupby('SID'):
+        w=[max([float(x) for x in (r.WMO_WIND,r.USA_WIND,r.BOM_WIND,r.TOKYO_WIND,r.NADI_WIND) if x.strip()] or [0]) for r in g.itertuples()]
+        print(s,g.NAME.iloc[0],g.TRACK_TYPE.iloc[0],g.ISO_TIME.iloc[0],g.ISO_TIME.iloc[-1],'max',max(w),'start',g.LAT.iloc[0],g.LON.iloc[0],'end',g.LAT.iloc[-1],g.LON.iloc[-1])
+        out[s]={'name':g.NAME.iloc[0],'p':[[t,la,lo,q] for t,la,lo,q in zip(g.ISO_TIME,g.LAT,g.LON,w) if t[11:13] in('00','06','12','18')]}
+json.dump(out,open('storms.json','w'))
 P
+rm -f since1980.csv last3years.csv
