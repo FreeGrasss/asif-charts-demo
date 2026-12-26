@@ -1,9 +1,9 @@
 """The numbers behind the film on enso.html (pacific.js and elnino.js): the real Pacific, a picture every five days (Freegrass, 26 December 2026: "i know you can do way better", "make a better story too").
   charts/climate/elnino/film-<name>-cut.webp   along the equator, 118 E to 70 W by one degree, 30 layers of ten metres; the days stand under each other. Red: temperature (4 + value / 9 degrees C, mean of 1 S to 1 N), green: current to the east (128 = 0, 80 steps for 1 m/s), blue: water that comes up (128 = 0, 12 steps for 1 metre a day)
-  charts/climate/elnino/film-<name>-top.webp   the surface, 100 E to 70 W by two degrees, 45 N to 35 S by one degree. Red: temperature (value / 8 degrees C), green: height of the sea (128 = 0, 90 steps for 1 metre), blue: outgoing heat (OLR, 80 + value W/m2: low = high clouds)
+  charts/climate/elnino/film-<name>-top.webp   the surface, 100 E to 70 W by two degrees, 45 N to 35 S by one degree. Red: temperature (value / 8 degrees C), green: height of the sea (128 = 0, 90 steps for 1 metre), blue: rain (10 steps for 1 mm a day)
   charts/climate/elnino/film-<name>.json       the days; the wind along the equator (stress to the east in mN/m2, 2 S to 2 N, every 5 degrees from 130 E to 80 W); how deep the 20-degree line lies
   film-normal.json                             the 20-degree line and the height of the sea along the equator in a normal year, month by month (the mean of ten years between 1991 and 2018)
-Sources: NCEP GODAS (ocean, wind stress) and the NOAA Climate Data Record of outgoing longwave radiation, public domain. GODAS: measurements of buoys, floats and ships, filled in by an ocean model.
+Sources: NCEP GODAS (ocean, wind stress) and CMAP (rain: satellites and gauges; NOAA CPC), public domain. GODAS: measurements of buoys, floats and ships, filled in by an ocean model.
   python3 elnino_film.py            brings the newest film up to date (in charts/)
   python3 elnino_film.py --all      also makes 1997 and the normal, once"""
 import datetime as dt, io, json, re, sys, time, urllib.request
@@ -12,7 +12,7 @@ from pathlib import Path
 import eccodes as ec, netCDF4 as nc, numpy as np
 from PIL import Image
 
-OUT, G, O = Path("climate/elnino"), "https://ftp.cpc.ncep.noaa.gov/godas/pentad/", "https://www.ncei.noaa.gov/data/outgoing-longwave-radiation-daily/access/"
+OUT, G = Path("climate/elnino"), "https://ftp.cpc.ncep.noaa.gov/godas/pentad/"
 FILMS = {"1997": (dt.date(1996, 12, 1), dt.date(1998, 8, 31)), "2026": (dt.date(2025, 12, 1), dt.date(2027, 8, 31))}
 LON = np.arange(118, 291); TOPX, TOPY = np.arange(100, 291, 2), np.arange(45, -36, -1); WX = np.arange(130, 281, 5)
 
@@ -86,14 +86,16 @@ def fill(a):
         p = np.pad(a, 1, constant_values=np.nan); q = np.stack([p[1:-1, :-2], p[1:-1, 2:], p[:-2, 1:-1], p[2:, 1:-1]])
         import warnings; warnings.simplefilter("ignore"); a[bad] = np.nanmean(q, 0)[bad]
     return np.nan_to_num(a)
-OLR = {}
-def clouds(d):
-    y = d.year
-    if y not in OLR:
-        n = sorted(re.findall(rf'href="(olr-daily[^"]*_{y}0101_[^"]*\.nc)"', get(O).decode("utf8", "ignore"))); print("OLR", y, n[-1:], flush=True); q = nc.Dataset("x", memory=get(O + n[-1])); v = "olr"; OLR[y] = np.ma.filled(q[v][:].astype(np.float32), np.nan), np.array(q["lat"][:]), np.array(q["lon"][:]) % 360
-    a, la, lo = OLR[y]; k = d.timetuple().tm_yday - 1; s = a[max(0, k - 2):k + 3]
-    if not len(s) or not np.isfinite(s).any(): return None
-    import warnings; warnings.simplefilter("ignore"); m = np.nanmean(s, 0); return m[np.ix_([int(np.argmin(np.abs(la - y))) for y in TOPY], [int(np.argmin(np.abs(lo - x))) for x in TOPX])]
+RAIN = {}
+def rain(d):
+    """mm a day, CMAP: satellites and rain gauges. Until 2017 from the archive at NOAA PSL, after that the quick version of NOAA CPC"""
+    k = min(72, (d.timetuple().tm_yday - 1 - (d.year % 4 == 0 and d.month > 2)) // 5); key = "old" if d.year < 2018 else d.year
+    if key not in RAIN:
+        if key == "old": q = nc.Dataset("x", memory=get("https://downloads.psl.noaa.gov/Datasets/cmap/enh/precip.pentad.mean.nc")); RAIN[key] = np.ma.filled(q["precip"][730:1606].astype(np.float32), np.nan)[:, ::-1]      # 1989 to 2000, from south to north
+        else: RAIN[key] = np.frombuffer(get(f"https://ftp.cpc.ncep.noaa.gov/precip/cmap/pentad_rt/cmap_pen_rt_v0011_out.lnx.{d.year}"), "<f4").reshape(-1, 72, 144)
+    k += 73 * (d.year - 1989) if key == "old" else 0
+    if k >= len(RAIN[key]): return None
+    a = np.where(RAIN[key][k] < 0, np.nan, RAIN[key][k]); y, x = np.meshgrid((TOPY + 88.75) / 2.5, (TOPX - 1.25) / 2.5, indexing="ij"); j, i = np.floor(y).astype(int), np.floor(x).astype(int); v, u = y - j, x - i; g = lambda b, c: np.nan_to_num(a[np.clip(b, 0, 71), c % 144]); return (g(j, i) * (1 - u) + g(j, i + 1) * u) * (1 - v) + (g(j + 1, i) * (1 - u) + g(j + 1, i + 1) * u) * v
 b8 = lambda a: np.clip(np.round(a), 0, 255).astype(np.uint8)
 def film(name):
     a, b = FILMS[name]; f = OUT / f"film-{name}.json"; old = json.loads(f.read_text()) if f.exists() else {"days": []}; have = [dt.date.fromisoformat(q["d"]) for q in old["days"]]; new = [d for d in days(a, b) if d not in have]; print(name, len(have), "there,", len(new), "new", flush=True)
@@ -105,10 +107,10 @@ def film(name):
     with ThreadPoolExecutor(4) as pool:
         for r in pool.map(one, new):
             if not r: continue
-            d, T, U, W, S, H, X = r; c = clouds(d); last = c if c is not None else last; c = last if last is not None else np.full(S.shape, 290.)
-            land = ~np.isfinite(T); cuts.append(np.dstack([np.where(land, 255, np.minimum(b8((np.nan_to_num(T) - 4) * 9), 254)), b8(128 + 80 * np.nan_to_num(U)), b8(128 + 12 * 86400 * np.nan_to_num(W))]).astype(np.uint8)); tops.append(np.dstack([b8(fill(S) * 8), b8(128 + 90 * fill(H)), b8(fill(c) - 80)]))
+            d, T, U, W, S, H, X = r; c = rain(d); last = c if c is not None else last; c = last if last is not None else np.zeros(S.shape)
+            land = ~np.isfinite(T); cuts.append(np.dstack([np.where(land, 255, np.minimum(b8((np.nan_to_num(T) - 4) * 9), 254)), b8(128 + 80 * np.nan_to_num(U)), b8(128 + 12 * 86400 * np.nan_to_num(W))]).astype(np.uint8)); tops.append(np.dstack([b8(fill(S) * 8), b8(128 + 90 * fill(H)), b8(c * 10)]))
             rows.append({"d": d.isoformat(), "wind": [None if not np.isfinite(v) else round(float(v) * 1000, 1) for v in X], "z20": d20(T)})
-            if len(rows) % 10 == 1: print(d, "T", round(float(np.nanmin(T)), 1), round(float(np.nanmax(T)), 1), "u", round(float(np.nanmin(U)), 2), round(float(np.nanmax(U)), 2), "w m/day", round(float(np.nanmin(W)) * 86400, 1), round(float(np.nanmax(W)) * 86400, 1), "ssh", round(float(np.nanmin(H)), 2), round(float(np.nanmax(H)), 2), "olr", round(float(np.nanmin(c))), round(time.time() - T0), "s", flush=True)
+            if len(rows) % 10 == 1: print(d, "T", round(float(np.nanmin(T)), 1), round(float(np.nanmax(T)), 1), "u", round(float(np.nanmin(U)), 2), round(float(np.nanmax(U)), 2), "w m/day", round(float(np.nanmin(W)) * 86400, 1), round(float(np.nanmax(W)) * 86400, 1), "ssh", round(float(np.nanmin(H)), 2), round(float(np.nanmax(H)), 2), "rain", round(float(np.nanmax(c))), round(time.time() - T0), "s", flush=True)
     if not rows: return
     for part, L in (("cut", cuts), ("top", tops)):
         g = OUT / f"film-{name}-{part}.webp"; A = np.concatenate(([np.asarray(Image.open(g).convert("RGB"))] if have else []) + L); Image.fromarray(A).save(g, lossless=True, quality=100, method=6); print(g, A.shape, round(g.stat().st_size / 1e6, 2), "MB")
