@@ -15,12 +15,13 @@ import matplotlib.pyplot as plt
 import netCDF4
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 import ice_maps
 
 B, GLOBE, STATE = "https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/", "https://freegrasss.github.io/asif-globe/", Path("maps/own_maps.json")
-INK, LAND = "#13293d", "#c9c2b4"
-ICE = mc.LinearSegmentedColormap.from_list("sharp", [(0, "#10304d"), (.15, "#17466c"), (.45, "#4b93c1"), (.75, "#a9d3ea"), (.92, "#e4f2f9"), (1, "#ffffff")])
+INK, LOOK = "#13293d", 2      # LOOK: one higher when the look changes, then all maps are made again
+ICE = mc.LinearSegmentedColormap.from_list("sharp", [(0, "#10304d"), (.15, "#17466c"), (.45, "#3f86b5"), (.75, "#83bbdc"), (.9, "#bcdcee"), (.97, "#e6f3fa"), (1, "#ffffff")])
 
 
 def picture(rgb, title, note, credit, name, scale=None):
@@ -34,6 +35,13 @@ def picture(rgb, title, note, credit, name, scale=None):
     print(name, im.size, round(Path(f"{name}.webp").stat().st_size / 1e6, 2), "MB", round(Path(f"{name} small.webp").stat().st_size / 1e3), "kB")
 
 
+def ground(hemi, shape):
+    """the land: NASA's Blue Marble with the light of NOAA's height map on it, on the same grid (tools/atlas/polar_land.py)"""
+    a = np.asarray(Image.open(Path(__file__).resolve().parent.parent / f"data/land-{hemi.lower()}.webp").convert("RGB"))
+    if a.shape[:2] != shape: raise ValueError(f"the land has another size: {a.shape} {shape}")
+    return a
+
+
 def sharp(hemi, done):
     H = "n" if hemi == "Arctic" else "s"; y = dt.date.today().year; files = []
     for q in (y, y - 1):
@@ -45,8 +53,8 @@ def sharp(hemi, done):
     with netCDF4.Dataset("x", memory=ice_maps.fetch(f"{B}{H}3125/netcdf/{q}/asi-AMSR2-{H}3125-{day}-{v}.nc")) as d: z = np.ma.filled(d["z"][:].astype(np.float32), np.nan); X, Y = np.array(d["x"][:]) / 1000, np.array(d["y"][:]) / 1000
     box = (-3200, 2500, -3900, 2700) if H == "n" else (-3300, 3500, -3350, 3650); i, j = np.flatnonzero((Y > box[2]) & (Y < box[3])), np.flatnonzero((X > box[0]) & (X < box[1])); z = z[np.ix_(i, j)]; x, yy = np.meshgrid(X[j], Y[i])
     if Y[1] > Y[0]: z, x, yy = z[::-1], x[::-1], yy[::-1]
-    hole = (np.hypot(x, yy) < 60) & ~np.isfinite(z) if H == "n" else np.zeros(z.shape, bool); rgb = (ICE(np.clip(np.nan_to_num(z) / 100, 0, 1))[..., :3] * 255).astype(np.uint8); rgb[~np.isfinite(z)] = [int(LAND[k:k + 2], 16) for k in (1, 3, 5)]; rgb[hole] = 255
-    t = dt.datetime.strptime(day, "%Y%m%d"); picture(rgb, f"The ice {'of the Arctic' if H == 'n' else 'around Antarctica'} at 3 kilometres | {t.day} {t:%b %Y}", "One point is one cell of the satellite map. Below 15% it can also be clouds or waves", "Data: AMSR2, ASI method, University of Bremen · Map: ASIF Charts", f"maps/Sharp ice {hemi}", (ICE, 0, 100, [0, 25, 50, 75, 100], "% ice")); done[hemi] = day
+    hole = (np.hypot(x, yy) < 640) & ~np.isfinite(z) if H == "n" else np.zeros(z.shape, bool); rgb = (ICE(np.clip(np.nan_to_num(z) / 100, 0, 1))[..., :3] * 255).astype(np.uint8); land = ~np.isfinite(z) & ~hole & ~((H == "s") & (x > 2500) & (yy > 2500)); rgb[land] = ground(hemi, land.shape)[land]; edge = land & ndimage.binary_dilation(~land & ~hole); rgb[edge] = (rgb[edge] * .45).astype(np.uint8); rgb[hole] = [214, 222, 229]      # north of 84 degrees there is no land: there the satellite did not look; the far corner of the southern map is sea without a measurement
+    t = dt.datetime.strptime(day, "%Y%m%d"); picture(rgb, f"The ice {'of the Arctic' if H == 'n' else 'around Antarctica'} at 3 kilometres | {t.day} {t:%b %Y}", "One point is one cell of the satellite map. Below 15% it can also be clouds or waves" + (". Grey at the Pole: not seen" if H == "n" else ""), "Ice: AMSR2, ASI method, University of Bremen · Land: NASA Blue Marble, NOAA ETOPO · Map: ASIF Charts", f"maps/Sharp ice {hemi}", (ICE, 0, 100, [0, 25, 50, 75, 100], "% ice")); done[hemi] = day
 
 
 def sea(done):
@@ -64,6 +72,7 @@ def sea(done):
 
 if __name__ == "__main__":
     Path("maps").mkdir(exist_ok=True); done = json.loads(STATE.read_text()) if STATE.exists() else {}
+    if done.get("look") != LOOK: done = {"look": LOOK}
     for f, a in ((sharp, ("Arctic", done)), (sharp, ("Antarctica", done)), (sea, (done,))):
         try: f(*a)
         except Exception as e: print("left out", a[0] if len(a) > 1 else "sea", repr(e)[:300])
