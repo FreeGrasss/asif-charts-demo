@@ -1,0 +1,15 @@
+name: Moved
+# The old address sends everybody on to https://asif-charts.github.io and keeps its charts fresh. See tools/moved.sh.
+on:
+  schedule: [{ cron: "26 13 * * *" }]
+  push: { branches: [main], paths: [tools/moved.sh, .github/workflows/moved.yml] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: moved, cancel-in-progress: false }
+jobs:
+  moved:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/moved.sh push "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"

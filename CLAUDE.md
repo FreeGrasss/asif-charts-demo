@@ -1,3 +1,9 @@
+# MOVED: this site lives in asif-charts/asif-charts.github.io since 25 December 2026
+
+Change nothing here. The pages at the old address only send people on (`tools/moved.sh`, once a day). What still works here: the test lane (`try.yml`), and the jobs started by hand for the OSI SAF history and the ice export.
+
+Everything below is the guide as it was on the day of the move.
+
 # ASIF Charts: guide for AI assistants
 
 This file tells any AI assistant (Claude or other) working on this repository how the site works and what the rules are. Read it before making changes. Volunteers: you don't need to read this, your AI does.
