@@ -1,2 +1,6 @@
-mkdir -p w && cd w && python3 ../../tools/wide_fetch.py
-rm -f *.nc *.jpg
+for u in "https://coastwatch.noaa.gov/erddap/info/noaacwBLENDEDsshDaily/index.csv" "https://coastwatch.noaa.gov/erddap/search/index.csv?page=1&itemsPerPage=30&searchFor=sea+level+anomaly" "https://coastwatch.pfeg.noaa.gov/erddap/search/index.csv?page=1&itemsPerPage=40&searchFor=sea+level+anomaly" "https://www.star.nesdis.noaa.gov/pub/socd/lsa/rads/" "https://podaac-tools.jpl.nasa.gov/" ; do echo "=== $u"; curl -sS -L -m 60 -w '\n%{http_code}\n' "$u" | cut -c1-260 | head -50; done
+echo "=== cmr"; curl -sS -m 60 "https://cmr.earthdata.nasa.gov/search/collections.json?keyword=gridded%20sea%20surface%20height%20anomal&provider=POCLOUD&page_size=30" | python3 -c "import json,sys; [print(e['short_name'],'|',e['title'],'|',e.get('time_start'),e.get('time_end')) for e in json.load(sys.stdin)['feed']['entry']]"
+curl -sS -m 60 https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n3125/netcdf/2026/ | grep -o 'asi[^"]*nc"' | tail -3; curl -sS -m 60 https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/netcdf/2026/ | grep -o 'asi[^"]*nc"' | tail -3
+cp ../tools/globe.py ../tools/ice.py . ; pip install -q scipy 2>&1 | tail -1
+sed -i 's/^DAYS_X//' ice.py; python -c "import ice; ice.DAYS=45; ice.days(); ice.years()" 2>&1 | tail -30; ls -la site/ice | head -8; ls -la site/ice/y | head -4; du -sh site/ice
+python ../tools/earth_fetch.py

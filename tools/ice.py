@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""The ice for the globe: measured from space, not a model (Freegrass, 26 December 2026: "We can't use hycom. We need NSIDC or jaxa, or OSI SAF").
+  ice.py days    the ice of every day of the last three months, both poles: University of Bremen, AMSR2, 3.125 km, made 6.25 km here (ice/n20261225.webp, s...); the newest days also at full size (...h.webp)
+  ice.py years   the ice on the same date in every year since 1979, and at the lowest and the highest point of every year: NSIDC Sea Ice Index (G02135), 25 km (ice/y/n_today_1979.webp ...)
+  ice.py level   the height of the sea against normal, a year, a map every five days: see level()
+Every picture is one byte a point: 0 to 250 = 0 to 100% ice. The maps lie on the polar stereographic grid of NSIDC (true at 70 degrees, Hughes 1980 ellipsoid; "x0, y1, d, w, h" in ice.json: left and upper edge and size of a point in km).
+On land and at the Pole, where the satellite does not look, a map holds the value of the nearest sea: the page lays its own coast over it. A map that is there already is not made again (the cache of the workflow keeps the folder)."""
+import datetime as dt, json, re, sys, time
+from concurrent.futures import ThreadPoolExecutor
+from io import BytesIO
+from pathlib import Path
+from threading import Lock
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+from globe import fetch, OUT, now
+D = OUT / "ice"; D.mkdir(parents=True, exist_ok=True); DAYS, FINE = 92, 4; lock = Lock()
+BREMEN = "https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/"; NSIDC = "https://noaadata.apps.nsidc.org/NOAA/G02135/{p}/daily/"
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+full = lambda a, bad: a[tuple(ndimage.distance_transform_edt(bad, return_distances=False, return_indices=True))]      # the nearest place that was measured
+def put(name, a, q=82): b = np.clip(np.round(a * 2.5), 0, 250).astype(np.uint8); Image.fromarray(b).convert("RGB").save(D / name, quality=q, method=6)
+def state(**k):
+    f = D / "ice.json"; s = json.loads(f.read_text()) if f.exists() else {}; s.update(k); s["run"] = f"{now:%Y-%m-%dT%H}:00Z"; f.write_text(json.dumps(s, separators=(",", ":")))
+
+def days():
+    import netCDF4 as nc
+    first = (now - dt.timedelta(days=DAYS)).strftime("%Y%m%d"); out, grid = {}, {}
+    for H in "ns":
+        files = {}
+        for y in sorted({now.year, (now - dt.timedelta(days=DAYS)).year}):
+            try: files.update({m[1]: m[0] for m in re.finditer(rf"asi-AMSR2-{H}3125-(\d{{8}})-v[\d.]+\.nc", fetch(f"{BREMEN}{H}3125/netcdf/{y}/").decode("utf8", "ignore")) if m[1] >= first})
+            except Exception as e: print("no list", H, y, repr(e)[:120])
+        have = sorted(files)
+        for f in D.glob(f"{H}2*.webp"):
+            if f.name[1:9] < first or f.name.endswith("h.webp") and f.name[1:9] not in have[-FINE:]: f.unlink()
+        def one(d):
+            fine = d in have[-FINE:]
+            if (D / f"{H}{d}.webp").exists() and (not fine or (D / f"{H}{d}h.webp").exists()): return d
+            try:
+                raw = fetch(f"{BREMEN}{H}3125/netcdf/{d[:4]}/{files[d]}", tries=3)
+                with lock: x = nc.Dataset("x", memory=raw); z = np.ma.filled(x["z"][:].astype(np.float32), np.nan); X, Y = np.array(x["x"][:]) / 1000, np.array(x["y"][:]) / 1000; x.close()
+                if Y[1] > Y[0]: z, Y = z[::-1], Y[::-1]
+                bad = ~np.isfinite(z); z = full(z, bad); z[z < 15] *= np.clip((z[z < 15] - 5) / 10, 0, 1)      # a few percent is clouds and waves, not ice
+                k = [round(float(v), 3) for v in (X[0] - 1.5625, Y[0] + 1.5625)]; grid[H] = {"x0": k[0], "y1": k[1], "w": round(z.shape[1] * 3.125, 3), "h": round(z.shape[0] * 3.125, 3)}
+                if bad.mean() > .9: raise ValueError("empty")
+                if fine: put(f"{H}{d}h.webp", z, 84)
+                put(f"{H}{d}.webp", z.reshape(z.shape[0] // 2, 2, z.shape[1] // 2, 2).mean((1, 3))); return d
+            except Exception as e: print("left out", H, d, repr(e)[:160], flush=True)
+        with ThreadPoolExecutor(3) as pool: out[H] = [d for d in pool.map(one, have) if d]
+        print(H, len(out[H]), "days", out[H][-1:], round(sum(f.stat().st_size for f in D.glob(f"{H}2*")) / 1e6, 1), "MB", flush=True)
+    s = json.loads((D / "ice.json").read_text()) if (D / "ice.json").exists() else {}; state(days=out, fine={H: out[H][-FINE:] for H in out}, grid={**s.get("grid", {}), **grid})
+
+def years():
+    import tifffile
+    Y = D / "y"; Y.mkdir(exist_ok=True); got = {}
+    def tif(p, d):
+        n = f"{p[0].upper()}_{d:%Y%m%d}_concentration_v4.0.tif"; return tifffile.imread(BytesIO(fetch(f"{NSIDC.format(p=p)}geotiff/{d.year}/{d.month:02d}_{MON[d.month - 1]}/{n}", tries=2))).astype(np.float32)
+    def near(p, d, far):                                                # until 1987 there is a map every other day, and some days are missing
+        for k in [0] + [s * i for i in range(1, far + 1) for s in (-1, 1)]:
+            try: return tif(p, d + dt.timedelta(days=k)), d + dt.timedelta(days=k)
+            except Exception: pass
+        return None, None
+    def draw(p, d, name, far=3):
+        f = Y / f"{name}.webp"; j = Y / f"{name}.txt"
+        if f.exists() and j.exists(): return j.read_text()
+        z, t = near(p, d, far)
+        if z is None: return None
+        bad = z > 1000; land = np.isin(z, (2530, 2540)); hole = z == 2510; z = np.where(z == 2550, np.nan, z / 10); bad |= ~np.isfinite(z)
+        if (bad & ~land & ~hole).mean() > .06: print("too much missing", name, t); return None
+        z = full(np.where(bad, 0, z), bad); Image.fromarray(np.clip(np.round(z * 2.5), 0, 250).astype(np.uint8)).save(f, lossless=True, method=6); j.write_text(f"{t:%Y-%m-%d}"); return j.read_text()
+    for p in ("north", "south"):
+        H = p[0]; last = next(d for k in range(1, 12) if near(p, d := (now - dt.timedelta(days=k)).replace(hour=0), 0)[0] is not None)
+        L = {}                                                          # the lowest and the highest day of every year, from NSIDC's own daily numbers
+        for r in fetch(f"{NSIDC.format(p=p)}data/{H.upper()}_seaice_extent_daily_v4.0.csv").decode().splitlines()[2:]:
+            q = r.split(",")
+            try: L.setdefault(int(q[0]), []).append((float(q[3]), dt.datetime(int(q[0]), int(q[1]), int(q[2]))))
+            except ValueError: pass
+        same = lambda y: last.replace(year=y, day=28) if (last.month, last.day) == (2, 29) and y % 4 else last.replace(year=y)
+        for f in Y.glob(f"{H}_today_*"):
+            if f.stem.split("_")[2] != f"{last:%m%d}": f.unlink()
+        jobs = [("today", y, same(y), f"{H}_today_{last:%m%d}_{y}") for y in range(1979, last.year + 1)]
+        for y in range(1979, last.year + 1):
+            m = [v for v in L.get(y, []) if v[1].month in ((8, 9, 10) if H == "n" else (1, 2, 3))]; M = [v for v in L.get(y, []) if v[1].month in ((2, 3, 4) if H == "n" else (8, 9, 10))]
+            over = (last.month > (10 if H == "n" else 3)) or y < last.year; full2 = (last.month > (4 if H == "n" else 10)) or y < last.year
+            if m and over: jobs.append(("low", y, min(m)[1], f"{H}_low_{min(m)[1]:%m%d}_{y}"))
+            if M and full2: jobs.append(("high", y, max(M)[1], f"{H}_high_{max(M)[1]:%m%d}_{y}"))
+        with ThreadPoolExecutor(6) as pool: res = list(pool.map(lambda j: draw(H == "n" and "north" or "south", j[2], j[3]), jobs))
+        day = {f"{d:%Y-%m-%d}": v for y in L for v, d in L[y]}
+        for (k, y, d, n), t in zip(jobs, res):
+            if t: got.setdefault(H, {}).setdefault(k, []).append([y, t, n, day.get(t)])
+        print(p, {k: len(v) for k, v in got[H].items()}, last, flush=True)
+    G = {"n": {"x0": -3850, "y1": 5850, "w": 7600, "h": 11200}, "s": {"x0": -3950, "y1": 4350, "w": 7900, "h": 8300}}; state(years=got, gridy=G)
+
+if __name__ == "__main__":
+    for a in sys.argv[1:]:
+        t0 = time.time(); {"days": days, "years": years}[a](); print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)

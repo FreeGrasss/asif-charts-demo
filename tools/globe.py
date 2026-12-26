@@ -8,7 +8,7 @@
   globe.py ecmwf | gdps | ukmo   the same maps from ECMWF (open data, the copy at Google), Canada's GDPS and the UK Met Office, in a folder of that name
   globe.py anom      sea temperature against normal, from NOAA's OISST: a year, a map every three days (anom/)
   globe.py sea       the period of the highest waves from NOAA's GFS-Wave every 3 hours (sea/<time>w.webp, half a degree), currents and water temperature from NOAA's RTOFS, a map a day (sea/<time>c.webp, a quarter of a degree)
-  globe.py deep      the currents at 100, 400, 1000 and 2000 metres, once a day, from the same RTOFS (deep/)
+  globe.py deep      the currents at eight depths, from 100 to 5500 metres, once a day, from the same RTOFS (deep/)
   globe.py air       NASA GEOS-CF, once a day, five days ahead: methane, CO2, carbon monoxide, ozone, NO2, SO2, smoke and dust, a picture each
 Row 0 is the most northern row, column 0 begins at Greenwich. The folder h beside the weather maps holds the same in half a degree, for who zooms in. What a byte means is in weather.json and air.json ("r": range, "p": power). Highs and lows are followed from map to map here."""
 import datetime as dt, json, sys, time, urllib.request
@@ -302,7 +302,7 @@ def sea():
     (OUT / "sea" / "sea.json").write_text(json.dumps({"run": f"{run:%Y-%m-%dT%H}:00Z", "crun": f"{cr:%Y-%m-%dT%H}:00Z", "r": {k: R[k] for k in ("cur", "sst", "per")}, "wrun": f"{wr:%Y-%m-%dT%H}:00Z" if wr else "", "waves": [r[:2] for r in waves], "currents": days}, separators=(",", ":")))
 
 # ---------------------------------------------------------------- the currents deep in the sea
-DEEP = (100, 400, 1000, 2000)
+DEEP = (100, 400, 1000, 2000, 3000, 4000, 5000, 5500)
 class Far:
     """a file on the web that h5py can read: what we need is fetched in a few large pieces, because NOMADS allows 120 questions a minute"""
     def __init__(self, url):
@@ -323,7 +323,7 @@ class Far:
     def writable(self): return False
     def flush(self): pass
 def deep():
-    """the currents at four depths, a map a day, from NOAA's RTOFS (deep/<time>c<depth>.webp, a quarter of a degree; deep/land<depth>.webp: where the sea is not that deep). Made once for every run: the workflow keeps the folder in its cache"""
+    """the currents at eight depths, a map a day, from NOAA's RTOFS (deep/<time>c<depth>.webp, a quarter of a degree; deep/land<depth>.webp: where the sea is not that deep). Made once for every run: the workflow keeps the folder in its cache"""
     import h5py; from scipy.spatial import cKDTree
     base = "https://nomads.ncep.noaa.gov/pub/data/nccf/com/rtofs/prod/"; name = lambda r, s, v: f"{base}rtofs.{r:%Y%m%d}/rtofs_glo_3dz_{'n024' if not s else f'f{s:03d}'}_daily_3z{v}io.nc"; day = now.replace(hour=0); run = None; F = OUT / "deep"; F.mkdir(exist_ok=True)
     for _ in range(4):
@@ -331,7 +331,7 @@ def deep():
         except Exception as e: print("not there:", day, repr(e)[-120:]); day -= dt.timedelta(days=1)
     if not run: raise SystemExit("no deep currents this time")
     old = json.loads((F / "deep.json").read_text()) if (F / "deep.json").exists() else {}
-    if old.get("run") == f"{run:%Y-%m-%dT%H}:00Z": print("these are there already:", run); return
+    if old.get("run") == f"{run:%Y-%m-%dT%H}:00Z" and old.get("depths") == list(DEEP): print("these are there already:", run); return
     for f in F.glob("*"): f.unlink()
     cell = near = None; top = 48; days = []; land = {}; ball = lambda la, lo: np.stack([np.cos(np.radians(la)) * np.cos(np.radians(lo)), np.cos(np.radians(la)) * np.sin(np.radians(lo)), np.sin(np.radians(la))], -1)
     for s in range(0, 121, 24):
@@ -342,12 +342,16 @@ def deep():
                 if cell is None: la, lo = (np.asarray(h[k][:], float).ravel() for k in ("Latitude", "Longitude")); lo %= 360; cell = np.clip(((90 - la) * 4).astype(int), 0, 719) * 1440 + np.clip((lo * 4).astype(int), 0, 1439); far_n = np.flatnonzero(la > 77); y, x = np.mgrid[0:top, 0:1440]; near = far_n[cKDTree(ball(la[far_n], lo[far_n])).query(ball(90 - (y.ravel() + .5) / 4, (x.ravel() + .5) / 4), 4)[1]]; whole = np.maximum(np.bincount(cell, minlength=720 * 1440), 1)
                 where = {}                                                  # the pieces of the file that hold our depths, neighbours taken together
                 for i in range(d.id.get_num_chunks()): c = d.id.get_chunk_info(i); where.setdefault(c.chunk_offset[1], []).append((c.byte_offset, c.size))
+                got = None
                 for z in DEEP:
-                    i = Z.index(float(z)); L = sorted(where[i // d.chunks[1] * d.chunks[1]]); a, b = L[0][0], L[0][0]
-                    for o, n in L:
-                        if o - b > 4e6: w.bring(a, b - a); a = o
-                        b = o + n
-                    w.bring(a, b - a); f = np.asarray(d[0, i], float).ravel(); w.have = [p for p in w.have if len(p[1]) < 3e6]; f[np.abs(f) > 50] = np.nan
+                    i = Z.index(float(z)); g = i // d.chunks[1]; L = sorted(where[i // d.chunks[1] * d.chunks[1]]); a, b = L[0][0], L[0][0]
+                    if g != got:                                            # two depths can lie in the same pieces
+                        w.have = [p for p in w.have if len(p[1]) < 3e6]; got = g
+                        for o, n in L:
+                            if o - b > 4e6: w.bring(a, b - a); a = o
+                            b = o + n
+                        w.bring(a, b - a)
+                    f = np.asarray(d[0, i], float).ravel(); f[np.abs(f) > 50] = np.nan
                     ok = np.isfinite(f); n = np.bincount(cell, ok, 720 * 1440); out = np.bincount(cell, np.where(ok, f, 0), 720 * 1440)
                     with np.errstate(all="ignore"): out = np.where(n >= .5 * whole, out / n, np.nan).reshape(720, 1440); p = f[near]; m = np.isfinite(p).sum(1); out[:top] = np.where(m > 1, np.nansum(p, 1) / np.maximum(m, 1), np.nan).reshape(top, 1440)
                     q[v, z] = out
