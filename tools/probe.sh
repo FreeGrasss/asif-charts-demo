@@ -11,8 +11,3 @@ for w in (0,1):
     for i,n in enumerate(O):
         s=pd.Series({k:v['nsidc2007'][2*i+w] for k,v in days.items()},dtype=float); r=s.rolling(5).mean(); x=pd.concat([r,d[f"{n}_{('extent','area')[w]}_km2"]/1000],axis=1).dropna(); x=x[[k[5:]>'01-05' for k in x.index]]; e=x.iloc[:,0]-x.iloc[:,1]; print(('ext','area')[w],n,'mean %.2f max %.2f'%(e.mean(),e.abs().max()))
 P
-timeout 2300 python3 ../scripts/masks.py --history; python3 ../scripts/masks.py
-python3 - <<'P'
-import tarfile,io,base64,json
-b=io.BytesIO(); t=tarfile.open(fileobj=b,mode='w:gz',compresslevel=9); t.add('masks/history'); t.add('masks/now.json'); t.add('../data/masks/index25.npz',arcname='index25.npz'); t.close(); json.dump(base64.b64encode(b.getvalue()).decode(),open('hist.json','w'))
-P
