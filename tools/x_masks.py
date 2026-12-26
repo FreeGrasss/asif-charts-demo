@@ -26,6 +26,7 @@ MASKS = np.load(Path(__file__).resolve().parent.parent / "data/masks/masks25.npz
 KEYS = [k for k in MASKS.files if k not in ("cell", "sea")]
 CELL = MASKS["cell"].astype(float)          # thousand km2
 SEAS = range(1, 15)
+BAD = ("1984-09-13", "1984-09-14", "1984-09-15")          # a million km2 too much in the climate record for three days; NSIDC, OSI SAF, Bremen and JAXA show nothing of it (found 26 Dec 2026)
 
 
 def get(url, name):
@@ -75,6 +76,17 @@ def history(only=None):
             f.write_text(json.dumps(old, separators=(",", ":")))
 
 
+def scrub():
+    """takes the bad days out of the history"""
+    for f in (OUT / "history").glob("*/*.json"):
+        h = json.loads(f.read_text()); hit = False
+        for d in BAD:
+            n = (dt.date(2000, int(d[5:7]), int(d[8:])) - dt.date(2000, 1, 1)).days
+            for q in "ea":
+                if h.get(d[:4], {}).get(q, [None] * 366)[n] is not None: h[d[:4]][q][n] = None; hit = True
+        if hit: f.write_text(json.dumps(h, separators=(",", ":")))
+
+
 def places(keep):
     """Today among all years since 1979, and the average of 2010-2019: per mask and sea, for extent and area: place, ties, years, average."""
     day = max(keep); n = (dt.date(2000, int(day[5:7]), int(day[8:])) - dt.date(2000, 1, 1)).days; place = {}          # today among all years, and the average of 2010-2019
@@ -112,7 +124,7 @@ def recent():
         except Exception as e:
             print(f"[masks] {d}: {e}")
     keep = {d: days[d] for d in sorted(days) if d >= first or d >= str(today - dt.timedelta(45))}
-    place = places(keep)
+    scrub(); place = places(keep)
     OUT.mkdir(exist_ok=True); f.write_text(json.dumps({"final": final, "place": place, "days": keep}, separators=(",", ":"))); print(f"[masks] {len(new)} new days, newest {max(keep)}, final to {final}")
 
 

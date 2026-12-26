@@ -199,32 +199,36 @@ def recent(src, all_=False):
 OSI = ["central_arctic", "canadian_archipelago", "beaufort_sea", "chukchi_sea", "bering_sea", "east_siberian_sea", "laptev_sea", "kara_sea", "barents_sea", "greenland_sea", "baffin_bay", "gulf_of_st_lawrence", "hudson_bay", "sea_of_okhotsk"]
 
 
-def osi():
-    """OSI SAF's own numbers per sea (regional.py saves them), with its own mask, in the form of the others."""
+OFFICIAL = {"osi": ("regional/regional_seas_osisaf.csv", "nsidc2023"), "nsi": ("regional/regional_seas_nsidc_5day_average.csv", "nsidc2007")}
+
+
+def official(src):
+    """The numbers per sea that OSI SAF and NSIDC publish themselves (regional.py saves them), each with its own mask, in the form of the others. NSIDC's are means of five days."""
+    file, mask = OFFICIAL[src]
     import csv
     years, days = {}, {}; start = str(min(dt.date(dt.date.today().year, 1, 1), dt.date.today() - dt.timedelta(45))); num = lambda v: None if v in ("", "nan") else round(float(v) / 1000)
-    with open("regional/regional_seas_osisaf.csv") as f:
+    with open(file) as f:
         for r in csv.DictReader(f):
             v = [num(r[f"{n}_{q}_km2"]) for n in OSI for q in ("extent", "area")]; d = r["date"]
             if sum(x or 0 for x in v[::2]) < 2000: continue                          # a day without a measurement stands there as 0
             for q in (0, 1):
                 y = years.setdefault(d[:4], {"e": [[None] * 366 for _ in SEAS], "a": [[None] * 366 for _ in SEAS]})
                 for i in range(14): y["ea"[q]][i][nth(d)] = v[2 * i + q]
-            if d >= start and None not in v: days[d] = {"nsidc2023": v}
+            if d >= start and None not in v: days[d] = {mask: v}
     day = max(days); n = nth(day); place = []
     for i in range(14):
         row = []
         for w, q in enumerate("ea"):
-            v = [years[y][q][i][n] for y in years if "1978" < y != day[:4] and years[y][q][i][n] is not None]; now = days[day]["nsidc2023"][2 * i + w]; row += [sum(x < now for x in v) + 1, sum(x == now for x in v), len(v) + 1, 0]
+            v = [years[y][q][i][n] for y in years if "1978" < y != day[:4] and years[y][q][i][n] is not None]; now = days[day][mask][2 * i + w]; row += [sum(x < now for x in v) + 1, sum(x == now for x in v), len(v) + 1, 0]
         place.append(row)
-    (OUT / "now-osi.json").write_text(json.dumps({"place": {"nsidc2023": place}, "days": days}, separators=(",", ":"))); print("[masks] osi: newest", day)
+    (OUT / f"now-{src}.json").write_text(json.dumps({"place": {mask: place}, "days": days}, separators=(",", ":"))); print(f"[masks] {src}: newest", day)
     return years
 
 
 def glance(src):
     """Lowest, highest and the average of the 2010s for every day of the year, all seas of a mask in one file. Written again only when it changes."""
-    own = osi() if src == "osi" else None
-    for k in ["nsidc2023"] if own else KEYS:
+    own = official(src) if src in OFFICIAL else None
+    for k in [OFFICIAL[src][1]] if own else KEYS:
         out, span = {}, None
         for q in "ea":
             rows = []
@@ -245,7 +249,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "--history": history(*a[1:]); recent(a[1], True); glance(a[1])
     else:
-        for s in ("cdr", "osi", "bremen", "masie"):
+        for s in ("nsi", "cdr", "osi", "bremen", "masie"):
             try:
                 if s in FIRST and not (OUT / s).exists(): continue                        # its history has not been counted yet
                 if s in FIRST: recent(s)
