@@ -444,4 +444,4 @@ def anom():
     if len(F) < 60: raise SystemExit("too few days")
     (D / "anom.json").write_text(json.dumps({"run": F[-1][0], "r": {"anom": R["anom"]}, "frames": F}, separators=(",", ":"))); print("sea temperature", len(have), "days,", len(F), "maps", F[0][1], F[-1][1], "Nino 3.4", [q[3] for q in F[::10]], F[-1][3], round(sum(f.stat().st_size for f in D.glob("*")) / 1e6, 1), "MB,", round(time.time() - t0), "s", flush=True)
 
-if __name__ == "__main__": {"weather": weather, "past": past, "air": air, "sea": sea, "anom": anom, "ecmwf": ecmwf, "gdps": gdps, "ukmo": ukmo}[sys.argv[1]]()
+if __name__ == "__main__": {"weather": weather, "past": past, "air": air, "sea": sea, "deep": deep, "anom": anom, "ecmwf": ecmwf, "gdps": gdps, "ukmo": ukmo}[sys.argv[1]]()
