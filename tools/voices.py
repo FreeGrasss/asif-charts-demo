@@ -4,7 +4,7 @@ T=["This is the Pacific, the largest ocean on Earth. All the land in the world w
 "Four hundred years ago, the fishermen of Peru saw something strange. In some years the water turned warm, and the fish were gone. It often happened around Christmas.",
 "So they called it El Niño: the little boy, the child of Christmas.",
 "And then, just before Christmas, the wind near Indonesia turned around."]
-for lang,vs in (('b',['bm_george','bf_emma','bm_fable']),('a',['af_heart','am_michael','af_bella'])):
+for lang,vs in (('a',['af_bella','af_nicole','af_sarah','af_aoede','af_kore','af_heart,af_bella']),):
     p=KPipeline(lang_code=lang,repo_id='hexgrad/Kokoro-82M')
     for v in vs:
         t=time.time(); out=[]
