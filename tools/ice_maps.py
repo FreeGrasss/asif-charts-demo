@@ -8,6 +8,7 @@
     maps/OSI SAF ice type.png        first-year and multi-year ice today
   EUMETSAT OSI SAF ice drift (62.5 km, measured over two days):
     maps/OSI SAF ice drift.png       where the ice is moving, and how fast
+The Arctic maps are painted on real land with the snow of the day (polar.py, since 26 December 2026), as .png, .webp and "... small.webp".
 Run from inside charts/. Writes maps/maps_status.json for the highlights.
 """
 import datetime as dt
@@ -25,6 +26,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from PIL import Image
+
+import polar
 
 OUT = Path("maps")
 CACHE = OUT / "cache"
@@ -115,17 +118,19 @@ def save(fig, name, credit, note=""):
     plt.close(fig)
 
 
+def on_map(c, conc, land):
+    """NSIDC's concentration on the grid of polar.py"""
+    return c.take(conc, -3850, 5850, 25, ~land & np.isfinite(conc))
+
+
 def nsidc_maps(status, hemi="north"):
     """Concentration today, 7-day change and the same date last year. hemi "south" makes the Antarctic set."""
     north = hemi == "north"
     place, prefix, key = ("Arctic", "NSIDC", "nsidc") if north else ("Antarctic", "Antarctic", "nsidc_south")
     day, (conc, land) = latest_nsidc(hemi)
-    credit = f"Data: NSIDC Sea Ice Index v4 (25 km), {'Northern' if north else 'Southern'} Hemisphere · Map: ASIF Charts"
     ext = np.nansum(conc >= 15) * 625 / 1e6
-    fig, ax = base_map(land, f"{place} sea ice concentration | {day:%d %b %Y}")
-    im = ax.imshow(np.where(conc >= 15, conc, np.nan), cmap=ICE, vmin=15, vmax=100, interpolation="nearest")
-    fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7).set_label("Ice concentration (%)", color=INK)
-    save(fig, f"{prefix} concentration.png", credit, "Dark blue: open water. Grey: land.")
+    C = polar.Canvas if north else polar.South; base = C(day); lay = on_map if north else (lambda c, v, l: c.take(v, -3950, 4350, 25, ~l & np.isfinite(v))); fine = lay(base, conc, land); full = "Ice: NSIDC Sea Ice Index v4 (25 km) · Land: NASA, NOAA" + (" · Snow: IMS" if north else "") + " · Map: ASIF Charts"
+    base.paint(fine >= 15, polar.rgb(polar.FULL, fine / 100)); base.done(OUT / f"{prefix} concentration", f"{place} sea ice concentration | {day:%d %b %Y}", full, "Less than 15% ice counts as open water", scale=(polar.FULL, 0, 100, [0, 25, 50, 75, 100], "% ice"))
 
     def diff_map(other, name, title, note):
         got = nsidc(other, hemi)
@@ -136,20 +141,15 @@ def nsidc_maps(status, hemi="north"):
         a, b = np.nan_to_num(conc), np.nan_to_num(c0)
         d = np.where((a >= 15) | (b >= 15), a - b, np.nan)
         d[land] = np.nan
-        fig, ax = base_map(land, title)
-        ax.imshow(np.where((a >= 15) & (np.abs(np.nan_to_num(d)) < 10), 1, np.nan),
-                  cmap=mcolors.ListedColormap(["#e8eef2"]), interpolation="nearest")
-        im = ax.imshow(np.where(np.abs(d) >= 10, d, np.nan), cmap="RdBu", vmin=-80, vmax=80, interpolation="nearest")
-        cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="both")
-        cb.set_label("Change in concentration (percentage points)", color=INK)
         gained = np.nansum((a >= 15) & (b < 15)) * 625 / 1e3
         lost = np.nansum((a < 15) & (b >= 15)) * 625 / 1e3
-        save(fig, name, credit, note.format(g=gained, l=lost))
+        c = C(day); u, v = fine, lay(c, c0, got[1]); w = u - v; ice = (np.nan_to_num(u) >= 15) | (np.nan_to_num(v) >= 15); c.paint(ice & (np.abs(np.nan_to_num(w)) < 10) & (np.nan_to_num(u) >= 15), polar.PALE); c.paint(ice & (np.abs(np.nan_to_num(w)) >= 10), polar.rgb(polar.CHANGE, w / 160 + .5))
+        c.done(OUT / name[:-4], title, full, note.format(g=gained, l=lost), scale=(polar.CHANGE, -80, 80, [-80, -40, 0, 40, 80], "points of concentration"))
         return round(gained), round(lost)
 
     wk = diff_map(day - dt.timedelta(days=7), f"{prefix} change 7 days.png",
                   f"{'Where the ice' if north else 'Antarctica: where the ice'} grew and retreated: {day - dt.timedelta(days=7):%d %b} to {day:%d %b %Y}",
-                  "Blue: more ice. Red: less ice. Light grey: little change.  New ice: +{g:,.0f}k km², lost: -{l:,.0f}k km²")
+                  "Blue: more ice. Red: less ice. White: little change.  New ice: +{g:,.0f}k km², lost: -{l:,.0f}k km²")
     ly = diff_map(day.replace(year=day.year - 1), f"{prefix} vs last year.png",
                   f"{place} sea ice on {day:%d %b %Y} compared with {day:%d %b} {day.year - 1}",
                   "Blue: more ice than a year ago. Red: less.  Ice now where there was none: {g:,.0f}k km², missing: {l:,.0f}k km²")
@@ -200,7 +200,6 @@ def type_areas(t):
 
 
 def osi_type_maps(status):
-    import matplotlib.patches as mpatches
     day = dt.date.today()
     got = None
     for _ in range(6):
@@ -218,21 +217,13 @@ def osi_type_maps(status):
     if ring.size:
         t = t.copy()
         t[lat > 88.2] = 3 if (ring == 3).mean() >= 0.5 else 2
-    land = ~np.isin(t, [1, 2, 3, 4])
-    # Zoom in on the Arctic Ocean, where the old ice is (10 km cells, the Pole in the middle).
-    r0, c0 = np.unravel_index(np.nanargmax(lat), lat.shape)
-    win = (slice(max(r0 - 300, 0), r0 + 330), slice(max(c0 - 280, 0), c0 + 280))
-    t, land = t[win], land[win]
-    fig, ax = base_map(land, f"First-year and multi-year sea ice | {day:%d %b %Y}")
-    cmap = mcolors.ListedColormap(["#7fb0dd", "#ffffff", "#cfdfee"])
-    shown = np.where(t == 2, 0, np.where(t == 3, 1, np.where(t == 4, 2, np.nan)))
-    ax.imshow(shown, cmap=cmap, vmin=-0.5, vmax=2.5, interpolation="nearest")
-    ax.legend(handles=[mpatches.Patch(fc="#ffffff", ec="#999", label=f"Multi-year ice: {ar['myi']:.2f} million km²"),
-                       mpatches.Patch(color="#7fb0dd", label=f"First-year ice: {ar['fyi']:.2f} million km²"),
-                       mpatches.Patch(color="#cfdfee", label="In between: the satellites can't tell")],
-              loc="lower left", fontsize=9, framealpha=.92)
-    save(fig, "OSI SAF ice type.png", "Data: EUMETSAT OSI SAF ice type (OSI-403), 10 km · Map: ASIF Charts",
-         "Multi-year ice survived at least one summer melt. The small gap at the Pole is coloured like the ice around it.")
+    r0, c0 = np.unravel_index(np.nanargmax(lat), lat.shape)          # the Pole; cells of 10 km, Greenland down
+    c = polar.Canvas(day); v = c.take(t, -(c0 + .5) * 10, (r0 + .5) * 10, 10, np.isin(t, [1, 2, 3, 4]), order=0, reach=150)
+    kinds = [("#ffffff", f"Multi-year ice: {ar['myi']:.2f} million km²"), ("#6fa9df", f"First-year ice: {ar['fyi']:.2f} million km²"), ("#b9d3ea", "The satellites can't tell")]
+    for k, (colour, _) in zip((3, 2, 4), kinds):
+        c.paint(v == k, [int(colour[i:i + 2], 16) for i in (1, 3, 5)])
+    c.done(OUT / "OSI SAF ice type", f"First-year and multi-year sea ice | {day:%d %b %Y}", "Ice: EUMETSAT OSI SAF ice type (OSI-403), 10 km · Land: NASA, NOAA · Snow: IMS · Map: ASIF Charts",
+           "Multi-year ice survived at least one summer. The gap at the Pole has the colour of the ice around it", box=polar.INNER, legend=kinds)
     # Year-to-year comparison left out on purpose: the ice type record changed algorithms over the
     # years, so a bar per year would compare different products. NSIDC ice age (Earthdata) does that job.
     status["osi_type"] = {"date": f"{day}", "myi_mkm2": round(ar["myi"], 3), "fyi_mkm2": round(ar["fyi"], 3)}
@@ -267,31 +258,20 @@ def osi_drift_map(status):
     if dr is None:
         raise RuntimeError("no OSI SAF drift file in the last 6 days")
     cc = osi_nc("conc", day)
-    fig, ax = plt.subplots(figsize=(8.6, 9))
-    ax.set_facecolor(OCEAN)
+    c = polar.Canvas(day)
     if cc is not None:
-        c = cc["ice_conc"].values.squeeze()
-        X, Y = np.meshgrid(cc["xc"].values, cc["yc"].values)
-        ax.pcolormesh(X, Y, np.where(np.isnan(c), 1, np.nan), cmap=mcolors.ListedColormap([LAND]), shading="auto", rasterized=True)
-        ax.pcolormesh(X, Y, np.where(c >= 15, c, np.nan), cmap=mcolors.ListedColormap(["#eef4f8"]), shading="auto", rasterized=True)
+        v = cc["ice_conc"].values.squeeze(); x, y = cc["xc"].values, cc["yc"].values
+        if y[0] < y[-1]: v, y = v[::-1], y[::-1]
+        c.paint(c.take(v, x[0] - (x[1] - x[0]) / 2, y[0] + (x[1] - x[0]) / 2, x[1] - x[0], np.isfinite(v), reach=150) >= 15, polar.PALE)
     dx, dy = dr["dX"].values.squeeze(), dr["dY"].values.squeeze()     # km over 48 hours, along the grid axes
     xs, ys = np.meshgrid(dr["xc"].values, dr["yc"].values)
     hours = 48.0
     speed = np.hypot(dx, dy) / hours * 24                              # km per day
     ok = np.isfinite(speed)
-    q = ax.quiver(xs[ok], ys[ok], dx[ok], dy[ok], speed[ok], cmap="YlOrRd", clim=(0, 25), angles="xy",
-                  scale_units="xy", scale=1 / 6, width=0.0025, headwidth=3.5)
-    lim_x = (cc["xc"].values.min(), cc["xc"].values.max()) if cc is not None else (xs.min(), xs.max())
-    lim_y = (cc["yc"].values.min(), cc["yc"].values.max()) if cc is not None else (ys.min(), ys.max())
-    ax.set_xlim(-3300, 3000); ax.set_ylim(-3600, 3300); ax.set_aspect("equal")
-    ax.set_xticks([]); ax.set_yticks([])
-    for sp in ax.spines.values():
-        sp.set_visible(False)
-    ax.set_title(f"Sea ice drift over two days, measured from space | to {day:%d %b %Y}", fontsize=12.5,
-                 fontweight="bold", color=INK, pad=10)
-    fig.colorbar(q, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="max").set_label("Drift speed (km per day)", color=INK)
-    save(fig, "OSI SAF ice drift.png", "Data: EUMETSAT OSI SAF low-resolution ice drift (OSI-405), 62.5 km · Map: ASIF Charts",
-         "Arrows show where the ice moved in 48 hours (arrow length x6). Pale: ice cover. Grey: land.")
+    heat = mcolors.LinearSegmentedColormap.from_list("drift", ["#8fb9d6", "#f2b134", "#ee6a2b", "#c3122b", "#5c0a2a"])      # slow ice almost disappears in the white, fast ice stands out
+    c.done(OUT / "OSI SAF ice drift", f"Sea ice drift over two days, measured from space | to {day:%d %b %Y}", "Drift: EUMETSAT OSI SAF (OSI-405), 62.5 km · Land: NASA, NOAA · Snow: IMS · Map: ASIF Charts",
+           "Arrows: where the ice went in 48 hours, six times as long", box=(-3300, 3000, -3600, 3300), scale=(heat, 0, 25, [0, 5, 10, 15, 20, 25], "km a day"),
+           more=lambda ax: ax.quiver(xs[ok], ys[ok], dx[ok], dy[ok], speed[ok], cmap=heat, clim=(0, 25), angles="xy", scale_units="xy", scale=1 / 6, width=0.0026, headwidth=3.6))
     status["osi_drift"] = {"date": f"{day}", "mean_speed_km_day": round(float(np.nanmean(speed)), 1),
                            "max_speed_km_day": round(float(np.nanmax(speed)), 1)}
 
@@ -301,8 +281,9 @@ def past_years(status):
     """The ice on this date in earlier years, side by side (the old ASIG 'concentration maps' pages)."""
     day, (conc, land) = latest_nsidc()
     years = [1980, 1990, 2000, 2007, 2012, 2016, 2020, day.year - 1, day.year]
-    fig, axes = plt.subplots(3, 3, figsize=(11, 14.6))
-    fig.subplots_adjust(left=.01, right=.99, top=.93, bottom=.035, wspace=.03, hspace=.09)
+    fig, axes = plt.subplots(3, 3, figsize=(15, 20.6))
+    fig.subplots_adjust(left=.008, right=.992, top=.945, bottom=.028, wspace=.025, hspace=.065)
+    box = (-3850, 3750, -4400, 5350); edge = on_map(polar.Canvas(day, snow=False), conc, land)
     shown = 0
     for ax, y in zip(axes.ravel(), years):
         frame(ax)
@@ -319,17 +300,17 @@ def past_years(status):
             ax.set_title(f"{y}: no data", fontsize=11, color=INK)
             continue
         c, l = got
-        ax.imshow(np.where(l, 1, np.nan), cmap=mcolors.ListedColormap([LAND]), interpolation="nearest")
-        ax.imshow(np.where(c >= 15, c, np.nan), cmap=ICE, vmin=15, vmax=100, interpolation="nearest")
-        ax.contour(conc >= 15, levels=[0.5], colors=[RED], linewidths=0.7)      # this year's ice edge, for comparison
+        m = polar.Canvas(day, snow=False); v = on_map(m, c, l); m.paint(v >= 15, polar.rgb(polar.FULL, v / 100)); cut = m.cut(box)
+        ax.imshow(m.picture()[cut], interpolation="antialiased")
+        ax.contour(np.where(m.sea, np.nan_to_num(edge), np.nan)[cut], levels=[15], colors=["#ff5a36"], linewidths=1.1)      # this year's ice edge, for comparison
         ext = np.nansum(c >= 15) * 625 / 1e6
-        ax.set_title(f"{d:%d %b %Y} · {ext:.1f} million km²", fontsize=11, fontweight="bold" if y == day.year else "normal", color=INK)
-        ax.set_ylim(430, 20)
+        ax.set_title(f"{d:%d %b %Y} · {ext:.1f} million km²", fontsize=15, fontweight="bold" if y == day.year else "normal", color=INK)
         shown += 1
-    fig.suptitle(f"The ice on {day:%d %B} through the years (red line: the ice edge in {day.year})", fontsize=13.5, fontweight="bold", color=INK)
-    fig.text(0.99, 0.008, "Data: NSIDC Sea Ice Index v4 (25 km), daily concentration · Extent counted on the grid, 15% and more · Map: ASIF Charts",
-             ha="right", fontsize=7.5, style="italic", color=INK)
-    fig.savefig(OUT / "NSIDC past years.png", dpi=140, bbox_inches="tight", facecolor="white")
+    fig.suptitle(f"The ice on {day:%d %B} through the years (red line: the ice edge in {day.year})", fontsize=19, fontweight="bold", color=INK, y=.982)
+    fig.text(0.99, 0.008, "Data: NSIDC Sea Ice Index v4 (25 km), daily concentration · Extent counted on the grid, 15% and more · Land (without its snow): NASA, NOAA · Map: ASIF Charts",
+             ha="right", fontsize=10.5, style="italic", color=INK)
+    b = io.BytesIO(); fig.savefig(b, dpi=130, facecolor="white"); big = Image.open(b).convert("RGB"); big.save(OUT / "NSIDC past years.webp", quality=88, method=6)
+    small = big.resize((1000, round(big.height * 1000 / big.width)), Image.LANCZOS); small.save(OUT / "NSIDC past years small.webp", quality=86, method=6); small.quantize(256).save(OUT / "NSIDC past years.png", optimize=True)
     plt.close(fig)
     status["past_years"] = {"date": f"{day}", "maps": shown}
 
@@ -360,19 +341,12 @@ def buoy_map(status):
     except Exception as e:
         print("  buoys not checked:", e)
     lat, lon, temp = map(np.array, zip(*rows))
-    # position on the NSIDC 25 km polar stereographic grid (true at 70°N, 45°W straight down)
-    r = 6371.0 * (1 + np.sin(np.deg2rad(70))) * np.tan(np.deg2rad(90 - lat) / 2)
-    a = np.deg2rad(lon + 45)
-    col, row = (r * np.sin(a) + 3850) / 25, (5850 + r * np.cos(a)) / 25
-    fig, ax = base_map(land, f"Drifting buoys in the Arctic | {day:%d %b %Y}")
-    ax.imshow(np.where(conc >= 15, 1, np.nan), cmap=mcolors.ListedColormap(["#e8eef2"]), interpolation="nearest")
-    cold = np.isfinite(temp) & (temp < 5) & (temp > -60)
-    ax.scatter(col[~cold], row[~cold], s=26, color="#8a8f98", edgecolor=INK, linewidth=.5, zorder=4)
-    sc = ax.scatter(col[cold], row[cold], c=temp[cold], cmap="RdYlBu_r", vmin=-40, vmax=0, s=42, edgecolor=INK, linewidth=.6, zorder=5)
-    ax.set_xlim(0, land.shape[1]); ax.set_ylim(land.shape[0], 0)
-    fig.colorbar(sc, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="both").set_label("Temperature the buoy reports (°C)", color=INK)
-    save(fig, "IABP buoys.png", "Data: International Arctic Buoy Programme (IABP), University of Washington · Ice: NSIDC · Map: ASIF Charts",
-         f"{len(lat)} buoys north of 60°N reporting in the last 3 days. Grey dots: no temperature. Pale: ice cover.")
+    x, y = polar.km(lat, lon); c = polar.Canvas(day); c.paint(on_map(c, conc, land) >= 15, polar.PALE); cold = np.isfinite(temp) & (temp < 5) & (temp > -60); warm = matplotlib.colormaps["RdYlBu_r"]
+    def dots(ax):
+        ax.scatter(x[~cold], y[~cold], s=42, color="#8a8f98", edgecolor=INK, linewidth=.7, zorder=4)
+        ax.scatter(x[cold], y[cold], c=temp[cold], cmap=warm, vmin=-40, vmax=0, s=78, edgecolor=INK, linewidth=.9, zorder=5)
+    c.done(OUT / "IABP buoys", f"Drifting buoys in the Arctic | {day:%d %b %Y}", "Buoys: IABP, University of Washington · Ice: NSIDC · Land: NASA, NOAA · Snow: IMS · Map: ASIF Charts",
+           f"{len(lat)} buoys north of 60°N in the last 3 days. Grey dots: no temperature", box=polar.INNER, scale=(warm, -40, 0, [-40, -30, -20, -10, 0], "°C at the buoy"), more=dots)
     status["buoys"] = {"date": f"{day}", "count": int(len(lat)),
                        "coldest": round(float(np.nanmin(temp[cold])), 1) if cold.any() else None}
 
