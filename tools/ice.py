@@ -3,6 +3,8 @@
   ice.py days    the ice of every day of the last three months, both poles: University of Bremen, AMSR2, 3.125 km, made 6.25 km here (ice/n20261225.webp, s...); the newest days also at full size (...h.webp)
   ice.py years   the ice on the same date in every year since 1979, and at the lowest and the highest point of every year: NSIDC Sea Ice Index (G02135), 25 km (ice/y/n_today_1979.webp ...)
   ice.py level   the height of the sea against normal, a year, a map every five days: see level()
+  ice.py drift   how the ice moves, from HYCOM: see drift()
+  ice.py warm    how the Earth warmed up since 1880: see warm()
 Every picture is one byte a point: 0 to 250 = 0 to 100% ice. The maps lie on the polar stereographic grid of NSIDC (true at 70 degrees, Hughes 1980 ellipsoid; "x0, y1, d, w, h" in ice.json: left and upper edge and size of a point in km).
 On land and at the Pole, where the satellite does not look, a map holds the value of the nearest sea: the page lays its own coast over it. A map that is there already is not made again (the cache of the workflow keeps the folder)."""
 import datetime as dt, json, re, sys, time
@@ -67,7 +69,12 @@ def years():
         if z is None: return None
         bad = z > 1000; land = np.isin(z, (2530, 2540)); hole = z == 2510; z = np.where(z == 2550, np.nan, z / 10); bad |= ~np.isfinite(z)
         if (bad & ~land & ~hole).mean() > .06: print("too much missing", name, t); return None
-        z = full(np.where(bad, 0, z), bad); Image.fromarray(np.clip(np.round(z * 2.5), 0, 250).astype(np.uint8)).save(f, lossless=True, method=6); j.write_text(f"{t:%Y-%m-%d}"); return j.read_text()
+        z = full(np.where(bad, 0, z), bad)
+        if hole.any():                                                  # the hole at the Pole (large until 1987): smoothly from the ice around it
+            g = ndimage.binary_dilation(hole, iterations=1); w = np.where(g, float(z[ndimage.binary_dilation(g, iterations=2) & ~g].mean()), z)
+            for _ in range(600): w = np.where(g, ndimage.uniform_filter(w, 3), z)
+            z = w
+        Image.fromarray(np.clip(np.round(z * 2.5), 0, 250).astype(np.uint8)).save(f, lossless=True, method=6); j.write_text(f"{t:%Y-%m-%d}"); return j.read_text()
     for p in ("north", "south"):
         H = p[0]; last = next(d for k in range(1, 12) if near(p, d := (now - dt.timedelta(days=k)).replace(hour=0), 0)[0] is not None)
         L = {}                                                          # the lowest and the highest day of every year, from NSIDC's own daily numbers
@@ -90,6 +97,25 @@ def years():
             if t: got.setdefault(H, {}).setdefault(k, []).append([y, t, n, day.get(t)])
         print(p, {k: len(v) for k, v in got[H].items()}, last, flush=True)
     G = {"n": {"x0": -3850, "y1": 5850, "w": 7600, "h": 11200}, "s": {"x0": -3950, "y1": 4350, "w": 7900, "h": 8300}}; state(years=got, gridy=G)
+
+def drift():
+    """How the ice moves, for the page that lets the measured ice travel (Freegrass, 27 December 2026: "the ice isn't moving with the wind"): the drift of the US Navy's model, from our own maps in asif-hycom, made small.
+    drift/n20261225.webp: cells of 72 km on the frame of hycom.py. Red to the right, green up, 0 to 255 = -90 to 90 km a day, smooth, and filled in a little beyond the edge of the ice"""
+    H = "https://freegrasss.github.io/asif-hycom/"; h = json.loads(fetch(H + "hycom.json")); L = D / "drift"; L.mkdir(exist_ok=True); out = {}
+    for p, k in (("n", "drift"), ("s", "S_drift")):
+        F = h["fields"][k]; want = sorted(set(F["days"])); last = h["now"]; first = (now - dt.timedelta(days=DAYS)).strftime("%Y-%m-%d"); want = [d for d in want if d >= first]
+        def one(d):
+            f = L / f"{p}{d.replace('-', '')}.webp"
+            if f.exists() and d < last and d not in h.get("redo", []): return d
+            try: a = np.asarray(Image.open(BytesIO(fetch(f"{H}{d}/{k}.webp", tries=2))).convert("RGB")).astype(np.float32)
+            except Exception as e: print("left out", p, d, repr(e)[:120]); return d if f.exists() else None
+            n = a.shape[0] // 20; ok = (a[..., 2] > 200).astype(np.float32); lo, hi = F["lo"], F["hi"]; box = lambda q: q[:n * 20, :n * 20].reshape(n, 20, n, 20).mean((1, 3)); w = box(ok); v = [box(np.where(ok > 0, (a[..., c] - 2) / 253 * (hi - lo) + lo, 0)) for c in (0, 1)]
+            g = lambda q, r: ndimage.gaussian_filter(q, r); near = g(w, .7); far = g(w, 2.5); m = np.clip(near / .3, 0, 1); r = [np.where(near > .02, g(q, .7) / np.maximum(near, .02), 0) * m + np.where(far > .004, g(q, 2.5) / np.maximum(far, .004), 0) * (1 - m) * np.clip(far / .05, 0, 1) for q in v]
+            Image.fromarray(np.dstack([np.clip(np.round((q + 90) / 180 * 254), 0, 254) for q in r] + [r[0] * 0]).astype(np.uint8)).save(f, lossless=True, method=6); return d
+        with ThreadPoolExecutor(3) as pool: out[p] = [d.replace("-", "") for d in pool.map(one, want) if d]
+        for f in L.glob(f"{p}*.webp"):
+            if f.stem[1:] not in out[p]: f.unlink()
+    state(drift=out, driftframe={"n": h["frames"][""], "s": h["frames"]["S_"]}); print("drift", {p: [len(v), v[0], v[-1]] for p, v in out.items()}, round(sum(f.stat().st_size for f in L.glob("*")) / 1e6, 2), "MB", flush=True)
 
 def level():
     """The height of the sea against normal (asked for on the forum, 26 December 2026): NOAA CoastWatch, from the radar satellites, near real time, half a degree here, a map every five days for a year.
@@ -141,5 +167,8 @@ def warm():
     state(warm={"frames": F, "r": [-6, 6, 1]}); print("warming", len(F), F[0], F[-2:], a.shape, flush=True)
 
 if __name__ == "__main__":
-    for a in sys.argv[1:]:
-        t0 = time.time(); {"days": days, "years": years, "level": level, "warm": warm}[a](); print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
+    for a in sys.argv[1:]:                                              # what fails keeps its last maps: the folder comes from the cache of the workflow
+        t0 = time.time()
+        try: {"days": days, "years": years, "level": level, "warm": warm, "drift": drift}[a]()
+        except (Exception, SystemExit) as e: print("FAILED", a, repr(e)[:300], flush=True)
+        print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
