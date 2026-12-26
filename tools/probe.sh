@@ -3,7 +3,7 @@ mkdir -p ../data/masks ../scripts; cp ../tools/masks25.npz ../data/masks/; cp ..
 python3 - <<'P'
 import sys,netCDF4,numpy as np,datetime as dt,subprocess; sys.path.insert(0,'../scripts')
 import masks_more as mm
-t=mm.get('https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv','m.csv').read_text().split('\n'); print(t[1][:600]); own={l.split(',')[0].strip():[float(x) for x in l.split(',')[1:] if x.strip()] for l in t[2:] if l[:1]=='2'}
+t=mm.get('https://noaadata.apps.nsidc.org/NOAA/G02186/masie_4km_allyears_extent_sqkm.csv','m.csv').read_text().split('\n'); print(t[1][:600]); own={l.split(',')[0].strip():[float(x) for x in l.split(',')[1:] if x.strip()] for l in t[2:] if l.strip()[:1]=='2'}
 print(len(own),min(own),max(own))
 E=.081816153
 for y,ks in ((2026,(20,120,200,300,357)),(2012,(80,262)),(2008,(100,))):
