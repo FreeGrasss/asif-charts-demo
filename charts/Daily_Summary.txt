@@ -1,0 +1,15 @@
+[b]Arctic sea ice, 25 December 2026[/b]
+
+JAXA extent: [b]11.30 million km²[/b] (+24,000 in a day), lowest for the date
+NSIDC extent: [b]11.87 million km²[/b] (+131,000 in a day, 24 December), third lowest for the date
+NSIDC area: [b]9.94 million km²[/b] (+27,000 in a day, 5-day average, 24 December), lowest for the date
+OSI SAF extent: [b]11.79 million km²[/b] (-98,000 in a day), lowest for the date
+OSI SAF area: [b]10.38 million km²[/b] (-38,000 in a day), lowest for the date
+
+Special on this day: The ice shrank by 98,000 km² in one day, in the middle of the freezing season. (OSI SAF extent)
+
+In the last week most ice was gained in Hudson Bay (267,000 km²) and the Bering Sea (148,000 km²). It shrank in the Kara Sea (41,000 km²). Compared with the 2010s most is missing in Hudson Bay: 320,000 km².
+
+The freezing season is 12 days behind the average of the 2010s.
+
+[url=https://asif-charts.github.io/charts.html#season]All charts, tables and the full report[/url]

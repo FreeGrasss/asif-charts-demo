@@ -1,0 +1,52 @@
+{
+ "north_atlantic": {
+  "date": "2026-12-09",
+  "sst": 22.09,
+  "anomaly": 0.97,
+  "rank_warm": 1,
+  "years": 46
+ },
+ "enso": {
+  "oni": 2.73,
+  "oni_season": "2026-10",
+  "phase": "very strong El Ni\u00f1o",
+  "nino34_week": "2026-12-16",
+  "nino34": 3.6,
+  "roni": 2.15,
+  "roni_season": "2026-10"
+ },
+ "enso_event": {
+  "peak_so_far": 2.15,
+  "stronger_since_1950": 3,
+  "stronger_years": [
+   1982,
+   1997,
+   2015
+  ],
+  "stronger_oni": 0,
+  "same_months": {
+   "place": 2,
+   "ahead": [
+    1997
+   ],
+   "years": 77
+  },
+  "same_months_oni": {
+   "place": 1,
+   "ahead": [],
+   "years": 77
+  },
+  "weekly_record": true
+ },
+ "enso_wind": {
+  "month": "2026-11",
+  "trade": -8.4,
+  "olr_month": "2026-11",
+  "olr": -20.0
+ },
+ "enso_more": {
+  "heat": 1.67,
+  "soi": -1.1,
+  "mei": 2.63
+ }
+}

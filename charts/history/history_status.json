@@ -1,0 +1,37 @@
+{
+ "co2_now": 427.4,
+ "co2_year": 2025,
+ "co2_ice_max": 298.6,
+ "cet": {
+  "year": 2025,
+  "value": 11.23,
+  "rank_warm": 1,
+  "years": 367
+ },
+ "sea_ice_march": {
+  "year": 2026,
+  "extent": 14.64,
+  "before_1950": 16.29,
+  "lowest_before_1979": 15.42
+ },
+ "sea_ice_september": {
+  "year": 2026,
+  "extent": 5.08,
+  "before_1950": 8.86,
+  "lowest_before_1979": 6.69
+ },
+ "holocene_max": 0.54,
+ "pages2k_warmest_before_1850": -0.06,
+ "running": {
+  "year": 2026,
+  "months": 10,
+  "through": "2026-10",
+  "t": 1.15,
+  "pre": 1.51
+ },
+ "latest_year": 2025,
+ "latest": 1.43,
+ "warmest_year": 2024,
+ "warmest": 1.55,
+ "ten_year": 1.29
+}

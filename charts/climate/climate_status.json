@@ -1,0 +1,18 @@
+{
+ "co2": {
+  "date": "2026-12-25",
+  "daily": 431.74,
+  "month": "2026-11",
+  "monthly": 429.18,
+  "growth_year": 2025,
+  "growth": 2.74,
+  "growth_rank": 5
+ },
+ "global_temp": {
+  "date": "2026-12-20",
+  "value": 13.35,
+  "anomaly": 0.74,
+  "rank_warm": 1,
+  "years": 48
+ }
+}

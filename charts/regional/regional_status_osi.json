@@ -1,0 +1,254 @@
+[
+ {
+  "id": "Baffin",
+  "name": "Baffin Bay",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.83,
+   "rank": 8,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.671,
+   "rank": 6,
+   "years": 48
+  }
+ },
+ {
+  "id": "Barents",
+  "name": "Barents Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.17,
+   "rank": 2,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.083,
+   "rank": 2,
+   "years": 48
+  }
+ },
+ {
+  "id": "Beaufort",
+  "name": "Beaufort Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.684,
+   "rank": null,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.664,
+   "rank": 17,
+   "years": 48
+  }
+ },
+ {
+  "id": "Bering",
+  "name": "Bering Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.397,
+   "rank": 30,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.265,
+   "rank": 30,
+   "years": 48
+  }
+ },
+ {
+  "id": "CanadianArchipelago",
+  "name": "Canadian Archipelago",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.808,
+   "rank": null,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.758,
+   "rank": 1,
+   "years": 48
+  }
+ },
+ {
+  "id": "Central-Arctic",
+  "name": "Central Arctic",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 4.478,
+   "rank": 4,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 4.294,
+   "rank": 5,
+   "years": 48
+  }
+ },
+ {
+  "id": "Chukchi",
+  "name": "Chukchi Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.754,
+   "rank": 4,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.713,
+   "rank": 9,
+   "years": 48
+  }
+ },
+ {
+  "id": "East-Siberian",
+  "name": "East Siberian Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.714,
+   "rank": null,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.703,
+   "rank": 14,
+   "years": 48
+  }
+ },
+ {
+  "id": "Greenland",
+  "name": "Greenland Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.512,
+   "rank": 7,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.362,
+   "rank": 2,
+   "years": 48
+  }
+ },
+ {
+  "id": "St-Lawrence",
+  "name": "Gulf of St Lawrence",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.072,
+   "rank": 42,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.025,
+   "rank": 37,
+   "years": 48
+  }
+ },
+ {
+  "id": "Hudson",
+  "name": "Hudson Bay",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.756,
+   "rank": 1,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.553,
+   "rank": 1,
+   "years": 48
+  }
+ },
+ {
+  "id": "Kara",
+  "name": "Kara Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.617,
+   "rank": 1,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.48,
+   "rank": 1,
+   "years": 48
+  }
+ },
+ {
+  "id": "Laptev",
+  "name": "Laptev Sea",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.505,
+   "rank": null,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.479,
+   "rank": 6,
+   "years": 48
+  }
+ },
+ {
+  "id": "Okhotsk",
+  "name": "Sea of Okhotsk",
+  "extent": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.443,
+   "rank": 33,
+   "years": 48
+  },
+  "area": {
+   "year": 2026,
+   "date": "25 Dec",
+   "value": 0.281,
+   "rank": 34,
+   "years": 48
+  }
+ }
+]

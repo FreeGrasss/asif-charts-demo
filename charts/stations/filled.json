@@ -1,0 +1,416 @@
+{
+ "CYLT": {
+  "asked": "2026-12-21",
+  "days": 362,
+  "id": "CAMU0019939",
+  "name": "Alert Nwt"
+ },
+ "CWEU": {
+  "asked": "2026-12-21",
+  "days": 362,
+  "id": "CAN02401203",
+  "name": "Eureka A"
+ },
+ "ENSB": {
+  "asked": "2026-12-21",
+  "days": 42,
+  "id": "SVI0000ENSB",
+  "name": "Longyear"
+ },
+ "BGTL": {
+  "asked": "2026-12-21",
+  "days": 7,
+  "id": "GLW00017605",
+  "name": "Pituffik"
+ },
+ "CYRB": {
+  "asked": "2026-12-21",
+  "days": 357,
+  "id": "CAN02403498",
+  "name": "Resolute Bay A"
+ },
+ "PABR": {
+  "asked": "2026-12-21",
+  "days": 15,
+  "id": "USW00027516",
+  "name": "Tqiavik Formerly Barrow 4 E"
+ },
+ "PASC": {
+  "asked": "2026-12-21",
+  "days": 5,
+  "id": "USW00027406",
+  "name": "Deadhorse"
+ },
+ "ENTC": {
+  "asked": "2026-12-21",
+  "days": 37,
+  "id": "NOM00001026",
+  "name": "Tromso"
+ },
+ "UOOO": {
+  "asked": "2026-12-21",
+  "days": 357,
+  "id": "RSI0000UOOO",
+  "name": "Alykel"
+ },
+ "BGJN": {
+  "asked": "2026-12-21",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "CYCB": {
+  "asked": "2026-12-21",
+  "days": 350,
+  "id": "CAN02400601",
+  "name": "Cambridge Bay A"
+ },
+ "ULMM": {
+  "asked": "2026-12-21",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "BGSF": {
+  "asked": "2026-12-21",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "PAOT": {
+  "asked": "2026-12-21",
+  "days": 5,
+  "id": "USW00026616",
+  "name": "Kotzebue Ap"
+ },
+ "USDD": {
+  "asked": "2026-12-21",
+  "days": 357,
+  "id": "RSI0000USDD",
+  "name": "Salekhard"
+ },
+ "BIAR": {
+  "asked": "2026-12-21",
+  "days": 341,
+  "id": "ICM00004167",
+  "name": "Modruvellir"
+ },
+ "BGKK": {
+  "asked": "2026-12-21",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "UHMA": {
+  "asked": "2026-12-21",
+  "days": 357,
+  "id": "RSI0000UHMA",
+  "name": "Ugolny"
+ },
+ "PAOM": {
+  "asked": "2026-12-21",
+  "days": 5,
+  "id": "USW00026617",
+  "name": "Nome Ap"
+ },
+ "BGGH": {
+  "asked": "2026-12-21",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "CYFB": {
+  "asked": "2026-12-21",
+  "days": 362,
+  "id": "CAN02402592",
+  "name": "Iqaluit Climate"
+ },
+ "UERR": {
+  "asked": "2026-12-21",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "NZSP": {
+  "asked": "2026-12-21",
+  "days": 342,
+  "id": "AYU089009-1",
+  "name": "Amundsen-Scott"
+ },
+ "NZCM": {
+  "asked": "2026-12-21",
+  "days": 11,
+  "id": "AYW00087601",
+  "name": "Mcmurdo Sound Naf"
+ },
+ "SAWB": {
+  "asked": "2026-12-21",
+  "days": 14,
+  "id": "AYI0000SAWB",
+  "name": "Base Marambio"
+ },
+ "SCRM": {
+  "asked": "2026-12-21",
+  "days": 338,
+  "id": "AYM00089050",
+  "name": "Bellingshausen Aws"
+ },
+ "W20046": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W20087": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W20069": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W20292": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W21432": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "RSM00021432",
+  "name": "Ostrov Kotel'Nyj"
+ },
+ "W01028": {
+  "asked": "2026-12-25",
+  "days": 36,
+  "id": "NOI0000ENBJ",
+  "name": "Bjornoya Island"
+ },
+ "W20674": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W20744": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W21824": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W21982": {
+  "asked": "2026-12-22",
+  "days": 0,
+  "id": "",
+  "name": ""
+ },
+ "W01001": {
+  "asked": "2026-12-25",
+  "days": 40,
+  "id": "NOI0000ENJA",
+  "name": "Jan Mayen(Nor-Navy)"
+ },
+ "W89571": {
+  "asked": "2026-12-25",
+  "days": 8,
+  "id": "AYU089571-1",
+  "name": "Davis"
+ },
+ "W89592": {
+  "asked": "2026-12-25",
+  "days": 11,
+  "id": "AYU089592-1",
+  "name": "Mirny"
+ },
+ "W89611": {
+  "asked": "2026-12-25",
+  "days": 8,
+  "id": "AYU089611-2",
+  "name": "Caser"
+ },
+ "W89002": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "AYM00089002",
+  "name": "Neumayer"
+ },
+ "W89606": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "AYU089606-1",
+  "name": "Vostok"
+ },
+ "W88968": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "ARM00088968",
+  "name": "Base Orcadas"
+ },
+ "W89054": {
+  "asked": "2026-12-25",
+  "days": 52,
+  "id": "AYM00089054",
+  "name": "Dinamet-Uruguay"
+ },
+ "W89251": {
+  "asked": "2026-12-25",
+  "days": 25,
+  "id": "AYM00089251",
+  "name": "King Sejong"
+ },
+ "W89053": {
+  "asked": "2026-12-25",
+  "days": 16,
+  "id": "AYM00089053",
+  "name": "Base Carlini"
+ },
+ "W89057": {
+  "asked": "2026-12-25",
+  "days": 8,
+  "id": "AYM00089057",
+  "name": "Base Arturo Prat"
+ },
+ "W89059": {
+  "asked": "2026-12-25",
+  "days": 4,
+  "id": "AYM00089059",
+  "name": "Base Bernardo O'Higgins"
+ },
+ "W88963": {
+  "asked": "2026-12-25",
+  "days": 21,
+  "id": "AYM00088963",
+  "name": "Base Esperanza"
+ },
+ "W89063": {
+  "asked": "2026-12-25",
+  "days": 8,
+  "id": "AYM00089063",
+  "name": "Vernadsky"
+ },
+ "W89642": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "AYU089642-1",
+  "name": "Dumontd'Urville"
+ },
+ "W89564": {
+  "asked": "2026-12-25",
+  "days": 8,
+  "id": "AYU089564-1",
+  "name": "Mawson"
+ },
+ "W89542": {
+  "asked": "2026-12-25",
+  "days": 321,
+  "id": "AYU089542-1",
+  "name": "Molodezhnaya"
+ },
+ "W89066": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "AYM00089066",
+  "name": "Base San Martin"
+ },
+ "W89532": {
+  "asked": "2026-12-25",
+  "days": 13,
+  "id": "AYU089532-1",
+  "name": "Syowa"
+ },
+ "W89573": {
+  "asked": "2026-12-25",
+  "days": 23,
+  "id": "AYM00089573",
+  "name": "Zhongshan"
+ },
+ "W89574": {
+  "asked": "2026-12-25",
+  "days": 24,
+  "id": "AYM00089574",
+  "name": "Progress"
+ },
+ "W89575": {
+  "asked": "2026-12-25",
+  "days": 101,
+  "id": "AYM00089575",
+  "name": "Druzhnaja-4"
+ },
+ "W89514": {
+  "asked": "2026-12-25",
+  "days": 68,
+  "id": "AYM00089514",
+  "name": "Maitri"
+ },
+ "W89512": {
+  "asked": "2026-12-25",
+  "days": 26,
+  "id": "AYU089512-1",
+  "name": "Novolazarevskaya"
+ },
+ "W89004": {
+  "asked": "2026-12-25",
+  "days": 40,
+  "id": "AYM00089004",
+  "name": "S.A.N.A.E. Aws"
+ },
+ "W89504": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "AYM00089504",
+  "name": "Troll In Antarktis"
+ },
+ "W89662": {
+  "asked": "2026-12-25",
+  "days": 230,
+  "id": "AYM00089662",
+  "name": "Base Baia Terra Nova"
+ },
+ "W89828": {
+  "asked": "2026-12-25",
+  "days": 12,
+  "id": "AYU089828-1",
+  "name": "Domecii"
+ },
+ "W89022": {
+  "asked": "2026-12-25",
+  "days": 6,
+  "id": "AYU089020-1",
+  "name": "Bruntaws"
+ },
+ "W89734": {
+  "asked": "2026-12-25",
+  "days": 13,
+  "id": "AYM00089734",
+  "name": "Dome Fuji"
+ },
+ "W89034": {
+  "asked": "2026-12-25",
+  "days": 21,
+  "id": "AYM00089034",
+  "name": "Base Belgrano Ii"
+ },
+ "W89050": {
+  "asked": "2026-12-25",
+  "days": 21,
+  "id": "AYM00089050",
+  "name": "Bellingshausen Aws"
+ },
+ "W89058": {
+  "asked": "2026-12-25",
+  "days": 33,
+  "id": "AYM00089058",
+  "name": "Great Wall"
+ }
+}

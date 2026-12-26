@@ -1,0 +1,41 @@
+{
+ "ch4": {
+  "month": "2026-08",
+  "value": 1933.73,
+  "unit": "ppb",
+  "growth_year": 2025,
+  "growth": 4.11,
+  "growth_rank": 31,
+  "years": 42
+ },
+ "n2o": {
+  "month": "2026-08",
+  "value": 340.03,
+  "unit": "ppb",
+  "growth_year": 2025,
+  "growth": 1.23,
+  "growth_rank": 4,
+  "years": 25
+ },
+ "sf6": {
+  "month": "2026-08",
+  "value": 12.78,
+  "unit": "ppt",
+  "growth_year": 2025,
+  "growth": 0.49,
+  "growth_rank": 1,
+  "years": 28
+ },
+ "arctic": {
+  "co2": {
+   "station": "Utqiagvik",
+   "month": "2025-12",
+   "value": 433.3
+  },
+  "ch4": {
+   "station": "Utqiagvik",
+   "month": "2025-12",
+   "value": 2038.6
+  }
+ }
+}

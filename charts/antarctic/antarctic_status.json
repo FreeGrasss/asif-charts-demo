@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-24",
+ "value": 6.745,
+ "rank_low": 4,
+ "years": 47,
+ "anomaly": -1.87,
+ "change_7_days": -1.65,
+ "last_min": {
+  "year": 2026,
+  "value": 2.58,
+  "rank_low": 16
+ },
+ "last_max": {
+  "year": 2026,
+  "value": 17.59,
+  "rank_low": 3
+ },
+ "record_min": {
+  "year": 2023,
+  "value": 1.85
+ },
+ "area": {
+  "date": "2026-12-25",
+  "value": 4.604,
+  "rank_low": 5,
+  "years": 47
+ },
+ "maps": {
+  "date": "2026-12-24",
+  "extent_mkm2": 6.81,
+  "week_gained_kkm2": 88,
+  "week_lost_kkm2": 1792,
+  "vs_last_year_more_kkm2": 1539,
+  "vs_last_year_less_kkm2": 2172
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "nsidc_greenland": {
+  "name": "NSIDC Greenland Today melt maps",
+  "url": "https://nsidc.org/greenland-today/images/greenland_daily_melt.png",
+  "max_age_days": 4,
+  "last": "2025-10-03",
+  "age_days": 448.8,
+  "stale": true,
+  "stale_since": "2025-10-03"
+ },
+ "bremen_smos": {
+  "name": "University of Bremen SMOS thin ice map",
+  "url": "https://data.seaice.uni-bremen.de/smos/curent_SIT.png",
+  "max_age_days": 4,
+  "last": "2026-12-26",
+  "age_days": 0.5,
+  "stale": false
+ },
+ "bremen": {
+  "name": "University of Bremen AMSR2 maps",
+  "url": "https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png",
+  "max_age_days": 4,
+  "last": "2026-12-26",
+  "age_days": 0.5,
+  "stale": false
+ },
+ "cpc_ao": {
+  "name": "NOAA CPC Arctic Oscillation graphs",
+  "url": "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.obs.gif",
+  "max_age_days": 5,
+  "last": "2022-03-03",
+  "age_days": 1759.2,
+  "stale": true,
+  "stale_since": "2022-03-03"
+ },
+ "seaice_de": {
+  "name": "seaice.de AMSR2 leads animation",
+  "url": "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif",
+  "max_age_days": 4,
+  "last": "2026-12-26",
+  "age_days": 0.0,
+  "stale": false
+ },
+ "piomas": {
+  "name": "PIOMAS ice volume",
+  "url": null,
+  "max_age_days": 45,
+  "last": "2026-02-28",
+  "age_days": 301.7,
+  "stale": true,
+  "stale_since": "2026-02-28"
+ },
+ "cs2smos": {
+  "name": "CryoSat-2 and SMOS ice thickness (AWI)",
+  "url": null,
+  "max_age_days": 12,
+  "last": "2026-12-21",
+  "age_days": 5.7,
+  "stale": false
+ },
+ "dmi_80n": {
+  "name": "DMI temperature north of 80°N",
+  "url": null,
+  "max_age_days": 20,
+  "last": "2026-12-07",
+  "age_days": 19.7,
+  "stale": false
+ },
+ "hycom": {
+  "name": "US Navy HYCOM/CICE ice model",
+  "url": null,
+  "max_age_days": 4,
+  "last": "2026-12-25",
+  "age_days": 1.7,
+  "stale": false
+ },
+ "greenland_dmi": {
+  "name": "DMI Polar Portal Greenland",
+  "url": null,
+  "max_age_days": 4,
+  "last": "2026-12-25",
+  "age_days": 1.7,
+  "stale": false
+ },
+ "ascat": {
+  "name": "NOAA ASCAT radar images",
+  "url": null,
+  "max_age_days": 5,
+  "last": "2026-12-24",
+  "age_days": 2.7,
+  "stale": false
+ },
+ "co2": {
+  "name": "NOAA Mauna Loa CO2",
+  "url": null,
+  "max_age_days": 10,
+  "last": "2026-12-25",
+  "age_days": 1.7,
+  "stale": false
+ },
+ "tara_buoys": {
+  "name": "Tara Polar Station buoys",
+  "url": null,
+  "max_age_days": 4,
+  "last": "2026-12-23",
+  "stale": false,
+  "note": "not reached at the last check",
+  "age_days": 3.7
+ }
+}

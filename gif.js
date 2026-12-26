@@ -1,0 +1,23 @@
+// Makes a GIF in the page, for globe.js and hycom.js: 256 colours chosen from a few of its own pictures (median cut), then the usual LZW.
+// flat: true keeps the first of the sure colours without the light pattern (a plain background)
+// makeGif({ W, H, n, pic: async i => the pixels (RGBA), wait: i => hundredths of a second, taste: [some pictures], still: true to leave out what did not change, sure: [colours that always get a place], said: part => {} }) gives a Blob
+(() => {
+  // colours are counted in steps of 4 (64 a channel): in steps of 8 a smooth map gets bands. n: a list of keys with their counts
+  const KEY = (r, g, b) => (r >> 2) << 12 | (g >> 2) << 6 | b >> 2;
+  const colours = (data, most) => { const n = new Uint32Array(262144); for (const d of data) for (let i = 0; i < d.length; i += 4) n[KEY(d[i], d[i + 1], d[i + 2])]++; const start = []; for (let k = 0; k < n.length; k++) if (n[k]) start.push([(k >> 12) * 4 + 2, (k >> 6 & 63) * 4 + 2, (k & 63) * 4 + 2, Math.sqrt(n[k])]);
+    const rate = b => { let v = 0, s = 0, sum = 0; for (const q of b) sum += q[3]; for (let j = 0; j < 3; j++) { let a = 255, z = 0; for (const q of b) { if (q[j] < a) a = q[j]; if (q[j] > z) z = q[j]; } if (z - a > v) { v = z - a; s = j; } } return Object.assign(b, { s, v: v * Math.sqrt(sum), sum }); }, box = [rate(start)];
+    while (box.length < most) { let m = 0; for (let i = 1; i < box.length; i++) if (box[i].v > box[m].v) m = i; const b = box[m]; if (b.length < 2 || !b.v) break; b.sort((p, q) => p[b.s] - q[b.s]); let a = 0, k = 0; while (k < b.length - 2 && (a += b[k][3]) < b.sum / 2) k++; box.splice(m, 1, rate(b.slice(0, k + 1)), rate(b.slice(k + 1))); }
+    const pal = box.map(b => [0, 1, 2].map(j => Math.round(b.reduce((a, q) => a + q[j] * q[3], 0) / b.sum))); while (pal.length < 256) pal.push([0, 0, 0]); return pal; };
+  // a light pattern that stands still (4 by 4): it hides the last steps between two colours
+  const DOT = Int8Array.from([0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], v => Math.round((v - 7.5) * .5));
+  const lzw = (px8, out) => { let size = 9, next = 258, bits = 0, n = 0, block = []; const T2 = new Int32Array(5003).fill(-1), V = new Uint16Array(5003), emit = c => { bits |= c << n; n += size; while (n >= 8) { block.push(bits & 255); bits >>>= 8; n -= 8; if (block.length === 255) { out.push(255, ...block); block = []; } } }; out.push(8); emit(256); let cur = px8[0]; for (let i = 1; i < px8.length; i++) { const k = px8[i], key = cur << 8 | k; let h = (key * 2654435761 >>> 0) % 5003; while (T2[h] !== -1 && T2[h] !== key) h = (h + 1) % 5003; if (T2[h] === key) { cur = V[h]; continue; } emit(cur); if (next < 4096) { T2[h] = key; V[h] = next++; if (next > (1 << size) && size < 12) size++; } else { emit(256); T2.fill(-1); size = 9; next = 258; } cur = k; } emit(cur); emit(257); if (n) block.push(bits & 255); if (block.length) out.push(block.length, ...block); out.push(0); };
+  window.makeGif = async o => {
+    const { W, H, n } = o, out = [], parts = [], w16 = v => out.push(v & 255, v >> 8), most = o.still ? 255 : 256, pal = [...(o.sure || []), ...colours(o.taste, most - (o.sure || []).length)].slice(0, 256), near = new Int16Array(262144).fill(-1); let last = null;
+    for (const c of "GIF89a") out.push(c.charCodeAt(0)); w16(W); w16(H); out.push(247, 0, 0); for (const c of pal) out.push(...c); out.push(33, 255, 11, ...[..."NETSCAPE2.0"].map(c => c.charCodeAt(0)), 3, 1, 0, 0, 0);
+    for (let i = 0; i < n; i++) { const d = await o.pic(i), q = new Uint8Array(W * H);
+      for (let y = 0, j = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, j++, p += 4) { if (o.flat) { const u = o.sure[0]; if (d[p] === u[0] && d[p + 1] === u[1] && d[p + 2] === u[2]) { q[j] = 0; continue; } } const e0 = DOT[(y & 3) << 2 | x & 3], c = v => v < 0 ? 0 : v > 255 ? 255 : v, r = c(d[p] + e0), g = c(d[p + 1] + e0), b = c(d[p + 2] + e0), k = KEY(r, g, b); let v = near[k]; if (v < 0) { let best = 1e9; for (let z = 0; z < most; z++) { const e = (pal[z][0] - r) ** 2 + 1.5 * (pal[z][1] - g) ** 2 + (pal[z][2] - b) ** 2; if (e < best) { best = e; v = z; } } near[k] = v; } q[j] = v; }
+      const now = q.slice(); if (o.still && last) for (let j = 0; j < q.length; j++) if (q[j] === last[j]) q[j] = 255;
+      out.push(33, 249, 4, o.still ? last ? 5 : 4 : 4); last = now; w16(o.wait(i)); out.push(o.still ? 255 : 0, 0, 44); w16(0); w16(0); w16(W); w16(H); out.push(0); lzw(q, out); parts.push(new Uint8Array(out)); out.length = 0; o.said?.((i + 1) / n); await new Promise(r => setTimeout(r)); }
+    parts.push(new Uint8Array([59])); return new Blob(parts, { type: "image/gif" });
+  };
+})();

@@ -1,0 +1,1457 @@
+{
+ "groups": [
+  {
+   "title": "Sea ice extent and area",
+   "files": [
+    {
+     "name": "Arctic, all sources side by side",
+     "what": "Extent and area per day in km²: JAXA, NSIDC and OSI SAF. NSIDC's area is a 5-day trailing average: that is how NSIDC gives it in the file it comes from. It is the sum of NSIDC's 14 seas plus the hole around the Pole that the satellites cannot see (1.19 million km² to 20 August 1987, 310,770 km² to 2007, 29,234 km² to 2024, 63,779 km² since).",
+     "sources": [
+      [
+       "JAXA",
+       "https://ads.nipr.ac.jp/vishop/"
+      ],
+      [
+       "NSIDC",
+       "https://nsidc.org/data/seaice_index"
+      ],
+      [
+       "EUMETSAT OSI SAF",
+       "https://osi-saf.eumetsat.int/products/osi-420"
+      ]
+     ],
+     "file": "records/arctic_daily.csv",
+     "bytes": 920414,
+     "lines": 17556,
+     "first": "1978-10-25",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Antarctic, all sources side by side",
+     "what": "The same for the Antarctic. NSIDC's area is a 5-day trailing average: that is how NSIDC gives it in the file it comes from.",
+     "sources": [
+      [
+       "JAXA",
+       "https://ads.nipr.ac.jp/vishop/"
+      ],
+      [
+       "NSIDC",
+       "https://nsidc.org/data/seaice_index"
+      ],
+      [
+       "EUMETSAT OSI SAF",
+       "https://osi-saf.eumetsat.int/products/osi-420"
+      ]
+     ],
+     "file": "records/antarctic_daily.csv",
+     "bytes": 916879,
+     "lines": 17556,
+     "first": "1978-10-25",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Global, all sources side by side",
+     "what": "Arctic and Antarctic added up, for the days that have both. NSIDC's area is a 5-day trailing average: that is how NSIDC gives it in the file it comes from. It includes the hole around the North Pole, as in the Arctic file.",
+     "sources": [
+      [
+       "JAXA",
+       "https://ads.nipr.ac.jp/vishop/"
+      ],
+      [
+       "NSIDC",
+       "https://nsidc.org/data/seaice_index"
+      ],
+      [
+       "EUMETSAT OSI SAF",
+       "https://osi-saf.eumetsat.int/products/osi-420"
+      ]
+     ],
+     "file": "records/global_daily.csv",
+     "bytes": 954500,
+     "lines": 17556,
+     "first": "1978-10-25",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Arctic extent, University of Bremen",
+     "what": "Per day in km². Days on which Bremen's file misses part of the ice are left out.",
+     "sources": [
+      [
+       "University of Bremen",
+       "https://seaice.uni-bremen.de/"
+      ]
+     ],
+     "file": "more/bremen_extent.csv",
+     "bytes": 341647,
+     "lines": 17436,
+     "first": "1978-10-25",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Arctic area, University of Bremen",
+     "what": "Per day in km². Days on which Bremen's file misses part of the ice are left out.",
+     "sources": [
+      [
+       "University of Bremen",
+       "https://seaice.uni-bremen.de/"
+      ]
+     ],
+     "file": "more/bremen_area.csv",
+     "bytes": 340441,
+     "lines": 17433,
+     "first": "1978-10-25",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Arctic extent, MASIE",
+     "what": "Per day in km², from the 4 km ice charts.",
+     "sources": [
+      [
+       "NSIDC / US National Ice Center",
+       "https://nsidc.org/data/masie"
+      ]
+     ],
+     "file": "more/masie.csv",
+     "bytes": 149406,
+     "lines": 7621,
+     "first": "2006-01-01",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Arctic extent since 1850",
+     "what": "Per month in million km²: the reconstruction of Walsh et al., which ends in 2017.",
+     "sources": [
+      [
+       "NSIDC",
+       "https://nsidc.org/data/g10010"
+      ]
+     ],
+     "file": "history/sea_ice_since_1850.csv",
+     "bytes": 30165,
+     "lines": 2016,
+     "first": "1850-01",
+     "last": "2017-12"
+    }
+   ]
+  },
+  {
+   "title": "The seas of the Arctic",
+   "files": [
+    {
+     "name": "14 seas, NSIDC",
+     "what": "Extent and area of every sea per day in km². In this file NSIDC gives 5-day trailing averages for both, also for the extent. (NSIDC's extent of the whole Arctic comes from another file and is a value per single day.) The area of the Central Arctic does not include the hole around the Pole that the satellites cannot see.",
+     "sources": [
+      [
+       "NSIDC",
+       "https://nsidc.org/data/seaice_index"
+      ]
+     ],
+     "file": "regional/regional_seas_nsidc_5day_average.csv",
+     "bytes": 3507798,
+     "lines": 17551,
+     "first": "1978-10-28",
+     "last": "2026-12-24"
+    },
+    {
+     "name": "14 seas, OSI SAF",
+     "what": "Extent and area of every sea per day in km².",
+     "sources": [
+      [
+       "EUMETSAT OSI SAF",
+       "https://osi-saf.eumetsat.int/products/osi-420"
+      ]
+     ],
+     "file": "regional/regional_seas_osisaf.csv",
+     "bytes": 3443140,
+     "lines": 17443,
+     "first": "1978-10-25",
+     "last": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "title": "Volume, thickness and age",
+   "files": [
+    {
+     "name": "Arctic ice volume, US Navy model",
+     "what": "Per day: volume in 1000 km³, extent and area in million km². Worked out by this site from the model's fields.",
+     "sources": [
+      [
+       "HYCOM.org",
+       "https://www.hycom.org/"
+      ]
+     ],
+     "file": "volume/hycom_volume_all.csv",
+     "bytes": 28647,
+     "lines": 867,
+     "first": "2024-08-10",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Ice thickness and volume from space, CryoSat-2 + SMOS",
+     "what": "Volume in 1000 km³, mean thickness in metres and ice area in million km², mid October to mid April. One line a week, and one a day since October 2026; the date is the middle of seven days of measurements. Added up by this site from the maps.",
+     "sources": [
+      [
+       "AWI / ESA",
+       "https://spaces.awi.de/confluence/x/DwVmEQ"
+      ]
+     ],
+     "file": "thickness/volume.csv",
+     "bytes": 14312,
+     "lines": 476,
+     "first": "2010-11-01",
+     "last": "2026-12-21"
+    },
+    {
+     "name": "Arctic ice volume, PIOMAS",
+     "what": "Per day in 1000 km³.",
+     "sources": [
+      [
+       "Polar Science Center",
+       "https://psc.apl.uw.edu/research/projects/arctic-sea-ice-volume-anomaly/"
+      ]
+     ],
+     "file": "PIOMAS_Volume.csv",
+     "bytes": 455237,
+     "lines": 17214,
+     "first": "1979-01-01",
+     "last": "2026-02-28"
+    },
+    {
+     "name": "Ice thickness from space, ICESat-2",
+     "what": "Mean thickness per month in metres, September to April, and the number of measured cells. Averaged by this site.",
+     "sources": [
+      [
+       "NASA / NSIDC",
+       "https://nsidc.org/data/is2sitmogr4"
+      ]
+     ],
+     "file": "volume/icesat2_monthly.csv",
+     "bytes": 2045,
+     "lines": 62,
+     "first": "2018-11",
+     "last": "2026-04"
+    },
+    {
+     "name": "Ice by age",
+     "what": "Per week in million km²: ice in its first, second, third, fourth, and fifth or later year.",
+     "sources": [
+      [
+       "NSIDC",
+       "https://nsidc.org/data/nsidc-0611"
+      ]
+     ],
+     "file": "iceage/ice_age_weekly.csv",
+     "bytes": 101308,
+     "lines": 2228,
+     "first": "1984-01-01",
+     "last": "2026-10-29"
+    }
+   ]
+  },
+  {
+   "title": "Temperature",
+   "files": [
+    {
+     "name": "Arctic air temperature",
+     "what": "Daily mean at 2 m in °C. A line per day of the year, a column per year.",
+     "sources": [
+      [
+       "Climate Reanalyzer",
+       "https://climatereanalyzer.org/"
+      ]
+     ],
+     "file": "ERA5_Arctic_T2.csv",
+     "bytes": 229606,
+     "lines": 366,
+     "first": "1940",
+     "last": "2026"
+    },
+    {
+     "name": "World air temperature",
+     "what": "Daily mean at 2 m in °C. A line per day of the year, a column per year.",
+     "sources": [
+      [
+       "Climate Reanalyzer",
+       "https://climatereanalyzer.org/"
+      ]
+     ],
+     "file": "climate/ERA5_World_T2.csv",
+     "bytes": 220775,
+     "lines": 366,
+     "first": "1940",
+     "last": "2026"
+    },
+    {
+     "name": "World sea surface temperature",
+     "what": "Daily mean in °C. A line per day of the year, a column per year.",
+     "sources": [
+      [
+       "Climate Reanalyzer",
+       "https://climatereanalyzer.org/"
+      ]
+     ],
+     "file": "other/sst_world.csv",
+     "bytes": 115940,
+     "lines": 366,
+     "first": "1981",
+     "last": "2026"
+    },
+    {
+     "name": "North Atlantic sea surface temperature",
+     "what": "Daily mean in °C. A line per day of the year, a column per year.",
+     "sources": [
+      [
+       "Climate Reanalyzer",
+       "https://climatereanalyzer.org/"
+      ]
+     ],
+     "file": "climate/north_atlantic_sst.csv",
+     "bytes": 115831,
+     "lines": 366,
+     "first": "1981",
+     "last": "2026"
+    }
+   ]
+  },
+  {
+   "title": "Greenhouse gases",
+   "files": [
+    {
+     "name": "Carbon dioxide at Mauna Loa, per day",
+     "what": "Parts per million.",
+     "sources": [
+      [
+       "NOAA GML",
+       "https://gml.noaa.gov/ccgg/trends/"
+      ]
+     ],
+     "file": "climate/co2_daily.csv",
+     "bytes": 287622,
+     "lines": 16068,
+     "first": "1974-05-19",
+     "last": "2026-12-25"
+    },
+    {
+     "name": "Carbon dioxide at Mauna Loa, per month",
+     "what": "Parts per million.",
+     "sources": [
+      [
+       "NOAA GML",
+       "https://gml.noaa.gov/ccgg/trends/"
+      ]
+     ],
+     "file": "climate/co2_monthly.csv",
+     "bytes": 14783,
+     "lines": 825,
+     "first": "1958-03-15",
+     "last": "2026-11-15"
+    },
+    {
+     "name": "Methane, world average",
+     "what": "Per month in parts per billion.",
+     "sources": [
+      [
+       "NOAA GML",
+       "https://gml.noaa.gov/ccgg/trends/"
+      ]
+     ],
+     "file": "climate/ch4_monthly.csv",
+     "bytes": 9806,
+     "lines": 518,
+     "first": "1983-07-15",
+     "last": "2026-08-15"
+    },
+    {
+     "name": "Nitrous oxide, world average",
+     "what": "Per month in parts per billion.",
+     "sources": [
+      [
+       "NOAA GML",
+       "https://gml.noaa.gov/ccgg/trends/"
+      ]
+     ],
+     "file": "climate/n2o_monthly.csv",
+     "bytes": 5520,
+     "lines": 308,
+     "first": "2001-01-15",
+     "last": "2026-08-15"
+    },
+    {
+     "name": "Sulphur hexafluoride, world average",
+     "what": "Per month in parts per trillion.",
+     "sources": [
+      [
+       "NOAA GML",
+       "https://gml.noaa.gov/ccgg/trends/"
+      ]
+     ],
+     "file": "climate/sf6_monthly.csv",
+     "bytes": 5661,
+     "lines": 350,
+     "first": "1997-07-15",
+     "last": "2026-08-15"
+    }
+   ]
+  },
+  {
+   "title": "Snow, wind and El Niño",
+   "files": [
+    {
+     "name": "Snow cover, Northern Hemisphere",
+     "what": "Per week in million km².",
+     "sources": [
+      [
+       "Rutgers Global Snow Lab",
+       "https://climate.rutgers.edu/snowcover/"
+      ]
+     ],
+     "file": "other/snow_weekly.csv",
+     "bytes": 63887,
+     "lines": 3102,
+     "first": "1966-10-04",
+     "last": "2026-11-29"
+    },
+    {
+     "name": "Arctic Oscillation",
+     "what": "Index per day.",
+     "sources": [
+      [
+       "NOAA CPC",
+       "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.shtml"
+      ]
+     ],
+     "file": "other/ao.csv",
+     "bytes": 858453,
+     "lines": 28116,
+     "first": "1950-01-01",
+     "last": "2026-12-24"
+    },
+    {
+     "name": "Oceanic Niño Index",
+     "what": "Three-month mean in °C, dated in the middle month.",
+     "sources": [
+      [
+       "NOAA CPC",
+       "https://www.cpc.ncep.noaa.gov/"
+      ]
+     ],
+     "file": "climate/oni.csv",
+     "bytes": 15134,
+     "lines": 922,
+     "first": "1950-01-15",
+     "last": "2026-10-15"
+    },
+    {
+     "name": "Relative Oceanic Niño Index",
+     "what": "NOAA's official El Niño index since February 2026. Three-month mean in °C, dated in the middle month.",
+     "sources": [
+      [
+       "NOAA CPC",
+       "https://www.cpc.ncep.noaa.gov/"
+      ]
+     ],
+     "file": "climate/roni.csv",
+     "bytes": 15132,
+     "lines": 922,
+     "first": "1950-01-15",
+     "last": "2026-10-15"
+    },
+    {
+     "name": "Trade winds and clouds over the Pacific",
+     "what": "Monthly difference from normal: wind at 850 hPa (175°W-140°W, m/s) and outgoing longwave radiation at the date line (W/m²).",
+     "sources": [
+      [
+       "NOAA CPC",
+       "https://www.cpc.ncep.noaa.gov/"
+      ]
+     ],
+     "file": "climate/enso_wind_clouds.csv",
+     "bytes": 12516,
+     "lines": 620,
+     "first": "1974-06-15",
+     "last": "2026-11-15"
+    },
+    {
+     "name": "Niño 3.4, week by week",
+     "what": "Difference from normal in °C.",
+     "sources": [
+      [
+       "NOAA CPC",
+       "https://www.cpc.ncep.noaa.gov/"
+      ]
+     ],
+     "file": "climate/nino34_weekly.csv",
+     "bytes": 36784,
+     "lines": 2364,
+     "first": "1981-09-02",
+     "last": "2026-12-16"
+    }
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "icao": "CYLT",
+   "name": "Alert",
+   "place": "Ellesmere Island, Canada",
+   "region": "Arctic",
+   "lat": 82.5,
+   "lon": -62.33,
+   "file": "stations/full/CYLT.csv",
+   "bytes": 761582,
+   "lines": 19380,
+   "first": "1950-09-11",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-10"
+  },
+  {
+   "icao": "W20046",
+   "name": "Heiss Island (Krenkel)",
+   "place": "Franz Josef Land, Russia",
+   "region": "Arctic",
+   "lat": 80.6,
+   "lon": 58.0,
+   "file": "stations/full/W20046.csv",
+   "bytes": 968215,
+   "lines": 22687,
+   "first": "1957-12-02",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "CWEU",
+   "name": "Eureka",
+   "place": "Ellesmere Island, Canada",
+   "region": "Arctic",
+   "lat": 79.98,
+   "lon": -85.93,
+   "file": "stations/full/CWEU.csv",
+   "bytes": 1284546,
+   "lines": 28550,
+   "first": "1947-05-01",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W20087",
+   "name": "Golomyanny",
+   "place": "Severnaya Zemlya, Russia",
+   "region": "Arctic",
+   "lat": 79.55,
+   "lon": 90.62,
+   "file": "stations/full/W20087.csv",
+   "bytes": 1381767,
+   "lines": 31462,
+   "first": "1936-04-01",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W20069",
+   "name": "Vize Island",
+   "place": "Kara Sea, Russia",
+   "region": "Arctic",
+   "lat": 79.5,
+   "lon": 76.98,
+   "file": "stations/full/W20069.csv",
+   "bytes": 1244830,
+   "lines": 28314,
+   "first": "1945-11-01",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "ENSB",
+   "name": "Longyearbyen",
+   "place": "Svalbard",
+   "region": "Arctic",
+   "lat": 78.25,
+   "lon": 15.47,
+   "file": "stations/full/ENSB.csv",
+   "bytes": 817810,
+   "lines": 18720,
+   "first": "1975-08-01",
+   "last": "2026-12-25",
+   "noaa_last": "2026-10-31"
+  },
+  {
+   "icao": "W20292",
+   "name": "Cape Chelyuskin",
+   "place": "The northern tip of Siberia",
+   "region": "Arctic",
+   "lat": 77.72,
+   "lon": 104.3,
+   "file": "stations/full/W20292.csv",
+   "bytes": 1386075,
+   "lines": 32330,
+   "first": "1934-02-03",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "BGTL",
+   "name": "Pituffik (Thule)",
+   "place": "North-west Greenland",
+   "region": "Arctic",
+   "lat": 76.53,
+   "lon": -68.7,
+   "file": "stations/full/BGTL.csv",
+   "bytes": 1080746,
+   "lines": 27349,
+   "first": "1951-10-26",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W21432",
+   "name": "Kotelny Island",
+   "place": "New Siberian Islands, Russia",
+   "region": "Arctic",
+   "lat": 76.0,
+   "lon": 137.87,
+   "file": "stations/full/W21432.csv",
+   "bytes": 1443146,
+   "lines": 33063,
+   "first": "1936-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "CYRB",
+   "name": "Resolute",
+   "place": "Canadian Archipelago",
+   "region": "Arctic",
+   "lat": 74.72,
+   "lon": -94.97,
+   "file": "stations/full/CYRB.csv",
+   "bytes": 1286134,
+   "lines": 28253,
+   "first": "1947-10-01",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W01028",
+   "name": "Bjørnøya (Bear Island)",
+   "place": "Barents Sea, Norway",
+   "region": "Arctic",
+   "lat": 74.52,
+   "lon": 19.02,
+   "file": "stations/full/W01028.csv",
+   "bytes": 1572230,
+   "lines": 38112,
+   "first": "1910-08-29",
+   "last": "2026-12-21",
+   "noaa_last": "2026-10-31"
+  },
+  {
+   "icao": "W20674",
+   "name": "Dikson",
+   "place": "Kara Sea coast, Russia",
+   "region": "Arctic",
+   "lat": 73.5,
+   "lon": 80.4,
+   "file": "stations/full/W20674.csv",
+   "bytes": 1429327,
+   "lines": 32841,
+   "first": "1933-10-12",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W20744",
+   "name": "Malye Karmakuly",
+   "place": "Novaya Zemlya, Russia",
+   "region": "Arctic",
+   "lat": 72.38,
+   "lon": 52.73,
+   "file": "stations/full/W20744.csv",
+   "bytes": 1310984,
+   "lines": 31712,
+   "first": "1936-01-01",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W21824",
+   "name": "Tiksi",
+   "place": "Laptev Sea coast, Russia",
+   "region": "Arctic",
+   "lat": 71.58,
+   "lon": 128.92,
+   "file": "stations/full/W21824.csv",
+   "bytes": 1390001,
+   "lines": 32175,
+   "first": "1934-04-04",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "PABR",
+   "name": "Utqiaġvik (Barrow)",
+   "place": "Alaska, Beaufort and Chukchi Sea",
+   "region": "Arctic",
+   "lat": 71.29,
+   "lon": -156.77,
+   "file": "stations/full/PABR.csv",
+   "bytes": 1843973,
+   "lines": 40756,
+   "first": "1901-09-01",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-11"
+  },
+  {
+   "icao": "W21982",
+   "name": "Wrangel Island",
+   "place": "Chukchi Sea, Russia",
+   "region": "Arctic",
+   "lat": 70.98,
+   "lon": -178.48,
+   "file": "stations/full/W21982.csv",
+   "bytes": 1532180,
+   "lines": 35516,
+   "first": "1926-10-01",
+   "last": "2025-08-24",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W01001",
+   "name": "Jan Mayen",
+   "place": "Greenland Sea, Norway",
+   "region": "Arctic",
+   "lat": 70.93,
+   "lon": -8.67,
+   "file": "stations/full/W01001.csv",
+   "bytes": 1499582,
+   "lines": 37990,
+   "first": "1921-12-31",
+   "last": "2026-12-19",
+   "noaa_last": "2026-10-31"
+  },
+  {
+   "icao": "PASC",
+   "name": "Deadhorse",
+   "place": "Alaska, Beaufort Sea",
+   "region": "Arctic",
+   "lat": 70.19,
+   "lon": -148.48,
+   "file": "stations/full/PASC.csv",
+   "bytes": 418228,
+   "lines": 10034,
+   "first": "1999-06-01",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-11"
+  },
+  {
+   "icao": "ENTC",
+   "name": "Tromsø",
+   "place": "Northern Norway",
+   "region": "Arctic",
+   "lat": 69.68,
+   "lon": 18.92,
+   "file": "stations/full/ENTC.csv",
+   "bytes": 940268,
+   "lines": 22677,
+   "first": "1964-09-30",
+   "last": "2026-12-25",
+   "noaa_last": "2026-10-31"
+  },
+  {
+   "icao": "UOOO",
+   "name": "Norilsk",
+   "place": "Siberia, near the Kara Sea",
+   "region": "Arctic",
+   "lat": 69.31,
+   "lon": 87.33,
+   "file": null,
+   "bytes": 14480,
+   "lines": 362,
+   "first": "2025-12-20",
+   "last": "2026-12-25"
+  },
+  {
+   "icao": "BGJN",
+   "name": "Ilulissat",
+   "place": "West Greenland, Disko Bay",
+   "region": "Arctic",
+   "lat": 69.24,
+   "lon": -51.06,
+   "file": "stations/full/BGJN.csv",
+   "bytes": 461091,
+   "lines": 12458,
+   "first": "1991-08-15",
+   "last": "2026-12-25",
+   "noaa_last": "2026-10-28"
+  },
+  {
+   "icao": "CYCB",
+   "name": "Cambridge Bay",
+   "place": "Canadian Archipelago",
+   "region": "Arctic",
+   "lat": 69.11,
+   "lon": -105.14,
+   "file": "stations/full/CYCB.csv",
+   "bytes": 1475168,
+   "lines": 33003,
+   "first": "1929-01-01",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "ULMM",
+   "name": "Murmansk",
+   "place": "Russia, Barents Sea",
+   "region": "Arctic",
+   "lat": 68.78,
+   "lon": 32.75,
+   "file": "stations/full/ULMM.csv",
+   "bytes": 1379155,
+   "lines": 32730,
+   "first": "1936-01-01",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "BGSF",
+   "name": "Kangerlussuaq",
+   "place": "West Greenland",
+   "region": "Arctic",
+   "lat": 67.01,
+   "lon": -50.71,
+   "file": "stations/full/BGSF.csv",
+   "bytes": 671214,
+   "lines": 19470,
+   "first": "1973-05-01",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-21"
+  },
+  {
+   "icao": "PAOT",
+   "name": "Kotzebue",
+   "place": "Alaska, Chukchi Sea",
+   "region": "Arctic",
+   "lat": 66.88,
+   "lon": -162.6,
+   "file": "stations/full/PAOT.csv",
+   "bytes": 1644978,
+   "lines": 36974,
+   "first": "1897-09-12",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-11"
+  },
+  {
+   "icao": "USDD",
+   "name": "Salekhard",
+   "place": "Siberia, on the Ob",
+   "region": "Arctic",
+   "lat": 66.59,
+   "lon": 66.61,
+   "file": "stations/full/USDD.csv",
+   "bytes": 2061509,
+   "lines": 49571,
+   "first": "1882-11-01",
+   "last": "2026-12-25",
+   "noaa_last": "2024-06-10"
+  },
+  {
+   "icao": "BIAR",
+   "name": "Akureyri",
+   "place": "North Iceland",
+   "region": "Arctic",
+   "lat": 65.66,
+   "lon": -18.07,
+   "file": "stations/full/BIAR.csv",
+   "bytes": 1044712,
+   "lines": 28033,
+   "first": "1944-01-28",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "BGKK",
+   "name": "Kulusuk / Tasiilaq",
+   "place": "East Greenland: reports from Kulusuk airport, long record from Tasiilaq, 20 km away",
+   "region": "Arctic",
+   "lat": 65.57,
+   "lon": -37.12,
+   "file": "stations/full/BGKK.csv",
+   "bytes": 1811900,
+   "lines": 44469,
+   "first": "1897-09-30",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-21"
+  },
+  {
+   "icao": "UHMA",
+   "name": "Anadyr",
+   "place": "Chukotka, Bering Sea",
+   "region": "Arctic",
+   "lat": 64.73,
+   "lon": 177.74,
+   "file": "stations/full/UHMA.csv",
+   "bytes": 1743320,
+   "lines": 41459,
+   "first": "1898-08-14",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "PAOM",
+   "name": "Nome",
+   "place": "Alaska, Bering Sea",
+   "region": "Arctic",
+   "lat": 64.51,
+   "lon": -165.44,
+   "file": "stations/full/PAOM.csv",
+   "bytes": 1948144,
+   "lines": 43948,
+   "first": "1900-08-01",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-11"
+  },
+  {
+   "icao": "BGGH",
+   "name": "Nuuk",
+   "place": "South-west Greenland",
+   "region": "Arctic",
+   "lat": 64.19,
+   "lon": -51.68,
+   "file": "stations/full/BGGH.csv",
+   "bytes": 1037613,
+   "lines": 25185,
+   "first": "1957-12-31",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-21"
+  },
+  {
+   "icao": "CYFB",
+   "name": "Iqaluit",
+   "place": "Baffin Island, Canada",
+   "region": "Arctic",
+   "lat": 63.76,
+   "lon": -68.56,
+   "file": "stations/full/CYFB.csv",
+   "bytes": 830313,
+   "lines": 21202,
+   "first": "1942-03-01",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "UERR",
+   "name": "Yakutsk",
+   "place": "Siberia, the cold pole of the north",
+   "region": "Arctic",
+   "lat": 62.09,
+   "lon": 129.77,
+   "file": "stations/full/UERR.csv",
+   "bytes": 2083682,
+   "lines": 49354,
+   "first": "1888-03-01",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-24"
+  },
+  {
+   "icao": "W88968",
+   "name": "Orcadas",
+   "place": "Antarctic Peninsula and islands, Argentina",
+   "region": "Antarctic",
+   "lat": -60.74,
+   "lon": -44.74,
+   "file": "stations/full/W88968.csv",
+   "bytes": 978063,
+   "lines": 24755,
+   "first": "1957-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "SCRM",
+   "name": "Frei",
+   "place": "King George Island, off the Antarctic Peninsula",
+   "region": "Antarctic",
+   "lat": -62.19,
+   "lon": -58.98,
+   "file": "stations/full/SCRM.csv",
+   "bytes": 535389,
+   "lines": 14121,
+   "first": "1985-04-09",
+   "last": "2026-12-25",
+   "noaa_last": "2025-11-03"
+  },
+  {
+   "icao": "W89054",
+   "name": "Artigas",
+   "place": "Antarctic Peninsula and islands, Uruguay",
+   "region": "Antarctic",
+   "lat": -62.19,
+   "lon": -58.9,
+   "file": "stations/full/W89054.csv",
+   "bytes": 358273,
+   "lines": 9464,
+   "first": "1985-03-03",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89050",
+   "name": "Bellingshausen",
+   "place": "Antarctic Peninsula and islands, Russia",
+   "region": "Antarctic",
+   "lat": -62.2,
+   "lon": -58.96,
+   "file": "stations/full/W89050.csv",
+   "bytes": 523634,
+   "lines": 14892,
+   "first": "1973-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89251",
+   "name": "King Sejong",
+   "place": "Antarctic Peninsula and islands, South Korea",
+   "region": "Antarctic",
+   "lat": -62.22,
+   "lon": -58.78,
+   "file": "stations/full/W89251.csv",
+   "bytes": 190834,
+   "lines": 5462,
+   "first": "1991-02-08",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89058",
+   "name": "Great Wall",
+   "place": "Antarctic Peninsula and islands, China",
+   "region": "Antarctic",
+   "lat": -62.22,
+   "lon": -58.96,
+   "file": "stations/full/W89058.csv",
+   "bytes": 351911,
+   "lines": 10322,
+   "first": "1986-01-02",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89053",
+   "name": "Carlini",
+   "place": "Antarctic Peninsula and islands, Argentina",
+   "region": "Antarctic",
+   "lat": -62.24,
+   "lon": -58.67,
+   "file": "stations/full/W89053.csv",
+   "bytes": 542048,
+   "lines": 14258,
+   "first": "1981-01-02",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89057",
+   "name": "Arturo Prat",
+   "place": "Antarctic Peninsula and islands, Chile",
+   "region": "Antarctic",
+   "lat": -62.48,
+   "lon": -59.66,
+   "file": "stations/full/W89057.csv",
+   "bytes": 484603,
+   "lines": 12676,
+   "first": "1985-07-01",
+   "last": "2026-12-19",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89059",
+   "name": "O'Higgins",
+   "place": "Antarctic Peninsula and islands, Chile",
+   "region": "Antarctic",
+   "lat": -63.32,
+   "lon": -57.9,
+   "file": "stations/full/W89059.csv",
+   "bytes": 517064,
+   "lines": 13609,
+   "first": "1985-07-01",
+   "last": "2026-12-19",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W88963",
+   "name": "Esperanza",
+   "place": "Antarctic Peninsula and islands, Argentina",
+   "region": "Antarctic",
+   "lat": -63.4,
+   "lon": -57.0,
+   "file": "stations/full/W88963.csv",
+   "bytes": 895913,
+   "lines": 22705,
+   "first": "1961-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "SAWB",
+   "name": "Marambio",
+   "place": "Antarctic Peninsula, Weddell Sea side",
+   "region": "Antarctic",
+   "lat": -64.23,
+   "lon": -56.72,
+   "file": "stations/full/SAWB.csv",
+   "bytes": 795893,
+   "lines": 19996,
+   "first": "1971-01-01",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89063",
+   "name": "Vernadsky",
+   "place": "Antarctic Peninsula and islands, Ukraine",
+   "region": "Antarctic",
+   "lat": -65.25,
+   "lon": -64.26,
+   "file": "stations/full/W89063.csv",
+   "bytes": 320539,
+   "lines": 8316,
+   "first": "1985-07-08",
+   "last": "2026-12-18",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89611",
+   "name": "Casey",
+   "place": "East Antarctica, coast",
+   "region": "Antarctic",
+   "lat": -66.28,
+   "lon": 110.52,
+   "file": "stations/full/W89611.csv",
+   "bytes": 817457,
+   "lines": 21011,
+   "first": "1969-03-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89592",
+   "name": "Mirny",
+   "place": "East Antarctica, coast",
+   "region": "Antarctic",
+   "lat": -66.55,
+   "lon": 93.02,
+   "file": "stations/full/W89592.csv",
+   "bytes": 531991,
+   "lines": 15400,
+   "first": "1973-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89642",
+   "name": "Dumont d'Urville",
+   "place": "East Antarctica, France",
+   "region": "Antarctic",
+   "lat": -66.66,
+   "lon": 140.0,
+   "file": "stations/full/W89642.csv",
+   "bytes": 520937,
+   "lines": 13392,
+   "first": "1985-07-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89564",
+   "name": "Mawson",
+   "place": "East Antarctica, Australia",
+   "region": "Antarctic",
+   "lat": -67.6,
+   "lon": 62.87,
+   "file": "stations/full/W89564.csv",
+   "bytes": 1042751,
+   "lines": 26458,
+   "first": "1954-03-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-08"
+  },
+  {
+   "icao": "W89542",
+   "name": "Molodezhnaya",
+   "place": "East Antarctica, Russia",
+   "region": "Antarctic",
+   "lat": -67.67,
+   "lon": 45.84,
+   "file": null,
+   "bytes": 12840,
+   "lines": 321,
+   "first": "2025-12-21",
+   "last": "2026-12-13"
+  },
+  {
+   "icao": "W89066",
+   "name": "San Martín",
+   "place": "Antarctic Peninsula and islands, Argentina",
+   "region": "Antarctic",
+   "lat": -68.13,
+   "lon": -67.1,
+   "file": "stations/full/W89066.csv",
+   "bytes": 636151,
+   "lines": 16657,
+   "first": "1976-10-09",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89571",
+   "name": "Davis",
+   "place": "East Antarctica, coast",
+   "region": "Antarctic",
+   "lat": -68.58,
+   "lon": 77.95,
+   "file": "stations/full/W89571.csv",
+   "bytes": 932294,
+   "lines": 23767,
+   "first": "1957-03-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-08"
+  },
+  {
+   "icao": "W89532",
+   "name": "Syowa",
+   "place": "East Antarctica, Japan",
+   "region": "Antarctic",
+   "lat": -69.0,
+   "lon": 39.58,
+   "file": "stations/full/W89532.csv",
+   "bytes": 628551,
+   "lines": 16532,
+   "first": "1973-01-29",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89573",
+   "name": "Zhongshan",
+   "place": "East Antarctica, China",
+   "region": "Antarctic",
+   "lat": -69.37,
+   "lon": 76.37,
+   "file": "stations/full/W89573.csv",
+   "bytes": 227992,
+   "lines": 6987,
+   "first": "1990-03-10",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89574",
+   "name": "Progress",
+   "place": "East Antarctica, Russia",
+   "region": "Antarctic",
+   "lat": -69.38,
+   "lon": 76.39,
+   "file": "stations/full/W89574.csv",
+   "bytes": 334353,
+   "lines": 8647,
+   "first": "1988-04-01",
+   "last": "2026-12-20",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89575",
+   "name": "Druzhnaya IV",
+   "place": "East Antarctica, Russia",
+   "region": "Antarctic",
+   "lat": -69.75,
+   "lon": 73.71,
+   "file": null,
+   "bytes": 4040,
+   "lines": 101,
+   "first": "2025-12-21",
+   "last": "2026-12-21"
+  },
+  {
+   "icao": "W89002",
+   "name": "Neumayer",
+   "place": "Weddell Sea, ice shelf",
+   "region": "Antarctic",
+   "lat": -70.67,
+   "lon": -8.25,
+   "file": "stations/full/W89002.csv",
+   "bytes": 629500,
+   "lines": 16255,
+   "first": "1981-11-06",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89514",
+   "name": "Maitri",
+   "place": "East Antarctica, India",
+   "region": "Antarctic",
+   "lat": -70.77,
+   "lon": 11.73,
+   "file": "stations/full/W89514.csv",
+   "bytes": 231095,
+   "lines": 5825,
+   "first": "1990-02-03",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-07"
+  },
+  {
+   "icao": "W89512",
+   "name": "Novolazarevskaya",
+   "place": "East Antarctica, Russia",
+   "region": "Antarctic",
+   "lat": -70.78,
+   "lon": 11.83,
+   "file": "stations/full/W89512.csv",
+   "bytes": 586335,
+   "lines": 15440,
+   "first": "1973-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89004",
+   "name": "SANAE IV",
+   "place": "East Antarctica, South Africa",
+   "region": "Antarctic",
+   "lat": -71.67,
+   "lon": -2.84,
+   "file": "stations/full/W89004.csv",
+   "bytes": 364803,
+   "lines": 8994,
+   "first": "1997-01-01",
+   "last": "2026-01-31",
+   "noaa_last": "2026-01-31"
+  },
+  {
+   "icao": "W89504",
+   "name": "Troll",
+   "place": "East Antarctica, Norway",
+   "region": "Antarctic",
+   "lat": -72.01,
+   "lon": 2.53,
+   "file": "stations/full/W89504.csv",
+   "bytes": 265539,
+   "lines": 6896,
+   "first": "1994-08-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89662",
+   "name": "Mario Zucchelli",
+   "place": "Ross Sea, Italy",
+   "region": "Antarctic",
+   "lat": -74.69,
+   "lon": 164.11,
+   "file": "stations/full/W89662.csv",
+   "bytes": 208707,
+   "lines": 6340,
+   "first": "1995-04-05",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89828",
+   "name": "Concordia",
+   "place": "High on the ice sheet, Italy",
+   "region": "Antarctic",
+   "lat": -75.1,
+   "lon": 123.33,
+   "file": "stations/full/W89828.csv",
+   "bytes": 389852,
+   "lines": 11974,
+   "first": "1990-05-10",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89022",
+   "name": "Halley VI",
+   "place": "Weddell Sea, United Kingdom",
+   "region": "Antarctic",
+   "lat": -75.57,
+   "lon": -25.47,
+   "file": "stations/full/W89022.csv",
+   "bytes": 627853,
+   "lines": 16723,
+   "first": "1956-06-18",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-07"
+  },
+  {
+   "icao": "W89734",
+   "name": "Dome Fuji",
+   "place": "High on the ice sheet, Japan",
+   "region": "Antarctic",
+   "lat": -77.32,
+   "lon": 39.7,
+   "file": null,
+   "bytes": 520,
+   "lines": 13,
+   "first": "2026-06-04",
+   "last": "2026-06-16"
+  },
+  {
+   "icao": "NZCM",
+   "name": "McMurdo",
+   "place": "Ross Sea",
+   "region": "Antarctic",
+   "lat": -77.85,
+   "lon": 166.67,
+   "file": "stations/full/NZCM.csv",
+   "bytes": 767479,
+   "lines": 17480,
+   "first": "1956-03-10",
+   "last": "2026-12-25",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89034",
+   "name": "Belgrano II",
+   "place": "Weddell Sea, Argentina",
+   "region": "Antarctic",
+   "lat": -77.87,
+   "lon": -34.63,
+   "file": "stations/full/W89034.csv",
+   "bytes": 566120,
+   "lines": 14227,
+   "first": "1956-09-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "W89606",
+   "name": "Vostok",
+   "place": "High on the East Antarctic ice sheet, the coldest place on Earth",
+   "region": "Antarctic",
+   "lat": -78.45,
+   "lon": 106.87,
+   "file": "stations/full/W89606.csv",
+   "bytes": 542554,
+   "lines": 13752,
+   "first": "1973-01-01",
+   "last": "2026-12-21",
+   "noaa_last": "2026-12-09"
+  },
+  {
+   "icao": "NZSP",
+   "name": "Amundsen-Scott",
+   "place": "South Pole",
+   "region": "Antarctic",
+   "lat": -90.0,
+   "lon": 0.0,
+   "file": "stations/full/NZSP.csv",
+   "bytes": 905526,
+   "lines": 21236,
+   "first": "1957-01-09",
+   "last": "2026-12-25",
+   "noaa_last": "2025-08-23"
+  }
+ ]
+}

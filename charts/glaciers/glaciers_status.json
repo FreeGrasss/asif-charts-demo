@@ -1,0 +1,36 @@
+{
+ "world": {
+  "year": 2025,
+  "balance": -1.09,
+  "rank_negative": 3,
+  "years": 76,
+  "since_1970": -28.1,
+  "glaciers": 59,
+  "last_positive": 1987
+ },
+ "greenland": {
+  "since": 2002.3,
+  "through": 2026.71,
+  "total_gt": -6086,
+  "rate_gt": -255,
+  "sea_level_mm": 16.8
+ },
+ "antarctica": {
+  "since": 2002.3,
+  "through": 2026.71,
+  "total_gt": -2492,
+  "rate_gt": -126,
+  "sea_level_mm": 6.9
+ },
+ "both_sea_level_mm": 23.7,
+ "sea_level": {
+  "through": 2026.95,
+  "cm": 11.6,
+  "rate_mm": 3.2,
+  "rate10_mm": 3.7
+ },
+ "satellite": {
+  "date": "2026-12-25",
+  "sensor": "VIIRS on NOAA-20"
+ }
+}

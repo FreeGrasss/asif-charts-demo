@@ -1,0 +1,245 @@
+{
+ "updated": "2026-12-26 15:57 UTC",
+ "cams": [
+  {
+   "id": "southpole",
+   "part": "Antarctica",
+   "name": "South Pole",
+   "what": "The Amundsen-Scott station, seen from the roof of the clean air laboratory",
+   "owner": "NOAA Global Monitoring Laboratory",
+   "page": "https://gml.noaa.gov/obop/spo/livecamera.html",
+   "image": "https://gml.noaa.gov/webdata/spo/webcam/cmdlfullsize.jpg",
+   "time": "2026-12-26T15:50:17Z"
+  },
+  {
+   "id": "halley",
+   "part": "Antarctica",
+   "name": "Halley VI",
+   "what": "The station on skis, on the Brunt Ice Shelf",
+   "owner": "British Antarctic Survey",
+   "page": "https://www.bas.ac.uk/polar-operations/sites-and-facilities/facility/halley/",
+   "image": "https://files.bas.ac.uk/webcams/pub/halley/latest/latest.jpg",
+   "time": "2026-12-26T15:30:04Z"
+  },
+  {
+   "id": "neumayer",
+   "part": "Antarctica",
+   "name": "Neumayer III",
+   "what": "The German station on the Ekström Ice Shelf",
+   "owner": "Alfred Wegener Institute",
+   "page": "https://www.awi.de/en/fleet-stations/stations/neumayer-station-iii.html",
+   "image": "https://www.awi.de/NM_WebCam/neumayerW.0000.jpg",
+   "time": "2026-12-26T00:00:16Z"
+  },
+  {
+   "id": "casey",
+   "part": "Antarctica",
+   "name": "Casey",
+   "what": "East Antarctica, across from Australia",
+   "owner": "Australian Antarctic Program",
+   "page": "https://www.antarctica.gov.au/antarctic-operations/webcams/casey/",
+   "image": "https://images.antarctica.gov.au/webcams/casey/2026/12/24/C2612240042s.jpg",
+   "time": "2026-12-24T00:43:02Z"
+  },
+  {
+   "id": "davis",
+   "part": "Antarctica",
+   "name": "Davis",
+   "what": "The Vestfold Hills, and the sea ice in front of them",
+   "owner": "Australian Antarctic Program",
+   "page": "https://www.antarctica.gov.au/antarctic-operations/webcams/davis/",
+   "image": "https://images.antarctica.gov.au/webcams/davis/2026/12/24/D2612240040s.jpg",
+   "time": "2026-12-24T00:41:03Z"
+  },
+  {
+   "id": "mawson",
+   "part": "Antarctica",
+   "name": "Mawson",
+   "what": "At the foot of the ice sheet",
+   "owner": "Australian Antarctic Program",
+   "page": "https://www.antarctica.gov.au/antarctic-operations/webcams/mawson/",
+   "image": "https://images.antarctica.gov.au/webcams/mawson/2026/12/24/M2612240040s.jpg",
+   "time": "2026-12-24T00:41:02Z"
+  },
+  {
+   "id": "rothera",
+   "part": "Antarctica",
+   "name": "Rothera",
+   "what": "Antarctic Peninsula: the wharf and the runway",
+   "owner": "British Antarctic Survey",
+   "page": "https://www.bas.ac.uk/polar-operations/sites-and-facilities/facility/rothera/",
+   "image": "https://files.bas.ac.uk/webcams/pub/rothera/latest/latest.jpg",
+   "time": "2026-12-26T15:30:09Z"
+  },
+  {
+   "id": "signy",
+   "part": "Antarctica",
+   "name": "Signy",
+   "what": "South Orkney Islands",
+   "owner": "British Antarctic Survey",
+   "page": "https://www.bas.ac.uk/data/our-data/images/webcams/",
+   "image": "https://files.bas.ac.uk/webcams/pub/signy/latest/latest.jpg",
+   "time": "2026-12-26T15:30:09Z"
+  },
+  {
+   "id": "kep",
+   "part": "Antarctica",
+   "name": "King Edward Point",
+   "what": "South Georgia, where Shackleton is buried",
+   "owner": "British Antarctic Survey",
+   "page": "https://www.bas.ac.uk/data/our-data/images/webcams/",
+   "image": "https://files.bas.ac.uk/webcams/pub/kep/latest/latest.jpg",
+   "time": "2026-12-26T15:30:05Z"
+  },
+  {
+   "id": "barrow",
+   "part": "Arctic",
+   "name": "Utqiaġvik (Barrow)",
+   "what": "Northern Alaska: the observatory, with the town on the horizon",
+   "owner": "NOAA Global Monitoring Laboratory",
+   "page": "https://gml.noaa.gov/obop/brw/livecamera.html",
+   "image": "https://gml.noaa.gov/webdata/brw/webcam/town.jpg",
+   "time": "2026-12-26T15:53:00Z"
+  },
+  {
+   "id": "barrow2",
+   "part": "Arctic",
+   "name": "Utqiaġvik, the roof",
+   "what": "The buildings of the observatory on the tundra",
+   "owner": "NOAA Global Monitoring Laboratory",
+   "page": "https://gml.noaa.gov/obop/brw/livecamera.html",
+   "image": "https://gml.noaa.gov/webdata/brw/webcam/archive.jpg",
+   "time": "2026-12-26T15:52:13Z"
+  },
+  {
+   "id": "hintereisferner1",
+   "part": "Glaciers in the Alps",
+   "name": "Hintereisferner",
+   "what": "Austria. One of the best measured glaciers in the world",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/hintereisferner1/",
+   "image": "https://www.foto-webcam.eu/webcam/hintereisferner1/current/720.jpg",
+   "time": "2026-12-26T15:30:00Z"
+  },
+  {
+   "id": "hintereisferner2",
+   "part": "Glaciers in the Alps",
+   "name": "Hintereisferner, to the south",
+   "what": "Austria. The other side of the same glacier",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/hintereisferner2/",
+   "image": "https://www.foto-webcam.eu/webcam/hintereisferner2/current/720.jpg",
+   "time": "2026-12-26T15:30:09Z"
+  },
+  {
+   "id": "freiwandeck",
+   "part": "Glaciers in the Alps",
+   "name": "Pasterze",
+   "what": "Austria. The longest glacier of the country, under the Großglockner",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/freiwandeck/",
+   "image": "https://www.foto-webcam.eu/webcam/freiwandeck/current/720.jpg",
+   "time": "2026-12-26T15:51:32Z"
+  },
+  {
+   "id": "oberwalderhuette",
+   "part": "Glaciers in the Alps",
+   "name": "Upper Pasterze",
+   "what": "Austria. The snow that feeds the glacier",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/oberwalderhuette/",
+   "image": "https://www.foto-webcam.eu/webcam/oberwalderhuette/current/720.jpg",
+   "time": "2026-12-26T15:50:20Z"
+  },
+  {
+   "id": "simonyhuette",
+   "part": "Glaciers in the Alps",
+   "name": "Hallstätter Glacier",
+   "what": "Austria. On the Dachstein",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/simonyhuette/",
+   "image": "https://www.foto-webcam.eu/webcam/simonyhuette/current/720.jpg",
+   "time": "2026-12-26T15:49:56Z"
+  },
+  {
+   "id": "grossvenediger",
+   "part": "Glaciers in the Alps",
+   "name": "Großvenediger",
+   "what": "Austria. From the Kürsinger hut",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/grossvenediger/",
+   "image": "https://www.foto-webcam.eu/webcam/grossvenediger/current/720.jpg",
+   "time": "2026-12-25T06:01:30Z"
+  },
+  {
+   "id": "rudolfshuette",
+   "part": "Glaciers in the Alps",
+   "name": "Weißsee",
+   "what": "Austria. The basin of the Weißsee, in the High Tauern",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/rudolfshuette/",
+   "image": "https://www.foto-webcam.eu/webcam/rudolfshuette/current/720.jpg",
+   "time": "2026-12-26T15:50:33Z"
+  },
+  {
+   "id": "sonnblick",
+   "part": "Glaciers in the Alps",
+   "name": "Sonnblick",
+   "what": "Austria. The observatory at 3,106 metres, measuring since 1886",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/sonnblick/",
+   "image": "https://www.foto-webcam.eu/webcam/sonnblick/current/720.jpg",
+   "time": "2026-12-26T15:50:22Z"
+  },
+  {
+   "id": "konkordiahuette",
+   "part": "Glaciers in the Alps",
+   "name": "Aletsch Glacier",
+   "what": "Switzerland. The largest glacier of the Alps, at Konkordiaplatz",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/konkordiahuette/",
+   "image": "https://www.foto-webcam.eu/webcam/konkordiahuette/current/720.jpg",
+   "time": "2026-12-26T15:49:44Z"
+  },
+  {
+   "id": "langenferner",
+   "part": "Glaciers in the Alps",
+   "name": "Langenferner",
+   "what": "Italy. The glaciers of the Cevedale",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/langenferner/",
+   "image": "https://www.foto-webcam.eu/webcam/langenferner/current/720.jpg",
+   "time": "2026-12-26T15:49:50Z"
+  },
+  {
+   "id": "becherhaus",
+   "part": "Glaciers in the Alps",
+   "name": "Übeltalferner",
+   "what": "Italy. The largest glacier of South Tyrol",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/becherhaus/",
+   "image": "https://www.foto-webcam.eu/webcam/becherhaus/current/720.jpg",
+   "time": "2026-12-26T15:50:28Z"
+  },
+  {
+   "id": "weissbrunnferner",
+   "part": "Glaciers in the Alps",
+   "name": "Weißbrunnferner",
+   "what": "Italy. Also called Fontana Bianca",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/weissbrunnferner/",
+   "image": "https://www.foto-webcam.eu/webcam/weissbrunnferner/current/720.jpg",
+   "time": "2026-12-26T15:29:29Z"
+  },
+  {
+   "id": "zugspitze-sued",
+   "part": "Glaciers in the Alps",
+   "name": "Zugspitze",
+   "what": "Germany. The plateau with what is left of the Schneeferner",
+   "owner": "foto-webcam.eu",
+   "page": "https://www.foto-webcam.eu/webcam/zugspitze-sued/",
+   "image": "https://www.foto-webcam.eu/webcam/zugspitze-sued/current/720.jpg",
+   "time": "2026-12-26T15:50:01Z"
+  }
+ ]
+}

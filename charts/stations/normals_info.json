@@ -1,0 +1,336 @@
+{
+ "made": "2026-12-22",
+ "version": 9,
+ "stations": {
+  "CYLT": {
+   "ghcn": "CAN02400306",
+   "years": 16,
+   "ghcn_last": "2006-02-28"
+  },
+  "CWEU": {
+   "ghcn": "CAN02401200",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "ENSB": {
+   "ghcn": "SV000001008",
+   "years": 30,
+   "ghcn_last": "2026-10-31"
+  },
+  "BGTL": {
+   "ghcn": "GLW00017605",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "CYRB": {
+   "ghcn": "CAN02403500",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "PABR": {
+   "ghcn": "USW00027502",
+   "years": 30,
+   "ghcn_last": "2026-12-11"
+  },
+  "PASC": {
+   "ghcn": "USW00027406",
+   "years": 22,
+   "ghcn_last": "2026-12-11"
+  },
+  "ENTC": {
+   "ghcn": "NOE00134898",
+   "years": 30,
+   "ghcn_last": "2026-10-31"
+  },
+  "BGJN": {
+   "ghcn": "GLE00100992",
+   "years": 30,
+   "ghcn_last": "2026-10-28"
+  },
+  "CYCB": {
+   "ghcn": "CAN02400600",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "ULMM": {
+   "ghcn": "RSM00022113",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "BGSF": {
+   "ghcn": "DMI 04231",
+   "years": 30,
+   "ghcn_last": "2026-12-21"
+  },
+  "PAOT": {
+   "ghcn": "USW00026616",
+   "years": 30,
+   "ghcn_last": "2026-12-11"
+  },
+  "USDD": {
+   "ghcn": "RSM00023330",
+   "years": 30,
+   "ghcn_last": "2024-06-10"
+  },
+  "BIAR": {
+   "ghcn": "IC000004063",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "BGKK": {
+   "ghcn": "GL000004360",
+   "years": 30,
+   "ghcn_last": "2026-12-21"
+  },
+  "UHMA": {
+   "ghcn": "RSM00025563",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "PAOM": {
+   "ghcn": "USW00026617",
+   "years": 30,
+   "ghcn_last": "2026-12-11"
+  },
+  "BGGH": {
+   "ghcn": "GL000004250",
+   "years": 30,
+   "ghcn_last": "2026-12-21"
+  },
+  "CYFB": {
+   "ghcn": "CAN02402594",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "UERR": {
+   "ghcn": "RSM00024959",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "NZSP": {
+   "ghcn": "AYW00090001",
+   "years": 24,
+   "ghcn_last": "2025-08-23"
+  },
+  "NZCM": {
+   "ghcn": "AYM00089664",
+   "years": 14,
+   "ghcn_last": "2026-12-09"
+  },
+  "SAWB": {
+   "ghcn": "AYM00089055",
+   "years": 29,
+   "ghcn_last": "2026-12-09"
+  },
+  "SCRM": {
+   "ghcn": "AYM00089056",
+   "years": 30,
+   "ghcn_last": "2025-11-03"
+  },
+  "W20046": {
+   "ghcn": "RSM00020046",
+   "years": 28,
+   "ghcn_last": "2025-08-24"
+  },
+  "W20087": {
+   "ghcn": "RSM00020087",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W20069": {
+   "ghcn": "RSM00020069",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W20292": {
+   "ghcn": "RSM00020292",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W21432": {
+   "ghcn": "RSM00021432",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W01028": {
+   "ghcn": "NO000099710",
+   "years": 30,
+   "ghcn_last": "2026-10-31"
+  },
+  "W20674": {
+   "ghcn": "RSM00020674",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W20744": {
+   "ghcn": "RSM00020744",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W21824": {
+   "ghcn": "RSM00021824",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W21982": {
+   "ghcn": "RSM00021982",
+   "years": 30,
+   "ghcn_last": "2025-08-24"
+  },
+  "W01001": {
+   "ghcn": "JNM00001001",
+   "years": 30,
+   "ghcn_last": "2026-10-31"
+  },
+  "W89571": {
+   "ghcn": "AYM00089571",
+   "years": 30,
+   "ghcn_last": "2026-12-08"
+  },
+  "W89592": {
+   "ghcn": "AYM00089592",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89611": {
+   "ghcn": "AYM00089611",
+   "years": 30,
+   "ghcn_last": "2026-12-08"
+  },
+  "W89002": {
+   "ghcn": "AYM00089002",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89606": {
+   "ghcn": "AYM00089606",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W88968": {
+   "ghcn": "AYM00088968",
+   "years": 29,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89054": {
+   "ghcn": "AYM00089054",
+   "years": 25,
+   "ghcn_last": "2026-12-07"
+  },
+  "W89050": {
+   "ghcn": "AYM00089050",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89251": {
+   "ghcn": "AYM00089251",
+   "years": 27,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89058": {
+   "ghcn": "AYM00089058",
+   "years": 29,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89053": {
+   "ghcn": "AYM00089053",
+   "years": 29,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89057": {
+   "ghcn": "AYM00089057",
+   "years": 26,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89059": {
+   "ghcn": "AYM00089059",
+   "years": 30,
+   "ghcn_last": "2026-11-19"
+  },
+  "W88963": {
+   "ghcn": "AYM00088963",
+   "years": 29,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89063": {
+   "ghcn": "AYM00089063",
+   "years": 22,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89642": {
+   "ghcn": "AYM00089642",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89564": {
+   "ghcn": "AYM00089564",
+   "years": 30,
+   "ghcn_last": "2026-12-08"
+  },
+  "W89066": {
+   "ghcn": "AYM00089066",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89532": {
+   "ghcn": "AYM00089532",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89573": {
+   "ghcn": "AYM00089573",
+   "years": 22,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89574": {
+   "ghcn": "AYM00089574",
+   "years": 20,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89514": {
+   "ghcn": "AYM00089514",
+   "years": 28,
+   "ghcn_last": "2026-12-07"
+  },
+  "W89512": {
+   "ghcn": "AYM00089512",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89004": {
+   "ghcn": "AYM00089004",
+   "years": 24,
+   "ghcn_last": "2026-01-31"
+  },
+  "W89504": {
+   "ghcn": "AYM00089504",
+   "years": 22,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89662": {
+   "ghcn": "AYM00089662",
+   "years": 25,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89828": {
+   "ghcn": "AYM00089828",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89022": {
+   "ghcn": "AYM00089022",
+   "years": 30,
+   "ghcn_last": "2026-12-07"
+  },
+  "W89034": {
+   "ghcn": "AYM00089034",
+   "years": 30,
+   "ghcn_last": "2026-12-09"
+  },
+  "W89577": {
+   "ghcn": "AYM00089577",
+   "years": 18,
+   "ghcn_last": "2026-12-09"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+[b]JAXA Arctic sea ice extent: 11,149,051 km²[/b]
+22 December 2026
+
+[b]The lowest for the date in 49 years of satellite measurements. The lowest until now was 2025, with 45,000 km² more. So far this year the ice was the lowest for the date on 50 days. There is 2.24 million km² less than in the 1980s, about the size of Greenland.[/b]
+
+[b]The last day and week[/b]
+The ice grew by 98,000 km² on the last day. The average for this date is a growth of 57,000 km² (last ten years). In a week it grew by 536,000 km², 7% more than usual.
+
+[b]Where[/b]
+In the last week most ice was gained in Hudson Bay (242,000 km²) and the Bering Sea (165,000 km²). It shrank in the Greenland Sea (25,000 km²). Compared with the 2010s most is missing in Hudson Bay: 353,000 km². (NSIDC, five-day averages)
+
+[b]This season[/b]
+Since the maximum in March the ice has lost 2.61 million km²: 207,000 km² (9%) more than usual by now. That is 26% of what a whole summer usually takes.
+
+[b]On the same date[/b]
+2025: 45,000 km² less now
+2024: 338,000 km² less now
+2023: 984,000 km² less now
+2020: 760,000 km² less now
+2019: 714,000 km² less now
+2016: 252,000 km² less now
+2012: 638,000 km² less now
+1980s average: 2.24 million km² less now
+2010s average: 675,000 km² less now
+2020 to 2025 average: 644,000 km² less now
+
+[url=https://freegrasss.github.io/asif-charts-demo/#jaxa-extent]The charts and tables on ASIF Charts[/url]

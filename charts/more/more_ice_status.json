@@ -1,0 +1,20 @@
+{
+ "masie": {
+  "date": "2026-12-25",
+  "value": 11.937,
+  "rank_low": 1,
+  "years": 21
+ },
+ "bremen_extent": {
+  "date": "2026-12-25",
+  "value": 11.023,
+  "rank_low": 1,
+  "years": 47
+ },
+ "bremen_area": {
+  "date": "2026-12-25",
+  "value": 10.259,
+  "rank_low": 1,
+  "years": 47
+ }
+}

@@ -1,0 +1,3 @@
+# a try in the lane of the old repository: write /tmp/probe.sh (runs from charts/), then: bash tools/tests/lane.sh /abs/path/script.py ...; the output comes back in /tmp/to
+[ -d /tmp/lookwt ] || git clone -q -b look https://github.com/FreeGrasss/asif-charts-demo.git /tmp/lookwt
+HERE=$(cd "$(dirname "$0")" && pwd); cd /tmp/lookwt; cp /tmp/probe.sh tools/probe.sh; echo 'bash ../tools/probe.sh > probe.csv 2>&1' > tools/try.txt; [ -n "$1" ] && cp "$@" tools/; git add -A; git commit -qm "try" --allow-empty; git push -qf origin HEAD:look; gh workflow run try.yml -R FreeGrasss/asif-charts-demo --ref look >/dev/null; sleep 25; bash "$HERE/lane_wait.sh"
