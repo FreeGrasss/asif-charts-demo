@@ -20,7 +20,9 @@ def get(url, a=None, b=None, tries=4):
     for k in range(tries):
         try:
             r = urllib.request.Request(url, headers={"User-Agent": "ASIF Charts (forum.arctic-sea-ice.net)", **({"Range": f"bytes={a}-{b - 1}"} if a is not None else {})})
-            with urllib.request.urlopen(r, timeout=180) as f: return f.read()
+            with urllib.request.urlopen(r, timeout=180) as f: q = f.read(); n = f.headers.get("Content-Length")
+            if n and len(q) != int(n): raise RuntimeError("cut short")
+            return q
         except Exception as e:
             last = e
             if "404" in repr(e): break
@@ -116,12 +118,18 @@ def film(name):
         g = OUT / f"film-{name}-{part}.webp"; A = np.concatenate(([np.asarray(Image.open(g).convert("RGB"))] if have else []) + L); Image.fromarray(A).save(g, lossless=True, quality=100, method=6); print(g, A.shape, round(g.stat().st_size / 1e6, 2), "MB")
     f.write_text(json.dumps({"made": dt.date.today().isoformat(), "lon": [int(LON[0]), int(LON[-1])], "windlon": [int(v) for v in WX], "days": old["days"] + rows}, separators=(",", ":")))
 def normal():
+    def light(d):
+        try: return pentad(d, True)
+        except Exception as e: print("left out", d, repr(e)[:120], flush=True)
     Z, H = [[] for _ in range(12)], [[] for _ in range(12)]; L = [d for y in range(1991, 2019, 3) for m in range(1, 13) for d in [min(days(dt.date(y, m, 1), dt.date(y, m, 28)) or [None], key=lambda q: abs(q.day - 15) if q else 99)] if d]
     with ThreadPoolExecutor(4) as pool:
-        for d, F in zip(L, pool.map(lambda d: (pentad(d, True)), L)): Z[d.month - 1].append([np.nan if v is None else v for v in d20(layers(F, "POT", -1, 1, LON) - 273.15)]); H[d.month - 1].append(band(next(v for k, v in F.items() if k[0] == "SSHG"), -1, 1, LON))
+        for d, F in zip(L, pool.map(light, L)):
+            if not F: continue
+            Z[d.month - 1].append([np.nan if v is None else v for v in d20(layers(F, "POT", -1, 1, LON) - 273.15)]); H[d.month - 1].append(band(next(v for k, v in F.items() if k[0] == "SSHG"), -1, 1, LON))
     import warnings; warnings.simplefilter("ignore"); r = lambda q, n: [None if not np.isfinite(v) else round(float(v), n) for v in np.nanmean(q, 0)]
     (OUT / "film-normal.json").write_text(json.dumps({"years": "ten years, 1991 to 2018", "z20": [r(q, 1) for q in Z], "ssh": [r(q, 3) for q in H]}, separators=(",", ":"))); print("normal", len(L), round(time.time() - T0), "s", flush=True)
 if __name__ == "__main__":
     T0 = time.time(); OUT.mkdir(parents=True, exist_ok=True)
-    if "--all" in sys.argv: film("1997"); normal()
+    if "--all" in sys.argv: film("1997")
+    if "--all" in sys.argv or "--normal" in sys.argv: normal()
     film("2026")
