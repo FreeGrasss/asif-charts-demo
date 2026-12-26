@@ -5,7 +5,7 @@ Ice: the daily concentration map of NSIDC's Sea Ice Index (G02135 version 4, Geo
 every day the total of the whole map is laid beside NSIDC's own daily extent, and a day that is more than 2,000 km2 off is left out (Freegrass, 26 December 2026: "The numbers have to be right").
 Until then we counted the climate record (G02202), which is made in another way and sees more ice. Never go back to it for numbers per sea.
 Extent: the cells with at least 15% ice, and the hole around the Pole. Area: those cells times their concentration, without the hole, as NSIDC does.
-Masks: data/masks/masks25.npz, made by tools/masks/ (see there): every mask on NSIDC's 25 km grid, all with the same numbers for the seas. A cell that a mask gives to no sea is left out.
+Masks: data/masks/index25.npz, made by tools/masks/ (see there; index.py last): every mask on NSIDC's 25 km grid, all with the same numbers for the seas. A cell that a mask gives to no sea is left out.
 
 Run from inside charts/. Writes masks/now.json (every day of this year). `--history` reads all years once (15,000 small files, in the test lane) and writes
 masks/history/<mask>/<sea>.json; do that again in January, when a year is complete, with `--history 2026` for that year only."""
@@ -25,7 +25,7 @@ import tifffile
 
 ROOT = "https://noaadata.apps.nsidc.org/NOAA/G02135/north/daily/"
 OUT, TMP = Path("masks"), Path(tempfile.gettempdir())
-FILE = np.load(Path(__file__).resolve().parent.parent / "data/masks/masks25.npz")
+FILE = np.load(Path(__file__).resolve().parent.parent / "data/masks/index25.npz")
 MASKS = {k: FILE[k] for k in FILE.files}
 KEYS = [k for k in MASKS if k not in ("cell", "sea")]
 CELL = MASKS["cell"].astype(float)          # thousand km2
