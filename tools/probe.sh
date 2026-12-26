@@ -1,21 +1,18 @@
-pip install -q netCDF4 numpy requests eccodes >/dev/null 2>&1
-B=https://ftp.cpc.ncep.noaa.gov/godas
-L(){ curl -s -m 90 "$1" | sed 's/<[^>]*>/ /g' | tr -s ' ' | grep -v "^ *$" | grep "[0-9][0-9]:[0-9][0-9]"; }
-echo "== 1997"; L $B/pentad/1997/ | head -8; L $B/pentad/1997/ | wc -l; echo "== list"; L $B/pentad/ | tail -14; echo "== 2026"; L $B/pentad/2026/ | tail -5; echo "== PacEQ"; L $B/pentad_PacEQ/ | head -20; echo "== weekly"; L $B/weekly/ | tail -8
-F=$(curl -s $B/pentad/1997/ | grep -o 'href="[^"/?][^"]*"' | cut -d'"' -f2 | head -1); echo "FILE $F"; curl -s -o g.bin "$B/pentad/1997/$F"; ls -la g.bin; file g.bin
+pip install -q netCDF4 numpy requests eccodes pillow >/dev/null 2>&1
+curl -s https://ftp.cpc.ncep.noaa.gov/godas/pentad/1997/godas.P.19970105.grb.inv | awk 'NR%20==1||NR>198' ; curl -s https://www.ncei.noaa.gov/data/outgoing-longwave-radiation-daily/access/ | grep -o 'href="olr[^"]*199[678]0101[^"]*\|href="olr[^"]*202[56]0101[^"]*'
+timeout 2400 python3 ../tools/elnino_film.py --all
 python3 - <<'P'
-import gzip
-d=open('g.bin','rb').read()
-if d[:2]==b'\x1f\x8b': d=gzip.decompress(d)
-print(d[:4],len(d))
-open('g2.bin','wb').write(d)
-if d[:4]==b'GRIB':
-    import eccodes as e,collections
-    c=collections.OrderedDict()
-    with open('g2.bin','rb') as f:
-        while (g:=e.codes_grib_new_from_file(f)) is not None:
-            K=lambda k:e.codes_get(g,k); k=(K('indicatorOfParameter') if K('edition')==1 else K('parameterNumber'),K('typeOfLevel')); c.setdefault(k,[]).append(K('level')); last=(K('Ni'),K('Nj'),K('latitudeOfFirstGridPointInDegrees'),K('longitudeOfFirstGridPointInDegrees'),K('dataDate')); e.codes_release(g)
-    for k,v in c.items(): print(k,len(v),v[:45])
-    print(last)
+from PIL import Image,glob
 P
-for u in interp_OLR uninterp_OLR ncep.reanalysis2/Dailies/gaussian_grid ncep.reanalysis2/gaussian_grid cpc_blended_olr-2.5deg.day olrcdr; do echo "== $u"; curl -s -m 60 "https://downloads.psl.noaa.gov/Datasets/$u/" | grep -o 'href="[^"]*\.nc"[^<]*</a>[^<]*<[^<]*<[^<]*<[^<]*' | sed 's/<[^>]*>/ /g' | cut -c1-130 | head -60 | grep -i "olr\|uwnd.10m.gauss.199[678]\|vwnd.10m.gauss.1997\|2026\|mean" | head -12; done
+python3 -c "
+import glob
+from PIL import Image
+for f in glob.glob('climate/elnino/film-*.webp'): Image.open(f).save(f[:-5]+'.png')"
+python3 - <<'P'
+import requests,numpy as np,netCDF4
+from PIL import Image
+B="https://coastwatch.pfeg.noaa.gov/erddap/griddap/ETOPO_2022_v1_15s.nc?z[(-37.0):60:(46.0)][(%s):60:(%s)]"; out=[]
+for i,(a,b) in enumerate([("88.0","179.9"),("-180.0","-48.0")]):
+    r=requests.get(B%(a,b),timeout=600); open(f'e{i}.nc','wb').write(r.content); d=netCDF4.Dataset(f'e{i}.nc'); out.append(np.array(d.variables['z'][:]).squeeze().astype(float))
+z=np.concatenate(out,1); print(z.shape); rgb=np.zeros(z.shape+(3,),np.uint8); rgb[...,0]=np.where(z>0,np.clip(1+z/25,1,255),0); rgb[...,1]=np.where(z<=0,np.clip(-z/2,0,255),0); rgb[...,2]=np.where(z<=0,np.clip(-z/40,0,255),0); Image.fromarray(rgb[::-1]).save('relief.png')
+P
