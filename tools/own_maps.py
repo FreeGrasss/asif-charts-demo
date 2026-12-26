@@ -3,6 +3,7 @@
   temperature/World sea anomaly.webp                           the sea temperature of the whole Earth against normal: NOAA OISST v2.1 (from the numbers that asif-globe already keeps for the weather map)
 Run from inside charts/. A map that is there already is not made again."""
 import datetime as dt
+import gzip
 import io
 import json
 import re
@@ -20,7 +21,7 @@ from scipy import ndimage
 import ice_maps
 
 B, GLOBE, STATE = "https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/", "https://freegrasss.github.io/asif-globe/", Path("maps/own_maps.json")
-INK, LOOK = "#13293d", 2      # LOOK: one higher when the look changes, then all maps are made again
+INK, LOOK = "#13293d", 3      # LOOK: one higher when the look changes, then all maps are made again
 ICE = mc.LinearSegmentedColormap.from_list("sharp", [(0, "#10304d"), (.15, "#17466c"), (.45, "#3f86b5"), (.75, "#83bbdc"), (.9, "#bcdcee"), (.97, "#e6f3fa"), (1, "#ffffff")])
 
 
@@ -35,11 +36,29 @@ def picture(rgb, title, note, credit, name, scale=None):
     print(name, im.size, round(Path(f"{name}.webp").stat().st_size / 1e6, 2), "MB", round(Path(f"{name} small.webp").stat().st_size / 1e3), "kB")
 
 
-def ground(hemi, shape):
-    """the land: NASA's Blue Marble with the light of NOAA's height map on it, on the same grid (tools/atlas/polar_land.py)"""
-    a = np.asarray(Image.open(Path(__file__).resolve().parent.parent / f"data/land-{hemi.lower()}.webp").convert("RGB"))
-    if a.shape[:2] != shape: raise ValueError(f"the land has another size: {a.shape} {shape}")
+def ground(hemi, x, y):
+    """the land: NASA's Blue Marble with the light of NOAA's height map on it, on the same grid (tools/atlas/polar_land.py); in the north with the snow of today"""
+    read = lambda n: np.asarray(Image.open(Path(__file__).resolve().parent.parent / f"data/land-{hemi.lower()}{n}.webp").convert("RGB")); a = read("")
+    if a.shape[:2] != x.shape: raise ValueError(f"the land has another size: {a.shape} {x.shape}")
+    if hemi == "Arctic": a = np.where(snow(x, y)[..., None], read("-snow"), a)
     return a
+
+
+def snow(x, y):
+    """where snow lies on the land: the daily map of the US National Ice Center (IMS, 4 km, NSIDC G02156). x, y: kilometres on the grid of the ice map. When there is no answer: the last snow we have"""
+    keep, R, E = Path("maps/snow.png"), "https://noaadata.apps.nsidc.org/NOAA/G02156/4km/", .0818191908
+    try:
+        for back in range(6):
+            d = dt.date.today() - dt.timedelta(back)
+            try: t = gzip.decompress(ice_maps.fetch(f"{R}{d:%Y}/ims{d:%Y%j}_00UTC_4km_v1.3.asc.gz")).split(b"\n"); break
+            except Exception: t = []
+        g = np.array([np.frombuffer(r.strip(), np.uint8) for r in t if len(r.strip()) == 6144 and r.strip().isdigit()]) - 48
+        if g.shape != (6144, 6144): raise ValueError(f"no snow map {g.shape}")
+        T = lambda p: np.tan(np.pi / 4 - p / 2) / ((1 - E * np.sin(p)) / (1 + E * np.sin(p))) ** (E / 2); M = lambda p: np.cos(p) / np.sqrt(1 - (E * np.sin(p)) ** 2); p, q = np.radians(70), np.radians(60)      # from 70 degrees and 45 west to 60 degrees and 80 west
+        r, l = np.hypot(x, y) * T(p) / M(p) * M(q) / T(q), np.arctan2(x, -y) + np.radians(35); v = g[np.floor(-r * np.cos(l) / 4 + 3072).astype(int).clip(0, 6143), np.floor(r * np.sin(l) / 4 + 3072).astype(int).clip(0, 6143)]
+        near = ndimage.distance_transform_edt((v != 2) & (v != 4), return_distances=False, return_indices=True); s = v[tuple(near)] == 4; Image.fromarray(s).save(keep); print("snow of", d, round(s.mean(), 2)); return s
+    except Exception as e:
+        print("snow:", repr(e)[:200]); return np.asarray(Image.open(keep)).astype(bool)
 
 
 def sharp(hemi, done):
@@ -53,8 +72,8 @@ def sharp(hemi, done):
     with netCDF4.Dataset("x", memory=ice_maps.fetch(f"{B}{H}3125/netcdf/{q}/asi-AMSR2-{H}3125-{day}-{v}.nc")) as d: z = np.ma.filled(d["z"][:].astype(np.float32), np.nan); X, Y = np.array(d["x"][:]) / 1000, np.array(d["y"][:]) / 1000
     box = (-3200, 2500, -3900, 2700) if H == "n" else (-3300, 3500, -3350, 3650); i, j = np.flatnonzero((Y > box[2]) & (Y < box[3])), np.flatnonzero((X > box[0]) & (X < box[1])); z = z[np.ix_(i, j)]; x, yy = np.meshgrid(X[j], Y[i])
     if Y[1] > Y[0]: z, x, yy = z[::-1], x[::-1], yy[::-1]
-    hole = (np.hypot(x, yy) < 640) & ~np.isfinite(z) if H == "n" else np.zeros(z.shape, bool); rgb = (ICE(np.clip(np.nan_to_num(z) / 100, 0, 1))[..., :3] * 255).astype(np.uint8); land = ~np.isfinite(z) & ~hole & ~((H == "s") & (np.hypot(x, yy) > 4150)); rgb[land] = ground(hemi, land.shape)[land]; edge = land & ndimage.binary_dilation(~land & ~hole); rgb[edge] = (rgb[edge] * .45).astype(np.uint8); rgb[hole] = [214, 222, 229]      # north of 84 degrees there is no land: there the satellite did not look; the corners of the southern map are sea without a measurement
-    t = dt.datetime.strptime(day, "%Y%m%d"); picture(rgb, f"The ice {'of the Arctic' if H == 'n' else 'around Antarctica'} at 3 kilometres | {t.day} {t:%b %Y}", "Below 15% it can also be clouds or waves" + (". Grey at the Pole: not seen" if H == "n" else ""), "Ice: University of Bremen, AMSR2 · Land: NASA, NOAA · Map: ASIF Charts", f"maps/Sharp ice {hemi}", (ICE, 0, 100, [0, 25, 50, 75, 100], "% ice")); done[hemi] = day
+    hole = (np.hypot(x, yy) < 640) & ~np.isfinite(z) if H == "n" else np.zeros(z.shape, bool); rgb = (ICE(np.clip(np.nan_to_num(z) / 100, 0, 1))[..., :3] * 255).astype(np.uint8); land = ~np.isfinite(z) & ~hole & ~((H == "s") & (np.hypot(x, yy) > 4150)); rgb[land] = ground(hemi, x, yy)[land]; edge = land & ndimage.binary_dilation(~land & ~hole); rgb[edge] = (rgb[edge] * .45).astype(np.uint8); rgb[hole] = [214, 222, 229]      # north of 84 degrees there is no land: there the satellite did not look; the corners of the southern map are sea without a measurement
+    t = dt.datetime.strptime(day, "%Y%m%d"); picture(rgb, f"The ice {'of the Arctic' if H == 'n' else 'around Antarctica'} at 3 kilometres | {t.day} {t:%b %Y}", "Below 15% it can also be clouds or waves" + (". Grey at the Pole: not seen" if H == "n" else ""), "Ice: University of Bremen, AMSR2 · Land: NASA, NOAA" + (" · Snow: IMS" if H == "n" else "") + " · Map: ASIF Charts", f"maps/Sharp ice {hemi}", (ICE, 0, 100, [0, 25, 50, 75, 100], "% ice")); done[hemi] = day
 
 
 def sea(done):
