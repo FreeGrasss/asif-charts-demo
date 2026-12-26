@@ -520,7 +520,7 @@ def main():
         for x in out.get(k, []):
             if x.get("date") and newest and (pd_date(newest) - pd_date(x["date"])).days <= 3:
                 recent.append(x)
-top, per = [], {}
+    top, per = [], {}
     for x in sorted((x for x in recent if weight(x) >= 3.5), key=lambda x: (weight(x), x["date"]), reverse=True):
         if per.get(x["source"], 0) < 2: per[x["source"]] = per.get(x["source"], 0) + 1; top.append(x)      # no paper more than twice
     out["top"] = top[:12] or old.get("top", [])
