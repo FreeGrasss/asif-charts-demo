@@ -116,11 +116,30 @@ def level():
     for f in L.glob("*.webp"): f.unlink()
     for t, a in zip(have, A):
         bad = ~np.isfinite(a); q = full(np.where(bad, 0, a), bad) - rise; r = np.clip(np.round((q + .8) / 1.6 * 255), 0, 255).astype(np.uint8); n = f"{t:%Y%m%d}"
-        Image.fromarray(np.dstack([r, np.where(bad, 0, 255).astype(np.uint8), r * 0])).save(L / f"{n}.webp", lossless=True, method=6); F.append([f"{t:%Y-%m-%dT%H}:00Z", n])
+        Image.fromarray(np.dstack([r, np.where(bad, 0, 255).astype(np.uint8), r * 0])).save(L / f"{n}l.webp", lossless=True, method=6); F.append([f"{t:%Y-%m-%dT%H}:00Z", n])
     for f in K.glob("*.npy"):
         if f.stem not in {n for _, n in F}: f.unlink()
     state(level={"frames": F, "r": [-.8, .8, 1], "rise": round(rise, 3)}); print("sea level", len(F), F[0][1], F[-1][1], "rise", round(rise, 3), "m, Nino 3.4:", [round(float(np.nanmean(a[170:190, 380:480]) - rise), 2) for a in A[::12]], flush=True)
 
+def warm():
+    """How the Earth warmed up, a map a year since 1880: NASA GISTEMP v4 (land and sea, two degrees), against its own normal of 1951 to 1980. The running year is the mean of the months that are there.
+    Green: 255 where there are measurements. The number of every year ("frames": year, file, degrees, months) is NASA's own global mean."""
+    import gzip, csv, io, netCDF4 as nc
+    L = D / "warm"; L.mkdir(exist_ok=True); x = nc.Dataset("x", memory=gzip.decompress(fetch("https://data.giss.nasa.gov/pub/gistemp/gistemp1200_GHCNv4_ERSSTv5.nc.gz", t=300)))
+    a = np.ma.filled(x["tempanomaly"][:].astype(np.float32), np.nan); la, lo = np.array(x["lat"][:]), np.array(x["lon"][:]); T = nc.num2date(x["time"][:], x["time"].units); x.close()
+    if la[0] < la[-1]: a = a[:, ::-1]
+    a = np.roll(a, -int(np.argmax(lo >= 0)), 2); y = np.array([t.year for t in T]); F, tab = [], {}
+    text = fetch("https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv").decode()
+    for r in csv.reader(io.StringIO(text)):
+        if r and r[0].isdigit(): m = [float(v) for v in r[1:13] if v.strip() and "*" not in v]; tab[int(r[0])] = (float(r[13]) if "*" not in r[13] else round(sum(m) / len(m), 2), len(m))
+    for Y in range(1880, int(y.max()) + 1):
+        q = a[y == Y]; n = np.isfinite(q).sum(0); k = tab.get(Y)
+        if not k or k[1] < 3: continue
+        need = max(2, round(k[1] * .6)); bad = n < need
+        with np.errstate(all="ignore"): m = np.where(bad, 0, np.nansum(q, 0) / np.maximum(n, 1))
+        m = full(m, bad); Image.fromarray(np.dstack([np.clip(np.round((m + 6) / 12 * 255), 0, 255), np.where(bad, 0, 255), m * 0]).astype(np.uint8)).save(L / f"{Y}w.webp", lossless=True, method=6); F.append([Y, str(Y), k[0], k[1]])
+    state(warm={"frames": F, "r": [-6, 6, 1]}); print("warming", len(F), F[0], F[-2:], a.shape, flush=True)
+
 if __name__ == "__main__":
     for a in sys.argv[1:]:
-        t0 = time.time(); {"days": days, "years": years, "level": level}[a](); print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
+        t0 = time.time(); {"days": days, "years": years, "level": level, "warm": warm}[a](); print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
