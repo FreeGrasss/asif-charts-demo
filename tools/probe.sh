@@ -1,6 +1,8 @@
-pip install -q netCDF4 numpy matplotlib pillow pandas >/dev/null 2>&1
-python3 ../tools/own_maps.py; python3 -c "
-import glob
-from PIL import Image
-for f in glob.glob('*/*harp*small.webp')+glob.glob('temperature/World sea*.webp'): Image.open(f).save(f[:-5]+'.png')
-Image.open('maps/Sharp ice Arctic.webp').crop((500,700,1300,1300)).save('maps/crop.png')"
+pip install -q pandas pillow requests >/dev/null 2>&1
+mkdir -p w/scripts w/data w/charts; cp ../tools/reading.py w/scripts/; cp ../data/picks.json w/data/ 2>/dev/null; cd w/charts; timeout 600 python3 ../scripts/reading.py > log.txt 2>&1; tail -3 log.txt
+python3 - <<'P'
+import json
+d=json.load(open('../data/reading.json'))
+for k in ('top','news','climate','nature','energy'):
+    print('==',k,len(d[k])); [print('  ',q.get('outlets'),'|',q['title'][:100],'|',q.get('source')) for q in d[k]]
+P
