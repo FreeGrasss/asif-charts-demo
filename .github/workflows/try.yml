@@ -1,39 +1,18 @@
 name: Try scripts (development)
-# Runs the scripts listed in tools/try.txt and keeps their output as a downloadable
-# artifact, without touching the live site. For developing new charts.
-on:
-  push:
-    branches: [main]
-    paths: ["tools/try.txt"]
-  workflow_dispatch:
-concurrency: { group: try, cancel-in-progress: true }
-permissions:
-  contents: write
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
 jobs:
-  try:
+  voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 55
+    strategy: { fail-fast: false, matrix: { v: [vox-a, vox-b, vox-c, qwen-a, qwen-b, qwen-c] } }
     steps:
       - uses: actions/checkout@v4
-      - run: bash tools/site.sh get
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q matplotlib pandas numpy openpyxl xarray netCDF4 pillow tifffile && (which ffmpeg || sudo apt-get install -y -qq ffmpeg >/dev/null)
-      - uses: actions/cache@v4
-        with: { path: charts/hycom/days, key: 'hycom-days-${{ github.run_id }}', restore-keys: 'hycom-days-' }
-      - name: Run
-        working-directory: charts
-        env:
-          EARTHDATA_USERNAME: ${{ secrets.EARTHDATA_USERNAME }}
-          EARTHDATA_PASSWORD: ${{ secrets.EARTHDATA_PASSWORD }}
-          JAXA_USERNAME: ${{ secrets.JAXA_USERNAME }}
-          JAXA_PASSWORD: ${{ secrets.JAXA_PASSWORD }}
-        run: |
-          before=$(mktemp); touch "$before"; sleep 1
-          grep -v '^#' ../tools/try.txt | while read -r cmd; do [ -n "$cmd" ] && { echo "### $cmd"; eval "$cmd" || echo "### FAILED: $cmd"; }; done
-          mkdir -p /tmp/out && find . -newer "$before" -type f \( -name '*.jpg' -o -name '*.png' -o -name '*.gif' -o -name '*.mp4' -o -name '*.json' -o -name '*.csv' \) -size -40M -not -path './hycom/days/*' -exec cp --parents {} /tmp/out/ \;
-      - name: Push the output to the try-output branch (never main)
-        run: |
-          cd /tmp/out && git init -q -b try-output && git add -A
-          git -c user.name=try -c user.email=try@example.com commit -qm "try output $(date -u +%F_%T)" || exit 0
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" try-output
+      - run: |
+          sudo apt-get install -y -qq ffmpeg sox >/dev/null 2>&1; mkdir -p /tmp/out; cd /tmp/out
+          pip install -q uv; uv pip install --system -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          (case ${{ matrix.v }} in vox*) uv pip install --system -q voxcpm soundfile;; *) uv pip install --system -q qwen-tts soundfile;; esac; python $GITHUB_WORKSPACE/tools/say.py ${{ matrix.v }}) > log.txt 2>&1 || true
+          grep -v "it/s\|%|" log.txt | tail -40; for f in *-?.wav; do ffmpeg -y -loglevel error -i $f -af loudnorm=I=-17 -b:a 160k ${f%.wav}.mp3; done; rm -f *.wav
+          git init -q -b voice-${{ matrix.v }}; git add -A; git -c user.name=try -c user.email=try@example.com commit -qm voice; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice-${{ matrix.v }}
