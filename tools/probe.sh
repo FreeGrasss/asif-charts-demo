@@ -1,1 +1,1 @@
-pip install -q scipy | tail -1; cp ../tools/ice.py ../tools/globe.py . ; python ice.py sat fires; mkdir -p tt; cp -r site/ice/sat site/ice/fires.json site/ice/ice.json tt/; tar cf sat.tar.json tt; ls -la sat.tar.json
+pip install -q scipy | tail -1; cp ../tools/agemaps.py ../tools/ice.py ../tools/globe.py . ; python agemaps.py | tail -3; tar cf age.tar.json age; ls -la age.tar.json

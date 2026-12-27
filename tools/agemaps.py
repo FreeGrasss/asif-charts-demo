@@ -42,6 +42,7 @@ for Y in sorted(links):
         off, I, J, ok = index(lat, lon); v = np.where(ok, m[I, J], 0); land = ok & (v >= 20); known = np.where(v >= 5, 5, v) * 51; known[land] = 0
         z = nsidc(d)
         if z is not None: known = np.where((known == 0) & z & ~land, 25, known)
-        q = ndimage.distance_transform_edt(land, return_distances=False, return_indices=True); near = known[tuple(q)]; Image.fromarray(near.astype(np.uint8)).save(OUT / f"{name[0]}{Y}.webp", lossless=True, method=6)
+        far, q = ndimage.distance_transform_edt(land, return_indices=True); near = known[tuple(q)]; near = np.where((far > 3) & (near > 0), 25, near);         # narrow straits lie on land in this grid: close to the coast the age beside it, further on "not known"
+        Image.fromarray(near.astype(np.uint8)).save(OUT / f"{name[0]}{Y}.webp", lossless=True, method=6)
         L[name].append([Y, f"{d}", f"{name[0]}{Y}", old, allice]); print(L[name][-1], round(off, 2), flush=True)
 (OUT / "age.json").write_text(json.dumps(L, separators=(",", ":")))
