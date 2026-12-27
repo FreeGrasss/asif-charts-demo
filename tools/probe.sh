@@ -1,1 +1,1 @@
-pip install -q rasterio | tail -1; python ../tools/s2.py
+pip install -q pyproj shapely | tail -1; python ../tools/s3.py
