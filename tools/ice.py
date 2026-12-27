@@ -100,18 +100,18 @@ def years():
 
 def drift():
     """How the ice moves, for the page that lets the measured ice travel (Freegrass, 27 December 2026: "the ice isn't moving with the wind"): the drift of the US Navy's model, from our own maps in asif-hycom, made small.
-    drift/n20261225.webp: cells of 72 km on the frame of hycom.py. Red to the right, green up, 0 to 255 = -90 to 90 km a day, smooth, and filled in a little beyond the edge of the ice"""
+    drift/n20261225.webp: cells of 72 km on the frame of hycom.py. Red to the right, green up, 0 to 254 = -90 to 90 km a day; blue how much of the cell has ice in the model (1 to 255); smooth, and filled in a little beyond the edge of the ice. The page takes 0.7 of it (FIT in globe.js, tested against the measured ice)"""
     H = "https://freegrasss.github.io/asif-hycom/"; h = json.loads(fetch(H + "hycom.json")); L = D / "drift"; L.mkdir(exist_ok=True); out = {}
     for p, k in (("n", "drift"), ("s", "S_drift")):
         F = h["fields"][k]; want = sorted(set(F["days"])); last = h["now"]; first = (now - dt.timedelta(days=DAYS)).strftime("%Y-%m-%d"); want = [d for d in want if d >= first]
         def one(d):
             f = L / f"{p}{d.replace('-', '')}.webp"
-            if f.exists() and d < last and d not in h.get("redo", []): return d
+            if f.exists() and d < last and d not in h.get("redo", []) and np.asarray(Image.open(f))[..., 2].any(): return d
             try: a = np.asarray(Image.open(BytesIO(fetch(f"{H}{d}/{k}.webp", tries=2))).convert("RGB")).astype(np.float32)
             except Exception as e: print("left out", p, d, repr(e)[:120]); return d if f.exists() else None
             n = a.shape[0] // 20; ok = (a[..., 2] > 200).astype(np.float32); lo, hi = F["lo"], F["hi"]; box = lambda q: q[:n * 20, :n * 20].reshape(n, 20, n, 20).mean((1, 3)); w = box(ok); v = [box(np.where(ok > 0, (a[..., c] - 2) / 253 * (hi - lo) + lo, 0)) for c in (0, 1)]
             g = lambda q, r: ndimage.gaussian_filter(q, r); near = g(w, .7); far = g(w, 2.5); m = np.clip(near / .3, 0, 1); r = [np.where(near > .02, g(q, .7) / np.maximum(near, .02), 0) * m + np.where(far > .004, g(q, 2.5) / np.maximum(far, .004), 0) * (1 - m) * np.clip(far / .05, 0, 1) for q in v]
-            Image.fromarray(np.dstack([np.clip(np.round((q + 90) / 180 * 254), 0, 254) for q in r] + [r[0] * 0]).astype(np.uint8)).save(f, lossless=True, method=6); return d
+            Image.fromarray(np.dstack([np.clip(np.round((q + 90) / 180 * 254), 0, 254) for q in r] + [np.clip(np.round(near * 255), 1, 255)]).astype(np.uint8)).save(f, lossless=True, method=6); return d
         with ThreadPoolExecutor(3) as pool: out[p] = [d.replace("-", "") for d in pool.map(one, want) if d]
         for f in L.glob(f"{p}*.webp"):
             if f.stem[1:] not in out[p]: f.unlink()
