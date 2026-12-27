@@ -5,16 +5,12 @@ import json, io, time, urllib.request, pathlib, numpy as np, netCDF4
 from PIL import Image
 U = "https://coastwatch.pfeg.noaa.gov/erddap/griddap/NOAA_DHW_monthly.nc?sea_surface_temperature%5B({a}):1:({b})%5D%5B({n}):({s})%5D%5B({w}):({e})%5D"; BOX = dict(n=14, s=2, w=-90, e=-74); O = pathlib.Path("panama"); O.mkdir(exist_ok=True)
 M = {}
-for y in range(1985, 2027):
-    a = f"{y - 1}-12-16" if y > 1985 else "1985-01-16"; u = U.format(a=a, b=f"{y}-05-16", **BOX)
-    for k in range(5):
-        try: raw = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "ASIF Charts (asif-charts.github.io)"}), timeout=170).read(); break
-        except Exception as e: print(y, repr(e)[:100], flush=True); time.sleep(8)
-    else: raise SystemExit("no answer")
-    d = netCDF4.Dataset("m", memory=raw); t = netCDF4.num2date(d["time"][:], d["time"].units); v = np.ma.filled(d["sea_surface_temperature"][:].astype(float), np.nan); la, lo = d["latitude"][:].astype(float), d["longitude"][:].astype(float)
+for a, b in (("1985-01-16", "1993-06-16"), ("1993-07-16", "2001-12-16"), ("2002-01-16", "2010-06-16"), ("2010-07-16", "2018-12-16"), ("2019-01-16", "2026-05-16")):      # five large questions with a pause, not one a year: the server doesn't like many
+    raw = urllib.request.urlopen(urllib.request.Request(U.format(a=a, b=b, **BOX), headers={"User-Agent": "ASIF Charts (asif-charts.github.io)"}), timeout=400).read()       # a refusal ends the script: don't go on asking
+    d = netCDF4.Dataset("m", memory=raw); t = netCDF4.num2date(d["time"][:], d["time"].units); v = np.ma.filled(d["sea_surface_temperature"][:].astype(np.float32), np.nan); la, lo = d["latitude"][:].astype(float), d["longitude"][:].astype(float)
     if la[0] < la[-1]: v = v[:, ::-1]; la = la[::-1]
     for q, m in zip(t, v): M[(q.year, q.month)] = m
-    print(y, len(t), v.shape, flush=True)
+    print(a, len(t), v.shape, len(raw) // 1000000, "MB", flush=True); time.sleep(20)
 sea = np.isfinite(np.mean([M[(y, 2)] for y in range(1986, 2027)], 0))
 def fill(m):                                                            # the coast gets the temperature of the sea beside it, so that the edge stays clean
     m = np.where(sea, m, np.nan); w = m.copy()
