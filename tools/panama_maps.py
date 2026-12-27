@@ -25,11 +25,11 @@ def save(n, m): Image.fromarray(np.stack([np.clip(np.round((fill(m) - 16) / 16 *
 gulf = (la > 7.85)[:, None] & (la < 8.95)[:, None] & (lo > -79.95)[None] & (lo < -78.58)[None] & sea; num = lambda m: round(float(np.nanmean(m[gulf])), 2)
 years = []
 for y in range(1985, 2027): m = (M[(y, 2)] + M[(y, 3)]) / 2; save(f"y{y}", m); years.append([y, num(m)])
-mon = {}
+mon = {}                                                                 # January 2003 is missing at NOAA
 for k, name in ((None, "n"), (2025, "a"), (2026, "b")):
     row = []
     for q in (12, 1, 2, 3, 4, 5):
-        m = np.nanmean([M[(y - (q == 12), q)] for y in range(1986, 2025)], 0) if k is None else M[(k - (q == 12), q)]; save(f"{name}{q:02d}", m); row.append([q, num(m)])
+        m = np.mean([M[(y - (q == 12), q)] for y in range(1986, 2025) if (y - (q == 12), q) in M], 0) if k is None else M[(k - (q == 12), q)]; save(f"{name}{q:02d}", m); row.append([q, num(m)])
     mon[name] = row
 h = abs(la[0] - la[1]) / 2; w = abs(lo[1] - lo[0]) / 2
 (O / "panama.json").write_text(json.dumps({"box": [round(float(lo[0] - w), 4), round(float(la[0] + h), 4), round(float(lo[-1] + w), 4), round(float(la[-1] - h), 4)], "years": years, "months": mon, "cells": int(gulf.sum())})); print((O / "panama.json").read_text()); print(sum(f.stat().st_size for f in O.iterdir()) / 1e6, "MB")
