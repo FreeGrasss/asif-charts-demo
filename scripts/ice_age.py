@@ -18,13 +18,14 @@ from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
-import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import xarray as xr
 
+import ice_maps
 import icesat2
+import polar
 
 OUT = Path("iceage")
 INK, BG, GRID = "#13293d", "#eaf3f8", "#9fb7c6"
@@ -80,33 +81,30 @@ def read(url):
     for k in range(age.shape[0] - 1, -1, -1):
         if ((age[k] >= 1) & (age[k] < 20)).sum():
             t = times[k]
-            last = (dt.date(int(t.year), int(t.month), int(t.day)), age[k].copy(), ds["latitude"].values)
+            last = (dt.date(int(t.year), int(t.month), int(t.day)), age[k].copy(), ds["latitude"].values, ds["longitude"].values)
             break
     ds.close()
     return rows, last
 
 
-def draw_map(day, a, lat):
-    n = a.shape[0]
-    half = 230                                              # 230 cells of 12.5 km either side of the Pole
-    c = n // 2
-    a = a[c - half:c + half, c - half:c + half]
-    img = np.zeros(a.shape + (3,))
-    img[:] = mcolors.to_rgb("#1d3d5c")                      # open water
-    for v, colour in enumerate(COLOURS, start=1):
-        img[(a == v) if v < 5 else ((a >= 5) & (a < 20))] = mcolors.to_rgb(colour)
-    img[a == 20] = mcolors.to_rgb("#c9c2b4")                # land
-    img[a == 21] = mcolors.to_rgb("#b5ad9d")                # coast
-    fig = plt.figure(figsize=(8.6, 9.6))
-    ax = fig.add_axes([0.02, 0.1, 0.96, 0.82])
-    ax.imshow(img, origin="upper" if lat[0, n // 2] > lat[-1, n // 2] else "lower", interpolation="nearest")
-    ax.axis("off")
-    fig.text(0.5, 0.955, f"How old is the ice? | week of {day:%d %b %Y}", ha="center", fontsize=13, fontweight="bold", color=INK)
-    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLOURS]
-    fig.legend(handles, NAMES, loc="lower center", ncol=3, fontsize=9, frameon=False, bbox_to_anchor=(0.5, 0.03))
-    fig.text(0.985, 0.012, CREDIT, ha="right", fontsize=7.5, style="italic", color=INK)
-    fig.savefig(OUT / "Ice age map.png", dpi=150, facecolor="white")
-    plt.close(fig)
+def draw_map(day, a, lat, lon):
+    """on real land with the snow of that week (polar.py; Freegrass, 26 December 2026: "How would that data look combined with the good map with real snow and ice?"). White: ice of that day (NSIDC, 15% and more) that the age data doesn't cover"""
+    n = a.shape[0]; c = polar.Canvas(day); la, lo = polar.degrees(); e = .0818191908426; R = 6378.137            # EASE-Grid 2.0: equal areas, the Pole in the middle, 0 degrees down
+    s = np.sin(np.radians(la)); f = lambda s: (1 - e * e) * (s / (1 - e * e * s * s) - np.log((1 - e * s) / (1 + e * s)) / (2 * e)); r = R * np.sqrt(np.maximum(f(1.) - f(s), 0)); x, y = r * np.sin(np.radians(lo)), -r * np.cos(np.radians(lo))
+    best = None
+    for turn in range(8):                                    # which way round the file lies is read from its own degrees, never guessed
+        u, w = [(x, y), (x, -y), (-x, y), (-x, -y), (y, x), (y, -x), (-y, x), (-y, -x)][turn]; i, j = np.floor(n / 2 - w / 12.5).astype(int), np.floor(n / 2 + u / 12.5).astype(int); ok = (i >= 0) & (j >= 0) & (i < n) & (j < n); i, j = i.clip(0, n - 1), j.clip(0, n - 1); q = ok & (la > 55) & (la < 88) & np.isfinite(lat[i, j]) & np.isfinite(lon[i, j])
+        off = max(np.abs(lat[i, j] - la)[q].max(), (np.abs((lon[i, j] - lo + 540) % 360 - 180) * np.cos(np.radians(la)))[q].max()) if q.any() else 99
+        if best is None or off < best[0]: best = off, i, j, ok, turn
+    off, i, j, ok, turn = best; print(f"[ice_age] the file lies way {turn}, its degrees agree within {off:.2f}")
+    if off > .4: raise RuntimeError("the grid of the ice age doesn't fit the map")
+    v = np.where(ok, a[i, j], 0)
+    try:
+        got = ice_maps.nsidc(day)
+        if got: c.paint(ice_maps.on_map(c, *got) >= 15, polar.PALE)
+    except Exception as err: print("[ice_age] without the ice of that day:", err)
+    for k, colour in enumerate(COLOURS, start=1): c.paint((v == k) if k < 5 else ((v >= 5) & (v < 20)), [int(colour[q:q + 2], 16) for q in (1, 3, 5)])
+    c.done(OUT / "Ice age map", f"How old is the ice? | week of {day:%d %b %Y}", "Age: NSIDC EASE-Grid Sea Ice Age (Tschudi et al.) · Ice: NSIDC · Land: NASA, NOAA · Snow: IMS · Map: ASIF Charts", "White on the sea: ice without a known age", box=polar.INNER, legend=list(zip(COLOURS, NAMES)))
 
 
 def history(df):

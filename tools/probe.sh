@@ -1,1 +1,1 @@
-cp ../tools/fetchfilm.py . ; ls ../tools | head -20; python fetchfilm.py; tar cf film.tar.json f; ls -la film.tar.json
+pip install -q scipy | tail -1; cp ../tools/agemaps.py . ; cp ../tools/ice.py ../tools/globe.py . ; python agemaps.py; tar cf age.tar.json age; ls -la age.tar.json
