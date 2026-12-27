@@ -1,5 +1,5 @@
 """The maps for the story of Panama (test/story.js): the sea temperature round the Gulf of Panama, 5 km, NOAA Coral Reef Watch (CoralTemp, monthly means, since 1985).
-Run in the test lane; writes stories/panama/: y<year>.webp the mean of February and March of every year, n<month>, a<month>, b<month>: December to May of a normal year (1985 to 2024), of 2025 and of 2026.
+Run in the test lane; writes stories/panama/: y<year>.webp the mean of February and March of every year, yn the mean of 1985 to 2024, n<month>, a<month>, b<month>: December to May of a normal year (1985 to 2024), of 2025 and of 2026.
 Red: (temperature - 16) / 16 * 250; green: 255 at sea. panama.json: the box, the numbers of the gulf itself (7.9 to 8.9 N, 79.9 to 78.6 W)."""
 import json, io, time, urllib.request, pathlib, numpy as np, netCDF4
 from PIL import Image
@@ -21,6 +21,7 @@ def save(n, m): Image.fromarray(np.stack([np.clip(np.round((fill(m) - 16) / 16 *
 gulf = (la > 7.85)[:, None] & (la < 8.95)[:, None] & (lo > -79.95)[None] & (lo < -78.58)[None] & sea; num = lambda m: round(float(np.nanmean(m[gulf])), 2)
 years = []
 for y in range(1985, 2027): m = (M[(y, 2)] + M[(y, 3)]) / 2; save(f"y{y}", m); years.append([y, num(m)])
+m = np.mean([(M[(y, 2)] + M[(y, 3)]) / 2 for y in range(1985, 2025)], 0); save("yn", m); normal = num(m)
 mon = {}                                                                 # January 2003 is missing at NOAA
 for k, name in ((None, "n"), (2025, "a"), (2026, "b")):
     row = []
@@ -28,4 +29,4 @@ for k, name in ((None, "n"), (2025, "a"), (2026, "b")):
         m = np.mean([M[(y - (q == 12), q)] for y in range(1986, 2025) if (y - (q == 12), q) in M], 0) if k is None else M[(k - (q == 12), q)]; save(f"{name}{q:02d}", m); row.append([q, num(m)])
     mon[name] = row
 h = abs(la[0] - la[1]) / 2; w = abs(lo[1] - lo[0]) / 2
-(O / "panama.json").write_text(json.dumps({"box": [round(float(lo[0] - w), 4), round(float(la[0] + h), 4), round(float(lo[-1] + w), 4), round(float(la[-1] - h), 4)], "years": years, "months": mon, "cells": int(gulf.sum())})); print((O / "panama.json").read_text()); print(sum(f.stat().st_size for f in O.iterdir()) / 1e6, "MB")
+(O / "panama.json").write_text(json.dumps({"box": [round(float(lo[0] - w), 4), round(float(la[0] + h), 4), round(float(lo[-1] + w), 4), round(float(la[-1] - h), 4)], "years": years, "normal": normal, "months": mon, "cells": int(gulf.sum())})); print((O / "panama.json").read_text()); print(sum(f.stat().st_size for f in O.iterdir()) / 1e6, "MB")
