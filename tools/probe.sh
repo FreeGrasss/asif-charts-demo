@@ -1,2 +1,4 @@
-curl -s -m 30 https://dap.ceda.ac.uk/robots.txt | head -20; echo "== data"; curl -s -m 30 https://data.ceda.ac.uk/robots.txt | head -20
-for p in badc/ar6_wg1/data/spm badc/ar6_wg1/data/spm/spm_05 badc/ar6_wg1/data/spm/spm_06 badc/ar6_wg1/data/ch_04 badc/ar6_wg1/data/ch_04/ch4_fig19; do echo "== $p"; curl -s -L -m 60 "https://data.ceda.ac.uk/$p?json" | head -c 1800; echo; done
+cp ../tools/gl1.py .; python gl1.py 2>&1 | tail -20; python - <<P
+import sys; sys.path.insert(0,"../scripts")
+import glaciers; r=glaciers.ice_sheet("GREENLAND_MASS_TELLUS_MASCON_CRI_TIME_SERIES_RL06.3_V4") if 0 else None
+P
