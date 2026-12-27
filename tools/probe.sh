@@ -1,1 +1,1 @@
-pip install -q eccodes scipy | tail -1; cp ../tools/globe.py . ; timeout 900 python globe.py weather 2>&1 | tail -8; ls site | head -5; cd site 2>/dev/null; tar cf ../towns.tar.json towns; ls -la ../towns.tar.json
+pip install -q eccodes scipy | tail -1; cp ../tools/globe.py . ; timeout 1500 python globe.py ecmwf 2>&1 | tail -8; cd site; tar cf ../towns.tar.json ecmwf/towns; ls -la ../towns.tar.json
