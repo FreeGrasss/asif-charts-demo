@@ -13,7 +13,7 @@ from pyproj import Transformer
 from scipy.interpolate import griddata
 from scipy import ndimage
 
-STAC = "https://planetarycomputer.microsoft.com/api/"; OUT = Path("radar"); N, SMALL = 2400, 1000; DAYS, WEEKS, GOOD = 21, 53, .85; SLOPE = .2; LO, HI = -26., 2.
+STAC = "https://planetarycomputer.microsoft.com/api/"; OUT = Path("radar"); N, SMALL = 2400, 1000; DAYS, WEEKS, GOOD = 21, 53, .85; SLOPE = .2; TONE = ([-27, -20, -9, 0, 6], [0, .2, .76, .95, 1])      # dB to grey: most of the greys go to the sea ice, the land ice stays just below white
 BUDGET = float(os.environ.get("RADAR", "14")) * 60; START = time.time()
 #        key: name, longitude, latitude of the middle, projection, km across. In the Arctic Greenland is at the bottom of the map, as everywhere on the site
 PLACES = {"thwaites": ("Thwaites and Pine Island", -104.5, -74.75, 3031, 240), "fram": ("Fram Strait", -5, 79.3, 3413, 320), "nares": ("Nares Strait", -67, 80.3, 3413, 260),
@@ -65,17 +65,19 @@ def piece(f, place):
     if cal: A = float(re.search(r"<sigmaNought[^>]*>\s*([\d.eE+]+)", ask(cal + "?" + key(), raw=True).decode())[1])
     ok = z > 0; look = np.linspace(0, 1, z.shape[1], dtype=np.float32) * (28 if ew else 17); db = 20 * np.log10(np.maximum(z, 1)) - 20 * math.log10(A) + SLOPE * (look - look.mean())
     X, Y = T.transform([g.x for g in G], [g.y for g in G]); X, Y = (np.array(X) - x0) / P + N / 2, N / 2 - (np.array(Y) - y0) / P; r, c = np.array([g.row for g in G]) / d, np.array([g.col for g in G]) / d
-    u = np.linspace(0, N, 121); U_, V_ = np.meshgrid(u, u); grid = [griddata((X, Y), q, (U_, V_), method="cubic") for q in (c, r)]      # where every point of our map lies in the strip, from the file's own points
-    good = np.isfinite(grid[0]).astype(np.float32); near = ndimage.distance_transform_edt(good == 0, return_distances=False, return_indices=True); up = lambda a: cv2.warpAffine(a.astype(np.float32), np.float32([[120 / N, 0, 60 / N], [0, 120 / N, 60 / N]]), (N, N), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
-    mx, my, inside = up(grid[0][tuple(near)]), up(grid[1][tuple(near)]), up(good) > .98
-    out = cv2.remap(db, mx, my, cv2.INTER_LINEAR, borderValue=-99); has = cv2.remap(ok.astype(np.uint8) * 255, mx, my, cv2.INTER_LINEAR, borderValue=0) > 250; out[~(has & inside)] = -99; return out
+    u = np.linspace(0, N, 121); U_, V_ = np.meshgrid(u, u); B = lambda x, y: np.stack([(x / N - .5) ** i * (y / N - .5) ** j for i in range(4) for j in range(4 - i)], -1); grid = []      # where every point of our map lies in the strip, from the file's own points: a smooth curve through all of them, and what is left over on top
+    for q in (c, r):
+        k = np.linalg.lstsq(B(X, Y), q, rcond=None)[0]; rest = griddata((X, Y), q - B(X, Y) @ k, (U_, V_), method="cubic"); near = ndimage.distance_transform_edt(~np.isfinite(rest), return_distances=False, return_indices=True); grid.append(B(U_, V_) @ k + rest[tuple(near)])
+    up = lambda a: cv2.warpAffine(a.astype(np.float32), np.float32([[120 / N, 0, 60 / N], [0, 120 / N, 60 / N]]), (N, N), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)
+    mx, my = map(up, grid); inside = (mx > -1) & (my > -1) & (mx < z.shape[1]) & (my < z.shape[0])
+    out = cv2.remap(db, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); has = cv2.remap(ok.astype(np.uint8) * 255, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) > 250; out[~(has & inside)] = -99; return out
 
 def make(place, L, name):
     best = np.full((N, N), -99, np.float32)
     for f in L: best = np.maximum(best, piece(f, place))
     ok = best > -90; thin = cv2.morphologyEx(ok.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((13, 13), np.uint8)).astype(bool) & ~ok      # the thin seam between two pieces: filled from beside it
     if thin.any(): i = ndimage.distance_transform_edt(~ok, return_distances=False, return_indices=True); best[thin] = best[tuple(q[thin] for q in i)]; ok |= thin
-    im = (np.clip((best - LO) / (HI - LO), 0, 1) * 254 + 1); im[~ok] = 0; im = Image.fromarray(im.astype(np.uint8)); d = OUT / place; (d / "s").mkdir(parents=True, exist_ok=True)
+    im = (np.interp(best, *TONE) * 254 + 1); im[~ok] = 0; im = Image.fromarray(im.astype(np.uint8)); d = OUT / place; (d / "s").mkdir(parents=True, exist_ok=True)
     im.convert("RGB").resize((SMALL, SMALL), Image.LANCZOS).save(d / "s" / f"{name}.webp", quality=62, method=5); im.convert("RGB").save(d / f"{name}.webp", quality=68, method=5); return float(ok.mean())
 
 def main():
@@ -110,6 +112,6 @@ def main():
         for f in list((OUT / p).glob("*.webp")) + list((OUT / p / "s").glob("*.webp")):
             if f.stem not in keep[p] and f.stem in have[p] and (dt.date.today() - dt.datetime.strptime(f.stem[:8], "%Y%m%d").date()).days > DAYS: f.unlink(); 
         have[p] = {n: q for n, q in have[p].items() if (OUT / p / f"{n}.webp").exists()}
-    J.write_text(json.dumps({"made": f"{dt.datetime.utcnow():%Y-%m-%dT%H:%MZ}", "size": N, "small": SMALL, "bad": sorted(bad)[-300:], "places": {p: {"name": PLACES[p][0], "lon": PLACES[p][1], "lat": PLACES[p][2], "epsg": PLACES[p][3], "km": PLACES[p][4], "list": [have[p][n] for n in sorted(have[p])]} for p in PLACES}}, separators=(",", ":")))
+    J.write_text(json.dumps({"made": f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%MZ}", "size": N, "small": SMALL, "bad": sorted(bad)[-300:], "places": {p: {"name": PLACES[p][0], "lon": PLACES[p][1], "lat": PLACES[p][2], "epsg": PLACES[p][3], "km": PLACES[p][4], "list": [have[p][n] for n in sorted(have[p])]} for p in PLACES}}, separators=(",", ":")))
     print("made", made, {p: len(have[p]) for p in PLACES}, flush=True)
 if __name__ == "__main__": main()
