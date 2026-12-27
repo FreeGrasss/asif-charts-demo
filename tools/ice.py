@@ -4,6 +4,8 @@
   ice.py years   the ice on the same date in every year since 1979, and at the lowest and the highest point of every year: NSIDC Sea Ice Index (G02135), 25 km (ice/y/n_today_1979.webp ...)
   ice.py level   the height of the sea against normal, a year, a map every five days: see level()
   ice.py drift   how the ice moves, from HYCOM: see drift()
+  ice.py sat     the measured thickness of every winter since 2010: see sat()
+  ice.py fires   the hot spots of the last week: see fires()
   ice.py warm    how the Earth warmed up since 1880: see warm()
 Every picture is one byte a point: 0 to 250 = 0 to 100% ice. The maps lie on the polar stereographic grid of NSIDC (true at 70 degrees, Hughes 1980 ellipsoid; "x0, y1, d, w, h" in ice.json: left and upper edge and size of a point in km).
 On land and at the Pole, where the satellite does not look, a map holds the value of the nearest sea: the page lays its own coast over it. A map that is there already is not made again (the cache of the workflow keeps the folder)."""
@@ -166,9 +168,73 @@ def warm():
         m = full(m, bad); Image.fromarray(np.dstack([np.clip(np.round((m + 6) / 12 * 255), 0, 255), np.where(bad, 0, 255), m * 0]).astype(np.uint8)).save(L / f"{Y}w.webp", lossless=True, method=6); F.append([Y, str(Y), k[0], k[1]])
     state(warm={"frames": F, "r": [-6, 6, 1]}); print("warming", len(F), F[0], F[-2:], a.shape, flush=True)
 
+def sat():
+    """The thickness as satellites measure it: CryoSat-2, Sentinel-3 and SMOS, made by AWI for ESA (CS2SMOS v300; free with the source named), a week a file, from the middle of October to the middle of April only.
+    One map a winter since 2010: on the date of the newest map, and in the first days of April, when the ice is about its thickest. "sat": [first year of the winter, middle day, file, thousand km3, mean thickness in m].
+    A byte is the root of the thickness: metres = 5 * (byte / 255) ** 2. The hole at the Pole is filled from the ice around it."""
+    import netCDF4 as nc, subprocess
+    F = "ftp://ftp.awi.de/sea_ice/product/cryosat2_smos/v300/nh/"; S = D / "sat"; S.mkdir(exist_ok=True); book = json.loads((S / "book.json").read_text()) if (S / "book.json").exists() else {}
+    def ftp(u, t=240): r = subprocess.run(["curl", "-s", "-f", "-m", str(t), "--retry", "2", "-A", "ASIF-Charts/1.0 (https://asif-charts.github.io/)", F + u], capture_output=True); return r.stdout if r.returncode == 0 else b""
+    def listing(folder):
+        out = {}
+        for m in re.finditer(r"\S+_(\d{8})_(\d{8})_\w_v\d+_\d+_l4sit\.nc", ftp(folder, 90).decode("utf8", "ignore")): out[(dt.datetime.strptime(m[1], "%Y%m%d") + dt.timedelta(days=3)).date()] = folder + m[0]
+        return out
+    x, y = np.meshgrid(-3850 + 12.5 * (np.arange(608) + .5), 5850 - 12.5 * (np.arange(896) + .5)); e = .0818191908426; lo = np.arctan2(x, -y) - np.pi / 4; k = np.hypot(x, y) / 12353.62; ph = np.pi / 2 - 2 * np.arctan(k)
+    for _ in range(8): ph = np.pi / 2 - 2 * np.arctan(k * ((1 - e * np.sin(ph)) / (1 + e * np.sin(ph))) ** .0409095954)
+    q = lambda s: (1 - e * e) * (s / (1 - e * e * s * s) - np.log((1 - e * s) / (1 + e * s)) / (2 * e)); r = 6378.137 * np.sqrt(np.maximum(q(1.) - q(np.sin(ph)), 0)); u, w = r * np.sin(lo), -r * np.cos(lo)      # its own grid: EASE 2.0, equal areas
+    def make(day, path):
+        n = f"{day:%Y%m%d}"
+        if n in book and (S / f"{n}.webp").exists(): return n
+        raw = ftp(path)
+        if len(raw) < 1e6: raise ValueError("not downloaded")
+        d = nc.Dataset("x", memory=raw); g = lambda v: np.ma.filled(np.squeeze(d[v][:]).astype(np.float32), np.nan); a, c, fl, la, ln = g("sea_ice_thickness"), g("sea_ice_concentration"), g("status_flag"), g("lat"), g("lon"); d.close(); N = a.shape[0]
+        if np.nanmax(c) > 1.5: c = c / 100
+        coast = (ln > -12) & (ln < 31) & (la < 71.5) & ((ln < 10) | (la > 66.2)); a[coast] = np.nan; ok = np.isfinite(a) & np.isfinite(c) & (a > 0); vol, area = float((a[ok] * c[ok]).sum() * 156.25 / 1e6), float(c[ok].sum() * 156.25 / 1e6)
+        water = (fl == 2) & (la < 88.5) & ~ok | coast & (fl != 1); a = np.where(ok, a, np.where(water, 0, np.nan)); a = full(np.nan_to_num(a), ~np.isfinite(a))
+        way = min(((np.nanmax(np.abs(ln[tuple(p)] - t)) if np.isfinite(ln[tuple(p)]).all() else 999, flip) for flip, p, t in ((False, np.array([N * 3 // 4, N * 3 // 4]), 45), (True, np.array([N // 4, N * 3 // 4]), 45))))      # row 0 is the top of the map or the bottom: read from its own degrees
+        if way[0] > 2: raise ValueError(f"the grid lies in another way {way}")
+        j, i = N / 2 + u / 12.5 - .5, N / 2 + (w if way[1] else -w) / 12.5 - .5; z = ndimage.map_coordinates(a, [i, j], order=1, mode="nearest"); z[np.hypot(u, w) > N / 2 * 12.5 - 20] = 0
+        Image.fromarray(np.clip(np.round(np.sqrt(np.clip(z, 0, 5) / 5) * 255), 0, 255).astype(np.uint8)).convert("RGB").save(S / f"{n}.webp", quality=88, method=6); book[n] = [round(vol, 2), round(vol / area, 2)]; print("sat", n, book[n], way, flush=True); return n
+    new = listing("LATEST/"); last = max(new) if new else None; s = json.loads((D / "ice.json").read_text()).get("sat", {}) if (D / "ice.json").exists() else {}; old = {}
+    if not last: raise ValueError("AWI does not answer")
+    had = s.get("today", [])
+    if had and 0 <= (last - dt.date.fromisoformat(had[-1][1])).days < 7: last = dt.date.fromisoformat(had[-1][1])      # the same date in every winter: moved on once a week, so AWI's server is asked little
+    def winter(name, mark):                                             # mark(year the winter starts in) = the day we want
+        L = []
+        for Y in range(2010, last.year + (last.month > 6)):
+            want = mark(Y)
+            if want > max(new): continue
+            if name in s and any(q[0] == Y and q[1][5:] == s[name][-1][1][5:] and (S / f"{q[2]}.webp").exists() for q in s[name]) and abs((want - dt.date.fromisoformat(next(q[1] for q in s[name] if q[0] == Y))).days) < 3: L.append(next(q for q in s[name] if q[0] == Y)); continue
+            try:
+                got = dict(new) if want >= min(new) else {}
+                for d in (want - dt.timedelta(days=3), want + dt.timedelta(days=3)):
+                    k = f"{d.year}/{d.month:02d}/"
+                    if not got or k in old: old.setdefault(k, None); old[k] = listing(k) if old[k] is None else old[k]; got.update(old[k])
+                near = min(got, key=lambda d: abs((d - want).days))
+                if abs((near - want).days) > 4: continue
+                n = make(near, got[near]); L.append([Y, f"{near}", n, *book[n]])
+            except Exception as err: print("left out", name, Y, repr(err)[:160], flush=True)
+        return L
+    out = {"today": winter("today", lambda Y: dt.date(Y + (last.month < 7), last.month, last.day if (last.month, last.day) != (2, 29) else 28)), "april": winter("april", lambda Y: dt.date(Y + 1, 4, 5))}
+    (S / "book.json").write_text(json.dumps(book)); keep = {q[2] for L in out.values() for q in L}
+    for f in S.glob("*.webp"):
+        if f.stem not in keep: f.unlink()
+    state(sat=out); print("thickness", {k: (len(v), v[-1:]) for k, v in out.items()}, flush=True)
+
+def fires():
+    """Hot spots of the last seven days, NASA FIRMS (MODIS on Terra and Aqua), as points of half a degree: [[day, [lon, lat, power in MW, ...]], ...]. Oil fields and volcanoes give hot spots too."""
+    import csv, io
+    C = {}
+    for r in csv.DictReader(io.StringIO(fetch("https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Global_7d.csv", t=200).decode())):
+        if float(r["confidence"]) < 50: continue
+        k = (r["acq_date"], int((float(r["longitude"]) + 180) * 2), int((float(r["latitude"]) + 90) * 2)); q = C.setdefault(k, [0, 0, 0, 0]); f = max(1., float(r["frp"])); q[0] += f; q[1] += f * float(r["longitude"]); q[2] += f * float(r["latitude"]); q[3] += 1
+    days = sorted({k[0] for k in C}); out = [[d, [v for k, q in C.items() if k[0] == d for v in (round(q[1] / q[0], 1), round(q[2] / q[0], 1), round(q[0]))]] for d in days]
+    if len(C) < 500: raise ValueError(f"only {len(C)}")
+    (D / "fires.json").write_text(json.dumps(out, separators=(",", ":"))); print("fires", [(d, len(p) // 3) for d, p in out], flush=True)
+
 if __name__ == "__main__":
     for a in sys.argv[1:]:                                              # what fails keeps its last maps: the folder comes from the cache of the workflow
         t0 = time.time()
-        try: {"days": days, "years": years, "level": level, "warm": warm, "drift": drift}[a]()
+        try: {"days": days, "years": years, "level": level, "warm": warm, "drift": drift, "sat": sat, "fires": fires}[a]()
         except (Exception, SystemExit) as e: print("FAILED", a, repr(e)[:300], flush=True)
         print(a, round(time.time() - t0), "s", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB", flush=True)
