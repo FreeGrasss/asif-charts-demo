@@ -212,13 +212,33 @@ def past():
     if len(names) < 16: raise SystemExit("too few maps of the past")
     (box / "weather.json").write_text(json.dumps({"now": f"{zero:%Y-%m-%dT%H}:00Z", "run": f"{run:%Y-%m-%dT%H}:00Z", "src": "NOAA GFS", "r": R, "layers": [k for k, q in ORDER if q not in MORE.values()], "ice": [n for _, n in names if n[8:] == "12"], "frames": [[f"{t:%Y-%m-%dT%H}:00Z", n] for t, n in names], "hl": follow([have[n] for _, n in names])}, separators=(",", ":")))
     print("new", len(made), "of", len(todo), "| from", names[0][1], "to", names[-1][1], len(names), "maps |", round(sum(f.stat().st_size for f in box.iterdir()) / 1e6), "MB,", round(time.time() - t0), "s")
+def places():
+    """the cells of a quarter of a degree with a town (GeoNames, more than 15,000 people) or a capital in it"""
+    text = fetch("https://asif-charts.github.io/data/places.txt").decode(); P = [(float(q[3]), float(q[4])) for q in (l.split("|") for l in text.splitlines()) if len(q) > 4 and len(q[2]) == 2]; P += [(c[1], c[2]) for c in json.loads(fetch("https://asif-charts.github.io/data/borders.json"))["cities"]]
+    C = np.array(sorted({(int(np.clip(round((90 - la) * 4), 0, 720)), int(round(lo % 360 * 4)) % 1440) for lo, la in P})); return C
+def towns(C, rows):
+    """The weather of five days for every town and capital (Freegrass, 27 December 2026: "When I click on brussels or amsterdam, I'm not getting the same awesome weather pop up"). Of every cell of a quarter of a degree with
+    a place in it one row in towns/<x>_<y>.webp (tiles of ten degrees, x from Greenwich east, y from the North Pole): first the number of the cell (y * 1440 + x, in three bytes), then for every map temperature + 100 in
+    steps of 1/256 degree (two bytes; 0 = missing) and wind in quarters of m/s, then again for every map where the wind comes from (of 255), what fell in three hours (root, 60 mm = 255), nothing. The page looks it up itself."""
+    y, x = C.T; T = sorted(t for t in rows if len(rows[t]) == 4); n = len(T); A = np.zeros((len(C), 1 + 2 * n, 3), np.uint8); i = y * 1440 + x; A[:, 0] = np.stack([i >> 16, i >> 8 & 255, i & 255], 1)
+    for k, t in enumerate(T):
+        g = rows[t]; w = np.clip(np.round((g["t"] + 100) * 256), 1, 65535).astype(int); A[:, 1 + k] = np.stack([w >> 8, w & 255, np.clip(np.round(np.hypot(g["u"], g["v"]) * 4), 0, 255)], 1); A[:, 1 + n + k] = np.stack([np.round(np.degrees(np.arctan2(-g["u"], -g["v"])) % 360 / 360 * 255), np.round(np.sqrt(np.clip(g["acc"], 0, 60) / 60) * 255), 0 * g["u"]], 1)
+    D = OUT / "towns"; D.mkdir(exist_ok=True); [f.unlink() for f in D.glob("*.webp")]
+    for a, b in sorted({(int(q), int(r)) for q, r in zip(x // 40, np.minimum(y // 40, 17))}): m = (x // 40 == a) & (np.minimum(y // 40, 17) == b); Image.fromarray(A[m]).save(D / f"{a}_{b}.webp", lossless=True, method=4)
+    (D / "towns.json").write_text(json.dumps({"frames": [f"{t:%Y-%m-%dT%H}:00Z" for t in T]})); print("towns", len(C), "cells", n, "maps", round(sum(f.stat().st_size for f in D.iterdir()) / 1e6, 1), "MB", flush=True)
 def weather():
-    run = newest(lambda r: gfs(r, AHEAD + 12) + ".idx")
+    run = newest(lambda r: gfs(r, AHEAD + 12) + ".idx"); near = {}
+    def point(f, q): a, la, dla, lo, dlo = f; return np.nan_to_num(a[np.clip(np.round((90 - q[:, 0] / 4 - la) / dla).astype(int), 0, a.shape[0] - 1), np.round((q[:, 1] / 4 - lo) / dlo).astype(int) % a.shape[1]])
+    try: C = places()
+    except Exception as e: print("no places", repr(e)[:200], flush=True); C = None
     def read(t):
         g = noaa(t, run, True); ice = g.pop("ice")
         if t == zero: save("ice.webp", icy(ice))
+        if C is not None: near[t] = {k: point(g[k], C) for k in ("t", "u", "v", "acc") if k in g}
         return g
     make("", run, read, "NOAA GFS")
+    try: C is not None and towns(C, near)
+    except Exception as e: print("no towns this time", repr(e)[:200], flush=True)
 
 # ---------------------------------------------------------------- other models
 EC = lambda r, s: f"https://storage.googleapis.com/ecmwf-open-data/{r:%Y%m%d}/{r:%H}z/ifs/0p25/oper/{r:%Y%m%d%H}0000-{s}h-oper-fc"

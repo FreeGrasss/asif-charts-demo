@@ -1,1 +1,1 @@
-pip install -q rasterio pyproj scipy opencv-python-headless pillow | tail -1; RADAR=2.6 python ../tools/radar.py | tail -2; tar cf rl.tar.json radar; ls -la rl.tar.json
+pip install -q eccodes scipy | tail -1; cp ../tools/globe.py . ; timeout 900 python globe.py weather 2>&1 | tail -8; ls site | head -5; cd site 2>/dev/null; tar cf ../towns.tar.json towns; ls -la ../towns.tar.json
