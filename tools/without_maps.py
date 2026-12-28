@@ -1,14 +1,14 @@
 """The maps for the story "The world without us" (test/story.js): the same Earth calculated twice by the same climate models, once with everything (historical, then ssp245) and once with only the sun and the volcanoes (hist-nat, DAMIP). This is how the IPCC shows whose warming it is (AR6, figure SPM.1).
 CMIP6, monthly air temperature at two metres, from the public copy at Google Cloud (Pangeo). Up to three runs of every model that has the same run in all three experiments; the mean of the models, every model counts once.
-Run in the test lane (pip install gcsfs "zarr<3" xarray); writes without/: w<year>.webp, 2 degrees: the mean of ten years (the year is the sixth) minus 1850-1900 of the same runs; red with people, green without: (degrees + 5) / 10 * 250. without.json: per map the whole Earth with and without, and the numbers per model"""
-import json, pathlib, sys, numpy as np, pandas as pd, xarray as xr, gcsfs
+Run in the test lane (pip install gcsfs zarr xarray cftime); writes without/: w<year>.webp, 2 degrees: the mean of ten years (the year is the sixth) minus 1850-1900 of the same runs; red with people, green without: (degrees + 5) / 10 * 250. without.json: per map the whole Earth with and without, and the numbers per model"""
+import json, pathlib, sys, numpy as np, pandas as pd, xarray as xr
 from PIL import Image
-O = pathlib.Path("without"); O.mkdir(exist_ok=True); fs = gcsfs.GCSFileSystem(token="anon")
+O = pathlib.Path("without"); O.mkdir(exist_ok=True)
 C = pd.read_csv("https://storage.googleapis.com/cmip6/pangeo-cmip6.csv", usecols=["source_id", "experiment_id", "member_id", "table_id", "variable_id", "grid_label", "zstore", "version"])
 C = C[(C.table_id == "Amon") & (C.variable_id == "tas") & C.experiment_id.isin(["historical", "hist-nat", "ssp245"])].sort_values("version").drop_duplicates(["source_id", "experiment_id", "member_id"], keep="last")
 la, lo = np.arange(89, -90, -2.), np.arange(-179, 180, 2.); W = np.cos(np.deg2rad(la))
 def years(z):
-    x = xr.open_zarr(fs.get_mapper(z), consolidated=True); t = x.tas; ren = {a: b for a, b in (("latitude", "lat"), ("longitude", "lon")) if a in t.dims}; t = t.rename(ren).sel(time=slice("1850", "2020"))
+    x = xr.open_zarr(z, consolidated=True, storage_options={"token": "anon"}, use_cftime=True); t = x.tas; ren = {a: b for a, b in (("latitude", "lat"), ("longitude", "lon")) if a in t.dims}; t = t.rename(ren).sel(time=slice("1850", "2020"))
     y = t.time.dt.year; n = t.time.dt.days_in_month; a = (t * n).groupby(y).sum("time") / n.groupby(y).sum("time"); c = n.groupby(y).count("time").values; a = a.isel(year=c == 12).load()
     a = a.assign_coords(lon=((a.lon + 180) % 360) - 180).sortby("lon").sortby("lat"); a = xr.concat([a.isel(lon=[-1]).assign_coords(lon=a.lon[[-1]] - 360), a, a.isel(lon=[0]).assign_coords(lon=a.lon[[0]] + 360)], "lon")
     return a.interp(lat=la, lon=lo, kwargs={"fill_value": None}).transpose("year", "lat", "lon").astype("float32")
