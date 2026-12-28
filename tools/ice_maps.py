@@ -387,7 +387,8 @@ def ims_map(status):
 def main():
     OUT.mkdir(exist_ok=True)
     CACHE.mkdir(exist_ok=True)
-    status = {}
+    old = OUT / "maps_status.json"
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     for name, fn in [("NSIDC maps", nsidc_maps), ("OSI SAF ice type", osi_type_maps), ("OSI SAF ice drift", osi_drift_map),
                      ("This date in other years", past_years), ("IMS snow and ice", ims_map), ("Buoys", buoy_map)]:
         try:
