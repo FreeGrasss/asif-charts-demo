@@ -1,6 +1,5 @@
-pip install -q scipy openpyxl xarray netCDF4 2>&1 | tail -1
-git clone -q --depth 1 https://github.com/asif-charts/asif-charts.github.io.git /tmp/m; cp ../tools/ocean_enso.py ../tools/highlights.py /tmp/m/scripts/; H=$PWD; cd /tmp/m; bash tools/site.sh get >/dev/null 2>&1; cd charts
-python3 -c "
-import sys; sys.path.insert(0,'../scripts'); import ocean_enso as o
-s={}; o.north_atlantic(s); print(s)"
-cp 'climate/North Atlantic SST.png' $H/na.png
+pip install -q xarray netCDF4 h5netcdf scipy pandas 2>&1 | tail -1
+python3 ../tools/argo.py; python3 - <<'P'
+import base64,json; json.dump({'j':json.load(open('robots/robots.json')),'b':base64.b64encode(open('robots/floats.bin','rb').read()).decode()},open('try.json','w'))
+P
+rm -rf robots
