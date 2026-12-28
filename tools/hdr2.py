@@ -1,7 +1,8 @@
+G="GSFC_20171208_Archive_"
 import json,urllib.request,urllib.parse,io,base64
 from PIL import Image
 Image.MAX_IMAGE_PIXELS=None
-I=["201007040006HQ","GSFC_20171208_Archive_e001514","GSFC_20171208_Archive_e001612","GSFC_20171208_Archive_e000909","GSFC_20171208_Archive_e001754","GSFC_20171208_Archive_e000502","iss007e14883","GSFC_20171208_Archive_e001527","iss028e007274","iss023e057948","art002e016299","iss073e0420604","iss043e059141","iss031e035310","GSFC_20171208_Archive_e001755","GSFC_20171208_Archive_e001294","GSFC_20171208_Archive_e001908","iss074e0573450","GSFC_20171208_Archive_e000948"]
+I=[G+x if x[0]=="e" else x for x in ["e001294","e001908","e000361","e001909","e001911","e001773","e000987","e001529","e001599","e001723","e000736","201007090001HQ","201007040004HQ","iss017e013842","iss027e013302","iss036e009405","iss040e064788","iss066e146457","iss030e119777","e001714"]]
 def get(u,t=120): return urllib.request.urlopen(urllib.request.Request(urllib.parse.quote(u,safe=":/~%?=&+"),headers={"User-Agent":"ASIF-Charts (asif-charts.github.io)"}),timeout=t).read()
 out={}
 for i in I:
