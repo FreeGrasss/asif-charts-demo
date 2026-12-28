@@ -1,6 +1,2 @@
-curl -s https://nsidc.org/robots.txt | head -40; echo ==; curl -s https://daacdata.apps.nsidc.org/robots.txt | head; echo ==
-touch ~/.netrc; [ -n "$EARTHDATA_USERNAME" ] && echo have && echo "machine urs.earthdata.nasa.gov login $EARTHDATA_USERNAME password $EARTHDATA_PASSWORD" > ~/.netrc && chmod 600 ~/.netrc
-U=https://daacdata.apps.nsidc.org/pub/DATASETS/ggd318_map_circumarctic/
-curl -s -L -n -b /tmp/c -c /tmp/c -m 60 -w '%{http_code}\n' $U | sed 's/<[^>]*>//g' | tail -40
-curl -s https://api.github.com/repos/IPCC-WG1/Chapter-9/contents/Plotting_code_and_data/Fig9_22_permafrost | grep '"path"\|"size"' | head -60
-curl -s -L -m 60 https://raw.githubusercontent.com/IPCC-WG1/Chapter-9/main/LICENSE | head -5
+G=https://freegrasss.github.io/asif-globe; curl -s $G/test/story.js > /tmp/s; grep -c 'make: tides, film: 1' /tmp/s; grep -c 'make: robots, film: 1' /tmp/s; grep -o 'read: \["[^"]*"' /tmp/s
+for u in https://stri.si.edu/story/upwelling-failure https://interactive-atlas.ipcc.ch/ https://www.skepticalscience.com/solar-activity-sunspots-global-warming.htm https://github.com/FreeGrasss/asif-globe/releases/download/films/ASIF_story_tides.mp4 https://github.com/FreeGrasss/asif-globe/releases/download/films/ASIF_story_robots.mp4; do echo "$(curl -sIL -m 40 -o /dev/null -w '%{http_code}' $u) $u"; done
