@@ -8,8 +8,8 @@ C = pd.read_csv("https://storage.googleapis.com/cmip6/pangeo-cmip6.csv", usecols
 C = C[(C.table_id == "Amon") & (C.variable_id == "tas") & C.experiment_id.isin(["historical", "hist-nat", "ssp245"])].sort_values("version").drop_duplicates(["source_id", "experiment_id", "member_id"], keep="last")
 la, lo = np.arange(89, -90, -2.), np.arange(-179, 180, 2.); W = np.cos(np.deg2rad(la))
 def years(z):
-    x = xr.open_zarr(z, consolidated=True, storage_options={"token": "anon"}, use_cftime=True); t = x.tas; ren = {a: b for a, b in (("latitude", "lat"), ("longitude", "lon")) if a in t.dims}; t = t.rename(ren).sel(time=slice("1850", "2020"))
-    y = t.time.dt.year; n = t.time.dt.days_in_month; a = (t * n).groupby(y).sum("time") / n.groupby(y).sum("time"); c = n.groupby(y).count("time").values; a = a.isel(year=c == 12).load()
+    x = xr.open_zarr(z, consolidated=True, storage_options={"token": "anon"}, decode_times=xr.coders.CFDatetimeCoder(use_cftime=True)); t = x.tas; ren = {a: b for a, b in (("latitude", "lat"), ("longitude", "lon")) if a in t.dims}; t = t.rename(ren).sel(time=slice("1850", "2020"))
+    y = t.time.dt.year; n = t.time.dt.days_in_month; a = (t * n).groupby(y).sum("time") / n.groupby(y).sum("time"); c = n.groupby(y).count("time").values; a = a.isel(year=c == 12).load().sortby("year").drop_duplicates("year")
     a = a.assign_coords(lon=((a.lon + 180) % 360) - 180).sortby("lon").sortby("lat"); a = xr.concat([a.isel(lon=[-1]).assign_coords(lon=a.lon[[-1]] - 360), a, a.isel(lon=[0]).assign_coords(lon=a.lon[[0]] + 360)], "lon")
     return a.interp(lat=la, lon=lo, kwargs={"fill_value": None}).transpose("year", "lat", "lon").astype("float32")
 G, M = {}, {}
@@ -31,4 +31,5 @@ for y in range(1855, 2016, 4):
     a, b = [np.nan_to_num(v.sel(year=slice(y - 5, y + 4)).mean("year").values) for v in (w, n)]; e = lambda v: np.clip(np.round((v + 5) / 10 * 250), 0, 250).astype(np.uint8); Image.fromarray(np.dstack([e(a), e(b), e(a) * 0])).save(O / f"w{y}.webp", lossless=True, method=6)
     out.append([y, f"{y - 5} to {y + 4}", "w" + str(y), round(float((a * W[:, None]).sum() / (W.sum() * len(lo))), 2), round(float((b * W[:, None]).sum() / (W.sum() * len(lo))), 2)])
 yr = lambda i: pd.concat([G[m][i] for m in G], axis=1).loc[1850:2019]
-(O / "without.json").write_text(json.dumps({"box": [-180, 90, 180, -90], "models": list(G), "maps": out, "year": [[int(y)] + [round(float(v), 2) for v in (a.mean(), a.quantile(.05), a.quantile(.95), b.mean(), b.quantile(.05), b.quantile(.95))] for (y, a), (_, b) in zip(yr(0).iterrows(), yr(1).iterrows())]}, separators=(",", ":"))); print(out[-1], len(G), "models")
+seen = pd.read_csv("https://raw.githubusercontent.com/ClimateIndicator/data/main/data/base/global_mean_temperatures/annual_averages.csv")      # measured, with the Indicators of Global Climate Change, CC BY 4.0
+(O / "without.json").write_text(json.dumps({"box": [-180, 90, 180, -90], "models": list(G), "seen": [[int(y), round(float(v), 2)] for y, v in zip(seen.timebound_lower, seen.GMST)], "maps": out, "year": [[int(y)] + [round(float(v), 2) for v in (a.mean(), a.quantile(.05), a.quantile(.95), b.mean(), b.quantile(.05), b.quantile(.95))] for (y, a), (_, b) in zip(yr(0).iterrows(), yr(1).iterrows())]}, separators=(",", ":"))); print(out[-1], len(G), "models")
