@@ -1,1 +1,1 @@
-pip install -q requests rasterio pillow; python ../tools/kelp2.py; rm -f k_*.npz
+pip install -q requests rasterio pillow scipy; timeout 1500 python ../tools/kelp3.py
