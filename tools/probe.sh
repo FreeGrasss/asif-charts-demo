@@ -1,2 +1,2 @@
-python3 ../tools/hdr.py
-ls -la hdr.tar.json
+python3 ../tools/hdr2.py
+ls -la hdr2.tar.json
