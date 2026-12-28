@@ -21,7 +21,7 @@ def one(u):
     except Exception as e: print("  ", u[-60:], repr(e)[:100]); return None
 nasa = {int(l[:4]): [float(q) for q in l.split()[1:3]] for l in S.get("https://ozonewatch.gsfc.nasa.gov/meteorology/annual_data.txt", timeout=60).text.splitlines() if re.match(r"^\d{4} ", l)}; out = []
 for y in range(1979, Y1 + 1):
-    d = next((k for k in (["nimbus7"] if y < 1993 else ["nimbus7", "meteor3"] if y == 1993 else ["meteor3"] if y == 1994 else ["eptoms"] if y < 2005 else ["omi", "omps"]) if ls(f"{k}/Y{y}/")), None)
+    d = next((k for k in (["nimbus7"] if y < 1993 else ["meteor3"] if y < 1995 else ["eptoms"] if y < 2005 else ["omi", "omps"]) if ls(f"{k}/Y{y}/")), None)
     pick = []
     if d:
         F = {}

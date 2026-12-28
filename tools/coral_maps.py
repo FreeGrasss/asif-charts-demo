@@ -12,10 +12,17 @@ R = None
 for u in ("https://coralreefwatch.noaa.gov/product/vs/vs_polygons.json", "https://coralreefwatch.noaa.gov/product/vs_single_exp/vs_polygons.json"):
     try: R = S.get(u, timeout=60).json()["features"]; break
     except Exception as e: print(u, repr(e)[:80])
+def rings(g):
+    if g.get("type") == "GeometryCollection": return [r for h in g["geometries"] for r in rings(h)]
+    def go(c): return [c] if len(c) > 2 and isinstance(c[0][0], (int, float)) else [r for q in c if isinstance(q, list) and q and isinstance(q[0], list) for r in go(q)]
+    return go(g.get("coordinates") or [])
 P = []
+print([f["geometry"]["type"] for f in (R or [])[:3]], (R or [{}])[0].get("properties"))
 for f in R or []:
-    g = f["geometry"]; im = Image.new("1", (7200, 3600)); D = ImageDraw.Draw(im)
-    for q in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]: D.polygon([((x + 180) * 20, (90 - y) * 20) for x, y, *_ in q[0]], fill=1)
+    g = f["geometry"]; 
+    if not g: continue
+     im = Image.new("1", (7200, 3600)); D = ImageDraw.Draw(im)
+    for q in rings(g): D.polygon([((x + 180) * 20, (90 - y) * 20) for x, y, *_ in q], fill=1)
     j, i = np.nonzero(np.array(im)); 
     if len(j): P.append((f["properties"].get("name") or f["properties"].get("NAME") or "?", j, i))
 print(len(P), "regions"); out = []
