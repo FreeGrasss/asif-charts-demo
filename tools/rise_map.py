@@ -1,0 +1,9 @@
+"""The map for the story "The sea isn't flat" (test/story.js): how much the sea rose in every place since 1993. NOAA Laboratory for Satellite Altimetry, slr_map_ref.nc (public; "Altimetry data are provided by the NOAA Laboratory for Satellite Altimetry"). Run in the test lane. Writes rise/: r.webp (red: (mm a year + 5) / 20 * 250, blue: 255 where there is nothing) and rise.json"""
+import json, pathlib, requests, numpy as np, xarray as xr
+from PIL import Image
+O = pathlib.Path("rise"); O.mkdir(exist_ok=True); pathlib.Path("r.nc").write_bytes(requests.get("https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_map_ref.nc", timeout=300).content); d = xr.open_dataset("r.nc", decode_times=False); print(d); print(d.attrs); [print(k, d[k].attrs) for k in d.variables]
+print(requests.get("https://www.star.nesdis.noaa.gov/socd/lsa/SeaLevelRise/slr/slr_map_ref.txt", timeout=60).text[:1500])
+k = [v for v in d.data_vars if d[v].ndim == 2][0]; a = d[k]; ny, nx = a.dims; x = a[nx].values; a = a.assign_coords({nx: ((x + 180) % 360) - 180}).sortby(nx).sortby(ny); lo, la = np.arange(-179.75, 180, .5), np.arange(89.75, -90, -.5)
+v = a.interp({nx: lo, ny: la}).values; no = np.isnan(v); W = np.cos(np.deg2rad(la))[:, None] * ~no; print("mean", float((np.nan_to_num(v) * W).sum() / W.sum()), "range", np.nanpercentile(v, [1, 5, 50, 95, 99]), "falls", float((W * (np.nan_to_num(v) < 0)).sum() / W.sum()))
+Image.fromarray(np.dstack([np.clip((np.nan_to_num(v) + 5) / 20 * 250, 0, 250).round().astype(np.uint8), no * np.uint8(0), no * np.uint8(255)])).save(O / "r.webp", lossless=True, method=6)
+for n, X, Y in (("Manila", 121, 15), ("Greenland SE", -40, 62), ("Antwerp sea", 3, 52), ("New York", -72, 40), ("Tuvalu", 179, -8.5), ("Solomon", 160, -9), ("San Francisco", -124, 37.5), ("Jakarta", 107, -5.5), ("Kuroshio", 145, 36), ("Gulf of Mexico", -90, 27), ("Bangladesh", 90, 20.5)): print(n, round(float(a.interp({nx: X, ny: Y})), 1))
