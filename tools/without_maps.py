@@ -8,8 +8,8 @@ C = pd.read_csv("https://storage.googleapis.com/cmip6/pangeo-cmip6.csv", usecols
 C = C[(C.table_id == "Amon") & (C.variable_id == "tas") & C.experiment_id.isin(["historical", "hist-nat", "ssp245"])].sort_values("version").drop_duplicates(["source_id", "experiment_id", "member_id"], keep="last")
 la, lo = np.arange(89, -90, -2.), np.arange(-179, 180, 2.); W = np.cos(np.deg2rad(la))
 def years(z):
-    x = xr.open_zarr(z, consolidated=True, storage_options={"token": "anon"}, decode_times=xr.coders.CFDatetimeCoder(use_cftime=True)); t = x.tas; ren = {a: b for a, b in (("latitude", "lat"), ("longitude", "lon")) if a in t.dims}; t = t.rename(ren).sel(time=slice("1850", "2020"))
-    y = t.time.dt.year; n = t.time.dt.days_in_month; a = (t * n).groupby(y).sum("time") / n.groupby(y).sum("time"); c = n.groupby(y).count("time").values; a = a.isel(year=c == 12).load().sortby("year").drop_duplicates("year")
+    x = xr.open_zarr(z, consolidated=True, storage_options={"token": "anon"}, decode_times=xr.coders.CFDatetimeCoder(use_cftime=True)); t = x.tas; ren = {a: b for a, b in (("latitude", "lat"), ("longitude", "lon")) if a in t.dims}; t = t.rename(ren).sortby("time"); t = t.isel(time=~t.get_index("time").duplicated()).sel(time=slice("1850", "2020"))
+    y = t.time.dt.year; n = t.time.dt.days_in_month; a = (t * n).groupby(y).sum("time") / n.groupby(y).sum("time"); c = n.groupby(y).count("time").values; a = a.isel(year=c == 12).load().sortby("year")
     a = a.assign_coords(lon=((a.lon + 180) % 360) - 180).sortby("lon").sortby("lat"); a = xr.concat([a.isel(lon=[-1]).assign_coords(lon=a.lon[[-1]] - 360), a, a.isel(lon=[0]).assign_coords(lon=a.lon[[0]] + 360)], "lon")
     return a.interp(lat=la, lon=lo, kwargs={"fill_value": None}).transpose("year", "lat", "lon").astype("float32")
 G, M = {}, {}
