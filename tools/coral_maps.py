@@ -21,7 +21,7 @@ print([f["geometry"]["type"] for f in (R or [])[:3]], (R or [{}])[0].get("proper
 for f in R or []:
     g = f["geometry"]; 
     if not g: continue
-     im = Image.new("1", (7200, 3600)); D = ImageDraw.Draw(im)
+    im = Image.new("1", (7200, 3600)); D = ImageDraw.Draw(im)
     for q in rings(g): D.polygon([((x + 180) * 20, (90 - y) * 20) for x, y, *_ in q], fill=1)
     j, i = np.nonzero(np.array(im)); 
     if len(j): P.append((f["properties"].get("name") or f["properties"].get("NAME") or "?", j, i))
