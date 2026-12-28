@@ -257,21 +257,38 @@ def osi_drift_map(status):
         day -= dt.timedelta(days=1)
     if dr is None:
         raise RuntimeError("no OSI SAF drift file in the last 6 days")
-    cc = osi_nc("conc", day)
+    # the ice itself comes out a day later than the drift, and a day can miss a part: the newest one there is, its gaps filled with the days before
+    v = None
+    for b in range(6):
+        cc = osi_nc("conc", day - dt.timedelta(days=b))
+        if cc is None: continue
+        a = cc["ice_conc"].values.squeeze()
+        if v is None: v, x, y, days = a, cc["xc"].values, cc["yc"].values, 1
+        else: v, days = np.where(np.isfinite(v), v, a), days + 1
+        if days == 3: break
     c = polar.Canvas(day)
-    if cc is not None:
-        v = cc["ice_conc"].values.squeeze(); x, y = cc["xc"].values, cc["yc"].values
-        if y[0] < y[-1]: v, y = v[::-1], y[::-1]
-        c.paint(c.take(v, x[0] - (x[1] - x[0]) / 2, y[0] + (x[1] - x[0]) / 2, x[1] - x[0], np.isfinite(v), reach=150) >= 15, polar.PALE)
     dx, dy = dr["dX"].values.squeeze(), dr["dY"].values.squeeze()     # km over 48 hours, along the grid axes
-    xs, ys = np.meshgrid(dr["xc"].values, dr["yc"].values)
+    gx, gy = dr["xc"].values, dr["yc"].values
+    xs, ys = np.meshgrid(gx, gy)
     hours = 48.0
     speed = np.hypot(dx, dy) / hours * 24                              # km per day
     ok = np.isfinite(speed)
-    heat = mcolors.LinearSegmentedColormap.from_list("drift", ["#8fb9d6", "#f2b134", "#ee6a2b", "#c3122b", "#5c0a2a"])      # slow ice almost disappears in the white, fast ice stands out
+    # the speed is the colour of the ice, the arrows only show the way (Freegrass, 28 December 2026: "isn't very clear. The arrows are a little big")
+    heat = mcolors.LinearSegmentedColormap.from_list("drift", ["#f4f8fb", "#cfe3ef", "#f6d77a", "#f2a035", "#e2552c", "#a5122c"])
+    step = gx[1] - gx[0]
+    a = speed if gy[0] > gy[-1] else speed[::-1]
+    f = c.take(a, gx[0] - step / 2, max(gy) + step / 2, step, np.isfinite(a), reach=70)
+    if v is not None:
+        if y[0] < y[-1]: v, y = v[::-1], y[::-1]
+        ice = c.take(v, x[0] - (x[1] - x[0]) / 2, y[0] + (x[1] - x[0]) / 2, x[1] - x[0], np.isfinite(v), reach=150) >= 15
+        c.paint(ice, np.array([176, 194, 207]))                        # ice without a measurement of the drift
+        c.paint(ice & np.isfinite(f), polar.rgb(heat, f / 25))
+    else:
+        c.paint(np.isfinite(f), polar.rgb(heat, f / 25))
+    some = ok & (speed >= 1) & (np.add.outer(np.arange(len(gy)), np.arange(len(gx))) % 2 == 0)      # every second one, and none where the ice hardly moves
     c.done(OUT / "OSI SAF ice drift", f"Sea ice drift over two days, measured from space | to {day:%d %b %Y}", "Drift: EUMETSAT OSI SAF (OSI-405), 62.5 km · Land: NASA, NOAA · Snow: IMS · Map: ASIF Charts",
-           "Arrows: where the ice went in 48 hours, six times as long", box=(-3300, 3000, -3600, 3300), scale=(heat, 0, 25, [0, 5, 10, 15, 20, 25], "km a day"),
-           more=lambda ax: ax.quiver(xs[ok], ys[ok], dx[ok], dy[ok], speed[ok], cmap=heat, clim=(0, 25), angles="xy", scale_units="xy", scale=1 / 6, width=0.0026, headwidth=3.6))
+           "Colour: how fast. Arrows: which way, three times as long as the real way in 48 hours. Grey: ice, not measured", box=(-3300, 3000, -3600, 3300), scale=(heat, 0, 25, [0, 5, 10, 15, 20, 25], "km a day"),
+           more=lambda ax: ax.quiver(xs[some], ys[some], dx[some], dy[some], color="#13293d", angles="xy", scale_units="xy", scale=1 / 3, width=0.00125, headwidth=4.2, headlength=4.6, headaxislength=4.1, minlength=0, pivot="mid"))
     status["osi_drift"] = {"date": f"{day}", "mean_speed_km_day": round(float(np.nanmean(speed)), 1),
                            "max_speed_km_day": round(float(np.nanmax(speed)), 1)}
 
