@@ -1,1 +1,3 @@
-mkdir -p tr; cd tr; curl -s https://noaadata.apps.nsidc.org/NOAA/G01358/arctic_drift.tar -o a.tar; tar tf a.tar | head -60; tar xf a.tar; curl -sL "https://doi.pangaea.de/10.1594/PANGAEA.937184?format=textfile" -o co1.txt; rm a.tar; cd ..; tar czf tr.tar.json tr
+pip install -q gcsfs "zarr<3" xarray pandas pillow scipy 2>&1 | tail -1
+python ../tools/without_maps.py 2>&1 | grep -v Warning
+cd without && tar cf ../without.tar.json . && cd .. && ls -la without.tar.json; ls without | wc -l
