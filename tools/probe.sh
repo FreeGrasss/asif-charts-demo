@@ -1,3 +1,4 @@
+pip install -q scipy netCDF4 2>&1 | tail -1
 cp ../tools/ice_maps.py ../tools/polar.py . ; python3 - <<'P'
 import sys,datetime as dt,base64,json,re,tarfile,io,pathlib
 sys.path.insert(0,'.'); import ice_maps as m
