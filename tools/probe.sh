@@ -1,2 +1,7 @@
-G=https://freegrasss.github.io/asif-globe; curl -s $G/test/story.js > /tmp/s; grep -c 'make: tides, film: 1' /tmp/s; grep -c 'make: robots, film: 1' /tmp/s; grep -o 'read: \["[^"]*"' /tmp/s
-for u in https://stri.si.edu/story/upwelling-failure https://interactive-atlas.ipcc.ch/ https://www.skepticalscience.com/solar-activity-sunspots-global-warming.htm https://github.com/FreeGrasss/asif-globe/releases/download/films/ASIF_story_tides.mp4 https://github.com/FreeGrasss/asif-globe/releases/download/films/ASIF_story_robots.mp4; do echo "$(curl -sIL -m 40 -o /dev/null -w '%{http_code}' $u) $u"; done
+H=https://freegrasss.github.io/asif-hycom/euro; curl -s $H/euro.json; echo; python3 - <<'P'
+import urllib.request,json,base64
+H="https://freegrasss.github.io/asif-hycom/"; g=lambda u:urllib.request.urlopen(H+u).read(); j=json.loads(g("euro/euro.json")); o={"euro.json":base64.b64encode(g("euro/euro.json")).decode()}
+for d in j["list"][2:5]: o[d]=base64.b64encode(g(f"euro/{d}.webp")).decode()
+json.dump({"p":o},open("try.json","w"))
+P
+curl -s https://freegrasss.github.io/asif-globe/test/ | grep -o 'globe.js?v=[0-9]*'; curl -s https://freegrasss.github.io/asif-globe/test/globe.js | grep -c '    euro: {'
