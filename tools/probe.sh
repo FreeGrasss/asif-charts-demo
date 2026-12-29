@@ -8,7 +8,10 @@ with P() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-precise-memory-info'])
     g=b.new_context(viewport={'width':1000,'height':700}).new_page(); g.route('**/*goatcounter*/**',lambda r:r.abort()); g.route('**gc.zgo.at/**',lambda r:r.abort()); g.add_init_script("localStorage.setItem('asif-units','metric')")
     g.on('pageerror',lambda e:w('ERR',str(e)[:200],(e.stack or '')[:500])); g.on('crash',lambda *_:w('CRASH')); 
-    g.goto('https://asif-charts.github.io/earth.html',wait_until='domcontentloaded'); g.wait_for_function('!!window.asifMap',timeout=120000); g.wait_for_timeout(8000)
+    g.on('requestfailed',lambda r:w('REQ',r.url[-90:],r.failure)); g.on('response',lambda r:w('HTTP',r.status,r.url[-90:]) if r.status>399 else None); g.on('console',lambda m:w('CON',m.text[:200]) if m.type=='error' else None); g.goto('https://asif-charts.github.io/earth.html',wait_until='domcontentloaded')
+    try: g.wait_for_function('!!window.asifMap',timeout=90000)
+    except Exception: w('NOMAP',g.evaluate("document.querySelector('.gl-say')?.textContent+' '+[...document.scripts].map(s=>s.src).join()"))
+    g.wait_for_timeout(10); g.wait_for_timeout(8000)
     g.evaluate("document.querySelector('.gl-stage').scrollIntoView();window.N9=0;(function f(){N9++;requestAnimationFrame(f)})();window.L9=0;let l=performance.now();setInterval(()=>{const n=performance.now();L9=Math.max(L9,n-l);l=n},50)")
     def show(t,s=5000):
         try:
