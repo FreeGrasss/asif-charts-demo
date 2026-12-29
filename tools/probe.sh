@@ -1,17 +1,22 @@
-pip install -q playwright pillow >/dev/null 2>&1
+pip install -q playwright >/dev/null 2>&1
 cat > /tmp/p.py <<'P'
 from playwright.sync_api import sync_playwright as P
-import time
+import sys
 out=open('probe.csv','a')
+def w(*a): out.write(' '.join(map(str,a)).replace('\n',' | ')+'\n'); out.flush()
 with P() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    for n,w,h in(('pc',1280,850),('phone',390,844)):
-        g=b.new_context(viewport={'width':w,'height':h}).new_page(); g.route('**/*goatcounter*/**',lambda r:r.abort()); g.route('**gc.zgo.at/**',lambda r:r.abort()); g.add_init_script("localStorage.setItem('asif-units','metric')")
-        g.on('pageerror',lambda e:out.write(f'ERR {n},{e}\n'))
-        g.goto('https://asif-charts.github.io/earth.html',wait_until='domcontentloaded'); g.wait_for_function('!!window.asifStory',timeout=120000); g.wait_for_timeout(9000)
-        out.write(n+','+str(g.evaluate("[document.querySelectorAll('.gl-tour').length,[...document.querySelectorAll('[data-look][aria-pressed=true]')].map(b=>b.textContent).join(),[...document.querySelectorAll('.st-spot')].filter(e=>e.style.visibility!='hidden').length,document.querySelector('.gl-in').scrollHeight,document.documentElement.scrollWidth]")).replace(',',';')+'\n')
-        g.click('.gl-tour'); g.wait_for_timeout(9000); L=g.evaluate("asifStory.lines().map(s=>s.x.slice(0,40))"); j=[i for i,x in enumerate(L) if x.startswith('Under the ice')][0]
-        g.evaluate(f"asifStory.tell({j});asifStory.go(true)"); g.wait_for_timeout(9000); s=g.evaluate("[asifMap.kind(),document.querySelector('.gl-name').textContent,asifStory.at()[2]]"); out.write(n+','+str(s).replace(',',';')+'\n')
-        import base64; f=g.locator('.gl-stage').screenshot(type='jpeg',quality=55); out.write(f'IMG{n},'+base64.b64encode(f).decode()+'\n')
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-precise-memory-info'])
+    g=b.new_context(viewport={'width':1000,'height':700}).new_page(); g.route('**/*goatcounter*/**',lambda r:r.abort()); g.route('**gc.zgo.at/**',lambda r:r.abort()); g.add_init_script("localStorage.setItem('asif-units','metric')")
+    g.on('pageerror',lambda e:w('ERR',str(e)[:200],(e.stack or '')[:500])); g.on('crash',lambda *_:w('CRASH')); 
+    g.goto('https://asif-charts.github.io/earth.html',wait_until='domcontentloaded'); g.wait_for_function('!!window.asifMap',timeout=120000); g.wait_for_timeout(8000)
+    g.evaluate("document.querySelector('.gl-stage').scrollIntoView();window.N9=0;(function f(){N9++;requestAnimationFrame(f)})();window.L9=0;let l=performance.now();setInterval(()=>{const n=performance.now();L9=Math.max(L9,n-l);l=n},50)")
+    def show(t,s=5000):
+        try:
+            g.evaluate('L9=0'); n=g.evaluate('N9'); g.wait_for_timeout(s); w(t,'frames',g.evaluate('N9')-n,'longest stop ms',round(g.evaluate('L9')),'heap MB',g.evaluate('Math.round(performance.memory.usedJSHeapSize/1e6)'),g.evaluate("asifMap.kind()+' '+document.querySelector('.gl-when').textContent+' '+document.querySelector('.gl-note').textContent"))
+        except Exception as e: w('FAIL',t,str(e)[:200])
+    show('ice'); g.click('[data-k=flow]',force=True); show('flow'); show('flow later')
+    for sel in ('[data-p=past]','[data-p="120"]','[data-p=all]','[data-b=w]','[data-b=m]','[data-b=m3]'):
+        g.evaluate("s=>document.querySelector(s).click()",sel); show(sel); show(sel+' later',9000)
+    for z in ([-20,79,8],[-45,90,1],[-60,-75,3],[0,-90,1.2],[-45,90,1.25]): g.evaluate("z=>asifMap.go(z)",z); show(str(z))
 P
-python3 /tmp/p.py || echo fail >> probe.csv
+timeout 400 python3 /tmp/p.py 2>&1 | tail -3 >> probe.csv
