@@ -1,5 +1,2 @@
-U=https://gis.lmi.is/geoserver
-curl -s -m 30 https://gis.lmi.is/robots.txt | head -20; echo "--- robots natt"; curl -s -m 30 https://gis.natt.is/robots.txt | head
-curl -s -m 60 "$U/wfs?service=WFS&version=2.0.0&request=GetCapabilities" -o cap.xml -w '%{http_code} %{size_download} %{url_effective}\n' -L
-grep -o '<Name>[^<]*</Name>' cap.xml | grep -i "ornefn\|jokl\|jökl\|eldst\|vatn\|foss" | sort -u | head -60
-for l in ornefni_punktar ornefni_flakar ornefni_linur; do curl -s -m 60 -L "$U/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=IS_50V:$l&count=2&outputFormat=application/json&srsName=EPSG:4326" | cut -c1-900; echo; curl -s -m 60 -L "$U/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=IS_50V:$l&resultType=hits" | grep -o 'numberMatched="[0-9]*"'; done
+curl -s -m 100 -o IS.zip https://download.geonames.org/export/dump/IS.zip; unzip -oq IS.zip; wc -l IS.txt; mkdir -p out; 
+awk -F'\t' 'BEGIN{OFS="|"} $8~/^(GLCR|VLC|MT|MTS|PK|FJD|FJDS|BAY|BAYS|GULF|LK|LKS|LGN|STM|FLLS|ISL|ISLS|PEN|CAPE|PLAT|LAVA|HTH|GYSR|SPNG|CNL|DSRT|UPLD|VAL|PPLA|PPLC|PPL|PPLA2|PRK|CRTR|CNYN|MSCH|STMX|HLL|RGN|CLDA|CONE|PNLU)$/ {print $1,$2,$5,$6,$8,$15,$4}' IS.txt > /tmp/is.csv; cut -d'|' -f5 /tmp/is.csv | sort | uniq -c | sort -rn; echo ====; cat /tmp/is.csv
