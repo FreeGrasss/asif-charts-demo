@@ -1,8 +1,1 @@
-cat > w.py <<'P'
-import json,urllib.request,urllib.parse,time,re
-Q={"Faroe Islands":"sheep|population of|Atlantic Current|treeless|trees","Slættaratindur":"m ","Cape Enniberg":"m ","Kalsoy":"tunnel|seal|Kópakonan","Mykines, Faroe Islands":"puffin|gannet|lives|live|inhabit","Gásadalur":"tunnel|post|population","Sørvágsvatn":"largest|metres|km2","Tórshavn":"Tinganes|parliament|Thor","Stóra Dímun":"family|people|inhabit|farm","Lítla Dímun":"sheep|smallest","Nólsoy":"petrel","Eysturoyartunnilin":"km|roundabout|open","Eysturoy":"roundabout","Suðuroy":"coal","Vágar":"British|airport|war","Saksun":"harbour|storm|sand","Gjógv":"gorge|harbour","Klaksvík":"second|harbour","Koltur":"two|people|inhabit","Vestmanna":"cliff|bird","Faroe-Bank Channel":".","Faroe Bank Channel":".","Iceland–Faroe Ridge":".","Greenland–Iceland–Faeroe Ridge":".","Beinisvørð":"m ","Fugloy":"people|inhabit|bird","Kirkjubøur":"oldest|farm|cathedral","Eiði":"giant|Risin","Risin og Kellingin":".","Sandoy":"tunnel|open","Viðoy":".", "Múlafossur Waterfall":"."}
-for t,k in Q.items():
-    r=urllib.request.Request("https://en.wikipedia.org/w/api.php?"+urllib.parse.urlencode(dict(action="query",format="json",formatversion=2,redirects=1,prop="extracts|coordinates",explaintext=1,titles=t)),headers={"User-Agent":"ASIF-Charts/1.0 (https://asif-charts.github.io)"}); p=json.load(urllib.request.urlopen(r,timeout=40))["query"]["pages"][0]
-    s=[x for x in re.split(r"(?<=[.!?])\s+|\n",p.get("extract","")) if re.search(k,x) and len(x)<420]; c=(p.get("coordinates") or [{}])[0]; print("##",t,"=>",p["title"],"MISSING" if p.get("missing") else "",c.get("lat"),c.get("lon")); [print("  -",x[:300]) for x in s[:6]]; time.sleep(.3)
-P
-python3 w.py
+curl -s "https://asif-charts.github.io/map.html?x=$RANDOM" | grep -o "atlas.js?v=[0-9]*"; curl -s "https://asif-charts.github.io/data/atlas.json?v=10" | grep -c "Slættaratindur"
