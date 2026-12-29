@@ -1,17 +1,19 @@
 pip install -q playwright >/dev/null 2>&1
 cat > /tmp/p.py <<'P'
 from playwright.sync_api import sync_playwright as P
+import base64
 out=open('probe.csv','a')
-def w(*a): out.write(' '.join(map(str,a)).replace('\n',' | ')[:600]+'\n'); out.flush()
+def w(*a): out.write(' '.join(map(str,a)).replace('\n',' | ')+'\n'); out.flush()
 with P() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    g=b.new_context(viewport={'width':1300,'height':850}).new_page(); g.route('**gc.zgo.at/**',lambda r:r.abort()); g.add_init_script("localStorage.setItem('asif-units','metric')")
-    g.on('pageerror',lambda e:w('ERR',str(e)[:200],(e.stack or '')[:300])); g.on('console',lambda m:w('CON',m.text[:200]) if m.type=='error' and 'ERR_FAILED' not in m.text else None); g.on('response',lambda r:w('HTTP',r.status,r.url[-80:]) if r.status>399 else None)
-    g.goto('https://asif-charts.github.io/enso.html',wait_until='domcontentloaded'); g.wait_for_timeout(12000)
-    g.evaluate("document.querySelector('.en-stage').scrollIntoView()"); w('stage hidden',g.evaluate("document.querySelector('.en-stage').hidden"),'buttons',g.evaluate("[...document.querySelectorAll('.en-stage button, .en-ctl button')].map(b=>b.className+':'+b.textContent.trim().slice(0,12)).join(' ')"))
-    g.evaluate("document.querySelector('.en-play')?.click()")
-    for i in range(8):
-        g.wait_for_timeout(8000); w(i,'hidden',g.evaluate("document.querySelector('.en-stage').hidden"),g.evaluate("(document.querySelector('.en-tell')?.textContent||'').slice(0,70)+' | '+(document.querySelector('.en-date')?.textContent||'')"))
-        g.evaluate("document.querySelector('.en-leap, [data-next]')?.click()") if i%2 else None
+    for n,vp,u in(('pc',(1280,850),'weather.html'),('cur',(1280,850),'weather.html#cur/-45,80,1.6,0,O/all/air'),('phone',(390,844),'weather.html'),('earth',(1280,850),'earth.html')):
+        g=b.new_context(viewport={'width':vp[0],'height':vp[1]}).new_page(); g.route('**gc.zgo.at/**',lambda r:r.abort()); g.add_init_script("localStorage.setItem('asif-units','metric')")
+        g.on('pageerror',lambda e:w('ERR',n,str(e)[:200],(e.stack or '')[:300]))
+        try:
+            g.goto('https://asif-charts.github.io/'+u,wait_until='domcontentloaded'); g.wait_for_function('!!window.asifMap&&!!window.asifStory',timeout=120000); g.wait_for_timeout(15000)
+            w(n,g.evaluate("[asifMap.kind(),asifMap.mode(),document.querySelector('#moving').dataset.mode,document.querySelector('.gl-when').textContent,document.querySelector('.gl-say').hidden,asifMap.marks().veil,document.documentElement.scrollWidth,[...document.querySelectorAll('.st-spot')].filter(e=>e.style.visibility!='hidden').length].join(' ; ')"))
+            g.evaluate("document.querySelector('.gl-stage').scrollIntoView()"); g.wait_for_timeout(1500); w('IMG'+n+','+base64.b64encode(g.screenshot(type='jpeg',quality=50)).decode())
+        except Exception as e: w('FAIL',n,str(e)[:300])
+        g.close()
 P
-timeout 300 python3 /tmp/p.py 2>&1 | tail -2 >> probe.csv
+timeout 420 python3 /tmp/p.py 2>&1 | tail -2 >> probe.csv
