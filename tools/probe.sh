@@ -1,21 +1,20 @@
-pip install -q playwright >/dev/null 2>&1
+pip install -q playwright pillow >/dev/null 2>&1; python3 -m playwright install --with-deps chromium >/dev/null 2>&1
 cat > /tmp/p.py <<'P'
-from playwright.sync_api import sync_playwright as P
-import base64
-out=open('probe.csv','a')
-def w(*a): out.write(' '.join(map(str,a)).replace('\n',' | ')+'\n'); out.flush()
-ST="JSON.stringify([asifNames.state().pop,document.querySelector('.tale-card').hidden,asifNames.cards(),localStorage.getItem('asif-story-cards'),asifMap.here().join(),asifStory.shows?.()])"
-with P() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    g=b.new_context(viewport={'width':1000,'height':600}).new_page(); g.route('**gc.zgo.at/**',lambda r:r.abort()); g.add_init_script("localStorage.setItem('asif-units','metric');localStorage.setItem('asif-full-hint','x')")
-    g.on('pageerror',lambda e:w('ERR',str(e)[:200],(e.stack or '')[:300]))
-    g.goto('https://asif-charts.github.io/earth.html',wait_until='domcontentloaded'); g.evaluate("document.querySelector('#moving').scrollIntoView()"); g.wait_for_function('!!window.asifMap&&!!window.asifStory&&!!window.asifNames',timeout=120000); g.wait_for_timeout(9000)
-    g.evaluate("asifMap.set({play:false});asifMap.go([40,75,4])")
-    for i in range(10):
-        g.wait_for_timeout(4000); s=g.evaluate(ST); w(i,s)
-        if '"barents"' in s: break
-    w('IMGcard,'+base64.b64encode(g.screenshot(type='jpeg',quality=55)).decode())
-    g.evaluate("document.querySelector('.tale-card .st-px')?.click()"); g.wait_for_timeout(9000); w('cross',g.evaluate(ST)); g.evaluate("asifMap.go([-40,72,3])")
-    for i in range(6): g.wait_for_timeout(4000); w('greenland',i,g.evaluate(ST))
+import base64,io
+from playwright.sync_api import sync_playwright as S
+from PIL import Image
+def out(n,b,w=900):
+    i=Image.open(io.BytesIO(b)).convert('RGB'); i=i.resize((w,int(w*i.height/i.width))); f=io.BytesIO(); i.save(f,'JPEG',quality=72); print(f'IMG{n},'+base64.b64encode(f.getvalue()).decode())
+with S() as p:
+    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
+    for n,u,v,m in [('berg','earth.html#ice/-52,69,5/72/air-ice-bergs',(1366,768),0),('home','earth.html',(1366,768),0),('weather','weather.html',(1366,768),0),('phone','earth.html',(390,844),1)]:
+        c=b.new_context(viewport={'width':v[0],'height':v[1]},device_scale_factor=2 if m else 1,is_mobile=bool(m),has_touch=bool(m)); g=c.new_page(); E=[]
+        g.on('pageerror',lambda e:E.append(str(e)[:200])); g.add_init_script("localStorage.setItem('asif-units','metric');localStorage.setItem('asif-full-hint','x');window.goatcounter={no_onload:true}")
+        g.route('**/gc.zgo.at/**',lambda r:r.abort())
+        g.goto('https://asif-charts.github.io/'+u,wait_until='domcontentloaded'); g.evaluate("document.querySelector('#moving').scrollIntoView()")
+        try: g.wait_for_function('window.asifMap',timeout=90000)
+        except Exception: print(n,'NO MAP')
+        g.wait_for_timeout(20000); g.evaluate("document.querySelector('#moving').scrollIntoView();window.scrollBy(0,-12)"); g.wait_for_timeout(2500); out(n,g.screenshot(),900 if not m else 390)
+        print(n,'errors',E,'pace',g.evaluate("localStorage.getItem('asif-pace')"),'new',g.evaluate("fetch('https://freegrasss.github.io/asif-globe/test/globe.js').then(r=>r.text()).then(t=>t.includes('sendRow'))"),'link',g.evaluate("location.hash")); c.close()
 P
-timeout 300 python3 /tmp/p.py 2>&1 | tail -2 >> probe.csv
+python3 /tmp/p.py
