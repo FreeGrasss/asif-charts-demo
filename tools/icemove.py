@@ -48,20 +48,22 @@ def files(H, now):
 def holes(H, L):
     """days that AWI does not have (19 October to 17 November 2026, for instance): the map of Bremen, from the same satellite and on the same grid, but with hardly any leads in it. Gives back which days these are"""
     import netCDF4 as nc, tifffile; from ice import BREMEN, fetch; day = lambda q: D.datetime.strptime(q, "%Y%m%d"); made = holes.made = []; around = {}
-    def where(d):      # Bremen's map sometimes sees ice where there is none (stripes of bad weather off Newfoundland): only the ice within 125 km of what AWI had before the hole or has after it stays. And it has no lakes: without a number there the page took the nearest ice, and Lake Superior was white in October
+    def where(d):      # Bremen's map sometimes sees ice where there is none (stripes of bad weather off Newfoundland): only the ice within 125 km of what AWI had before the hole or has after it stays. And it has no lakes: there AWI's numbers from before and after the hole are used (without them the nearest ice was taken, and Lake Superior was white in October)
         k = (max(q for q in L if q < d), min(q for q in L if q > d))
-        if k not in around: a, b = (read(H, q) for q in k); ok = cv2.dilate((((a >= 15) & (a <= 100)) | ((b >= 15) & (b <= 100))).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (81, 81))); around[k] = ok > 0, (a > 100) & (b > 100)
+        if k not in around:
+            a, b = (read(H, q) for q in k); firm = lambda q: cv2.morphologyEx(((q >= 15) & (q <= 100)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8)); ok = cv2.dilate(firm(a) | firm(b), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (81, 81))) > 0      # firm: not the thin line of false ice along every coast
+            around[k] = ok, np.where(a > 100, b, a), np.where(b > 100, a, b), day(k[0]), day(k[1])
         return around[k]
     all_ = [(day(L[0]) + D.timedelta(days=k)).strftime("%Y%m%d") for k in range((day(L[-1]) - day(L[0])).days)]; gap, lists = [], {}
     for d in (q for q in all_ if q not in L):
         p = W / H / f"{d}.tiff"
         try:
-            if not p.exists() or p.with_suffix(".bremen").exists() and p.with_suffix(".bremen").read_text() != "3":
+            if not p.exists() or p.with_suffix(".bremen").exists() and p.with_suffix(".bremen").read_text() != "4":
                 y = d[:4]
                 if y not in lists: lists[y] = {m[1]: m[0] for m in re.finditer(rf"asi-AMSR2-{H}3125-(\d{{8}})-v[\d.]+\.nc", fetch(f"{BREMEN}{H}3125/netcdf/{y}/").decode("utf8", "ignore"))}
                 x = nc.Dataset("x", memory=fetch(f"{BREMEN}{H}3125/netcdf/{y}/{lists[y][d]}", tries=3)); z = np.ma.filled(x["z"][:].astype(np.float32), np.nan); Y = np.array(x["y"][:]); x.close(); z = z[::-1] if Y[1] > Y[0] else z
                 if z.shape != read(H, L[0]).shape or np.isfinite(z).mean() < .1: raise ValueError("another shape, or empty")
-                ok, none = where(d); z = np.where(np.isfinite(z), np.where(ok, np.clip(np.round(z), 0, 100), 0), np.where(ok | none, 255, 0)); tifffile.imwrite(p, z.astype(np.uint8), compression="zlib"); p.with_suffix(".bremen").write_text("3"); made.append(d)
+                ok, a, b, ta, tb = where(d); m = (day(d) - ta) / (tb - ta); z = np.where(np.isfinite(z), np.where(ok, np.clip(np.round(z), 0, 100), 0), np.where((a > 100) | (b > 100), 255, np.round(a * (1. - m) + b * m))); tifffile.imwrite(p, z.astype(np.uint8), compression="zlib"); p.with_suffix(".bremen").write_text("4"); made.append(d)
             gap.append(d)
         except Exception as e: print("no map for", H, d, repr(e)[:120], flush=True)
     if gap: print(H, len(gap), "days borrowed from Bremen:", gap[0], "to", gap[-1], flush=True)
@@ -92,7 +94,7 @@ def step(job):
     """the way from one day to the next: right and up, km, on the coarse grid; and how well it fits"""
     import warnings; warnings.filterwarnings("ignore"); H, d, e = job; f = W / H / f"{d}_{e}.npz"
     if f.exists(): q = np.load(f); return d, q["z"], q["fit"]
-    a, b = read(H, d), read(H, e); land = a > 100; r = slice(300, 3000) if H == "n" else slice(0, a.shape[0]); P, Q, L = forms(a)[r], forms(b)[r], land[r]; u, v = follow(P, Q, L, 8, 22, 18); du, dv = follow(warp(P, u, v), Q, L, 6, 13, 4); u, v = u + du, v + dv
+    a, b = read(H, d), read(H, e); land = np.min([read(H, d) for d in L[-40::4]], 0) > 100; r = slice(300, 3000) if H == "n" else slice(0, a.shape[0]); P, Q, L = forms(a)[r], forms(b)[r], land[r]; u, v = follow(P, Q, L, 8, 22, 18); du, dv = follow(warp(P, u, v), Q, L, 6, 13, 4); u, v = u + du, v + dv
     m = (nd.distance_transform_edt(~L) > 40) & (a[r] > 85) & (a[r] <= 100) & (b[r] > 85) & (b[r] <= 100); c = lambda p, q: float(np.corrcoef(p[m], q[m])[0, 1]); fit = np.array([c(P, Q), c(warp(P, u, v), Q)]); z = np.zeros(a.shape, np.complex64); z[r] = (u - 1j * v) * 3.125; z = z[K // 2::K, K // 2::K]
     np.savez_compressed(f, z=z, fit=fit); return d, z, fit
 class Wind:
