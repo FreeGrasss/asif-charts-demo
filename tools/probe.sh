@@ -1,17 +1,4 @@
-mkdir -p wd; python3 - <<'P'
-import urllib.request as u, json, datetime as D
-from concurrent.futures import ThreadPoolExecutor
-B="https://freegrasss.github.io/asif-globe/"; g=lambda p:u.urlopen(u.Request(B+p,headers={"User-Agent":"x"}),timeout=60).read()
-w=json.loads(g("weather.json")); print(w["run"],w["r"]["u"],w["r"]["t"],w["frames"][0],w["frames"][-1]); open("wd/weather.json","w").write(json.dumps(w))
-b=json.loads(g("past/centres.json")); print(str(b)[:300])
-J=[]; t=D.datetime(2026,11,19)
-now={f[0]:f[1] for f in w["frames"]}
-while t<=D.datetime(2027,1,5):
-    k=t.strftime("%Y-%m-%dT%H:00Z"); n=t.strftime("%Y%m%d%H")
-    J.append((n,n+".webp") if k in now else (n,"past/"+n+".webp")); t+=D.timedelta(hours=6)
-def one(q):
-    try: open("wd/"+q[0]+".webp","wb").write(g(q[1])); return 1
-    except Exception as e: return f"{q} {e}"
-print([r for r in ThreadPoolExecutor(6).map(one,J) if r!=1][:20],len(J))
-P
-tar czf wd.csv wd; rm -rf wd; ls -la wd.csv
+pip install -q numpy pillow scipy netCDF4 h5py tifffile imagecodecs opencv-python-headless eccodes 2>&1 | tail -1
+rm -rf g; mkdir g; cp ../tools/icemove.py ../tools/ice.py ../tools/globe.py g/; cd g; mkdir -p site/ice; echo '{}' > site/ice/ice.json
+time python icemove.py n s; cat site/ice/ice.json | cut -c1-2500; du -sh site work_move; ls -la site/ice/m | head -40; ls -la site/ice/m/way | tail -8
+cd ..; tar czf im.csv -C g/site ice; tar czf wm.csv -C g work_move; rm -rf g; ls -la *.csv | grep "im\|wm"
