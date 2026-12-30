@@ -12,4 +12,4 @@ w=json.loads(g("weather.json")); now=w["now"][:13].replace("-","").replace("T","
 with F.ThreadPoolExecutor(8) as e: r=[x for x in e.map(save,L) if x]
 print(len(L),"asked, missing",r[:60])
 P
-du -sh .; ls -R . | head -60
+cd ..; tar czf live.csv live; rm -rf live; ls -la live.csv
