@@ -1,8 +1,4 @@
-python3 - <<'P'
-import ftplib,re,collections
-f=ftplib.FTP("ftp.awi.de",timeout=60); f.login()
-for y,m in ((2026,9),(2026,10),(2026,11),(2026,12),(2013,1),(2012,8),(2019,3)):
-    N=[x.split("/")[-1] for x in f.nlst(f"/sea_ice/product/amsr2/v110/nh/{y}/{m:02d}")]; k=collections.Counter(re.sub(r"\d{8}","D",x) for x in N); print(y,m,len(N),dict(k)); 
-    a={re.findall(r"(\d{8})12_",x)[0] for x in N if "SIC-LEADS_" in x and re.findall(r"(\d{8})12_",x)}; b={re.findall(r"(\d{8})00_",x)[0] for x in N if "SIC-LEADS_" in x and re.findall(r"(\d{8})00_",x)}; print("  12:",len(a),"00:",len(b),"00 without 12:",sorted(b-a))
-    if (y,m)==(2026,10): print(N[:6])
-P
+curl -s -m 60 -D - -o t.jpg -H "Origin: https://asif-charts.github.io" "https://gibs.earthdata.nasa.gov/wmts/epsg3031/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/2026-12-28/250m/3/3/2.jpg" | head -30; ls -la t.jpg
+curl -s -m 60 https://gibs.earthdata.nasa.gov/robots.txt | head
+for d in 17 20 23 26 28 29; do curl -s -m 90 -o w$d.jpg "https://gibs.earthdata.nasa.gov/wms/epsg3031/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=VIIRS_NOAA20_CorrectedReflectance_TrueColor,Coastlines_15m&CRS=EPSG:3031&BBOX=-1807359,-523132,-1479679,-375420&WIDTH=1310&HEIGHT=590&FORMAT=image/jpeg&TIME=2026-12-$d"; ls -la w$d.jpg; done
+curl -s -m 90 -o n.jpg "https://gibs.earthdata.nasa.gov/wms/epsg3413/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.3.0&LAYERS=VIIRS_NOAA20_Brightness_Temp_BandI5_Night&CRS=EPSG:3413&BBOX=-300000,-1500000,1200000,0&WIDTH=1000&HEIGHT=1000&FORMAT=image/jpeg&TIME=2026-12-29"; ls -la n.jpg; head -c 300 n.jpg | strings | head -5
