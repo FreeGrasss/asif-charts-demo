@@ -18,7 +18,8 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-W = Path("work_move"); W.mkdir(exist_ok=True); S = "https://freegrasss.github.io/asif-globe/"; DAYS, SHOW, FINE, AHEAD = 36, 14, 7, 27; NW, LIM, CY = 180, 4500., {"n": 900., "s": 0.}; K = 16
+W = Path("work_move"); W.mkdir(exist_ok=True); S = "https://freegrasss.github.io/asif-globe/"; DAYS, SHOW, FINE, AHEAD, FIT = 95, 92, 7, 27, 36      # files kept, maps shown (three months, Freegrass, 30 December 2026), at 3 km, steps ahead, days that the share of the wind is worked out from
+NW, LIM, CY = 180, 4500., {"n": 900., "s": 0.}; K = 16
 X0, Y0 = {"n": -3850., "s": -3950.}, {"n": 5850., "s": 4350.}; cv2.setNumThreads(1)
 A9, E9 = 6378.273, .081816153; TS = lambda f: np.tan(np.pi / 4 - f / 2) / ((1 - E9 * np.sin(f)) / (1 + E9 * np.sin(f))) ** (E9 / 2); T70, M70 = TS(np.radians(70)), np.cos(np.radians(70)) / np.sqrt(1 - (E9 * np.sin(np.radians(70))) ** 2)
 def earth(H, x, y):
@@ -28,7 +29,7 @@ def earth(H, x, y):
 def files(H, now):
     """the last files of 12 to 24 UTC, kept in the workflow's cache"""
     f = ftplib.FTP("ftp.awi.de", timeout=60); f.login(); names = {}
-    for back in (0, 1, 2):
+    for back in (0, 1, 2, 3):
         y, m = (now.year * 12 + now.month - 1 - back) // 12, (now.year * 12 + now.month - 1 - back) % 12 + 1
         try:
             for l in f.nlst(f"/sea_ice/product/amsr2/v110/{H}h/{y}/{m:02d}"):
@@ -95,32 +96,16 @@ class Wind:
             if p is None: return None
             out += (a * (p * (1 - w) + q * w) + b) * ((e - t).total_seconds() / 86400); t = e
         return out
-def main(H, now):
-    t0 = time.time(); L = files(H, now); at = {d: D.datetime.strptime(d, "%Y%m%d") + D.timedelta(hours=18) for d in L}
-    if len(L) < 12 or (now - at[L[-1]]).days > 6: raise SystemExit(f"{H}: only {len(L)} files, last {L[-1:]}")
-    pairs = [(H, a, b) for a, b in zip(L, L[1:]) if (at[b] - at[a]).days == 1]
-    with ProcessPoolExecutor(4) as ex: Z = {d: (z.astype(complex), f) for d, z, f in ex.map(step, pairs)}
-    for p in (W / H).glob("*_*.npz"):
-        if p.stem.split("_")[0] not in L: p.unlink()
-    fit = np.array([Z[d][1] for d in sorted(Z)]); print(H, len(L), "files", L[0], L[-1], "fit standing still %.2f, moved %.2f, last days %s" % (*fit.mean(0), fit[-4:].round(2).tolist()), f"{time.time() - t0:.0f} s", flush=True)
-    if fit[-5:, 1].mean() < .55 or (fit[-5:, 1] - fit[-5:, 0]).mean() < .08: print(H, "the pattern can't be followed now: nothing written"); return None
-    a = read(H, L[-1]); shape = a.shape; cy, cx = np.mgrid[K // 2:shape[0]:K, K // 2:shape[1]:K]; x, y = X0[H] + 3.125 * (cx + .5), Y0[H] - 3.125 * (cy + .5); wind = Wind(*earth(H, x, y), H); land = a > 100; dist = nd.distance_transform_edt(~land)[cy, cx] * 3.125
-    book = json.loads(urllib.request.urlopen(S + "weather.json", timeout=60).read()); wind.at = {q[0][:13].replace("-", "").replace("T", ""): q[1] for q in book["frames"]}
-    # the share of the wind, per place, neighbours together
-    use = []
-    for d in Z:
-        w = [wind.get(at[d] + D.timedelta(hours=6 * i)) for i in range(5)]
-        if any(q is None for q in w): continue
-        i = read(H, d)[cy, cx]; use.append((Z[d][0], (w[0] / 2 + w[1] + w[2] + w[3] + w[4] / 2) / 4, (i > 85) & (i <= 100) & (dist > 12)))
-    if len(use) < 8: print(H, "too little wind for the fit"); return None
-    z, w, m = (np.array(q) for q in zip(*use)); one = (z[m] * np.conj(w[m])).sum() / (np.abs(w[m]) ** 2).sum(); G = lambda q: nd.gaussian_filter(q.real, 5) + 1j * nd.gaussian_filter(q.imag, 5) if np.iscomplexobj(q) else nd.gaussian_filter(q.astype(float), 5)
-    n, sw, sz, sww, szw = G(m.sum(0)) + 1e-6, G((m * w).sum(0)), G((m * z).sum(0)), G((m * np.abs(w) ** 2).sum(0)), G((m * z * np.conj(w)).sum(0)); hold = .15 * sww + 1; A = (szw - sz * np.conj(sw) / n + one * hold) / (sww - np.abs(sw) ** 2 / n + hold); B = (sz - A * sw) / n; B[n < .05] = 0
-    print(H, "%.1f%% of the wind, turned %.0f degrees, explains %.2f, from %d days" % (abs(one) / .864, np.degrees(np.angle(one)), 1 - (np.abs(z - A * w - B)[m] ** 2).sum() / (np.abs(z)[m] ** 2).sum(), len(use)), flush=True)
+def maker(H, at, Z, M, land, fine, redo):
+    """the maps of the days, for the daily run (main) and for the years behind us (tools/icemove/history.py). at: day to moment, Z: day to its way, fine: the days that get a map at 3 km too, redo: the days that are made again"""
+    sys.path.insert(0, "."); from ice import calm, full
+    shape = land.shape; cy, cx = np.mgrid[K // 2:shape[0]:K, K // 2:shape[1]:K]
     jj, ii = np.indices(cy.shape).astype(float); from_ = lambda q, d: (lambda g: g(q.real) + 1j * g(q.imag))(lambda r: nd.map_coordinates(r, [jj + d.imag / 3.125 / K, ii - d.real / 3.125 / K], order=1, mode="nearest"))      # the field q at the place d kilometres back
     yy, xx = np.indices(shape).astype(np.float32); mx, my = ((xx - K // 2) / K).astype(np.float32), ((yy - K // 2) / K).astype(np.float32); big = lambda q: cv2.remap(q.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    sys.path.insert(0, "."); from ice import D as BOX, calm, full, state; M = BOX / "m"; (M / "way").mkdir(parents=True, exist_ok=True); show = L[-SHOW:]; go = lambda d: Z[d][0] if d in Z else np.zeros(cy.shape, complex); near = lambda d, k: (at[d] + D.timedelta(days=k)).strftime("%Y%m%d")
+    go = lambda d: Z[d][0] if d in Z else np.zeros(cy.shape, complex); near = lambda d, k: (at[d] + D.timedelta(days=k)).strftime("%Y%m%d")
     def day(d):
-        """the map of a day, with the help of the days around it"""
+        """the map of a day, with the help of the days around it. A map that has both its neighbours is made once"""
+        if d not in redo and (M / f"{H}{d}.webp").exists() and (d not in fine or (M / f"{H}{d}h.webp").exists()): return d
         parts = [(d, np.zeros(cy.shape, complex), 0)]; b = np.zeros(cy.shape, complex); e = d
         for k in (1, 2):
             p = near(e, -1)
@@ -136,8 +121,31 @@ def main(H, now):
         bad = np.isnan(r); X, Y = X0[H] + 3.125 * (xx + .5), Y0[H] - 3.125 * (yy + .5); r = full(r, bad); r = calm(r, bad & (np.hypot(X, Y) < 200)) if H == "n" else r; o = 100 - r; o = np.where(o < 25, o * (1.45 - .45 * o / 25), o); r = 100 - o; low = r < 15; r[low] *= np.clip((r[low] - 5) / 10, 0, 1)
         q = lambda name, z, k: Image.fromarray(np.clip(np.round(z * 2.5), 0, 250).astype(np.uint8)).convert("RGB").save(M / name, quality=k, method=6)
         q(f"{H}{d}.webp", r.reshape(shape[0] // 2, 2, shape[1] // 2, 2).mean((1, 3)), 82)
-        if d in L[-FINE:]: q(f"{H}{d}h.webp", r, 82)
+        if d in fine: q(f"{H}{d}h.webp", r, 82)
         return d
+    return day, from_, near
+def main(H, now):
+    t0 = time.time(); L = files(H, now); at = {d: D.datetime.strptime(d, "%Y%m%d") + D.timedelta(hours=18) for d in L}
+    if len(L) < 12 or (now - at[L[-1]]).days > 6: raise SystemExit(f"{H}: only {len(L)} files, last {L[-1:]}")
+    pairs = [(H, a, b) for a, b in zip(L, L[1:]) if (at[b] - at[a]).days == 1]
+    with ProcessPoolExecutor(4) as ex: Z = {d: (z.astype(complex), f) for d, z, f in ex.map(step, pairs)}
+    for p in (W / H).glob("*_*.npz"):
+        if p.stem.split("_")[0] not in L: p.unlink()
+    fit = np.array([Z[d][1] for d in sorted(Z)]); print(H, len(L), "files", L[0], L[-1], "fit standing still %.2f, moved %.2f, last days %s" % (*fit.mean(0), fit[-4:].round(2).tolist()), f"{time.time() - t0:.0f} s", flush=True)
+    if fit[-5:, 1].mean() < .55 or (fit[-5:, 1] - fit[-5:, 0]).mean() < .08: print(H, "the pattern can't be followed now: nothing written"); return None
+    a = read(H, L[-1]); shape = a.shape; cy, cx = np.mgrid[K // 2:shape[0]:K, K // 2:shape[1]:K]; x, y = X0[H] + 3.125 * (cx + .5), Y0[H] - 3.125 * (cy + .5); wind = Wind(*earth(H, x, y), H); land = a > 100; dist = nd.distance_transform_edt(~land)[cy, cx] * 3.125
+    book = json.loads(urllib.request.urlopen(S + "weather.json", timeout=60).read()); wind.at = {q[0][:13].replace("-", "").replace("T", ""): q[1] for q in book["frames"]}
+    # the share of the wind, per place, neighbours together
+    use = []
+    for d in sorted(Z)[-FIT:]:
+        w = [wind.get(at[d] + D.timedelta(hours=6 * i)) for i in range(5)]
+        if any(q is None for q in w): continue
+        i = read(H, d)[cy, cx]; use.append((Z[d][0], (w[0] / 2 + w[1] + w[2] + w[3] + w[4] / 2) / 4, (i > 85) & (i <= 100) & (dist > 12)))
+    if len(use) < 8: print(H, "too little wind for the fit"); return None
+    z, w, m = (np.array(q) for q in zip(*use)); one = (z[m] * np.conj(w[m])).sum() / (np.abs(w[m]) ** 2).sum(); G = lambda q: nd.gaussian_filter(q.real, 5) + 1j * nd.gaussian_filter(q.imag, 5) if np.iscomplexobj(q) else nd.gaussian_filter(q.astype(float), 5)
+    n, sw, sz, sww, szw = G(m.sum(0)) + 1e-6, G((m * w).sum(0)), G((m * z).sum(0)), G((m * np.abs(w) ** 2).sum(0)), G((m * z * np.conj(w)).sum(0)); hold = .15 * sww + 1; A = (szw - sz * np.conj(sw) / n + one * hold) / (sww - np.abs(sw) ** 2 / n + hold); B = (sz - A * sw) / n; B[n < .05] = 0
+    print(H, "%.1f%% of the wind, turned %.0f degrees, explains %.2f, from %d days" % (abs(one) / .864, np.degrees(np.angle(one)), 1 - (np.abs(z - A * w - B)[m] ** 2).sum() / (np.abs(z)[m] ** 2).sum(), len(use)), flush=True)
+    from ice import D as BOX, state; M = BOX / "m"; (M / "way").mkdir(parents=True, exist_ok=True); show = L[-SHOW:]; day, from_, near = maker(H, at, Z, M, land, L[-FINE:], L[-4:])
     with ThreadPoolExecutor(4) as ex: done = list(ex.map(day, show))
     # how far the ice went: every six hours
     c = 2 * LIM / NW; j, i = np.indices((NW, NW)); px, py = -LIM + c * (i + .5), CY[H] + LIM - c * (j + .5); gy, gx = ((Y0[H] - py) / 3.125 - .5 - K // 2) / K, ((px - X0[H]) / 3.125 - .5 - K // 2) / K; small = lambda q: (lambda g: g(q.real) + 1j * g(q.imag))(lambda r: nd.map_coordinates(r, [gy, gx], order=1, mode="nearest"))
@@ -148,6 +156,7 @@ def main(H, now):
     ways = []
     for d in show[:-1]:
         if d not in Z: continue
+        if d not in L[-4:] and (M / "way" / f"{H}{d}.webp").exists(): ways.append(d); continue
         whole, F = Z[d][0], []; al = wind.way(A, B, at[d], at[d] + D.timedelta(days=1))
         for k in (1, 2, 3, 4): p = wind.way(A, B, at[d], at[d] + D.timedelta(hours=6 * k)); F.append(whole * k / 4 + (0 if al is None or p is None else (p - al * k / 4) * .9))
         pack(f"{H}{d}.webp", [from_(q, from_(q, q) / 2) for q in F]); ways.append(d)
