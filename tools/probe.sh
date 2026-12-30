@@ -1,16 +1,21 @@
-date -u; pip install -q pillow numpy scipy tifffile opencv-python-headless imagecodecs netCDF4 pyproj xarray 2>&1 | tail -1; OUT=$PWD; git clone -q --depth 1 https://github.com/FreeGrasss/asif-globe /tmp/ag; cd /tmp/ag; cp $OUT/../tools/icemove.py .
-timeout 1200 python icemove.py n 2>&1 | grep -v punycode | tail -12
-cat > t.py <<'Q'
-import icemove as I, numpy as np, pyproj
-from PIL import Image
-from ice import D as BOX
-P=pyproj.Proj("+proj=stere +lat_0=90 +lat_ts=70 +lon_0=-45 +a=6378273 +b=6356889.449 +units=km")
-def at(lo,la): x,y=P(lo,la); return int((I.Y0["n"]-y)/3.125-.5), int((x-I.X0["n"])/3.125-.5)
-S={"SupE":(-85.5,47.2),"SupW":(-90,47.3),"MichN":(-86.5,45),"Huron":(-82.5,44.8)}
-for d in ("20261020","20261029","20261030","20261110","20261208"):
-    import os
-    if not os.path.exists(BOX/"m"/f"n{d}.webp"): print(d,"none"); continue
-    a=I.read("n",d); m=np.asarray(Image.open(BOX/"m"/f"n{d}.webp").convert("L"))/2.5
-    print(d,{k:(np.unique(a[at(*q)[0]-4:at(*q)[0]+4,at(*q)[1]-4:at(*q)[1]+4]).tolist()[:6], round(float(m[at(*q)[0]//2,at(*q)[1]//2]))) for k,q in S.items()})
-Q
-python t.py; ls $OUT/../tools 2>/dev/null | head -2; mkdir -p $OUT/mm; cp $(python -c "from ice import D; print(D)")/m/n2026102[01].webp $OUT/mm/
+cat > rd.py <<'P'
+import urllib.request, urllib.error, time
+R = {"com": "https://rdap.verisign.com/com/v1/domain/", "net": "https://rdap.verisign.com/net/v1/domain/", "org": "https://rdap.publicinterestregistry.org/rdap/domain/", "earth": "https://rdap.identitydigital.services/rdap/domain/", "world": "https://rdap.identitydigital.services/rdap/domain/", "live": "https://rdap.identitydigital.services/rdap/domain/"}
+N = "livingglobe thelivingglobe storyglobe globestories earthtold turntheearth spintheearth spintheglobe watchtheearth earthunfolds blueandwhite oneblueearth thisblueearth thisishome ourblueglobe earthinyourhand earthinyourhands handfulofearth openglobe freeglobe globefree earthpulse pulseofearth earthasitis theearthlive earthlive earthstories earthlight holdtheearth heldearth wholeearthlive smallearth littleearth lonelyblue onlyhome theonlyhome onlyearth theonlyearth onlyoneearth thewholeearth homeglobe earthtoday theearthtoday earthnow iceandearth iceglobe turningearth theturningearth wanderingearth earthspins roundearth seetheearth lookatearth askearth askearthnow heyearth helloearth dearearth worldinmotion earthinmotion globeinmotion movingearth livingearth thelivingearth breathingearth thebreathingearth asifcharts asifglobe asif".split()
+import json
+for n in N:
+    out = []
+    for t, u in R.items():
+        for k in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u + f"{n}.{t}", headers={"Accept": "application/rdap+json", "User-Agent": "asif-charts name check"}), timeout=20) as r: r.read(); out.append("-"); break
+            except urllib.error.HTTPError as e:
+                if e.code == 404: out.append("FREE." + t); break
+                if e.code == 429: time.sleep(5); continue
+                out.append(f"?{e.code}"); break
+            except Exception as e: time.sleep(2)
+        else: out.append("?")
+        time.sleep(.25)
+    print(n, " ".join(out), flush=True)
+P
+timeout 1500 python3 rd.py
