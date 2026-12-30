@@ -23,9 +23,9 @@ def ask(d):
             return f"?{e.code}"
         except Exception as e: time.sleep(2)
     return "?"
-print("control google.earth", ask("google.earth"), "| google.blue", ask("google.blue"), "| dns.eu", ask("eurid.eu"), "| vrt.be", ask("vrt.be"), flush=True)
-for n in "tinybluedot ourtinybluedot thetinybluedot atinybluedot bluedot thebluedot ourbluedot ourbluedots bluedotglobe livingbluedot palebluedot thisbluedot onebluedot heybluedot".split():
-    print(n, " | ".join(f".{t} {ask(n + '.' + t)}" for t in ("com", "org", "net", "earth", "world", "live", "space", "info", "eu", "be") if not time.sleep(.2)), flush=True)
+print("control google.earth", ask("google.earth"), "| google.blue", ask("google.blue"), flush=True)
+for n in "tinybluedot ourtinybluedot thetinybluedot bluedot ourbluedot livingbluedot thisbluedot turntheearth thisblueearth heyearth".split():
+    print(n, " | ".join(f".{t} {ask(n + "." + t)}" for t in ("com", "org", "net", "earth", "world", "live", "space", "info", "eu", "be") if not time.sleep(.2)), flush=True)
 for d in "tinydot.blue ourtinydot.blue thetinydot.blue our.blue ourearth.blue earthis.blue tinyearth.blue dot.blue tiny.blue our-tiny-blue-dot.org our-tiny-blue-dot.com tiny-blue-dot.org tiny-blue-dot.com turntheearth.earth spintheearth.earth heyearth.earth asif-charts.org asifcharts.earth asif-charts.com".split(): print(d, ask(d), flush=True); time.sleep(.3)
 P
-timeout 1500 python3 rd.py
+timeout 400 python3 rd.py
