@@ -94,7 +94,7 @@ def step(job):
     """the way from one day to the next: right and up, km, on the coarse grid; and how well it fits"""
     import warnings; warnings.filterwarnings("ignore"); H, d, e = job; f = W / H / f"{d}_{e}.npz"
     if f.exists(): q = np.load(f); return d, q["z"], q["fit"]
-    a, b = read(H, d), read(H, e); land = np.min([read(H, d) for d in L[-40::4]], 0) > 100; r = slice(300, 3000) if H == "n" else slice(0, a.shape[0]); P, Q, L = forms(a)[r], forms(b)[r], land[r]; u, v = follow(P, Q, L, 8, 22, 18); du, dv = follow(warp(P, u, v), Q, L, 6, 13, 4); u, v = u + du, v + dv
+    a, b = read(H, d), read(H, e); land = a > 100; r = slice(300, 3000) if H == "n" else slice(0, a.shape[0]); P, Q, L = forms(a)[r], forms(b)[r], land[r]; u, v = follow(P, Q, L, 8, 22, 18); du, dv = follow(warp(P, u, v), Q, L, 6, 13, 4); u, v = u + du, v + dv
     m = (nd.distance_transform_edt(~L) > 40) & (a[r] > 85) & (a[r] <= 100) & (b[r] > 85) & (b[r] <= 100); c = lambda p, q: float(np.corrcoef(p[m], q[m])[0, 1]); fit = np.array([c(P, Q), c(warp(P, u, v), Q)]); z = np.zeros(a.shape, np.complex64); z[r] = (u - 1j * v) * 3.125; z = z[K // 2::K, K // 2::K]
     np.savez_compressed(f, z=z, fit=fit); return d, z, fit
 class Wind:
@@ -158,7 +158,7 @@ def main(H, now):
         if p.stem.split("_")[0] not in L: p.unlink()
     fit = np.array([Z[d][1] for d in sorted(Z)]); print(H, len(L), "files", L[0], L[-1], "fit standing still %.2f, moved %.2f, last days %s" % (*fit.mean(0), fit[-4:].round(2).tolist()), f"{time.time() - t0:.0f} s", flush=True)
     if fit[-5:, 1].mean() < .55 or (fit[-5:, 1] - fit[-5:, 0]).mean() < .08: print(H, "the pattern can't be followed now: nothing written"); return None
-    a = read(H, L[-1]); shape = a.shape; cy, cx = np.mgrid[K // 2:shape[0]:K, K // 2:shape[1]:K]; x, y = X0[H] + 3.125 * (cx + .5), Y0[H] - 3.125 * (cy + .5); wind = Wind(*earth(H, x, y), H); land = a > 100; dist = nd.distance_transform_edt(~land)[cy, cx] * 3.125
+    a = read(H, L[-1]); shape = a.shape; cy, cx = np.mgrid[K // 2:shape[0]:K, K // 2:shape[1]:K]; x, y = X0[H] + 3.125 * (cx + .5), Y0[H] - 3.125 * (cy + .5); wind = Wind(*earth(H, x, y), H); land = np.min([read(H, d) for d in L[-40::4]], 0) > 100; dist = nd.distance_transform_edt(~land)[cy, cx] * 3.125
     book = json.loads(urllib.request.urlopen(S + "weather.json", timeout=60).read()); wind.at = {q[0][:13].replace("-", "").replace("T", ""): q[1] for q in book["frames"]}
     # the share of the wind, per place, neighbours together
     use = []
