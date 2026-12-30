@@ -18,7 +18,8 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image
 from scipy import ndimage as nd
-W = Path("work_move"); W.mkdir(exist_ok=True); S = "https://freegrasss.github.io/asif-globe/"; DAYS, SHOW, FINE, AHEAD = 36, 14, 7, 27; NW, LIM, CY = 180, 4500., {"n": 900., "s": 0.}; K = 16
+W = Path("work_move"); W.mkdir(exist_ok=True); S = "https://freegrasss.github.io/asif-globe/"; DAYS, SHOW, FINE, AHEAD, FIT = 95, 92, 7, 27, 36      # files kept, maps shown (three months, Freegrass, 30 December 2026), at 3 km, steps ahead, days that the share of the wind is worked out from
+NW, LIM, CY = 180, 4500., {"n": 900., "s": 0.}; K = 16 #; NW, LIM, CY = 180, 4500., {"n": 900., "s": 0.}; K = 16
 X0, Y0 = {"n": -3850., "s": -3950.}, {"n": 5850., "s": 4350.}; cv2.setNumThreads(1)
 A9, E9 = 6378.273, .081816153; TS = lambda f: np.tan(np.pi / 4 - f / 2) / ((1 - E9 * np.sin(f)) / (1 + E9 * np.sin(f))) ** (E9 / 2); T70, M70 = TS(np.radians(70)), np.cos(np.radians(70)) / np.sqrt(1 - (E9 * np.sin(np.radians(70))) ** 2)
 def earth(H, x, y):
@@ -28,7 +29,7 @@ def earth(H, x, y):
 def files(H, now):
     """the last files of 12 to 24 UTC, kept in the workflow's cache"""
     f = ftplib.FTP("ftp.awi.de", timeout=60); f.login(); names = {}
-    for back in (0, 1, 2):
+    for back in (0, 1, 2, 3):
         y, m = (now.year * 12 + now.month - 1 - back) // 12, (now.year * 12 + now.month - 1 - back) % 12 + 1
         try:
             for l in f.nlst(f"/sea_ice/product/amsr2/v110/{H}h/{y}/{m:02d}"):
@@ -108,7 +109,7 @@ def main(H, now):
     book = json.loads(urllib.request.urlopen(S + "weather.json", timeout=60).read()); wind.at = {q[0][:13].replace("-", "").replace("T", ""): q[1] for q in book["frames"]}
     # the share of the wind, per place, neighbours together
     use = []
-    for d in Z:
+    for d in sorted(Z)[-FIT:]:
         w = [wind.get(at[d] + D.timedelta(hours=6 * i)) for i in range(5)]
         if any(q is None for q in w): continue
         i = read(H, d)[cy, cx]; use.append((Z[d][0], (w[0] / 2 + w[1] + w[2] + w[3] + w[4] / 2) / 4, (i > 85) & (i <= 100) & (dist > 12)))
@@ -120,7 +121,8 @@ def main(H, now):
     yy, xx = np.indices(shape).astype(np.float32); mx, my = ((xx - K // 2) / K).astype(np.float32), ((yy - K // 2) / K).astype(np.float32); big = lambda q: cv2.remap(q.astype(np.float32), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     sys.path.insert(0, "."); from ice import D as BOX, calm, full, state; M = BOX / "m"; (M / "way").mkdir(parents=True, exist_ok=True); show = L[-SHOW:]; go = lambda d: Z[d][0] if d in Z else np.zeros(cy.shape, complex); near = lambda d, k: (at[d] + D.timedelta(days=k)).strftime("%Y%m%d")
     def day(d):
-        """the map of a day, with the help of the days around it"""
+        """the map of a day, with the help of the days around it. A map that has both its neighbours is made once"""
+        if d not in L[-4:] and (M / f"{H}{d}.webp").exists() and (d not in L[-FINE:] or (M / f"{H}{d}h.webp").exists()): return d
         parts = [(d, np.zeros(cy.shape, complex), 0)]; b = np.zeros(cy.shape, complex); e = d
         for k in (1, 2):
             p = near(e, -1)
@@ -148,6 +150,7 @@ def main(H, now):
     ways = []
     for d in show[:-1]:
         if d not in Z: continue
+        if d not in L[-4:] and (M / "way" / f"{H}{d}.webp").exists(): ways.append(d); continue
         whole, F = Z[d][0], []; al = wind.way(A, B, at[d], at[d] + D.timedelta(days=1))
         for k in (1, 2, 3, 4): p = wind.way(A, B, at[d], at[d] + D.timedelta(hours=6 * k)); F.append(whole * k / 4 + (0 if al is None or p is None else (p - al * k / 4) * .9))
         pack(f"{H}{d}.webp", [from_(q, from_(q, q) / 2) for q in F]); ways.append(d)
