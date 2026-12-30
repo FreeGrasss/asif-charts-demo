@@ -1,9 +1,8 @@
 python3 - <<'P'
-import ftplib
+import ftplib,re,collections
 f=ftplib.FTP("ftp.awi.de",timeout=60); f.login()
-def ls(p):
-    try: return [x.split("/")[-1] for x in f.nlst(p)]
-    except Exception as e: return repr(e)[:80]
-for p in ("/sea_ice","/sea_ice/product","/sea_ice/product/amsr2","/sea_ice/product/amsre","/sea_ice/product/amsr2/v110","/sea_ice/product/amsr2/v110/nh"): print(p,ls(p))
+for y,m in ((2026,9),(2026,10),(2026,11),(2026,12),(2013,1),(2012,8),(2019,3)):
+    N=[x.split("/")[-1] for x in f.nlst(f"/sea_ice/product/amsr2/v110/nh/{y}/{m:02d}")]; k=collections.Counter(re.sub(r"\d{8}","D",x) for x in N); print(y,m,len(N),dict(k)); 
+    a={re.findall(r"(\d{8})12_",x)[0] for x in N if "SIC-LEADS_" in x and re.findall(r"(\d{8})12_",x)}; b={re.findall(r"(\d{8})00_",x)[0] for x in N if "SIC-LEADS_" in x and re.findall(r"(\d{8})00_",x)}; print("  12:",len(a),"00:",len(b),"00 without 12:",sorted(b-a))
+    if (y,m)==(2026,10): print(N[:6])
 P
-for u in https://data.seaice.uni-bremen.de/ https://data.seaice.uni-bremen.de/amsre/asi_daygrid_swath/n6250/2007/ https://data.seaice.uni-bremen.de/amsre/asi_daygrid_swath/n6250/2007/sep/Arctic/ https://data.seaice.uni-bremen.de/robots.txt; do echo "== $u"; curl -s -m 30 $u | sed 's/<[^>]*>/ /g' | tr -s ' \n' | head -c 700; echo; done
