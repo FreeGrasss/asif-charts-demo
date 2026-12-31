@@ -5,7 +5,7 @@ jobs:
   voice:
     runs-on: ubuntu-latest
     timeout-minutes: 55
-    strategy: { fail-fast: false, matrix: { v: [vox-a, vox-b, vox-c] } }
+    strategy: { fail-fast: false, matrix: { v: [vox-a, vox-b, qwen-a, qwen-b, phonon-x] } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,6 +13,6 @@ jobs:
       - run: |
           sudo apt-get install -y -qq ffmpeg sox >/dev/null 2>&1; mkdir -p /tmp/out; cd /tmp/out
           pip install -q uv; uv pip install --system -q "torch==2.7.1" "torchaudio==2.7.1" --index-url https://download.pytorch.org/whl/cpu
-          (case ${{ matrix.v }} in vox*) uv pip install --system -q voxcpm soundfile "torch==2.7.1" "torchaudio==2.7.1";; *) uv pip install --system -q qwen-tts soundfile;; esac; python $GITHUB_WORKSPACE/tools/say.py ${{ matrix.v }}) > log.txt 2>&1 || true
-          grep -v "it/s\|%|" log.txt | tail -40; for f in *-?.wav; do ffmpeg -y -loglevel error -i $f -af loudnorm=I=-17 -b:a 160k ${f%.wav}.mp3; done; rm -f *.wav
+          (case ${{ matrix.v }} in vox*) uv pip install --system -q voxcpm soundfile "torch==2.7.1" "torchaudio==2.7.1";; phonon*) uv pip install --system -q ptts soundfile huggingface_hub librosa "torch==2.7.1" "torchaudio==2.7.1";; *) uv pip install --system -q qwen-tts soundfile;; esac; python $GITHUB_WORKSPACE/tools/say.py ${{ matrix.v }}) > log.txt 2>&1 || true
+          grep -v "it/s\|%|" log.txt | tail -40; for f in *-*.wav; do ffmpeg -y -loglevel error -i $f -af loudnorm=I=-17 -b:a 160k ${f%.wav}.mp3; done; rm -f *.wav
           git init -q -b voice-${{ matrix.v }}; git add -A; git -c user.name=try -c user.email=try@example.com commit -qm voice; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice-${{ matrix.v }}
