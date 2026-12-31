@@ -1,0 +1,5 @@
+exec(open("tget2.py").read().split('for n in ("sea/sea.json"')[0])
+g("sea/sea.json"); j=json.loads((B/"sea/sea.json").read_text()); print([d for d in j["currents"]])
+for d in j["currents"]: g(f"sea/{d[1]}c.webp")
+g("sea/land.webp")
+with tarfile.open("sea.tgz","w:gz") as t: t.add("site")
