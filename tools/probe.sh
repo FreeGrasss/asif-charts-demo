@@ -1,1 +1,1 @@
-pip install -q pillow numpy 2>&1 | tail -1; OUT=$PWD; mkdir -p /tmp/w && cp ../tools/gibs3.py /tmp/w && cd /tmp/w && timeout 1200 python gibs3.py; cp *.png *.json $OUT/
+pip install -q numpy eccodes h5py 2>&1 | tail -1; OUT=$PWD; mkdir -p /tmp/w && cp ../tools/get.py /tmp/w && cd /tmp/w && timeout 9000 python get.py 20210401 20231231 2 early; cp *.json $OUT/; ls -la
