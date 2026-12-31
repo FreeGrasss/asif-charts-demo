@@ -46,7 +46,7 @@ MORE = {("RH", "2 m above ground"): "rh", ("DPT", "2 m above ground"): "dew", ("
         ("GUST", "surface"): "gust", ("CAPE", "surface"): "cape", ("CWAT", "entire atmosphere (considered as a single layer)"): "cw"}      # only for the forecast, not for the past (room)
 SETS = [("a", "rh", "dew", "feel"), ("b", "cloud", "down", "skin"), ("c", "gust", "cape", "cw")]; MEAN = ("DLWRF",)      # DLWRF is only there as a mean of the last hours
 SKY = [("d", "t7", "u3", "v3", "t", "w8"), ("k", "t8", "u8", "v8", "t", "w8"), ("m", "h5", "u5", "v5", "h5", "w5"), ("n", None, "u7", "v7", "t1", "w7"), ("q", "t1", "u1", "v1", "t1", "w1")]      # the letter of the file, its fields, and their ranges in R
-R = {"ivt": (-1900, 1900, 1), "t": (-70, 50, 1), "u": (-50, 50, 1), "j": (-120, 120, 1), "w8": (-80, 80, 1), "w5": (-110, 110, 1), "w7": (-120, 120, 1), "w1": (-180, 180, 1), "h5": (450, 610, 1), "t1": (-100, 20, 1), "rh": (0, 100, 1), "dew": (-70, 40, 1), "feel": (-90, 60, 1), "cloud": (0, 100, 1), "down": (50, 500, 1), "skin": (-80, 70, 1), "gust": (0, 60, 1), "cape": (0, 5000, 2), "cw": (0, 3, 2), "acc": (0, 60, 2), "w": (0, 75, 1), "r": (0, 20, 2), "s": (0, 3, 2), "p": (850, 1106, 1), "per": (0, 25, 1), "anom": (-6, 6, 1), "cur": (-3, 3, 2), "sst": (-2, 34, 1)}
+R = {"ivt": (-1900, 1900, 1), "t": (-70, 50, 1), "u": (-50, 50, 1), "j": (-120, 120, 1), "w8": (-80, 80, 1), "w5": (-110, 110, 1), "w7": (-120, 120, 1), "w1": (-180, 180, 1), "h5": (450, 610, 1), "t1": (-100, 20, 1), "rh": (0, 100, 1), "dew": (-70, 40, 1), "feel": (-90, 60, 1), "cloud": (0, 100, 1), "down": (50, 500, 1), "skin": (-80, 70, 1), "gust": (0, 60, 1), "cape": (0, 5000, 2), "cw": (0, 3, 2), "acc": (0, 60, 2), "w": (0, 75, 1), "r": (0, 20, 2), "s": (0, 3, 2), "p": (850, 1106, 1), "per": (0, 25, 1), "anom": (-6, 6, 1), "cur": (-3, 3, 2), "sst": (-2, 34, 1), "salt": (5, 40, .4)}
 ORDER = [("temp", "t"), ("wind", "u"), ("jet", "ju"), ("rain", "r"), ("acc", "acc"), ("water", "w"), ("river", "qu"), ("press", "p"), ("snow", "s"), ("t850", "t8"), ("z500", "h5"), ("w70", "u7"), ("w10", "u1"), ("t10", "t1"), ("t700", "t7"), ("humid", "rh"), ("dew", "dew"), ("feel", "feel"), ("cloud", "cloud"), ("down", "down"), ("skin", "skin"), ("gust", "gust"), ("cape", "cape"), ("cloudwater", "cw")]
 CUT = {}
 def share(lo, step, n, a, b, m, turn=False):
@@ -321,15 +321,19 @@ def sea():
             q = np.ma.filled(np.squeeze(d[name][:]).astype(float), np.nan).ravel(); q[np.abs(q) > 100] = np.nan; ok = np.isfinite(q); n = np.bincount(cell, ok, 720 * 1440); out = np.bincount(cell, np.where(ok, q, 0), 720 * 1440); whole = np.bincount(cell, minlength=720 * 1440)
             with np.errstate(all="ignore"): out = np.where(n >= .5 * np.maximum(whole, 1), out / n, np.nan).reshape(720, 1440); p = q[near]; m = np.isfinite(p).sum(1); out[:top] = np.where(m > 1, np.nansum(p, 1) / np.maximum(m, 1), np.nan).reshape(top, 1440)
             return out
-        U, V, S = bring("u_velocity"), bring("v_velocity"), bring("sst"); d.close(); ok = np.isfinite(U) & np.isfinite(V)
-        n = f"{t:%Y%m%d%H}"; save(f"sea/{n}c.webp", *(np.where(ok, signed(q, 3, 2), 0).astype(np.uint8) for q in (np.nan_to_num(U), np.nan_to_num(V))), byte(np.nan_to_num(spread(S, 6), nan=-2), *R["sst"])); days.append([f"{t:%Y-%m-%dT%H}:00Z", n]); print("currents", n, "run", f"{r:%d}", s, "fastest", round(float(np.nanmax(np.hypot(U, V))), 2), "sea", round(float(ok.mean()), 3), "water", round(float(np.nanmin(S)), 1), round(float(np.nanmax(S)), 1), flush=True)
+        U, V, S = bring("u_velocity"), bring("v_velocity"), bring("sst"); salt = next((k for k in ("sss", "salinity") if k in d.variables), None); salt = bring(salt) if salt else None; d.close(); ok = np.isfinite(U) & np.isfinite(V)
+        n = f"{t:%Y%m%d%H}"
+        if salt is not None: save(f"sea/{n}s.webp", byte(np.nan_to_num(spread(salt, 6), nan=5), *R["salt"])); print("salt", " ".join(f"{v:.1f}" for v in np.nanpercentile(salt, [0, 1, 50, 99, 100])), flush=True)
+        save(f"sea/{n}c.webp", *(np.where(ok, signed(q, 3, 2), 0).astype(np.uint8) for q in (np.nan_to_num(U), np.nan_to_num(V))), byte(np.nan_to_num(spread(S, 6), nan=-2), *R["sst"])); days.append([f"{t:%Y-%m-%dT%H}:00Z", n]); print("currents", n, "run", f"{r:%d}", s, "fastest", round(float(np.nanmax(np.hypot(U, V))), 2), "sea", round(float(ok.mean()), 3), "water", round(float(np.nanmin(S)), 1), round(float(np.nanmax(S)), 1), flush=True)
         if land is None: land = ok; save("sea/land.webp", (~ok * 255).astype(np.uint8))
     print("currents", round(sum(f.stat().st_size for f in OUT.glob("sea/*c.webp")) / 1e6, 1), "MB"); run = cr
     if not days: raise SystemExit("no currents this time: the old ones stay (carry.py)")
-    (OUT / "sea" / "sea.json").write_text(json.dumps({"run": f"{run:%Y-%m-%dT%H}:00Z", "crun": f"{cr:%Y-%m-%dT%H}:00Z", "r": {k: R[k] for k in ("cur", "sst", "per")}, "wrun": f"{wr:%Y-%m-%dT%H}:00Z" if wr else "", "waves": [r[:2] for r in waves], "currents": days}, separators=(",", ":")))
+    (OUT / "sea" / "sea.json").write_text(json.dumps({"run": f"{run:%Y-%m-%dT%H}:00Z", "crun": f"{cr:%Y-%m-%dT%H}:00Z", "r": {k: R[k] for k in ("cur", "sst", "per", "salt")}, "salt": int(any(OUT.glob("sea/*s.webp"))), "wrun": f"{wr:%Y-%m-%dT%H}:00Z" if wr else "", "waves": [r[:2] for r in waves], "currents": days}, separators=(",", ":")))
 
 # ---------------------------------------------------------------- the currents deep in the sea
 DEEP = (100, 400, 1000, 2000, 3000, 4000, 5000, 5500)
+# the warmth and the salt at the same depths (Freegrass, 31 December 2026: "There no depth for ocean temps on the globe, only for currents. And can we get salinity too at depth?"): what a byte means, per depth. Two maps only, the first and the last day, because deep down hardly anything changes in five days, and room is short
+TS = {100: ((-2, 31, 1.5), (30, 40, .8)), 400: ((-2, 22, 1.7), (33, 39.5, 1)), 1000: ((-2, 15, 1.8), (33.8, 37, 1))}; TSD = ((-1.5, 4.5, 1), (34.4, 35.1, 1))
 class Far:
     """a file on the web that h5py can read: what we need is fetched in a few large pieces, because NOMADS allows 120 questions a minute"""
     def __init__(self, url):
@@ -358,7 +362,7 @@ def deep():
         except Exception as e: print("not there:", day, repr(e)[-120:]); day -= dt.timedelta(days=1)
     if not run: raise SystemExit("no deep currents this time")
     old = json.loads((F / "deep.json").read_text()) if (F / "deep.json").exists() else {}
-    if old.get("run") == f"{run:%Y-%m-%dT%H}:00Z" and old.get("depths") == list(DEEP): print("these are there already:", run); return
+    if old.get("run") == f"{run:%Y-%m-%dT%H}:00Z" and old.get("depths") == list(DEEP) and old.get("ts"): print("these are there already:", run); return
     for f in F.glob("*"): f.unlink()
     cell = near = None; top = 48; days = []; land = {}; ball = lambda la, lo: np.stack([np.cos(np.radians(la)) * np.cos(np.radians(lo)), np.cos(np.radians(la)) * np.sin(np.radians(lo)), np.sin(np.radians(la))], -1)
     for s in range(0, 121, 24):
@@ -389,8 +393,35 @@ def deep():
             U, V = q["u", z], q["v", z]; ok = np.isfinite(U) & np.isfinite(V); a, b = (np.where(ok, signed(np.nan_to_num(k), 3, 2), 0).astype(np.uint8) for k in (U, V)); save(f"deep/{n}c{z}.webp", a, b, np.zeros_like(a)); land[z] = ok; sp = np.hypot(U, V)[ok]; print(z, "m: fastest", round(float(sp.max()), 2), "99%", round(float(np.quantile(sp, .99)), 3), "mean", round(float(sp.mean()), 3), "water", round(float(ok.mean()), 3), flush=True)
         days.append([f"{t:%Y-%m-%dT%H}:00Z", n])
     if len(days) < 2: raise SystemExit("too few deep maps")
+    ts = []
+    for s in (0, 120):
+        q = {}
+        try:
+            for v in "ts":
+                w = Far(name(run, s, v)); h = h5py.File(w, "r"); d = next(h[k] for k in h if getattr(h[k], "ndim", 0) == 4); Z = [float(z) for z in h["Depth"][:]]; t = dt.datetime(1900, 12, 31) + dt.timedelta(days=float(h["MT"][0]))
+                where = {}
+                for i in range(d.id.get_num_chunks()): c = d.id.get_chunk_info(i); where.setdefault(c.chunk_offset[1], []).append((c.byte_offset, c.size))
+                got = None
+                for z in DEEP:
+                    i = Z.index(float(z)); g = i // d.chunks[1]; L = sorted(where[g * d.chunks[1]]); a, b = L[0][0], L[0][0]
+                    if g != got:
+                        w.have = [p for p in w.have if len(p[1]) < 3e6]; got = g
+                        for o, n in L:
+                            if o - b > 4e6: w.bring(a, b - a); a = o
+                            b = o + n
+                        w.bring(a, b - a)
+                    f = np.asarray(d[0, i], float).ravel(); f[(np.abs(f) > 60) | (f < -4)] = np.nan; ok = np.isfinite(f); n = np.bincount(cell, ok, 720 * 1440); out = np.bincount(cell, np.where(ok, f, 0), 720 * 1440)
+                    with np.errstate(all="ignore"): out = np.where(n >= .5 * whole, out / n, np.nan).reshape(720, 1440); p = f[near]; m = np.isfinite(p).sum(1); out[:top] = np.where(m > 1, np.nansum(p, 1) / np.maximum(m, 1), np.nan).reshape(top, 1440)
+                    q[v, z] = out
+                print(t, d.name, "pieces", w.asked, flush=True); h.close()
+        except Exception as e: print("no warmth and salt", s, repr(e)[:200], flush=True); continue
+        n = f"{t:%Y%m%d%H}"
+        for z in DEEP:
+            T, S = q["t", z], q["s", z]; (rt, rs) = TS.get(z, TSD); ok = np.isfinite(T); save(f"deep/{n}t{z}.webp", byte(np.nan_to_num(spread(T, 4), nan=rt[0]), *rt), byte(np.nan_to_num(spread(S, 4), nan=rs[0]), *rs), np.zeros_like(ok, np.uint8))
+            print(z, "m: water", " ".join(f"{v:.2f}" for v in np.nanpercentile(T, [0, 1, 50, 99, 100])), "salt", " ".join(f"{v:.2f}" for v in np.nanpercentile(S, [0, 1, 50, 99, 100])), "the Arctic", " ".join(f"{np.nanmean(k[:40]):.2f}" for k in (T, S)), flush=True)
+        ts.append([f"{t:%Y-%m-%dT%H}:00Z", n])
     for z, ok in land.items(): save(f"deep/land{z}.webp", (~ok * 255).astype(np.uint8))
-    (F / "deep.json").write_text(json.dumps({"run": f"{run:%Y-%m-%dT%H}:00Z", "depths": DEEP, "r": {"cur": R["cur"]}, "frames": days}, separators=(",", ":"))); print("deep", round(sum(f.stat().st_size for f in F.glob("*")) / 1e6, 1), "MB")
+    (F / "deep.json").write_text(json.dumps({"run": f"{run:%Y-%m-%dT%H}:00Z", "depths": DEEP, "r": {"cur": R["cur"]}, "ts": ts, "tr": {str(z): TS.get(z, TSD) for z in DEEP}, "frames": days}, separators=(",", ":"))); print("deep", round(sum(f.stat().st_size for f in F.glob("*")) / 1e6, 1), "MB")
 
 # ---------------------------------------------------------------- gases, smoke and dust
 NASA = "https://opendap.nccs.nasa.gov/dods/gmao/geos-cf/v2/fcst/"; GHG, COL = "ghg_inst_3hr_glo_L1440x721_v72", "xgc_tavg_1hr_glo_L1440x721_slv"
