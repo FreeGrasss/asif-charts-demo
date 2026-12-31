@@ -1,1 +1,5 @@
-OUT=$PWD; mkdir -p /tmp/w && cp ../tools/tget2.py ../tools/tget3.py /tmp/w && cd /tmp/w && python tget3.py; cp sea.tgz $OUT/sea.csv
+pip install -q rasterio pyproj opencv-python-headless scipy pillow numpy 2>&1 | tail -1
+T="$(cd "$(dirname "$0")" && pwd)"
+timeout 1500 python $T/gibs9.py
+timeout 4500 python $T/shack.py
+rm -f radar/shack/s/*; ls -la radar/shack vis | head -80
