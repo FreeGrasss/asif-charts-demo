@@ -1,1 +1,1 @@
-pip install -q numpy pillow scipy opencv-python-headless 2>&1 | tail -1; OUT=$PWD; mkdir -p /tmp/w && tar xzf ../tools/repo.tgz -C /tmp/w && cp ../tools/ta.py ../tools/tb.py /tmp/w && cd /tmp/w && python ta.py && python tb.py; python arctic.py show; cp site/arctic.json $OUT/arctic.json
+OUT=$PWD; mkdir -p /tmp/w && cp ../tools/tget.py /tmp/w && cd /tmp/w && python tget.py; split -b 80M all.tgz $OUT/all.tgz.
