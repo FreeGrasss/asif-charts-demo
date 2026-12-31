@@ -15,3 +15,5 @@ for n,s,m,c,l in rows:
     seen.add(n[:8])
     try: print("made",n,m,R.make("shack",l,n),flush=True)
     except Exception as e: print("left out",n,repr(e)[:200],flush=True)
+from PIL import Image
+for f in sorted(Path("radar/shack").glob("*.webp")): Image.open(f).convert("L").save(f"shack_{f.stem}.jpg",quality=86)
