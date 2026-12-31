@@ -1,1 +1,3 @@
-OUT=$PWD; mkdir -p /tmp/w && cp ../tools/tget.py /tmp/w && cd /tmp/w && python tget.py; split -b 38M all.tgz all_; for f in all_*; do cp $f $OUT/$f.csv; done; ls -la $OUT/all_*
+date -u; pip install -q playwright pillow numpy 2>&1 | tail -1; python -m playwright install --with-deps chromium 2>&1 | tail -1
+sudo apt-get install -y -qq fonts-inter >/dev/null 2>&1; OUT=$PWD; mkdir -p /tmp/w; cd /tmp/w; git clone -q --depth 1 https://github.com/FreeGrasss/asif-globe.git; cd asif-globe
+(timeout 1500 python tools/tests/every.py forecast forecastlong arctic barents tour power greenland > /tmp/w/a.txt 2>&1 &) ; timeout 1500 python tools/tests/every.py phone forecast forecastlong tides whirl > /tmp/w/b.txt 2>&1; timeout 1500 python tools/tests/clicks.py > /tmp/w/c.txt 2>&1; sleep 5; for f in a b c; do echo "== $f"; tail -25 /tmp/w/$f.txt; done
