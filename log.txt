@@ -1,0 +1,348 @@
+['AudioStream', 'DEFAULT_MODEL', 'DEFAULT_VOICE_CATALOG', 'STT', 'STTSession', 'TTS', 'Word', 'available_devices', 'available_quants', 'build_info', 'catalog_voices', 'get_num_threads', 'normalize', 'set_num_threads']
+(self, /, *args, **kwargs)
+(self, /, path, text, *, voice=None, temperature=None, seed=None, cfg_coef=None)
+2373 ['.gitattributes', 'README.md', 'samples/31m/de/de-de/female/1_nele_2A2fFf8SkDEJ8nzx/exclamation_02.ogg', 'samples/31m/de/de-de/female/1_nele_2A2fFf8SkDEJ8nzx/happy_01.ogg', 'samples/31m/de/de-de/female/1_nele_2A2fFf8SkDEJ8nzx/question_01.ogg', 'samples/31m/de/de-de/female/1_nele_2A2fFf8SkDEJ8nzx/support_01.ogg', 'samples/31m/de/de-de/female/1_nele_2A2fFf8SkDEJ8nzx/support_04.ogg', 'samples/31m/de/de-de/female/2_jette_4Mn9VfG2wsLLEzi5/exclamation_02.ogg', 'samples/31m/de/de-de/female/2_jette_4Mn9VfG2wsLLEzi5/happy_01.ogg', 'samples/31m/de/de-de/female/2_jette_4Mn9VfG2wsLLEzi5/question_01.ogg', 'samples/31m/de/de-de/female/2_jette_4Mn9VfG2wsLLEzi5/support_01.ogg', 'samples/31m/de/de-de/female/2_jette_4Mn9VfG2wsLLEzi5/support_04.ogg', 'samples/31m/de/de-de/female/3_annika_p6Uutkyi3j2iNAUu/exclamation_02.ogg', 'samples/31m/de/de-de/female/3_annika_p6Uutkyi3j2iNAUu/happy_01.ogg', 'samples/31m/de/de-de/female/3_annika_p6Uutkyi3j2iNAUu/question_01.ogg', 'samples/31m/de/de-de/female/3_annika_p6Uutkyi3j2iNAUu/support_01.ogg', 'samples/31m/de/de-de/female/3_annika_p6Uutkyi3j2iNAUu/support_04.ogg', 'samples/31m/de/de-de/female/4_jule_MxhgvuHuUER7qjmL/exclamation_02.ogg', 'samples/31m/de/de-de/female/4_jule_MxhgvuHuUER7qjmL/happy_01.ogg', 'samples/31m/de/de-de/female/4_jule_MxhgvuHuUER7qjmL/question_01.ogg', 'samples/31m/de/de-de/female/4_jule_MxhgvuHuUER7qjmL/support_01.ogg', 'samples/31m/de/de-de/female/4_jule_MxhgvuHuUER7qjmL/support_04.ogg', 'samples/31m/de/de-de/female/5_lotta_MOrDPn052KUlnKXk/exclamation_02.ogg', 'samples/31m/de/de-de/female/5_lotta_MOrDPn052KUlnKXk/happy_01.ogg', 'samples/31m/de/de-de/female/5_lotta_MOrDPn052KUlnKXk/question_01.ogg', 'samples/31m/de/de-de/female/5_lotta_MOrDPn052KUlnKXk/support_01.ogg', 'samples/31m/de/de-de/female/5_lotta_MOrDPn052KUlnKXk/support_04.ogg', 'samples/31m/de/de-de/female/6_josefine_yadpmqsHVrYC0NJp/exclamation_02.ogg', 'samples/31m/de/de-de/female/6_josefine_yadpmqsHVrYC0NJp/happy_01.ogg', 'samples/31m/de/de-de/female/6_josefine_yadpmqsHVrYC0NJp/question_01.ogg', 'samples/31m/de/de-de/female/6_josefine_yadpmqsHVrYC0NJp/support_01.ogg', 'samples/31m/de/de-de/female/6_josefine_yadpmqsHVrYC0NJp/support_04.ogg', 'samples/31m/de/de-de/female/7_svea_Adoh4wA9tp5QXJi9/exclamation_02.ogg', 'samples/31m/de/de-de/female/7_svea_Adoh4wA9tp5QXJi9/happy_01.ogg', 'samples/31m/de/de-de/female/7_svea_Adoh4wA9tp5QXJi9/question_01.ogg', 'samples/31m/de/de-de/female/7_svea_Adoh4wA9tp5QXJi9/support_01.ogg', 'samples/31m/de/de-de/female/7_svea_Adoh4wA9tp5QXJi9/support_04.ogg', 'samples/31m/de/de-de/male/1_anton_3ZKKapPOvuWFcw9f/exclamation_02.ogg', 'samples/31m/de/de-de/male/1_anton_3ZKKapPOvuWFcw9f/happy_01.ogg', 'samples/31m/de/de-de/male/1_anton_3ZKKapPOvuWFcw9f/question_01.ogg', 'samples/31m/de/de-de/male/1_anton_3ZKKapPOvuWFcw9f/support_01.ogg', 'samples/31m/de/de-de/male/1_anton_3ZKKapPOvuWFcw9f/support_04.ogg', 'samples/31m/de/de-de/male/2_mirko_Xn9xDzqSSr4xGTNg/exclamation_02.ogg', 'samples/31m/de/de-de/male/2_mirko_Xn9xDzqSSr4xGTNg/happy_01.ogg', 'samples/31m/de/de-de/male/2_mirko_Xn9xDzqSSr4xGTNg/question_01.ogg', 'samples/31m/de/de-de/male/2_mirko_Xn9xDzqSSr4xGTNg/support_01.ogg', 'samples/31m/de/de-de/male/2_mirko_Xn9xDzqSSr4xGTNg/support_04.ogg', 'samples/31m/de/de-de/male/3_mats_Kf5m22mROozoMWj3/exclamation_02.ogg', 'samples/31m/de/de-de/male/3_mats_Kf5m22mROozoMWj3/happy_01.ogg', 'samples/31m/de/de-de/male/3_mats_Kf5m22mROozoMWj3/question_01.ogg', 'samples/31m/de/de-de/male/3_mats_Kf5m22mROozoMWj3/support_01.ogg', 'samples/31m/de/de-de/male/3_mats_Kf5m22mROozoMWj3/support_04.ogg', 'samples/31m/de/de-de/male/4_henrik_yyS1KYWs6mXoEw7D/exclamation_02.ogg', 'samples/31m/de/de-de/male/4_henrik_yyS1KYWs6mXoEw7D/happy_01.ogg', 'samples/31m/de/de-de/male/4_henrik_yyS1KYWs6mXoEw7D/question_01.ogg', 'samples/31m/de/de-de/male/4_henrik_yyS1KYWs6mXoEw7D/support_01.ogg', 'samples/31m/de/de-de/male/4_henrik_yyS1KYWs6mXoEw7D/support_04.ogg', 'samples/31m/de/de-de/male/5_leon_20zdyYrQPzKlCwkk/exclamation_02.ogg', 'samples/31m/de/de-de/male/5_leon_20zdyYrQPzKlCwkk/happy_01.ogg', 'samples/31m/de/de-de/male/5_leon_20zdyYrQPzKlCwkk/question_01.ogg', 'samples/31m/de/de-de/male/5_leon_20zdyYrQPzKlCwkk/support_01.ogg', 'samples/31m/de/de-de/male/5_leon_20zdyYrQPzKlCwkk/support_04.ogg', 'samples/31m/de/de-de/male/6_mika_R3uU1GTAZJotUhUs/exclamation_02.ogg', 'samples/31m/de/de-de/male/6_mika_R3uU1GTAZJotUhUs/happy_01.ogg', 'samples/31m/de/de-de/male/6_mika_R3uU1GTAZJotUhUs/question_01.ogg', 'samples/31m/de/de-de/male/6_mika_R3uU1GTAZJotUhUs/support_01.ogg', 'samples/31m/de/de-de/male/6_mika_R3uU1GTAZJotUhUs/support_04.ogg', 'samples/31m/en/characters/azgorath_dGyGDKo2osj7h3s7/exclamation_02.ogg', 'samples/31m/en/characters/azgorath_dGyGDKo2osj7h3s7/happy_01.ogg', 'samples/31m/en/characters/azgorath_dGyGDKo2osj7h3s7/line_1.ogg', 'samples/31m/en/characters/azgorath_dGyGDKo2osj7h3s7/line_2.ogg', 'samples/31m/en/characters/azgorath_dGyGDKo2osj7h3s7/question_01.ogg', 'samples/31m/en/characters/captain_silas_blackwater_xPDpsV3F592srkjA/exclamation_02.ogg', 'samples/31m/en/characters/captain_silas_blackwater_xPDpsV3F592srkjA/happy_01.ogg', 'samples/31m/en/characters/captain_silas_blackwater_xPDpsV3F592srkjA/line_1.ogg', 'samples/31m/en/characters/captain_silas_blackwater_xPDpsV3F592srkjA/line_2.ogg', 'samples/31m/en/characters/captain_silas_blackwater_xPDpsV3F592srkjA/question_01.ogg', 'samples/31m/en/characters/fairy_godmother_QXNr0SvkukLB4wPq/exclamation_02.ogg', 'samples/31m/en/characters/fairy_godmother_QXNr0SvkukLB4wPq/happy_01.ogg', 'samples/31m/en/characters/fairy_godmother_QXNr0SvkukLB4wPq/line_1.ogg', 'samples/31m/en/characters/fairy_godmother_QXNr0SvkukLB4wPq/line_2.ogg', 'samples/31m/en/characters/fairy_godmother_QXNr0SvkukLB4wPq/question_01.ogg', 'samples/31m/en/characters/fennick_the_young_elf_cXoIXJ2llS8S0WOW/exclamation_02.ogg', 'samples/31m/en/characters/fennick_the_young_elf_cXoIXJ2llS8S0WOW/happy_01.ogg', 'samples/31m/en/characters/fennick_the_young_elf_cXoIXJ2llS8S0WOW/line_1.ogg', 'samples/31m/en/characters/fennick_the_young_elf_cXoIXJ2llS8S0WOW/line_2.ogg', 'samples/31m/en/characters/fennick_the_young_elf_cXoIXJ2llS8S0WOW/question_01.ogg', 'samples/31m/en/characters/grub_the_ogre_cYtsRSxV5q9IMehn/exclamation_02.ogg', 'samples/31m/en/characters/grub_the_ogre_cYtsRSxV5q9IMehn/happy_01.ogg', 'samples/31m/en/characters/grub_the_ogre_cYtsRSxV5q9IMehn/line_1.ogg', 'samples/31m/en/characters/grub_the_ogre_cYtsRSxV5q9IMehn/line_2.ogg', 'samples/31m/en/characters/grub_the_ogre_cYtsRSxV5q9IMehn/question_01.ogg', 'samples/31m/en/characters/master_aldric_gSgG5Tor0GPEnqzC/exclamation_02.ogg', 'samples/31m/en/characters/master_aldric_gSgG5Tor0GPEnqzC/happy_01.ogg', 'samples/31m/en/characters/master_aldric_gSgG5Tor0GPEnqzC/line_1.ogg', 'samples/31m/en/characters/master_aldric_gSgG5Tor0GPEnqzC/line_2.ogg', 'samples/31m/en/characters/master_aldric_gSgG5Tor0GPEnqzC/question_01.ogg', 'samples/31m/en/characters/morwenna_of_the_deep_nOykTmcH9ydsGGIc/exclamation_02.ogg', 'samples/31m/en/characters/morwenna_of_the_deep_nOykTmcH9ydsGGIc/happy_01.ogg', 'samples/31m/en/characters/morwenna_of_the_deep_nOykTmcH9ydsGGIc/line_1.ogg', 'samples/31m/en/characters/morwenna_of_the_deep_nOykTmcH9ydsGGIc/line_2.ogg', 'samples/31m/en/characters/morwenna_of_the_deep_nOykTmcH9ydsGGIc/question_01.ogg', 'samples/31m/en/characters/old_mortlake_lX3LavMNdlIbgEHH/exclamation_02.ogg', 'samples/31m/en/characters/old_mortlake_lX3LavMNdlIbgEHH/happy_01.ogg', 'samples/31m/en/characters/old_mortlake_lX3LavMNdlIbgEHH/line_1.ogg', 'samples/31m/en/characters/old_mortlake_lX3LavMNdlIbgEHH/line_2.ogg', 'samples/31m/en/characters/old_mortlake_lX3LavMNdlIbgEHH/question_01.ogg', 'samples/31m/en/characters/sir_bramwell_y2eiKxtQo2B67deU/exclamation_02.ogg', 'samples/31m/en/characters/sir_bramwell_y2eiKxtQo2B67deU/happy_01.ogg', 'samples/31m/en/characters/sir_bramwell_y2eiKxtQo2B67deU/line_1.ogg', 'samples/31m/en/characters/sir_bramwell_y2eiKxtQo2B67deU/line_2.ogg', 'samples/31m/en/characters/sir_bramwell_y2eiKxtQo2B67deU/question_01.ogg', 'samples/31m/en/characters/the_snow_queen_NIWoEurJHMJjyUTe/exclamation_02.ogg', 'samples/31m/en/characters/the_snow_queen_NIWoEurJHMJjyUTe/happy_01.ogg', 'samples/31m/en/characters/the_snow_queen_NIWoEurJHMJjyUTe/line_1.ogg', 'samples/31m/en/characters/the_snow_queen_NIWoEurJHMJjyUTe/line_2.ogg', 'samples/31m/en/characters/the_snow_queen_NIWoEurJHMJjyUTe/question_01.ogg', 'samples/31m/en/characters/the_thing_under_the_stairs_GXaSqMEmOg12OIYb/exclamation_02.ogg', 'samples/31m/en/characters/the_thing_under_the_stairs_GXaSqMEmOg12OIYb/happy_01.ogg', 'samples/31m/en/characters/the_thing_under_the_stairs_GXaSqMEmOg12OIYb/line_1.ogg', 'samples/31m/en/characters/the_thing_under_the_stairs_GXaSqMEmOg12OIYb/line_2.ogg', 'samples/31m/en/characters/the_thing_under_the_stairs_GXaSqMEmOg12OIYb/question_01.ogg', 'samples/31m/en/characters/vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J/exclamation_02.ogg', 'samples/31m/en/characters/vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J/happy_01.ogg', 'samples/31m/en/characters/vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J/line_1.ogg', 'samples/31m/en/characters/vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J/line_2.ogg', 'samples/31m/en/characters/vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J/question_01.ogg', 'samples/31m/en/en-gb/female/1_maeve_6PWnV0Nq4wu7RVBT/exclamation_02.ogg', 'samples/31m/en/en-gb/female/1_maeve_6PWnV0Nq4wu7RVBT/happy_01.ogg', 'samples/31m/en/en-gb/female/1_maeve_6PWnV0Nq4wu7RVBT/question_01.ogg', 'samples/31m/en/en-gb/female/1_maeve_6PWnV0Nq4wu7RVBT/support_01.ogg', 'samples/31m/en/en-gb/female/1_maeve_6PWnV0Nq4wu7RVBT/support_04.ogg', 'samples/31m/en/en-gb/female/2_freya_GgfEkEJtxZR7gnpy/exclamation_02.ogg', 'samples/31m/en/en-gb/female/2_freya_GgfEkEJtxZR7gnpy/happy_01.ogg', 'samples/31m/en/en-gb/female/2_freya_GgfEkEJtxZR7gnpy/question_01.ogg', 'samples/31m/en/en-gb/female/2_freya_GgfEkEJtxZR7gnpy/support_01.ogg', 'samples/31m/en/en-gb/female/2_freya_GgfEkEJtxZR7gnpy/support_04.ogg', 'samples/31m/en/en-gb/female/3_pippa_uem82D50GRv2Dwma/exclamation_02.ogg', 'samples/31m/en/en-gb/female/3_pippa_uem82D50GRv2Dwma/happy_01.ogg', 'samples/31m/en/en-gb/female/3_pippa_uem82D50GRv2Dwma/question_01.ogg', 'samples/31m/en/en-gb/female/3_pippa_uem82D50GRv2Dwma/support_01.ogg', 'samples/31m/en/en-gb/female/3_pippa_uem82D50GRv2Dwma/support_04.ogg', 'samples/31m/en/en-gb/female/4_elodie_rose_y9bQqIDnyxwqK01t/exclamation_02.ogg', 'samples/31m/en/en-gb/female/4_elodie_rose_y9bQqIDnyxwqK01t/happy_01.ogg', 'samples/31m/en/en-gb/female/4_elodie_rose_y9bQqIDnyxwqK01t/question_01.ogg', 'samples/31m/en/en-gb/female/4_elodie_rose_y9bQqIDnyxwqK01t/support_01.ogg', 'samples/31m/en/en-gb/female/4_elodie_rose_y9bQqIDnyxwqK01t/support_04.ogg', 'samples/31m/en/en-gb/female/5_imogen_gDT1nz7Ie36ZhL-C/exclamation_02.ogg', 'samples/31m/en/en-gb/female/5_imogen_gDT1nz7Ie36ZhL-C/happy_01.ogg', 'samples/31m/en/en-gb/female/5_imogen_gDT1nz7Ie36ZhL-C/question_01.ogg', 'samples/31m/en/en-gb/female/5_imogen_gDT1nz7Ie36ZhL-C/support_01.ogg', 'samples/31m/en/en-gb/female/5_imogen_gDT1nz7Ie36ZhL-C/support_04.ogg', 'samples/31m/en/en-gb/female/6_lottie_m9MxpY6IUGXtWp76/exclamation_02.ogg', 'samples/31m/en/en-gb/female/6_lottie_m9MxpY6IUGXtWp76/happy_01.ogg', 'samples/31m/en/en-gb/female/6_lottie_m9MxpY6IUGXtWp76/question_01.ogg', 'samples/31m/en/en-gb/female/6_lottie_m9MxpY6IUGXtWp76/support_01.ogg', 'samples/31m/en/en-gb/female/6_lottie_m9MxpY6IUGXtWp76/support_04.ogg', 'samples/31m/en/en-gb/female/7_bryony_gfP44RlHwr2kEwk7/exclamation_02.ogg', 'samples/31m/en/en-gb/female/7_bryony_gfP44RlHwr2kEwk7/happy_01.ogg', 'samples/31m/en/en-gb/female/7_bryony_gfP44RlHwr2kEwk7/question_01.ogg', 'samples/31m/en/en-gb/female/7_bryony_gfP44RlHwr2kEwk7/support_01.ogg', 'samples/31m/en/en-gb/female/7_bryony_gfP44RlHwr2kEwk7/support_04.ogg', 'samples/31m/en/en-gb/male/1_alfie_X6NceqF285Gr04gb/exclamation_02.ogg', 'samples/31m/en/en-gb/male/1_alfie_X6NceqF285Gr04gb/happy_01.ogg', 'samples/31m/en/en-gb/male/1_alfie_X6NceqF285Gr04gb/question_01.ogg', 'samples/31m/en/en-gb/male/1_alfie_X6NceqF285Gr04gb/support_01.ogg', 'samples/31m/en/en-gb/male/1_alfie_X6NceqF285Gr04gb/support_04.ogg', 'samples/31m/en/en-gb/male/2_hugh_YyKcxPG7iIgS3jsK/exclamation_02.ogg', 'samples/31m/en/en-gb/male/2_hugh_YyKcxPG7iIgS3jsK/happy_01.ogg', 'samples/31m/en/en-gb/male/2_hugh_YyKcxPG7iIgS3jsK/question_01.ogg', 'samples/31m/en/en-gb/male/2_hugh_YyKcxPG7iIgS3jsK/support_01.ogg', 'samples/31m/en/en-gb/male/2_hugh_YyKcxPG7iIgS3jsK/support_04.ogg', 'samples/31m/en/en-gb/male/3_edwin_zUCxzrOrugTSis03/exclamation_02.ogg', 'samples/31m/en/en-gb/male/3_edwin_zUCxzrOrugTSis03/happy_01.ogg', 'samples/31m/en/en-gb/male/3_edwin_zUCxzrOrugTSis03/question_01.ogg', 'samples/31m/en/en-gb/male/3_edwin_zUCxzrOrugTSis03/support_01.ogg', 'samples/31m/en/en-gb/male/3_edwin_zUCxzrOrugTSis03/support_04.ogg', 'samples/31m/en/en-gb/male/4_spencer_JOW0vchyswkQUMDS/exclamation_02.ogg', 'samples/31m/en/en-gb/male/4_spencer_JOW0vchyswkQUMDS/happy_01.ogg', 'samples/31m/en/en-gb/male/4_spencer_JOW0vchyswkQUMDS/question_01.ogg', 'samples/31m/en/en-gb/male/4_spencer_JOW0vchyswkQUMDS/support_01.ogg', 'samples/31m/en/en-gb/male/4_spencer_JOW0vchyswkQUMDS/support_04.ogg', 'samples/31m/en/en-gb/male/5_toby_dME3IWyZBvmh1n1q/exclamation_02.ogg', 'samples/31m/en/en-gb/male/5_toby_dME3IWyZBvmh1n1q/happy_01.ogg', 'samples/31m/en/en-gb/male/5_toby_dME3IWyZBvmh1n1q/question_01.ogg', 'samples/31m/en/en-gb/male/5_toby_dME3IWyZBvmh1n1q/support_01.ogg', 'samples/31m/en/en-gb/male/5_toby_dME3IWyZBvmh1n1q/support_04.ogg', 'samples/31m/en/en-gb/male/6_teddy_Zn7g6NxLqXlJb7Qi/exclamation_02.ogg', 'samples/31m/en/en-gb/male/6_teddy_Zn7g6NxLqXlJb7Qi/happy_01.ogg', 'samples/31m/en/en-gb/male/6_teddy_Zn7g6NxLqXlJb7Qi/question_01.ogg', 'samples/31m/en/en-gb/male/6_teddy_Zn7g6NxLqXlJb7Qi/support_01.ogg', 'samples/31m/en/en-gb/male/6_teddy_Zn7g6NxLqXlJb7Qi/support_04.ogg', 'samples/31m/en/en-us/female/1_zoey_NbpkqMVS3CJeq2j8/exclamation_02.ogg', 'samples/31m/en/en-us/female/1_zoey_NbpkqMVS3CJeq2j8/happy_01.ogg', 'samples/31m/en/en-us/female/1_zoey_NbpkqMVS3CJeq2j8/question_01.ogg', 'samples/31m/en/en-us/female/1_zoey_NbpkqMVS3CJeq2j8/support_01.ogg', 'samples/31m/en/en-us/female/1_zoey_NbpkqMVS3CJeq2j8/support_04.ogg', 'samples/31m/en/en-us/female/2_juniper_NIWIOv5vTi5eRMj8/exclamation_02.ogg', 'samples/31m/en/en-us/female/2_juniper_NIWIOv5vTi5eRMj8/happy_01.ogg', 'samples/31m/en/en-us/female/2_juniper_NIWIOv5vTi5eRMj8/question_01.ogg']
+337 ['0Pak5sD3E4uyVSpb', '0fvH6XAKvA748v2v', '0zLApsZfVLLNaEGl', '1JsurIoznDCTSXrT', '1QupXFbRKqU8ni74', '1_alfie_X6NceqF285Gr04gb', '1_ammar_tXOcU3EZ6Iigoooy', '1_anton_3ZKKapPOvuWFcw9f', '1_asma_RX79B6PN2qWr6sGA', '1_augustin_Tek4tJXiX6_yvXq7', '1_davi_NuUr_x5V90hSHzCJ', '1_easton_LMDIYE0Oa377Qh6Z', '1_eirik_6xtZodQeUOVgDiC9', '1_emmi_gfk9VOQEKFfIIUez', '1_giulia_63hMklyfBFgOe0Im', '1_hanne_TpKpxbBelOMORwqI', '1_hyunwoo_6IV9sp4Tw1mEQxLL', '1_ingrid_TMGTBijOEMQhDd6x', '1_karolina_AdkkAibS2NuBXIoo', '1_kenji_P9Jm4SxNHyfNo00n', '1_lalo_F05gqkzX7WhKVpSL', '1_lovisa_P8ikEI8UDKhWxyEN', '1_luca_BxI28qurKTzagdm8', '1_maeve_6PWnV0Nq4wu7RVBT', '1_manuela_lu_KgC2Nqnjj48NUiyV', '1_marcos_jvPx8j8zLGQ3utZz', '1_mattias_PiP1wSh70Cudzh8r', '1_neha_SQgpIzX5a9SGAWKG', '1_nele_2A2fFf8SkDEJ8nzx', '1_noa_b6FvJAiokjdqIti4', '1_noemie_FXxJ9mANRq6BCTX5', '1_pawel_HRhovt10DHZWtLT9', '1_rebeca_Sx8m6WdXBG06zwZT', '1_sami_NdveHDEwQSnuPmlA', '1_siddharth_Rvx7upiOiOQ1q1mC', '1_thijs_VsPYagmioRP34WvJ', '1_yerin_m53CDWnTOObw46D8', '1_yui_hbEXKABK1hUi4NQZ', '1_zoey_NbpkqMVS3CJeq2j8', '20zdyYrQPzKlCwkk', '2A2fFf8SkDEJ8nzx', '2_aditya_jVVCNYgum8HHwQ3e', '2_aino_GaFJ6DaiBtM9Q0ur', '2_aldo_ax7dW1XB0eiMfHgO', '2_arnaud_aXMVwiUhITMrwPzd', '2_bilal_mEJ34ERFCMzvH7hM', '2_borja_tIjCgP8v3RY8UpgM', '2_coralie_ZeSg853xFACESHHI', '2_eva_xHb5UQPRvbzBPuhX', '2_freya_GgfEkEJtxZR7gnpy', '2_gustav_Ziz51z9s7PXM52FN', '2_hugh_YyKcxPG7iIgS3jsK', '2_igor_l7520SIXi14iEamd', '2_isadora_CtNvKUUMrx1h56ih', '2_jette_4Mn9VfG2wsLLEzi5', '2_jinwoo_aQtjZAz2UFAnBlsT', '2_juniper_NIWIOv5vTi5eRMj8', '2_lucia_sol_3p0eIGbkmny71GlA', '2_lukasz_0Pak5sD3E4uyVSpb', '2_maja_q7ZenNgV6r3XSqGz', '2_marta_wzz1LszeW9kOSsYy', '2_marte_SiKWGHafDxoBjXeT', '2_martina_WBWFrHMTL955tQO7', '2_matteo_7P5WbpIP4WLo1Py8', '2_micah_40QrMVgAxFiUnP9f', '2_mijin_H0WjBRkRqKpzxPh5', '2_mirko_Xn9xDzqSSr4xGTNg', '2_morten_Zmp54cW7BVIYDY3P', '2_petri_FNNORZdLMmuYp91E', '2_priya_jFWJL3QSYTW93PXP', '2_regina_s58clrg2fe0MO7Y-', '2_rina_NzvUwgIwDOX0yHRH', '2_rutger_7PHhi7FbtTtc6KqE', '2_takumi_X4bPnlXBXoWuBrEY', '2_zainab_PUoFLcuDs7uLLVcB', '3ZKKapPOvuWFcw9f', '3_annemiek_lrAO0rYsFwoBIdpH', '3_annika_p6Uutkyi3j2iNAUu', '3_candela_c9wqBDmQiBie5q6Y', '3_corrado_G6wDuPnpBxf1NQIz', '3_danae_evfxKSxpDIhmsNoq', '3_debora_K8mj96kYHMy8q3Hb', '3_edwin_zUCxzrOrugTSis03', '3_everly_vjFyp2BcCyTlUmYb', '3_francesca_1QupXFbRKqU8ni74', '3_fredrik_h3eV32E3eQhK6fq7', '3_haruka_DKEh7gWf5QisCWB8', '3_haruto_oTELpIPLXz0V1T0X', '3_hyesun_HCTEsoihszkrGi2w', '3_iker_t-_TS1e-0GzDAX02', '3_juha_CcbGTEi5TjGqfxy8', '3_jules_YKeBw3OV1RgpdhLh', '3_kaua_6HftnVU1XqVBJS8t', '3_kjetil_43ZbaUGrnA3H4fWf', '3_kyungmin_QXVwBfAKlTCQJyrp', '3_maarten_bdMubAaVnuVJ9YoF', '3_mats_Kf5m22mROozoMWj3', '3_michal_1JsurIoznDCTSXrT', '3_natalia_3cGDqxECSIwbbKst', '3_pippa_uem82D50GRv2Dwma', '3_rahul_PvPzJDkSRwW4LuQK', '3_saga_FYQOG9zCxVD3xpaD', '3_shreya_kZLaGesrIKfpKwyV', '3_suhaib_wqZDmYnNtlsuBaDn', '3_tala_ZNlfF1JSkEzvVvzA', '3_tiphaine_0fvH6XAKvA748v2v', '3_trevor_0zLApsZfVLLNaEGl', '3_yael_ALczEazoF4n6PmGl', '3cGDqxECSIwbbKst', '3p0eIGbkmny71GlA', '40QrMVgAxFiUnP9f', '43ZbaUGrnA3H4fWf', '4701YgRXjkBcg6sL', '4Mn9VfG2wsLLEzi5', '4SZHfMpw-p46Ywgs', '4_azucena_KJpIQlbYrZPA4aLq', '4_baptiste_rqqeErpASHVQXHDd', '4_celia_rmLBOdHrfkFym9MM', '4_elodie_rose_y9bQqIDnyxwqK01t', '4_harper_4SZHfMpw-p46Ywgs', '4_henrik_yyS1KYWs6mXoEw7D', '4_jule_MxhgvuHuUER7qjmL', '4_maelys_s048cR1l2Jmu4k3B', '4_nuno_fghJGlv90qu8OJ36', '4_rafaela_6k6cRt7QJfm5ChrH', '4_russell__6Aslh2DxfmnRLmP', '4_spencer_JOW0vchyswkQUMDS', '4_ulises_G5HLUsQd659UtRe7', '4_vitor_mWgyMRkFED70QxQv', '4iKxBtHBRzr1YOph', '4rdlkbxRv4m3UQTW', '5_alba_u2UscyAnHilpiwmf', '5_clarice_sGCMzFIA53ppIngM', '5_hadley_bXwrkHhURL1VFJdG', '5_imogen_gDT1nz7Ie36ZhL-C', '5_izan_Ejb29qHnSOK0cIHY', '5_jimena_qG5BXOJYrKEnXLIX', '5_leon_20zdyYrQPzKlCwkk', '5_leonel_BkuASiOJRrJEB5qA', '5_lotta_MOrDPn052KUlnKXk', '5_lucien_LIv4NaG8ay4Mhqtd', '5_orianne_TUk4X11S6UytB3G6', '5_otavio_JYtmeaysoaR0Wybf', '5_preston_qIxlZ7Ei8KvWlyQH', '5_toby_dME3IWyZBvmh1n1q', '63hMklyfBFgOe0Im', '6HftnVU1XqVBJS8t', '6IV9sp4Tw1mEQxLL', '6MFfc37kq0sBjBjy', '6PWnV0Nq4wu7RVBT', '6_alicia_4701YgRXjkBcg6sL', '6_delia_nGzMHMPAWGaJFHOo', '6_flavia_gOc90Rjmv5CobHCj', '6_guillermo_FaLVVqpFQcDOtq45', '6_josefine_yadpmqsHVrYC0NJp', '6_lottie_m9MxpY6IUGXtWp76', '6_marcelo_qDeAnE4L4bk0BRz1', '6_marius_biuhvu17TxVKOcyy', '6_mika_R3uU1GTAZJotUhUs', '6_miles_d9XCyhjo4JhkHF1d', '6_nico_PwgPEaweQILZdGc4', '6_solene_YhIHaAfQ0cQPDV9R', '6_teddy_Zn7g6NxLqXlJb7Qi', '6_ximena_VDwnGxAo68C8U8vC', '6k6cRt7QJfm5ChrH', '6xtZodQeUOVgDiC9', '7P5WbpIP4WLo1Py8', '7PHhi7FbtTtc6KqE', '7_bryony_gfP44RlHwr2kEwk7', '7_marlowe_Bla6SbVMczYnOhfK', '7_nerea_EQcQFGkYfMn5YJgx', '7_ninon_qtPlUYAZ4EJDuWMm', '7_reuben_CF0NgaMwHMMrHZn0', '7_sterling_6MFfc37kq0sBjBjy', '7_svea_Adoh4wA9tp5QXJi9', '8_brooklyn_D6COLz20Hw7uh3UK', '8_lilou_4iKxBtHBRzr1YOph', '8_tilly_4rdlkbxRv4m3UQTW', '9_helene_Vvakv7iWZCUrBooR', 'ALczEazoF4n6PmGl', 'AdkkAibS2NuBXIoo', 'Adoh4wA9tp5QXJi9', 'BkuASiOJRrJEB5qA', 'Bla6SbVMczYnOhfK', 'BxI28qurKTzagdm8', 'CF0NgaMwHMMrHZn0', 'CcbGTEi5TjGqfxy8', 'CtNvKUUMrx1h56ih', 'D6COLz20Hw7uh3UK', 'DKEh7gWf5QisCWB8', 'EQcQFGkYfMn5YJgx', 'Ejb29qHnSOK0cIHY', 'F05gqkzX7WhKVpSL', 'FNNORZdLMmuYp91E', 'FXxJ9mANRq6BCTX5', 'FYQOG9zCxVD3xpaD', 'FaLVVqpFQcDOtq45', 'G5HLUsQd659UtRe7', 'G6wDuPnpBxf1NQIz', 'GXaSqMEmOg12OIYb', 'GaFJ6DaiBtM9Q0ur', 'GgfEkEJtxZR7gnpy', 'H0WjBRkRqKpzxPh5', 'HCTEsoihszkrGi2w', 'HRhovt10DHZWtLT9', 'JOW0vchyswkQUMDS', 'JYtmeaysoaR0Wybf', 'K8mj96kYHMy8q3Hb', 'KJpIQlbYrZPA4aLq', 'Kf5m22mROozoMWj3', 'KgC2Nqnjj48NUiyV', 'LIv4NaG8ay4Mhqtd', 'LMDIYE0Oa377Qh6Z', 'MOrDPn052KUlnKXk', 'MxhgvuHuUER7qjmL', 'NIWIOv5vTi5eRMj8', 'NIWoEurJHMJjyUTe', 'NbpkqMVS3CJeq2j8', 'NdveHDEwQSnuPmlA', 'NuUr_x5V90hSHzCJ', 'NzvUwgIwDOX0yHRH', 'P8ikEI8UDKhWxyEN', 'P9Jm4SxNHyfNo00n', 'PUoFLcuDs7uLLVcB', 'PiP1wSh70Cudzh8r', 'PvPzJDkSRwW4LuQK', 'PwgPEaweQILZdGc4', 'QXNr0SvkukLB4wPq', 'QXVwBfAKlTCQJyrp', 'R3uU1GTAZJotUhUs', 'RX79B6PN2qWr6sGA', 'Rvx7upiOiOQ1q1mC', 'SQgpIzX5a9SGAWKG', 'SiKWGHafDxoBjXeT', 'Sx8m6WdXBG06zwZT', 'TMGTBijOEMQhDd6x', 'TUk4X11S6UytB3G6', 'Tek4tJXiX6_yvXq7', 'TpKpxbBelOMORwqI', 'VDwnGxAo68C8U8vC', 'VsPYagmioRP34WvJ', 'Vvakv7iWZCUrBooR', 'WBWFrHMTL955tQO7', 'X4bPnlXBXoWuBrEY', 'X6NceqF285Gr04gb', 'Xn9xDzqSSr4xGTNg', 'YKeBw3OV1RgpdhLh', 'YhIHaAfQ0cQPDV9R', 'YyKcxPG7iIgS3jsK', 'ZNlfF1JSkEzvVvzA', 'ZeSg853xFACESHHI', 'Ziz51z9s7PXM52FN', 'Zmp54cW7BVIYDY3P', 'Zn7g6NxLqXlJb7Qi', '_6Aslh2DxfmnRLmP', 'aQtjZAz2UFAnBlsT', 'aXMVwiUhITMrwPzd', 'ax7dW1XB0eiMfHgO', 'azgorath_dGyGDKo2osj7h3s7', 'b6FvJAiokjdqIti4', 'bXwrkHhURL1VFJdG', 'bdMubAaVnuVJ9YoF', 'biuhvu17TxVKOcyy', 'c9wqBDmQiBie5q6Y', 'cXoIXJ2llS8S0WOW', 'cYtsRSxV5q9IMehn', 'captain_silas_blackwater_xPDpsV3F592srkjA', 'd9XCyhjo4JhkHF1d', 'dGyGDKo2osj7h3s7', 'dME3IWyZBvmh1n1q', 'evfxKSxpDIhmsNoq', 'exclamation_02', 'fairy_godmother_QXNr0SvkukLB4wPq', 'fennick_the_young_elf_cXoIXJ2llS8S0WOW', 'fghJGlv90qu8OJ36', 'gDT1nz7Ie36ZhL-C', 'gOc90Rjmv5CobHCj', 'gSgG5Tor0GPEnqzC', 'gfP44RlHwr2kEwk7', 'gfk9VOQEKFfIIUez', 'grub_the_ogre_cYtsRSxV5q9IMehn', 'h3eV32E3eQhK6fq7', 'happy_01', 'hbEXKABK1hUi4NQZ', 'jFWJL3QSYTW93PXP', 'jVVCNYgum8HHwQ3e', 'jvPx8j8zLGQ3utZz', 'kZLaGesrIKfpKwyV', 'l7520SIXi14iEamd', 'lX3LavMNdlIbgEHH', 'line_1', 'line_2', 'lrAO0rYsFwoBIdpH', 'm53CDWnTOObw46D8', 'm9MxpY6IUGXtWp76', 'mEJ34ERFCMzvH7hM', 'mWgyMRkFED70QxQv', 'master_aldric_gSgG5Tor0GPEnqzC', 'morwenna_of_the_deep_nOykTmcH9ydsGGIc', 'nGzMHMPAWGaJFHOo', 'nOykTmcH9ydsGGIc', 'oTELpIPLXz0V1T0X', 'old_mortlake_lX3LavMNdlIbgEHH', 'p6Uutkyi3j2iNAUu', 'q7ZenNgV6r3XSqGz', 'qDeAnE4L4bk0BRz1', 'qG5BXOJYrKEnXLIX', 'qIxlZ7Ei8KvWlyQH', 'qtPlUYAZ4EJDuWMm', 'question_01', 'rmLBOdHrfkFym9MM', 'rqqeErpASHVQXHDd', 's048cR1l2Jmu4k3B', 's58clrg2fe0MO7Y-', 'sGCMzFIA53ppIngM', 'sir_bramwell_y2eiKxtQo2B67deU', 'support_01', 'support_04', 't-_TS1e-0GzDAX02', 'tIjCgP8v3RY8UpgM', 'tXOcU3EZ6Iigoooy', 'the_snow_queen_NIWoEurJHMJjyUTe', 'the_thing_under_the_stairs_GXaSqMEmOg12OIYb', 'u2UscyAnHilpiwmf', 'uem82D50GRv2Dwma', 'vjFyp2BcCyTlUmYb', 'vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J', 'wqZDmYnNtlsuBaDn', 'wzz1LszeW9kOSsYy', 'xHb5UQPRvbzBPuhX', 'xO8xQo3BrB8FuI6J', 'xPDpsV3F592srkjA', 'y2eiKxtQo2B67deU', 'y9bQqIDnyxwqK01t', 'yadpmqsHVrYC0NJp', 'yyS1KYWs6mXoEw7D', 'zUCxzrOrugTSis03']
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:143: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Downloading: "https://github.com/tarepan/SpeechMOS/zipball/v1.2.0" to /home/runner/.cache/torch/hub/v1.2.0.zip
+Downloading: "https://github.com/tarepan/SpeechMOS/releases/download/v1.0.0/utmos22_strong_step7459_v1.pt" to /home/runner/.cache/torch/hub/checkpoints/utmos22_strong_step7459_v1.pt
+  0%|          | 0.00/392M [00:00<?, ?B/s]  7%|▋         | 26.1M/392M [00:00<00:01, 274MB/s] 16%|█▋        | 64.2M/392M [00:00<00:00, 348MB/s] 28%|██▊       | 109M/392M [00:00<00:00, 402MB/s]  38%|███▊      | 147M/392M [00:00<00:00, 388MB/s] 48%|████▊     | 190M/392M [00:00<00:00, 409MB/s] 59%|█████▉    | 232M/392M [00:00<00:00, 419MB/s] 73%|███████▎  | 287M/392M [00:00<00:00, 471MB/s] 87%|████████▋ | 340M/392M [00:00<00:00, 497MB/s] 99%|█████████▉| 388M/392M [00:00<00:00, 476MB/s]100%|██████████| 392M/392M [00:00<00:00, 440MB/s]
+(4.119379043579102, '0Pak5sD3E4uyVSpb', 31.6, 124)
+(4.4667558670043945, '0fvH6XAKvA748v2v', 30.6, 188)
+(4.377614974975586, '0zLApsZfVLLNaEGl', 33.4, 133)
+(4.329750061035156, '1JsurIoznDCTSXrT', 32.0, 98)
+(4.0037455558776855, '1QupXFbRKqU8ni74', 31.8, 197)
+not 1_alfie_X6NceqF285Gr04gb LookupError("no voice '1_alfie_X6NceqF285Gr04gb' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_ammar_tXOcU3EZ6Iigoooy LookupError("no voice '1_ammar_tXOcU3EZ6Iigoooy' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_anton_3ZKKapPOvuWFcw9f LookupError("no voice '1_anton_3ZKKapPOvuWFcw9f' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_asma_RX79B6PN2qWr6sGA LookupError("no voice '1_asma_RX79B6PN2qWr6sGA' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_augustin_Tek4tJXiX6_yvXq7 LookupError("no voice '1_augustin_Tek4tJXiX6_yvXq7' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_davi_NuUr_x5V90hSHzCJ LookupError("no voice '1_davi_NuUr_x5V90hSHzCJ' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_easton_LMDIYE0Oa377Qh6Z LookupError("no voice '1_easton_LMDIYE0Oa377Qh6Z' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_eirik_6xtZodQeUOVgDiC9 LookupError("no voice '1_eirik_6xtZodQeUOVgDiC9' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_emmi_gfk9VOQEKFfIIUez LookupError("no voice '1_emmi_gfk9VOQEKFfIIUez' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_giulia_63hMklyfBFgOe0Im LookupError("no voice '1_giulia_63hMklyfBFgOe0Im' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_hanne_TpKpxbBelOMORwqI LookupError("no voice '1_hanne_TpKpxbBelOMORwqI' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_hyunwoo_6IV9sp4Tw1mEQxLL LookupError("no voice '1_hyunwoo_6IV9sp4Tw1mEQxLL' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_ingrid_TMGTBijOEMQhDd6x LookupError("no voice '1_ingrid_TMGTBijOEMQhDd6x' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_karolina_AdkkAibS2NuBXIoo LookupError("no voice '1_karolina_AdkkAibS2NuBXIoo' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_kenji_P9Jm4SxNHyfNo00n LookupError("no voice '1_kenji_P9Jm4SxNHyfNo00n' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_lalo_F05gqkzX7WhKVpSL LookupError("no voice '1_lalo_F05gqkzX7WhKVpSL' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_lovisa_P8ikEI8UDKhWxyEN LookupError("no voice '1_lovisa_P8ikEI8UDKhWxyEN' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_luca_BxI28qurKTzagdm8 LookupError("no voice '1_luca_BxI28qurKTzagdm8' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_maeve_6PWnV0Nq4wu7RVBT LookupError("no voice '1_maeve_6PWnV0Nq4wu7RVBT' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_manuela_lu_KgC2Nqnjj48NUiyV LookupError("no voice '1_manuela_lu_KgC2Nqnjj48NUiyV' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_marcos_jvPx8j8zLGQ3utZz LookupError("no voice '1_marcos_jvPx8j8zLGQ3utZz' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_mattias_PiP1wSh70Cudzh8r LookupError("no voice '1_mattias_PiP1wSh70Cudzh8r' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_neha_SQgpIzX5a9SGAWKG LookupError("no voice '1_neha_SQgpIzX5a9SGAWKG' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_nele_2A2fFf8SkDEJ8nzx LookupError("no voice '1_nele_2A2fFf8SkDEJ8nzx' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_noa_b6FvJAiokjdqIti4 LookupError("no voice '1_noa_b6FvJAiokjdqIti4' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_noemie_FXxJ9mANRq6BCTX5 LookupError("no voice '1_noemie_FXxJ9mANRq6BCTX5' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_pawel_HRhovt10DHZWtLT9 LookupError("no voice '1_pawel_HRhovt10DHZWtLT9' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_rebeca_Sx8m6WdXBG06zwZT LookupError("no voice '1_rebeca_Sx8m6WdXBG06zwZT' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_sami_NdveHDEwQSnuPmlA LookupError("no voice '1_sami_NdveHDEwQSnuPmlA' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_siddharth_Rvx7upiOiOQ1q1mC LookupError("no voice '1_siddharth_Rvx7upiOiOQ1q1mC' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_thijs_VsPYagmioRP34WvJ LookupError("no voice '1_thijs_VsPYagmioRP34WvJ' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_yerin_m53CDWnTOObw46D8 LookupError("no voice '1_yerin_m53CDWnTOObw46D8' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_yui_hbEXKABK1hUi4NQZ LookupError("no voice '1_yui_hbEXKABK1hUi4NQZ' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+not 1_zoey_NbpkqMVS3CJeq2j8 LookupError("no voice '1_zoey_NbpkqMVS3CJeq2j8' is registered; this model has Francesca, Michał, Tiphaine, Trevor, default, Łukasz")
+(4.502557277679443, '20zdyYrQPzKlCwkk', 31.5, 145)
+(4.481423854827881, '2A2fFf8SkDEJ8nzx', 31.7, 195)
+not 2_aditya_jVVCNYgum8HHwQ3e LookupError("no voice '2_aditya_jVVCNYgum8HHwQ3e' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_aino_GaFJ6DaiBtM9Q0ur LookupError("no voice '2_aino_GaFJ6DaiBtM9Q0ur' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_aldo_ax7dW1XB0eiMfHgO LookupError("no voice '2_aldo_ax7dW1XB0eiMfHgO' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_arnaud_aXMVwiUhITMrwPzd LookupError("no voice '2_arnaud_aXMVwiUhITMrwPzd' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_bilal_mEJ34ERFCMzvH7hM LookupError("no voice '2_bilal_mEJ34ERFCMzvH7hM' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_borja_tIjCgP8v3RY8UpgM LookupError("no voice '2_borja_tIjCgP8v3RY8UpgM' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_coralie_ZeSg853xFACESHHI LookupError("no voice '2_coralie_ZeSg853xFACESHHI' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_eva_xHb5UQPRvbzBPuhX LookupError("no voice '2_eva_xHb5UQPRvbzBPuhX' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_freya_GgfEkEJtxZR7gnpy LookupError("no voice '2_freya_GgfEkEJtxZR7gnpy' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_gustav_Ziz51z9s7PXM52FN LookupError("no voice '2_gustav_Ziz51z9s7PXM52FN' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_hugh_YyKcxPG7iIgS3jsK LookupError("no voice '2_hugh_YyKcxPG7iIgS3jsK' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_igor_l7520SIXi14iEamd LookupError("no voice '2_igor_l7520SIXi14iEamd' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_isadora_CtNvKUUMrx1h56ih LookupError("no voice '2_isadora_CtNvKUUMrx1h56ih' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_jette_4Mn9VfG2wsLLEzi5 LookupError("no voice '2_jette_4Mn9VfG2wsLLEzi5' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_jinwoo_aQtjZAz2UFAnBlsT LookupError("no voice '2_jinwoo_aQtjZAz2UFAnBlsT' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_juniper_NIWIOv5vTi5eRMj8 LookupError("no voice '2_juniper_NIWIOv5vTi5eRMj8' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_lucia_sol_3p0eIGbkmny71GlA LookupError("no voice '2_lucia_sol_3p0eIGbkmny71GlA' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_lukasz_0Pak5sD3E4uyVSpb LookupError("no voice '2_lukasz_0Pak5sD3E4uyVSpb' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_maja_q7ZenNgV6r3XSqGz LookupError("no voice '2_maja_q7ZenNgV6r3XSqGz' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_marta_wzz1LszeW9kOSsYy LookupError("no voice '2_marta_wzz1LszeW9kOSsYy' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_marte_SiKWGHafDxoBjXeT LookupError("no voice '2_marte_SiKWGHafDxoBjXeT' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_martina_WBWFrHMTL955tQO7 LookupError("no voice '2_martina_WBWFrHMTL955tQO7' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_matteo_7P5WbpIP4WLo1Py8 LookupError("no voice '2_matteo_7P5WbpIP4WLo1Py8' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_micah_40QrMVgAxFiUnP9f LookupError("no voice '2_micah_40QrMVgAxFiUnP9f' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_mijin_H0WjBRkRqKpzxPh5 LookupError("no voice '2_mijin_H0WjBRkRqKpzxPh5' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_mirko_Xn9xDzqSSr4xGTNg LookupError("no voice '2_mirko_Xn9xDzqSSr4xGTNg' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_morten_Zmp54cW7BVIYDY3P LookupError("no voice '2_morten_Zmp54cW7BVIYDY3P' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_petri_FNNORZdLMmuYp91E LookupError("no voice '2_petri_FNNORZdLMmuYp91E' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_priya_jFWJL3QSYTW93PXP LookupError("no voice '2_priya_jFWJL3QSYTW93PXP' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_regina_s58clrg2fe0MO7Y- LookupError("no voice '2_regina_s58clrg2fe0MO7Y-' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_rina_NzvUwgIwDOX0yHRH LookupError("no voice '2_rina_NzvUwgIwDOX0yHRH' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_rutger_7PHhi7FbtTtc6KqE LookupError("no voice '2_rutger_7PHhi7FbtTtc6KqE' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_takumi_X4bPnlXBXoWuBrEY LookupError("no voice '2_takumi_X4bPnlXBXoWuBrEY' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 2_zainab_PUoFLcuDs7uLLVcB LookupError("no voice '2_zainab_PUoFLcuDs7uLLVcB' is registered; this model has Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+(4.488466262817383, '3ZKKapPOvuWFcw9f', 32.5, 111)
+not 3_annemiek_lrAO0rYsFwoBIdpH LookupError("no voice '3_annemiek_lrAO0rYsFwoBIdpH' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_annika_p6Uutkyi3j2iNAUu LookupError("no voice '3_annika_p6Uutkyi3j2iNAUu' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_candela_c9wqBDmQiBie5q6Y LookupError("no voice '3_candela_c9wqBDmQiBie5q6Y' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_corrado_G6wDuPnpBxf1NQIz LookupError("no voice '3_corrado_G6wDuPnpBxf1NQIz' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_danae_evfxKSxpDIhmsNoq LookupError("no voice '3_danae_evfxKSxpDIhmsNoq' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_debora_K8mj96kYHMy8q3Hb LookupError("no voice '3_debora_K8mj96kYHMy8q3Hb' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_edwin_zUCxzrOrugTSis03 LookupError("no voice '3_edwin_zUCxzrOrugTSis03' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_everly_vjFyp2BcCyTlUmYb LookupError("no voice '3_everly_vjFyp2BcCyTlUmYb' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_francesca_1QupXFbRKqU8ni74 LookupError("no voice '3_francesca_1QupXFbRKqU8ni74' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_fredrik_h3eV32E3eQhK6fq7 LookupError("no voice '3_fredrik_h3eV32E3eQhK6fq7' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_haruka_DKEh7gWf5QisCWB8 LookupError("no voice '3_haruka_DKEh7gWf5QisCWB8' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_haruto_oTELpIPLXz0V1T0X LookupError("no voice '3_haruto_oTELpIPLXz0V1T0X' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_hyesun_HCTEsoihszkrGi2w LookupError("no voice '3_hyesun_HCTEsoihszkrGi2w' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_iker_t-_TS1e-0GzDAX02 LookupError("no voice '3_iker_t-_TS1e-0GzDAX02' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_juha_CcbGTEi5TjGqfxy8 LookupError("no voice '3_juha_CcbGTEi5TjGqfxy8' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_jules_YKeBw3OV1RgpdhLh LookupError("no voice '3_jules_YKeBw3OV1RgpdhLh' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_kaua_6HftnVU1XqVBJS8t LookupError("no voice '3_kaua_6HftnVU1XqVBJS8t' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_kjetil_43ZbaUGrnA3H4fWf LookupError("no voice '3_kjetil_43ZbaUGrnA3H4fWf' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_kyungmin_QXVwBfAKlTCQJyrp LookupError("no voice '3_kyungmin_QXVwBfAKlTCQJyrp' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_maarten_bdMubAaVnuVJ9YoF LookupError("no voice '3_maarten_bdMubAaVnuVJ9YoF' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_mats_Kf5m22mROozoMWj3 LookupError("no voice '3_mats_Kf5m22mROozoMWj3' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_michal_1JsurIoznDCTSXrT LookupError("no voice '3_michal_1JsurIoznDCTSXrT' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_natalia_3cGDqxECSIwbbKst LookupError("no voice '3_natalia_3cGDqxECSIwbbKst' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_pippa_uem82D50GRv2Dwma LookupError("no voice '3_pippa_uem82D50GRv2Dwma' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_rahul_PvPzJDkSRwW4LuQK LookupError("no voice '3_rahul_PvPzJDkSRwW4LuQK' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_saga_FYQOG9zCxVD3xpaD LookupError("no voice '3_saga_FYQOG9zCxVD3xpaD' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_shreya_kZLaGesrIKfpKwyV LookupError("no voice '3_shreya_kZLaGesrIKfpKwyV' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_suhaib_wqZDmYnNtlsuBaDn LookupError("no voice '3_suhaib_wqZDmYnNtlsuBaDn' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_tala_ZNlfF1JSkEzvVvzA LookupError("no voice '3_tala_ZNlfF1JSkEzvVvzA' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_tiphaine_0fvH6XAKvA748v2v LookupError("no voice '3_tiphaine_0fvH6XAKvA748v2v' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_trevor_0zLApsZfVLLNaEGl LookupError("no voice '3_trevor_0zLApsZfVLLNaEGl' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+not 3_yael_ALczEazoF4n6PmGl LookupError("no voice '3_yael_ALczEazoF4n6PmGl' is registered; this model has Anton, Francesca, Leon, Michał, Nele, Tiphaine, Trevor, default, Łukasz")
+(4.49686861038208, '3cGDqxECSIwbbKst', 32.7, 180)
+(4.111418724060059, '3p0eIGbkmny71GlA', 28.7, 186)
+(4.502976894378662, '40QrMVgAxFiUnP9f', 31.8, 122)
+(4.413327217102051, '43ZbaUGrnA3H4fWf', 31.1, 110)
+(4.468339920043945, '4701YgRXjkBcg6sL', 30.3, 192)
+(4.2799458503723145, '4Mn9VfG2wsLLEzi5', 31.1, 212)
+(4.295127868652344, '4SZHfMpw-p46Ywgs', 31.9, 183)
+not 4_azucena_KJpIQlbYrZPA4aLq LookupError("no voice '4_azucena_KJpIQlbYrZPA4aLq' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defau
+not 4_baptiste_rqqeErpASHVQXHDd LookupError("no voice '4_baptiste_rqqeErpASHVQXHDd' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defa
+not 4_celia_rmLBOdHrfkFym9MM LookupError("no voice '4_celia_rmLBOdHrfkFym9MM' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, default
+not 4_elodie_rose_y9bQqIDnyxwqK01t LookupError("no voice '4_elodie_rose_y9bQqIDnyxwqK01t' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, d
+not 4_harper_4SZHfMpw-p46Ywgs LookupError("no voice '4_harper_4SZHfMpw-p46Ywgs' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defaul
+not 4_henrik_yyS1KYWs6mXoEw7D LookupError("no voice '4_henrik_yyS1KYWs6mXoEw7D' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defaul
+not 4_jule_MxhgvuHuUER7qjmL LookupError("no voice '4_jule_MxhgvuHuUER7qjmL' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, default,
+not 4_maelys_s048cR1l2Jmu4k3B LookupError("no voice '4_maelys_s048cR1l2Jmu4k3B' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defaul
+not 4_nuno_fghJGlv90qu8OJ36 LookupError("no voice '4_nuno_fghJGlv90qu8OJ36' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, default,
+not 4_rafaela_6k6cRt7QJfm5ChrH LookupError("no voice '4_rafaela_6k6cRt7QJfm5ChrH' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defau
+not 4_russell__6Aslh2DxfmnRLmP LookupError("no voice '4_russell__6Aslh2DxfmnRLmP' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defau
+not 4_spencer_JOW0vchyswkQUMDS LookupError("no voice '4_spencer_JOW0vchyswkQUMDS' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defau
+not 4_ulises_G5HLUsQd659UtRe7 LookupError("no voice '4_ulises_G5HLUsQd659UtRe7' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, defaul
+not 4_vitor_mWgyMRkFED70QxQv LookupError("no voice '4_vitor_mWgyMRkFED70QxQv' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lucía-Sol, Micah, Michał, Natalia, Nele, Tiphaine, Trevor, default
+(4.31208610534668, '4iKxBtHBRzr1YOph', 32.1, 190)
+(4.4829301834106445, '4rdlkbxRv4m3UQTW', 32.3, 168)
+not 5_alba_u2UscyAnHilpiwmf LookupError("no voice '5_alba_u2UscyAnHilpiwmf' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, Tr
+not 5_clarice_sGCMzFIA53ppIngM LookupError("no voice '5_clarice_sGCMzFIA53ppIngM' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine,
+not 5_hadley_bXwrkHhURL1VFJdG LookupError("no voice '5_hadley_bXwrkHhURL1VFJdG' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, 
+not 5_imogen_gDT1nz7Ie36ZhL-C LookupError("no voice '5_imogen_gDT1nz7Ie36ZhL-C' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, 
+not 5_izan_Ejb29qHnSOK0cIHY LookupError("no voice '5_izan_Ejb29qHnSOK0cIHY' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, Tr
+not 5_jimena_qG5BXOJYrKEnXLIX LookupError("no voice '5_jimena_qG5BXOJYrKEnXLIX' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, 
+not 5_leon_20zdyYrQPzKlCwkk LookupError("no voice '5_leon_20zdyYrQPzKlCwkk' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, Tr
+not 5_leonel_BkuASiOJRrJEB5qA LookupError("no voice '5_leonel_BkuASiOJRrJEB5qA' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, 
+not 5_lotta_MOrDPn052KUlnKXk LookupError("no voice '5_lotta_MOrDPn052KUlnKXk' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, T
+not 5_lucien_LIv4NaG8ay4Mhqtd LookupError("no voice '5_lucien_LIv4NaG8ay4Mhqtd' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, 
+not 5_orianne_TUk4X11S6UytB3G6 LookupError("no voice '5_orianne_TUk4X11S6UytB3G6' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine,
+not 5_otavio_JYtmeaysoaR0Wybf LookupError("no voice '5_otavio_JYtmeaysoaR0Wybf' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, 
+not 5_preston_qIxlZ7Ei8KvWlyQH LookupError("no voice '5_preston_qIxlZ7Ei8KvWlyQH' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine,
+not 5_toby_dME3IWyZBvmh1n1q LookupError("no voice '5_toby_dME3IWyZBvmh1n1q' is registered; this model has Alicia, Anton, Francesca, Harper, Jette, Kjetil, Leon, Lilou, Lucía-Sol, Micah, Michał, Natalia, Nele, Tilly, Tiphaine, Tr
+(4.393293857574463, '63hMklyfBFgOe0Im', 29.8, 189)
+(4.37300443649292, '6HftnVU1XqVBJS8t', 30.2, 152)
+(4.153910160064697, '6IV9sp4Tw1mEQxLL', 32.7, 138)
+(4.477164268493652, '6MFfc37kq0sBjBjy', 31.8, 128)
+(4.491799354553223, '6PWnV0Nq4wu7RVBT', 32.8, 172)
+not 6_alicia_4701YgRXjkBcg6sL LookupError("no voice '6_alicia_4701YgRXjkBcg6sL' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Na
+not 6_delia_nGzMHMPAWGaJFHOo LookupError("no voice '6_delia_nGzMHMPAWGaJFHOo' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Nat
+not 6_flavia_gOc90Rjmv5CobHCj LookupError("no voice '6_flavia_gOc90Rjmv5CobHCj' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Na
+not 6_guillermo_FaLVVqpFQcDOtq45 LookupError("no voice '6_guillermo_FaLVVqpFQcDOtq45' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał,
+not 6_josefine_yadpmqsHVrYC0NJp LookupError("no voice '6_josefine_yadpmqsHVrYC0NJp' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, 
+not 6_lottie_m9MxpY6IUGXtWp76 LookupError("no voice '6_lottie_m9MxpY6IUGXtWp76' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Na
+not 6_marcelo_qDeAnE4L4bk0BRz1 LookupError("no voice '6_marcelo_qDeAnE4L4bk0BRz1' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, N
+not 6_marius_biuhvu17TxVKOcyy LookupError("no voice '6_marius_biuhvu17TxVKOcyy' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Na
+not 6_mika_R3uU1GTAZJotUhUs LookupError("no voice '6_mika_R3uU1GTAZJotUhUs' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Nata
+not 6_miles_d9XCyhjo4JhkHF1d LookupError("no voice '6_miles_d9XCyhjo4JhkHF1d' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Nat
+not 6_nico_PwgPEaweQILZdGc4 LookupError("no voice '6_nico_PwgPEaweQILZdGc4' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Nata
+not 6_solene_YhIHaAfQ0cQPDV9R LookupError("no voice '6_solene_YhIHaAfQ0cQPDV9R' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Na
+not 6_teddy_Zn7g6NxLqXlJb7Qi LookupError("no voice '6_teddy_Zn7g6NxLqXlJb7Qi' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Nat
+not 6_ximena_VDwnGxAo68C8U8vC LookupError("no voice '6_ximena_VDwnGxAo68C8U8vC' is registered; this model has Alicia, Anton, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Micah, Michał, Na
+(4.509532928466797, '6k6cRt7QJfm5ChrH', 31.8, 220)
+(4.093855857849121, '6xtZodQeUOVgDiC9', 30.2, 122)
+(4.466472625732422, '7P5WbpIP4WLo1Py8', 31.9, 164)
+(4.498849868774414, '7PHhi7FbtTtc6KqE', 32.2, 149)
+not 7_bryony_gfP44RlHwr2kEwk7 LookupError("no voice '7_bryony_gfP44RlHwr2kEwk7' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mi
+not 7_marlowe_Bla6SbVMczYnOhfK LookupError("no voice '7_marlowe_Bla6SbVMczYnOhfK' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, M
+not 7_nerea_EQcQFGkYfMn5YJgx LookupError("no voice '7_nerea_EQcQFGkYfMn5YJgx' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mic
+not 7_ninon_qtPlUYAZ4EJDuWMm LookupError("no voice '7_ninon_qtPlUYAZ4EJDuWMm' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mic
+not 7_reuben_CF0NgaMwHMMrHZn0 LookupError("no voice '7_reuben_CF0NgaMwHMMrHZn0' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mi
+not 7_sterling_6MFfc37kq0sBjBjy LookupError("no voice '7_sterling_6MFfc37kq0sBjBjy' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, 
+not 7_svea_Adoh4wA9tp5QXJi9 LookupError("no voice '7_svea_Adoh4wA9tp5QXJi9' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mica
+not 8_brooklyn_D6COLz20Hw7uh3UK LookupError("no voice '8_brooklyn_D6COLz20Hw7uh3UK' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, 
+not 8_lilou_4iKxBtHBRzr1YOph LookupError("no voice '8_lilou_4iKxBtHBRzr1YOph' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mic
+not 8_tilly_4rdlkbxRv4m3UQTW LookupError("no voice '8_tilly_4rdlkbxRv4m3UQTW' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mic
+not 9_helene_Vvakv7iWZCUrBooR LookupError("no voice '9_helene_Vvakv7iWZCUrBooR' is registered; this model has Alicia, Anton, Eirik, Francesca, Giulia, Harper, Hyunwoo, Jette, Kauã, Kjetil, Leon, Lilou, Lucía-Sol, Maeve, Matteo, Mi
+(4.462474822998047, 'ALczEazoF4n6PmGl', 30.2, 157)
+(4.29641056060791, 'AdkkAibS2NuBXIoo', 30.5, 204)
+(4.342594146728516, 'Adoh4wA9tp5QXJi9', 32.3, 212)
+(4.487923622131348, 'BkuASiOJRrJEB5qA', 32.4, 149)
+(4.3172831535339355, 'Bla6SbVMczYnOhfK', 31.9, 189)
+(4.4337053298950195, 'BxI28qurKTzagdm8', 30.2, 135)
+(4.486580848693848, 'CF0NgaMwHMMrHZn0', 32.6, 112)
+(4.369804859161377, 'CcbGTEi5TjGqfxy8', 31.0, 135)
+(4.494601249694824, 'CtNvKUUMrx1h56ih', 32.4, 204)
+(4.5324506759643555, 'D6COLz20Hw7uh3UK', 33.0, 181)
+(4.248786449432373, 'DKEh7gWf5QisCWB8', 34.6, 222)
+(4.292360305786133, 'EQcQFGkYfMn5YJgx', 30.5, 196)
+(4.3787336349487305, 'Ejb29qHnSOK0cIHY', 27.8, 151)
+(4.437736511230469, 'F05gqkzX7WhKVpSL', 29.1, 172)
+(4.372358798980713, 'FNNORZdLMmuYp91E', 30.8, 124)
+(4.134175777435303, 'FXxJ9mANRq6BCTX5', 30.5, 202)
+(4.4915947914123535, 'FYQOG9zCxVD3xpaD', 32.8, 182)
+(4.4498291015625, 'FaLVVqpFQcDOtq45', 30.6, 109)
+(4.327593803405762, 'G5HLUsQd659UtRe7', 30.3, 138)
+(4.258230686187744, 'G6wDuPnpBxf1NQIz', 30.6, 106)
+(4.350832939147949, 'GXaSqMEmOg12OIYb', 38.7, 87)
+(4.407770156860352, 'GaFJ6DaiBtM9Q0ur', 30.4, 191)
+(4.0056562423706055, 'GgfEkEJtxZR7gnpy', 32.7, 197)
+(4.458162784576416, 'H0WjBRkRqKpzxPh5', 33.0, 172)
+(4.456842422485352, 'HCTEsoihszkrGi2w', 34.6, 182)
+(4.303067207336426, 'HRhovt10DHZWtLT9', 31.8, 119)
+(4.078879356384277, 'JOW0vchyswkQUMDS', 34.2, 126)
+(4.146273612976074, 'JYtmeaysoaR0Wybf', 37.8, 113)
+(4.18451452255249, 'K8mj96kYHMy8q3Hb', 34.5, 211)
+(4.051024436950684, 'KJpIQlbYrZPA4aLq', 37.0, 218)
+(4.49623966217041, 'Kf5m22mROozoMWj3', 32.1, 110)
+(3.997433662414551, 'KgC2Nqnjj48NUiyV', 32.9, 250)
+(4.101032257080078, 'LIv4NaG8ay4Mhqtd', 31.5, 108)
+(4.259021759033203, 'LMDIYE0Oa377Qh6Z', 30.2, 134)
+(4.0816650390625, 'MOrDPn052KUlnKXk', 31.5, 210)
+(4.206109046936035, 'MxhgvuHuUER7qjmL', 32.9, 209)
+(4.50155782699585, 'NIWIOv5vTi5eRMj8', 32.1, 163)
+(4.410429954528809, 'NIWoEurJHMJjyUTe', 34.6, 189)
+(4.438036918640137, 'NbpkqMVS3CJeq2j8', 31.9, 182)
+(4.445306777954102, 'NdveHDEwQSnuPmlA', 32.3, 145)
+(4.490555763244629, 'NuUr_x5V90hSHzCJ', 31.9, 138)
+(4.044994354248047, 'NzvUwgIwDOX0yHRH', 31.7, 235)
+(3.9998464584350586, 'P8ikEI8UDKhWxyEN', 33.0, 195)
+(4.4243550300598145, 'P9Jm4SxNHyfNo00n', 28.8, 142)
+(4.475706577301025, 'PUoFLcuDs7uLLVcB', 34.0, 180)
+(4.412394046783447, 'PiP1wSh70Cudzh8r', 30.8, 125)
+(4.4979681968688965, 'PvPzJDkSRwW4LuQK', 32.5, 150)
+(3.845132827758789, 'PwgPEaweQILZdGc4', 30.9, 145)
+(3.9056320190429688, 'QXNr0SvkukLB4wPq', 42.2, 182)
+(4.372103214263916, 'QXVwBfAKlTCQJyrp', 31.2, 121)
+(4.197949409484863, 'R3uU1GTAZJotUhUs', 32.9, 134)
+(3.8289055824279785, 'RX79B6PN2qWr6sGA', 35.0, 256)
+(4.491048812866211, 'Rvx7upiOiOQ1q1mC', 34.1, 151)
+(4.20911979675293, 'SQgpIzX5a9SGAWKG', 31.2, 228)
+(3.9609146118164062, 'SiKWGHafDxoBjXeT', 34.4, 207)
+(4.134881973266602, 'Sx8m6WdXBG06zwZT', 30.6, 216)
+(4.41823148727417, 'TMGTBijOEMQhDd6x', 32.2, 173)
+(4.295415878295898, 'TUk4X11S6UytB3G6', 35.8, 200)
+(4.49327278137207, 'Tek4tJXiX6_yvXq7', 31.5, 134)
+(3.955568313598633, 'TpKpxbBelOMORwqI', 34.8, 196)
+(4.427353858947754, 'VDwnGxAo68C8U8vC', 32.2, 207)
+(4.4034576416015625, 'VsPYagmioRP34WvJ', 32.8, 138)
+(4.399381637573242, 'Vvakv7iWZCUrBooR', 38.7, 191)
+(4.398797988891602, 'WBWFrHMTL955tQO7', 29.9, 205)
+(4.307224273681641, 'X4bPnlXBXoWuBrEY', 28.5, 146)
+(4.124788284301758, 'X6NceqF285Gr04gb', 31.4, 142)
+(4.489314556121826, 'Xn9xDzqSSr4xGTNg', 31.7, 146)
+(4.452414512634277, 'YKeBw3OV1RgpdhLh', 35.0, 109)
+(4.105128288269043, 'YhIHaAfQ0cQPDV9R', 33.0, 233)
+(4.456989288330078, 'YyKcxPG7iIgS3jsK', 33.8, 142)
+(4.373285293579102, 'ZNlfF1JSkEzvVvzA', 35.1, 204)
+(4.431863307952881, 'ZeSg853xFACESHHI', 32.0, 213)
+(4.405462741851807, 'Ziz51z9s7PXM52FN', 30.1, 141)
+(4.013298988342285, 'Zmp54cW7BVIYDY3P', 30.6, 114)
+(4.418621063232422, 'Zn7g6NxLqXlJb7Qi', 32.1, 152)
+(4.510381698608398, '_6Aslh2DxfmnRLmP', 29.8, 118)
+(4.336470127105713, 'aQtjZAz2UFAnBlsT', 32.2, 132)
+(4.358547210693359, 'aXMVwiUhITMrwPzd', 31.3, 122)
+(4.353724002838135, 'ax7dW1XB0eiMfHgO', 28.7, 157)
+not azgorath_dGyGDKo2osj7h3s7 LookupError("no voice 'azgorath_dGyGDKo2osj7h3s7' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azucena, Brooklyn, Coralie, Corrado, Davi, Débora, Easton, Eir
+(4.34187650680542, 'b6FvJAiokjdqIti4', 30.8, 210)
+(4.546861171722412, 'bXwrkHhURL1VFJdG', 33.9, 180)
+(4.316619873046875, 'bdMubAaVnuVJ9YoF', 29.6, 119)
+(4.4627685546875, 'biuhvu17TxVKOcyy', 30.0, 103)
+(4.282796382904053, 'c9wqBDmQiBie5q6Y', 31.2, 186)
+(4.158697605133057, 'cXoIXJ2llS8S0WOW', 33.4, 142)
+(4.269308567047119, 'cYtsRSxV5q9IMehn', 39.8, 159)
+not captain_silas_blackwater_xPDpsV3F592srkjA LookupError("no voice 'captain_silas_blackwater_xPDpsV3F592srkjA' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azucena, Brooklyn, Candela, Coralie, Corrado, 
+(4.4387288093566895, 'd9XCyhjo4JhkHF1d', 31.7, 139)
+(4.044572830200195, 'dGyGDKo2osj7h3s7', 42.4, 88)
+(4.503761291503906, 'dME3IWyZBvmh1n1q', 32.2, 133)
+(4.182870388031006, 'evfxKSxpDIhmsNoq', 31.7, 234)
+not exclamation_02 LookupError("no voice 'exclamation_02' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Candela, Coralie, Corrado, Danae, Davi, Débo
+not fairy_godmother_QXNr0SvkukLB4wPq LookupError("no voice 'fairy_godmother_QXNr0SvkukLB4wPq' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Candela, Coralie, Corrado,
+not fennick_the_young_elf_cXoIXJ2llS8S0WOW LookupError("no voice 'fennick_the_young_elf_cXoIXJ2llS8S0WOW' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Candela, Coralie, Co
+(4.461872577667236, 'fghJGlv90qu8OJ36', 30.2, 112)
+(4.484335422515869, 'gDT1nz7Ie36ZhL-C', 32.6, 182)
+(4.126799583435059, 'gOc90Rjmv5CobHCj', 35.1, 244)
+(4.359732627868652, 'gSgG5Tor0GPEnqzC', 41.2, 151)
+(4.382026195526123, 'gfP44RlHwr2kEwk7', 32.2, 189)
+(4.190161228179932, 'gfk9VOQEKFfIIUez', 31.5, 209)
+not grub_the_ogre_cYtsRSxV5q9IMehn LookupError("no voice 'grub_the_ogre_cYtsRSxV5q9IMehn' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Bryony, Candela, Coralie, Co
+(4.1476850509643555, 'h3eV32E3eQhK6fq7', 31.3, 118)
+not happy_01 LookupError("no voice 'happy_01' is registered; this model has Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Bryony, Candela, Coralie, Corrado, Danae, Davi, Dé
+(4.063967704772949, 'hbEXKABK1hUi4NQZ', 32.6, 203)
+(4.042018890380859, 'jFWJL3QSYTW93PXP', 34.5, 226)
+(4.076280117034912, 'jVVCNYgum8HHwQ3e', 32.0, 129)
+(4.50662899017334, 'jvPx8j8zLGQ3utZz', 31.8, 148)
+(3.687337636947632, 'kZLaGesrIKfpKwyV', 33.6, 238)
+(4.4419403076171875, 'l7520SIXi14iEamd', 34.2, 148)
+(3.932204484939575, 'lX3LavMNdlIbgEHH', 37.7, 91)
+not line_1 LookupError("no voice 'line_1' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Bryony, Candela, Coralie, Corrado, Danae, Da
+not line_2 LookupError("no voice 'line_2' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Brooklyn, Bryony, Candela, Coralie, Corrado, Danae, Da
+(4.445098876953125, 'lrAO0rYsFwoBIdpH', 33.5, 169)
+(4.412117958068848, 'm53CDWnTOObw46D8', 31.9, 204)
+(3.73372483253479, 'm9MxpY6IUGXtWp76', 32.2, 215)
+(4.396859169006348, 'mEJ34ERFCMzvH7hM', 30.2, 123)
+(4.287876129150391, 'mWgyMRkFED70QxQv', 32.4, 173)
+not master_aldric_gSgG5Tor0GPEnqzC LookupError("no voice 'master_aldric_gSgG5Tor0GPEnqzC' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Bilal, Brooklyn, Bry
+not morwenna_of_the_deep_nOykTmcH9ydsGGIc LookupError("no voice 'morwenna_of_the_deep_nOykTmcH9ydsGGIc' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Bilal, Brookl
+(4.483388423919678, 'nGzMHMPAWGaJFHOo', 32.7, 186)
+(4.054815292358398, 'nOykTmcH9ydsGGIc', 41.9, 153)
+(4.281107425689697, 'oTELpIPLXz0V1T0X', 30.7, 106)
+not old_mortlake_lX3LavMNdlIbgEHH LookupError("no voice 'old_mortlake_lX3LavMNdlIbgEHH' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Bilal, Brooklyn, Bryo
+(4.448950290679932, 'p6Uutkyi3j2iNAUu', 33.8, 185)
+(4.0827956199646, 'q7ZenNgV6r3XSqGz', 31.8, 217)
+(4.177760601043701, 'qDeAnE4L4bk0BRz1', 35.9, 146)
+(4.167929649353027, 'qG5BXOJYrKEnXLIX', 30.8, 204)
+(4.50602388381958, 'qIxlZ7Ei8KvWlyQH', 33.2, 112)
+(3.9792795181274414, 'qtPlUYAZ4EJDuWMm', 32.7, 222)
+not question_01 LookupError("no voice 'question_01' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Bilal, Brooklyn, Bryony, Candel
+(4.470707893371582, 'rmLBOdHrfkFym9MM', 29.2, 203)
+(3.800488233566284, 'rqqeErpASHVQXHDd', 31.8, 118)
+(4.481942176818848, 's048cR1l2Jmu4k3B', 31.4, 200)
+(4.536526679992676, 's58clrg2fe0MO7Y-', 33.0, 207)
+(3.67545223236084, 'sGCMzFIA53ppIngM', 39.3, 209)
+not sir_bramwell_y2eiKxtQo2B67deU LookupError("no voice 'sir_bramwell_y2eiKxtQo2B67deU' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Baptiste, Bil
+not support_01 LookupError("no voice 'support_01' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Baptiste, Bilal, Brooklyn, Bryon
+not support_04 LookupError("no voice 'support_04' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Baptiste, Bilal, Brooklyn, Bryon
+(4.302977085113525, 't-_TS1e-0GzDAX02', 31.9, 129)
+(4.450800895690918, 'tIjCgP8v3RY8UpgM', 28.8, 125)
+(4.232668876647949, 'tXOcU3EZ6Iigoooy', 30.9, 157)
+not the_snow_queen_NIWoEurJHMJjyUTe LookupError("no voice 'the_snow_queen_NIWoEurJHMJjyUTe' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Ammar, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath, Azucena, Bapt
+not the_thing_under_the_stairs_GXaSqMEmOg12OIYb LookupError("no voice 'the_thing_under_the_stairs_GXaSqMEmOg12OIYb' is registered; this model has Aditya, Aino, Aldo, Alfie, Alicia, Ammar, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath, A
+(4.394331932067871, 'u2UscyAnHilpiwmf', 29.7, 203)
+(4.457194805145264, 'uem82D50GRv2Dwma', 33.1, 215)
+(4.470003128051758, 'vjFyp2BcCyTlUmYb', 33.6, 179)
+not vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J LookupError("no voice 'vyrmathrax_the_ancient_xO8xQo3BrB8FuI6J' is registered; this model has Aditya, Aino, Alba, Aldo, Alfie, Alicia, Ammar, Annemiek, Annika, Anton, Arnaud, Asma, Augustin, Azgorath,
+(4.359726905822754, 'wqZDmYnNtlsuBaDn', 31.1, 134)
+(4.1879777908325195, 'wzz1LszeW9kOSsYy', 32.9, 192)
+(4.442548751831055, 'xHb5UQPRvbzBPuhX', 34.6, 182)
+(4.276309967041016, 'xO8xQo3BrB8FuI6J', 42.0, 95)
+(3.8171226978302, 'xPDpsV3F592srkjA', 37.0, 105)
+(4.34704065322876, 'y2eiKxtQo2B67deU', 35.7, 128)
+(4.465469837188721, 'y9bQqIDnyxwqK01t', 33.2, 194)
+(4.455456733703613, 'yadpmqsHVrYC0NJp', 33.7, 191)
+(4.50663423538208, 'yyS1KYWs6mXoEw7D', 31.8, 115)
+(4.36993408203125, 'zUCxzrOrugTSis03', 32.4, 147)
+BEST [(4.546861171722412, 'bXwrkHhURL1VFJdG', 33.9, 180), (4.536526679992676, 's58clrg2fe0MO7Y-', 33.0, 207), (4.5324506759643555, 'D6COLz20Hw7uh3UK', 33.0, 181), (4.510381698608398, '_6Aslh2DxfmnRLmP', 29.8, 118), (4.509532928466797, '6k6cRt7QJfm5ChrH', 31.8, 220), (4.50663423538208, 'yyS1KYWs6mXoEw7D', 31.8, 115), (4.50662899017334, 'jvPx8j8zLGQ3utZz', 31.8, 148), (4.50602388381958, 'qIxlZ7Ei8KvWlyQH', 33.2, 112), (4.503761291503906, 'dME3IWyZBvmh1n1q', 32.2, 133), (4.502976894378662, '40QrMVgAxFiUnP9f', 31.8, 122), (4.502557277679443, '20zdyYrQPzKlCwkk', 31.5, 145), (4.50155782699585, 'NIWIOv5vTi5eRMj8', 32.1, 163), (4.498849868774414, '7PHhi7FbtTtc6KqE', 32.2, 149), (4.4979681968688965, 'PvPzJDkSRwW4LuQK', 32.5, 150), (4.49686861038208, '3cGDqxECSIwbbKst', 32.7, 180), (4.49623966217041, 'Kf5m22mROozoMWj3', 32.1, 110), (4.494601249694824, 'CtNvKUUMrx1h56ih', 32.4, 204), (4.49327278137207, 'Tek4tJXiX6_yvXq7', 31.5, 134), (4.491799354553223, '6PWnV0Nq4wu7RVBT', 32.8, 172), (4.4915947914123535, 'FYQOG9zCxVD3xpaD', 32.8, 182)]
