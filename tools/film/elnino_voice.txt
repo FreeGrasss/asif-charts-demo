@@ -1,0 +1,61 @@
+# What the voice says in the film of El Niño (Freegrass, 26 December 2026: "Make the words more human", "Pauzes between sentenses is important").
+# Chapter.sentence, then the words. | is a short silence, || a long one. The numbers are written out. After a change here: workflow "Voice of El Niño (by hand)", then the film.
+title  The story of El Niño. || How the largest ocean on Earth... tipped over.
+0.0  This is the Pacific. The largest ocean on Earth. | It's so big, that all the land in the world would fit into it!
+0.1  Four hundred years ago, the fishermen of Peru saw something strange. | Now, the sea in front of their coast is cold. And full of fish!
+0.2  But in some years, the water turned warm. | And then, the fish were gone. || It often happened around Christmas.
+0.3  So they called it El Niño. | The little boy. The child of Christmas.
+0.4  This is the story of the great one, of nineteen ninety-seven. | And nothing here is made up. | You see the sea, the wind and the rain, just as they were. Day after day.
+1.0  To understand El Niño, you have to look under the surface. | So... we cut the ocean open. Right along the equator.
+1.1  On the left is Indonesia. On the right is South America. | You only see the top three hundred metres of the water. And it's seventeen thousand kilometres wide! | Below that, the ocean goes on, for about four kilometres.
+1.2  Red is warm, and blue is cold. | And that white line? That's the border between the two.
+1.3  All year long, the trade winds blow from America to Asia. | And they push the warm water ahead of them.
+1.4  So it piles up at Indonesia. | The sea is about half a metre higher there, than at South America. || Yes, really. The sea has a slope!
+1.5  Under water, the slope is much steeper. | Near Indonesia, you have to go down a hundred and eighty metres, to reach the cold.
+1.6  And at South America? Only twenty metres. | There, the cold water comes up, with the food for all those fish.
+1.7  Above the warmest water the air rises, and that's where the great rains fall. | Every cloud in this film stands where it really rained.
+1.8  So the wind holds up a hill of warm water. | And as long as it keeps blowing, the hill stays where it is.
+2.0  That year, the hill was very high. | For more than a year, the warm water had been piling up at Indonesia.
+2.1  And then, just before Christmas... | the wind near Indonesia turned around.
+2.2  Look! Cyclones, on both sides of the equator. | Fern in the north, and Fergus in the south. | And between them, the wind was swept along, towards America.
+2.3  In March, it did so again. And much harder! | For weeks, the wind blew the wrong way. Towards America.
+2.4  Now, El Niño doesn't need cyclones. | Other weather can turn the wind around too. | What counts is a wind that blows the wrong way. And a hill of warm water, that is ready to go.
+2.5  In nineteen ninety-seven, both were there. And that was the push! | A wave left for America. || Not over the sea, but inside it.
+2.6  From a ship, you wouldn't notice a thing. | On top, the wave is no higher than your hand is long.
+2.7  But where the sea rises by one centimetre, the cold under it goes down by two metres! | Watch the white line sink.
+2.8  It took the wave about two months, to cross the largest ocean on Earth.
+3.0  And then, it was there. | In December, the cold began at twenty metres. | At the end of May, it began at a hundred and ten.
+3.1  The sea still came up at the coast, as always. | But now, what came up was warm.
+3.2  And now comes the trick of El Niño. | Why does the trade wind blow? | Because the sea is warm at Indonesia, and cold at South America.
+3.3  So when the sea at South America warms up, that difference gets smaller. | And the wind gets weaker.
+3.4  A weaker wind can't hold the hill, so more warm water comes. | Then the difference gets smaller still, and the wind gets even weaker.
+3.5  And round and round it goes. | The sea pushes the air, and the air pushes the sea.
+3.6  And the rain? It goes along with the warm water. | It leaves Indonesia, and falls far out at sea.
+4.0  From June to December, every single month was the warmest ever measured there, until then.
+4.1  But how do you measure an El Niño? | The whole world looks at the same piece of sea. Right in the middle of the ocean.
+4.2  It's called Niño three point four. And it's wider than the United States, from coast to coast! | The number is how much warmer it is there than normal, that week.
+4.3  Why there? | Because that's where the sea and the air push each other on the most.
+4.4  If it stays half a degree warmer than normal for months, and the air joins in, it's an El Niño. | And from two degrees, they call it a very strong one.
+4.5  Now watch the number, from the beginning of our story. | First, it was a little colder than normal. | At the end of May it passed half a degree. || And in September, two.
+4.6  And at Christmas, the hill was gone. | Look at the white line. From Asia to America, it lies almost flat.
+4.7  The dotted line shows you where it lies in a normal December.
+4.8  At South America, the cold now lay deeper than at Indonesia. || The whole ocean had tipped over.
+5.0  An ocean this large doesn't keep its heat to itself. | When the rain moves, the weather of half the world moves along.
+5.1  In Indonesia, the rain stayed away for months. | And the forests burned.
+5.2  In Peru, it rained in the desert! | The town of Tumbes got one thousand, seven hundred and fifty millimetres, in four months.
+5.3  And nineteen ninety-eight became the warmest year the world had ever measured.
+6.0  But the end had already begun, in a place where nobody could see it. | Let's go back to Christmas, and look under the surface.
+6.1  The warm water was draining away, to the north and to the south. | And the layer got thinner, and thinner.
+6.2  In April, it was still warm on top. | But in the middle of the ocean, the cold was waiting, only forty metres below.
+6.3  And in May, the trade winds came back. | They blew the thin, warm layer away.
+6.4  At one place, the sea became eight degrees colder, in thirty days. | That's ten times faster than normal!
+6.5  El Niño was gone. || And in his place came his cold sister, La Niña.
+7.0  Now, let's go to today's El Niño. | In December, twenty twenty-five, the hill still stood at Indonesia, where it belongs.
+7.1  In April came the push. | This time, there were three cyclones within a few days, on both sides of the equator. | And the wind turned around.
+7.2  The wave crossed the ocean. | In May, the cold lay a hundred metres deep at South America. Just as in nineteen ninety-seven.
+7.3  The trade winds got weaker and weaker, and the rain left Asia. | It's the same story, all over again.
+7.4  And Niño three point four? | In nineteen ninety-seven, the highest week was two point three degrees above normal. | This time it passed that at the end of July. And it went on, to more than three!
+7.5  But that isn't all El Niño. | The whole tropical ocean has become warmer since nineteen ninety-seven, and that is in the number too.
+7.6  At the beginning of December, twenty twenty-six, the white line lay flat, from Asia to America. || The hill is gone.
+7.7  How long will it last? | Nobody knows. || But you know where to look now. Under the middle of the ocean. | When the white line rises there, the end has begun.
+end  Thank you for watching.

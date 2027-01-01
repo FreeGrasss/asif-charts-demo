@@ -1,0 +1,94 @@
+{
+ "intro": "This site grows by what members ask for. Every request made in the forum's <a href=\"https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html\">ASIG thread</a> gets a place here. No names, only the ideas.",
+ "groups": [
+  {
+   "key": "back",
+   "title": "Done",
+   "items": [
+    {
+     "name": "Atmospheric rivers",
+     "was": "December 2026",
+     "now": "weather.html#river/-20,60,1.4/72/air-hl-ice",
+     "note": "A layer of the weather map: where the wind carries the most water vapour."
+    },
+    {
+     "name": "ASCAT radar images",
+     "was": "December 2026",
+     "now": "maps.html",
+     "note": "On the Ice maps page."
+    },
+    {
+     "name": "El Niño and La Niña",
+     "was": "December 2026",
+     "now": "enso.html",
+     "note": "A page of its own, with the strength of every event since 1950."
+    },
+    {
+     "name": "North Atlantic sea surface temperature",
+     "was": "December 2026",
+     "now": "world.html",
+     "note": "The temperature and how far it is from normal, every year since 1982."
+    },
+    {
+     "name": "Lows and highs",
+     "was": "December 2026",
+     "now": "records.html",
+     "note": "How many days of the year were the lowest or highest for the date, for the Arctic, the Antarctic and the two together."
+    },
+    {
+     "name": "Temperature at weather stations",
+     "was": "December 2026",
+     "now": "weather.html#stations",
+     "note": "69 stations in the Arctic and on Antarctica, with the last twelve months, and every month, season and year of the long records."
+    },
+    {
+     "name": "Is this the warmest year at the polar stations?",
+     "was": "December 2026",
+     "now": "weather.html#warmest",
+     "note": "This year against every earlier year, station by station."
+    },
+    {
+     "name": "Recent days missing at the Greenland stations",
+     "was": "December 2026",
+     "now": "weather.html#stations",
+     "note": "Filled in with the open data of the Danish Meteorological Institute."
+    },
+    {
+     "name": "Ice thickness measured by CryoSat-2",
+     "was": "December 2026",
+     "now": "volume.html#measured",
+     "note": "Together with Sentinel-3 and SMOS: a map a day in winter, and the volume of every winter since 2010."
+    },
+    {
+     "name": "Stations on the Russian Arctic islands",
+     "was": "December 2026",
+     "now": "weather.html#late",
+     "note": "Nine long records. Kotelny is a few days behind; the others stop on 24 August 2025, because the feed that carried them ended."
+    }
+   ]
+  },
+  {
+   "key": "rebuild",
+   "title": "Planned",
+   "items": []
+  },
+  {
+   "key": "help",
+   "title": "Help wanted",
+   "items": [
+    {
+     "name": "Permission to read Ogimet",
+     "was": "December 2026",
+     "now": "",
+     "note": "Ogimet has the missing months of Murmansk and Yakutsk, and possibly the Russian Arctic coast and islands since August 2025. The site asks automatic programs to stay out, so we need the owner's permission first. Does anyone know him?"
+    },
+    {
+     "name": "Voyages into the Central Arctic",
+     "was": "December 2026",
+     "now": "",
+     "note": "A chronology of ship and submarine voyages and the ice they reported: thickness, ridges, melt ponds, open water. This needs people who know the books and logs, because every entry must name its source."
+    }
+   ]
+  }
+ ]
+}

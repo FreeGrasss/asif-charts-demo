@@ -1,0 +1,266 @@
+{
+ "front": "elnino",
+ "stories": [
+  {
+   "key": "acid",
+   "group": "Sea",
+   "title": "The sea is turning sour",
+   "say": "More than a quarter of our carbon dioxide goes into the sea. Forty years on a map, and who notices it",
+   "time": "3 minutes",
+   "href": "earth.html?story=acid",
+   "date": "2026-12-31"
+  },
+  {
+   "key": "out",
+   "group": "Ice",
+   "title": "The way out",
+   "say": "Day and night the ice slides out of the Arctic, past Greenland. We counted how much, for every winter since 2012",
+   "time": "3 minutes",
+   "href": "earth.html?story=out",
+   "date": "2026-12-31"
+  },
+  {
+   "key": "route",
+   "group": "Ice",
+   "title": "The road over the top",
+   "say": "Two ships sail from China to Europe, one of them past Siberia. On which days is that road free of ice, and since when?",
+   "time": "4 minutes",
+   "href": "earth.html?story=route",
+   "date": "2026-12-30"
+  },
+  {
+   "key": "bed",
+   "group": "Sea",
+   "title": "The land under the sea",
+   "say": "Dive with the globe to the floor of the sea, in 3D, and turn it yourself: the tallest mountain, the deepest trench, and the Arctic without its ice",
+   "time": "5 minutes",
+   "href": "earth.html?story=bed",
+   "date": "2026-12-30"
+  },
+  {
+   "key": "whirl",
+   "group": "Sea",
+   "title": "The whirlpool that never goes away",
+   "say": "West of the Lofoten islands the sea has been turning since at least the 1970s. Look inside, and see it swallow another whirl",
+   "time": "3 minutes",
+   "href": "earth.html?story=whirl",
+   "date": "2026-12-30"
+  },
+  {
+   "key": "tides",
+   "group": "Sea",
+   "title": "The sea in two thousand years",
+   "say": "Three metres or twenty? What the IPCC says about the long run, from Antwerp to Shanghai",
+   "time": "2½ minutes",
+   "href": "earth.html?story=tides",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "robots",
+   "group": "Sea",
+   "title": "The robots that dive",
+   "say": "Thousands of robots measure the sea, down to 2,000 metres. See what they found under this El Niño",
+   "time": "3 minutes",
+   "href": "earth.html?story=robots",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "kelp",
+   "group": "Sea",
+   "title": "The forest under the sea",
+   "say": "The kelp of San Diego, seen from space since 1986: gone, back again, and gone in the El Niño of this autumn",
+   "time": "2½ minutes",
+   "href": "earth.html?story=kelp",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "summer",
+   "group": "Ice",
+   "title": "The summer of 2012",
+   "say": "The least ice since the satellites began to measure, day by day, with the great storm of August seen from space",
+   "time": "3 minutes",
+   "href": "earth.html?story=summer",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "sun",
+   "group": "Air",
+   "title": "It's the sun, isn't it?",
+   "say": "A good question. Lay the sun and the temperature of the Earth side by side, and see for yourself",
+   "time": "2 minutes",
+   "href": "earth.html?story=sun",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "ozone",
+   "group": "Air",
+   "title": "The hole that is closing",
+   "say": "In 1987 the whole world agreed on something. See the ozone hole grow, and slowly begin to heal",
+   "time": "2 minutes",
+   "href": "earth.html?story=ozone",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "coral",
+   "group": "Sea",
+   "title": "When the sea gets too warm",
+   "say": "The corals and the heat of the sea, every year since 1986, and what is coming now",
+   "time": "2½ minutes",
+   "href": "earth.html?story=coral",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "rise",
+   "group": "Sea",
+   "title": "The sea isn't flat",
+   "say": "It rises faster in one place than in another. Wind, warm water, and ice that pulls",
+   "time": "2 minutes",
+   "href": "earth.html?story=rise",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "power",
+   "group": "Air",
+   "title": "Power from the sky",
+   "say": "Something that works: watch the sun and the wind light up the map, country by country, since 2000",
+   "time": "3 minutes",
+   "href": "earth.html?story=power",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "aral",
+   "group": "Land",
+   "title": "The corner that stayed",
+   "say": "The Aral Sea became a desert, but one corner is still a sea. Every summer since 2000, seen from space",
+   "time": "2½ minutes",
+   "href": "earth.html?story=aral",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "without",
+   "group": "Air",
+   "title": "The world without us",
+   "say": "The same Earth twice, with people and without. This is how they know that it is us",
+   "time": "3 minutes",
+   "href": "earth.html?story=without",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "dial",
+   "group": "Air",
+   "title": "The dial",
+   "say": "The report of the IPCC, told by one number. Turn it, and see what happens to every place",
+   "time": "3½ minutes",
+   "href": "earth.html?story=dial",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "fram",
+   "group": "Ice",
+   "title": "The ship that let itself freeze in",
+   "say": "The Fram in 1893 and the Polarstern in 2019: the same ice, almost twice as fast",
+   "time": "3 minutes",
+   "href": "earth.html?story=fram",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "larsen",
+   "group": "Ice",
+   "title": "Thirty-five days",
+   "say": "Larsen B: it stood for 12,000 years and broke in five weeks. Seen from space",
+   "time": "2½ minutes",
+   "href": "earth.html?story=larsen",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "antarctic",
+   "group": "Ice",
+   "title": "The ice that turned",
+   "say": "Antarctica: the riddle under the ice, and the seals that helped to solve it",
+   "time": "3½ minutes",
+   "href": "earth.html?story=antarctic",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "cold",
+   "group": "Sea",
+   "title": "The place that stayed cold",
+   "say": "One piece of the Atlantic doesn't warm up. What is going on there?",
+   "time": "2½ minutes",
+   "href": "earth.html?story=cold",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "bering",
+   "group": "Sea",
+   "title": "The door to the Pacific",
+   "say": "The Bering Strait: 85 kilometres of water that count for the whole Arctic",
+   "time": "2½ minutes",
+   "href": "earth.html?story=bering",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "barents",
+   "group": "Ice",
+   "title": "The Atlantic comes in",
+   "say": "Follow the Atlantic water into the Arctic, also 400 metres down",
+   "time": "3 minutes",
+   "href": "earth.html?story=barents",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "greenland",
+   "group": "Ice",
+   "title": "The island that gets lighter",
+   "say": "Greenland, weighed by satellites since 2002",
+   "time": "2 minutes",
+   "href": "earth.html?story=greenland",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "methane",
+   "group": "Air",
+   "title": "The gas you can't see",
+   "say": "Methane, and why Antarctica knows its story best",
+   "time": "2 minutes",
+   "href": "earth.html?story=methane",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "town",
+   "group": "Your own town",
+   "title": "Tell me a story about my town",
+   "say": "The weather now, and how much warmer it got since 1880",
+   "time": "1 minute",
+   "href": "earth.html?town",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "panama",
+   "group": "Sea",
+   "title": "The cold water that didn't come",
+   "say": "Panama, 2025: the sea stayed warm, and the fish stayed away",
+   "time": "3 minutes",
+   "href": "earth.html?story=panama",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "arctic",
+   "group": "Ice",
+   "title": "The story of the Arctic",
+   "say": "What happened to the ice since 1979, and why",
+   "time": "3½ minutes",
+   "href": "earth.html?story=arctic",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "elnino",
+   "group": "Sea",
+   "title": "The story of El Niño",
+   "say": "How the Pacific turns the weather of the whole world around, told with the real sea of 1997",
+   "time": "9 minutes",
+   "href": "enso.html#how",
+   "date": "2026-12-26"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+[b]Arctic sea ice, 31 December 2026[/b]
+
+JAXA extent: [b]11.54 million km²[/b] (+84,000 in a day), lowest for the date
+OSI SAF extent: [b]12.13 million km²[/b] (+62,000 in a day), lowest for the date
+OSI SAF area: [b]10.64 million km²[/b] (+14,000 in a day), lowest for the date
+No data NSIDC
+
+Special on this day: It is the 14th day in a row with the lowest extent for the date. (JAXA extent)
+
+In the last week most ice was gained in the Bering Sea (135,000 km²) and the Sea of Okhotsk (75,000 km²). It shrank in the Kara Sea (49,000 km²) and the Greenland Sea (32,000 km²). Compared with the 2010s most is missing in the Barents Sea: 269,000 km².
+
+[url=https://asif-charts.github.io/earth.html#ice/-45,90,1.7/w2/air]Watch the ice move[/url]
+[url=https://asif-charts.github.io/charts.html#season]All charts, tables and the full report[/url]

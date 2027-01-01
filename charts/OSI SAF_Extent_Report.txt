@@ -1,0 +1,28 @@
+[b]OSI SAF Arctic sea ice extent: 12,129,255 km²[/b]
+31 December 2026
+
+[b]The lowest sea ice extent of the 48 years with a measurement on this date. Until now the lowest sea ice extent for this date was that of 2025: 343,000 km² more than now. The extent now is 2.02 million km² less than in the 1980s, about the size of Mexico.[/b]
+
+[b]The last day and week[/b]
+The ice grew by 62,000 km² on the last day. The average for this date is a growth of 24,000 km² (last ten years). In a week it grew by 238,000 km², 29% less than usual.
+
+[b]Where[/b]
+In the last week most ice was gained in the Bering Sea (135,000 km²) and the Sea of Okhotsk (75,000 km²). It shrank in the Kara Sea (49,000 km²) and the Greenland Sea (32,000 km²). Compared with the 2010s most is missing in the Barents Sea: 269,000 km².
+
+[b]This season[/b]
+Since the minimum in September the ice has grown by 7.06 million km²: 911,000 km² (11%) less than usual by now. That is 71% of what a whole winter usually adds. In the 2010s the ice was on average this large on 14 December, so this season is 17 days behind those years, 21 days behind the 2000s, 29 behind the 1990s and 36 behind the 1980s.
+
+[b]What comes next[/b]
+The maximum usually comes around 11 March, in 70 days. If the ice grows as it did on average in the last ten years, it will end at 14.07 million km²: the lowest maximum ever measured, 350,000 km² below the one of 2025. With the growth of each of those years it ends between 13.74 and 14.29.
+
+[b]On the same date[/b]
+2025: 343,000 km² less now
+2020: 569,000 km² less now
+2017 (also low): 382,000 km² less now
+2016: 466,000 km² less now
+2012: 869,000 km² less now
+1980s average: 2.02 million km² less now
+2010s average: 766,000 km² less now
+2020 to 2025 average: 681,000 km² less now
+
+[url=https://asif-charts.github.io/charts.html#osisaf-extent]The charts and tables on ASIF Charts[/url]

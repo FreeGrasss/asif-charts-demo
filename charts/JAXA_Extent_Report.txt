@@ -1,0 +1,31 @@
+[b]JAXA Arctic sea ice extent: 11,541,370 km²[/b]
+31 December 2026
+
+[b]The lowest sea ice extent of the 44 years with a measurement on this date. Until now the lowest sea ice extent for this date was that of 2024: 317,000 km² more than now. The extent now is 2.17 million km² less than in the 1980s, about the size of Greenland.[/b]
+
+[b]Special on this day[/b]
+It is the 14th day in a row with the lowest extent for the date.
+
+[b]The last day and week[/b]
+The ice grew by 84,000 km² on the last day. The average for this date is a growth of 49,000 km² (last ten years). In a week it grew by 267,000 km², 19% less than usual.
+
+[b]Where[/b]
+In the week to 30 December most ice was gained in the Bering Sea (117,000 km²) and the Sea of Okhotsk (116,000 km²). It shrank in the Greenland Sea (40,000 km²) and the Kara Sea (26,000 km²). Compared with the 2010s most is missing in Hudson Bay: 377,000 km². (JAXA gives no numbers per sea, so these are from NSIDC.)
+
+[b]This season[/b]
+Since the minimum in September the ice has grown by 7.08 million km²: 851,000 km² (11%) less than usual by now. That is 72% of what a whole winter usually adds. In the 2010s the ice was on average this large on 15 December, so this season is 16 days behind those years, 22 days behind the 2000s, 32 behind the 1990s and 39 behind the 1980s.
+
+[b]What comes next[/b]
+The maximum usually comes around 9 March, in 68 days. If the ice grows as it did on average in the last ten years, it will end at 13.49 million km²: the lowest maximum ever measured, 270,000 km² below the one of 2026. With the growth of each of those years it ends between 13.31 and 13.67.
+
+[b]On the same date[/b]
+2025: 335,000 km² less now
+2024 (also low): 317,000 km² less now
+2020: 564,000 km² less now
+2016: 555,000 km² less now
+2012: 887,000 km² less now
+1980s average: 2.17 million km² less now
+2010s average: 749,000 km² less now
+2020 to 2025 average: 657,000 km² less now
+
+[url=https://asif-charts.github.io/charts.html#jaxa-extent]The charts and tables on ASIF Charts[/url]

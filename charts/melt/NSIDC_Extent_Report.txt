@@ -1,0 +1,25 @@
+[b]NSIDC Arctic sea ice extent: 11,951,000 km²[/b]
+30 December 2026
+
+[b]The lowest sea ice extent of the 43 years with a measurement on this date. Until now the lowest sea ice extent for this date was that of 2017: 322,000 km² more than now. So far this year the extent was the lowest for the date on 56 days. The extent now is 2.06 million km² less than in the 1980s.[/b]
+
+[b]The last day and week[/b]
+The ice shrank by 1,000 km² on the last day. The average for this date is a growth of 64,000 km² (last ten years). In a week it grew by 214,000 km², 43% less than usual.
+
+[b]Where[/b]
+In the last week most ice was gained in the Bering Sea (117,000 km²) and the Sea of Okhotsk (116,000 km²). It shrank in the Greenland Sea (40,000 km²) and the Kara Sea (26,000 km²). Compared with the 2010s most is missing in Hudson Bay: 377,000 km².
+
+[b]This season[/b]
+Since the maximum in March the ice has lost 2.41 million km²: 318,000 km² (15%) more than usual by now. That is 23% of what a whole summer usually takes.
+
+[b]On the same date[/b]
+2025: 523,000 km² less now
+2020: 671,000 km² less now
+2017 (also low): 322,000 km² less now
+2016: 666,000 km² less now
+2012: 980,000 km² less now
+1980s average: 2.06 million km² less now
+2010s average: 805,000 km² less now
+2020 to 2025 average: 733,000 km² less now
+
+[url=https://asif-charts.github.io/charts.html#nsidc-extent]The charts and tables on ASIF Charts[/url]

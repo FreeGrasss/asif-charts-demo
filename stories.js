@@ -1,0 +1,11 @@
+// The stories (Freegrass, 27 December 2026: "That'll be a lot of videos, so how do we organize them?"): one list, data/stories.json, newest first, for the page and for the front page. "front" is the one that is large there: change it when a story is in the news.
+// A new story: one block in data/stories.json and a picture in assets/stories (1100 pixels wide, without text)
+(async () => {
+  const all = document.getElementById("stories"), front = document.getElementById("stories-front"), strip = document.getElementById("stories-strip"); if (!all && !front && !strip) return;
+  const d = await fetch("data/stories.json", { cache: "no-cache" }).then(r => r.json()), card = (s, big, label) => `<a class="hit story${big ? " story-big" : ""}" href="${s.href}"><img src="assets/stories/${s.key}.webp?v=1" alt="" loading="lazy"><i class="story-play" aria-hidden="true"></i><em>${s.time}</em>${label ? `<em class="story-kind">${s.group}</em>` : ""}<span><b>${s.title}</b><small>${s.say}</small></span></a>`;
+  if (front) { const one = d.stories.find(s => s.key === d.front) || d.stories[0]; front.innerHTML = card(one, 1) + d.stories.filter(s => s !== one).slice(0, 4).map(s => card(s)).join(""); }
+  // on the page of the globe: a row of small pictures; the globe tells the story right there
+  if (strip) { strip.innerHTML = d.stories.filter(s => s.key !== "town").map(s => card(s)).join(""); strip.addEventListener("click", e => { const a = e.target.closest("a"), k = a && /earth\.html\?story=([a-z]+)/.exec(a.getAttribute("href"))?.[1]; if (k && window.asifStory && !e.ctrlKey && !e.metaKey) { e.preventDefault(); window.asifStory.open(k); } }); }
+  // a few stories: one grid with the subject on the picture; from ten on, a part for every subject
+  if (all) { const G = d.groups || ["Ice", "Sea", "Air", "Land", "Your own town"], first = d.stories.find(s => s.key === d.front); all.innerHTML = d.stories.length < 10 ? `<div class="stories">${[first, ...d.stories.filter(s => s !== first)].map(s => card(s, 0, 1)).join("")}</div>` : G.map(g => [g, d.stories.filter(s => s.group === g)]).filter(q => q[1].length).map(([g, L]) => `<section><div class="panel-head"><h2>${g}</h2></div><div class="stories">${L.map(s => card(s)).join("")}</div></section>`).join(""); }
+})().catch(console.error);

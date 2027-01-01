@@ -1,0 +1,110 @@
+# group | rank (3 shows first, 6 only close by) | name | lat | lon | title at Wikipedia (only for the check and the link) | the story behind a click. Places: GeoNames (CC BY 4.0), a few by hand. Read by iceland.py
+glacier|3|Vatnajökull|64.42|-16.80|Vatnajökull|The largest ice cap of Iceland, some 7,700 square kilometres, in places more than 900 metres thick. Under it lie some of the most active volcanoes of the country. When one erupts, the meltwater comes out from under the ice as a flood that Icelanders call a jökulhlaup.
+glacier|4|Langjökull|64.65|-20.15|Langjökull|The second largest ice cap of Iceland. Its name means long glacier. It lies lower than the others and loses ice fast: with the warming of now it may be nearly gone in about 150 years.
+glacier|4|Hofsjökull|64.81|-18.82|Hofsjökull|A round dome of ice in the middle of Iceland. Under it hides one of the largest volcanoes of the country.
+glacier|4|Mýrdalsjökull|63.65|-19.10|Mýrdalsjökull|The ice cap on top of the volcano Katla, close to the south coast. The road and the village of Vík lie in the way of the floods that an eruption would bring.
+glacier|4|Eyjafjallajökull|63.63|-19.62|Eyjafjallajökull|In April 2010 the volcano under this small ice cap threw its ash so high that most of Europe closed its airspace. Some 100,000 flights were cancelled. The name means glacier of the island mountains.
+glacier|4|Snæfellsjökull|64.80|-23.77|Snæfellsjökull|In Jules Verne's story the journey to the centre of the Earth starts here. The ice on this volcano is thin now: in August 2012 the top was free of ice for the first time that anybody knows of. On a clear day you can see it from Reykjavík, across the bay.
+glacier|4|Drangajökull|66.17|-22.25|Drangajökull|The most northern ice cap of Iceland, and the only one that lies completely below a thousand metres.
+glacier|5|Breiðamerkurjökull|64.117|-16.34|Breiðamerkurjökull|It ends in the lake Jökulsárlón and drops its icebergs in it. Around 1900 the ice came almost down to the sea. It has pulled back by kilometres since then.
+glacier|5|Skeiðarárjökull|64.056|-17.208||One of the great southern tongues of Vatnajökull. In November 1996 the water of an eruption under the ice came out below it, all at once, and took bridges and kilometres of road with it.
+glacier|6|Sólheimajökull|63.557|-19.303|Sólheimajökull|A tongue of Mýrdalsjökull that is easy to reach. Every autumn children from a school nearby measure how far it has pulled back.
+glacier|6|Brúarjökull|64.68|-16.157||The widest tongue of Vatnajökull, on the north side. It surges: it lies still for most of a century, and then runs. In 1963 and 1964 it moved forward by about eight kilometres.
+mountain|5|Ok|64.5997|-20.8795|Okjökull|Here lay a glacier, Okjökull. In 2014 it was declared dead: too thin to move any more. In August 2019 people walked up with a plaque, a letter to the future: this monument is to say that we know what is happening and what has to be done.
+mountain|4|Hvannadalshnúkur|64.0143|-16.677|Hvannadalshnúkur|The highest top of Iceland, 2,110 metres, on the edge of the volcano Öræfajökull. That volcano destroyed the whole district below it in 1362. The people who came later called the land Öræfi, wasteland.
+mountain|4|Hekla|63.989|-19.671|Hekla|In the Middle Ages people in Europe believed that this was the gate to hell. It has erupted more than twenty times since people came to Iceland, the last time in 2000, and it gives little warning.
+mountain|4|Katla|63.631|-19.062|Katla (volcano)|One of the largest volcanoes of Iceland, under hundreds of metres of ice. Its last great eruption was in 1918. The flood carried so much sand and ice that the coast grew.
+mountain|5|Grímsvötn|64.416|-17.316|Grímsvötn|The volcano of Iceland that erupts most often, hidden under Vatnajökull. The heat melts a lake under the ice. In 1996 it ran empty in two days, after an eruption nearby.
+mountain|5|Bárðarbunga|64.641|-17.528|Bárðarbunga|In August 2014 the magma left this volcano under the ice and travelled more than forty kilometres underground, until it came out at Holuhraun. The bottom of the crater sank by some 65 metres.
+mountain|5|Holuhraun|64.852|-16.831|Holuhraun|From August 2014 to February 2015 lava flowed here for six months. It covered some 85 square kilometres, the largest lava field of Iceland since Laki in 1783.
+mountain|4|Laki|64.0703|-18.2366|Laki|In June 1783 the Earth opened here over some 25 kilometres, and lava flowed for eight months. The poison in the air killed most of the sheep, and a fifth or more of the people of Iceland died in the famine. A dry fog hung over Europe that whole summer.
+mountain|5|Eldgjá|63.96|-18.61|Eldgjá|The gorge of fire. Around the year 939, when people had only just settled in Iceland, one of the largest floods of lava of the past two thousand years came out of it.
+mountain|4|Askja|65.0416|-16.8022|Askja|A volcano in the empty heart of the country. It threw ash as far as Scandinavia in 1875, and many people left for America after that. In the 1960s the astronauts of Apollo came here to learn about the rocks of the Moon.
+mountain|5|Krafla|65.7133|-16.7472|Krafla|Between 1975 and 1984 the ground here tore open nine times, and lava came out. Iceland was building a power station beside it at the time. It still runs, on the heat of the same volcano.
+mountain|5|Herðubreið|65.1738|-16.3429|Herðubreið|A table mountain: this volcano grew under the thick ice of the last ice age, and only its flat top came out above it. Icelanders call it the queen of their mountains.
+mountain|6|Snæfell|64.7964|-15.559||1,833 metres, the highest mountain of Iceland outside its great ice caps. Wild reindeer graze around it.
+mountain|5|Hengill|64.0775|-21.3057|Hengill|A volcano that heats the houses of Reykjavík. At the power station Hellisheiði on its slope, people put CO2 back into the ground with water. In a first test more than 95% had turned into stone within two years.
+mountain|5|Fagradalsfjall|63.8933|-22.2697|Fagradalsfjall|In March 2021 lava came out here, the first eruption on the Reykjanes peninsula in almost 800 years. Since then there has been one after another in this corner of the country.
+mountain|6|Kirkjufell|64.9416|-23.3069|Kirkjufell|The church mountain, 463 metres, standing alone beside the sea. One of the most photographed mountains of Iceland.
+mountain|6|Esja|64.236|-21.6492|Esja|The mountain across the bay from Reykjavík, 914 metres. People look at it every morning to see what the weather does.
+mountain|6|Skjaldbreiður|64.4088|-20.7505|Skjaldbreiður|The broad shield: a volcano as flat and regular as a shield that lies on the ground. Its lava runs all the way to Þingvellir.
+mountain|6|Hverfjall|65.6086|-16.8716|Hverfjall|A ring of ash a kilometre wide, thrown up in one great explosion between two and three thousand years ago.
+mountain|5|Kerlingarfjöll|64.6271|-19.2616|Kerlingarfjöll|Yellow and red mountains full of steam and hot springs, in the middle of the highlands. The name comes from an old woman, a troll who was turned into stone.
+mountain|6|Kverkfjöll|64.65|-16.70|Kverkfjöll|On the northern edge of Vatnajökull, where hot springs come up beside the ice. The warm water melts caves into the glacier.
+sea|4|Faxaflói|64.35|-22.50|Faxa Bay|The wide bay in the south-west, with Reykjavík on its shore. Warm water from the Atlantic keeps it free of ice.
+sea|4|Breiðafjörður|65.2526|-23.2194|Breiðafjörður|A shallow bay with so many islands that Icelanders say that nobody can count them. Many seabirds and seals live here, and the white-tailed eagle.
+sea|4|Húnaflói|65.7461|-20.8635|Húnaflói|When the sea ice of Greenland comes to Iceland, this is one of the first bays it fills. The name means bay of the bear cubs: in an old saga a settler found a polar bear here with two young ones.
+sea|5|Skagafjörður|65.875|-19.5605|Skagafjörður|A wide fjord in the north, known for its horses. In the middle of it stands the rock Drangey.
+sea|4|Eyjafjörður|65.92|-18.20|Eyjafjörður|The longest fjord in the north, some 60 kilometres. On its floor stand chimneys of white stone, tens of metres high, built by hot springs under the sea.
+sea|5|Skjálfandi|66.0696|-17.5323|Skjálfandi|The bay of Húsavík. So many whales come to feed here in summer, blue whales too, that people sail out from the town to see them.
+sea|5|Öxarfjörður|66.25|-16.75|Öxarfjörður|Here the crack between America and Europe leaves Iceland and goes on under the sea, to the north.
+sea|6|Þistilfjörður|66.3229|-15.4635|Þistilfjörður|A wide, open bay between Melrakkaslétta and Langanes, in one of the emptiest corners of the country.
+sea|5|Ísafjarðardjúp|66.09|-22.85|Ísafjarðardjúp|The great fjord of the Westfjords, with many smaller ones on its south side.
+sea|6|Arnarfjörður|65.7564|-23.7284|Arnarfjörður|A deep fjord with steep, flat mountains. At its far end the waterfall Dynjandi comes down.
+sea|6|Jökulfirðir|66.288|-22.7544|Jökulfirðir|The glacier fjords, five in a row below Drangajökull. Nobody lives here all year any more.
+sea|6|Vopnafjörður|65.8053|-14.6499|Vopnafjörður|A fjord in the north-east with rivers full of salmon. An old story says that a dragon guards it.
+sea|6|Seyðisfjörður|65.302|-13.90|Seyðisfjörður|A long, narrow fjord. In 1906 the telegraph cable from Europe came ashore here, and Iceland could hear the news of the world on the same day. The ferry from Denmark arrives here. In December 2020 a mudslide, after days of rain, destroyed several houses.
+sea|6|Reyðarfjörður|65.0209|-14.05|Reyðarfjörður|The largest of the eastern fjords. A large aluminium smelter stands on its shore. It runs on the meltwater of Vatnajökull.
+sea|6|Hvalfjörður|64.3763|-21.663|Hvalfjörður|The whale fjord. In the Second World War the ships of the Arctic convoys gathered here before they left for Murmansk and Archangelsk. Since 1998 a road runs under it.
+sea|6|Berufjörður|64.7228|-14.3817|Berufjörður|A narrow fjord in the east, between steep mountains of old lava, laid down layer upon layer.
+river|4|Þjórsá|64.10|-20.10|Þjórsá|The longest river of Iceland, some 230 kilometres, from the ice cap Hofsjökull to the sea in the south. A large part of the country's electricity comes from it.
+river|4|Jökulsá á Fjöllum|65.45|-16.25|Jökulsá á Fjöllum|It starts under Vatnajökull and runs north, over Dettifoss. After the ice age gigantic floods came down this river, and they cut its canyon in days, not in thousands of years.
+river|6|Ölfusá|63.93|-21.05|Ölfusá|The river with the most water in Iceland, on average some 400 cubic metres a second. Much of it comes from the ice of Langjökull.
+river|6|Skjálfandafljót|65.60|-17.52|Skjálfandafljót|It comes from the edge of Vatnajökull and falls over Aldeyjarfoss and Goðafoss on its way to the north.
+river|5|Skaftá|63.85|-18.20|Skaftá|Every one or two years a lake under Vatnajökull runs empty into this river, and it floods its valley. In 1783 the lava of Laki filled its gorge.
+river|6|Skeiðará|63.93|-16.96|Skeiðará|In 2009 this river disappeared. The glacier had pulled back so far that the water found another way, to the west. The longest bridge of Iceland stood over dry sand after that.
+river|5|Lögurinn (Lagarfljót)|65.18|-14.65|Lagarfljót|A long, narrow lake, more than a hundred metres deep and grey with the dust of the glaciers. People have told about a great worm in it since 1345.
+river|4|Þingvallavatn|64.18|-21.15|Þingvallavatn|The largest natural lake of Iceland. America and Europe are moving apart here, and in the clear water of the crack called Silfra divers swim between them.
+river|4|Mývatn|65.60|-16.985|Mývatn|The lake of the midges. They come in clouds in summer, and thousands of ducks live on them.
+river|4|Jökulsárlón|64.055|-16.21|Jökulsárlón|This lake is younger than many people. Until the 1930s there was only ice here. The glacier pulled back, and the lake it left grows every year. It is now the deepest of Iceland, more than 250 metres, and full of icebergs.
+river|6|Þórisvatn|64.264|-18.8814|Þórisvatn|A lake in the highlands that was made larger to store water for the power stations. Together with that it is the largest lake of Iceland.
+river|6|Öskjuvatn|65.0315|-16.744|Öskjuvatn|This lake filled the hole that the eruption of Askja left in 1875. It is some 220 metres deep. Two German scientists disappeared on it in 1907 and were never found.
+river|6|Hálslón|64.90|-15.78|Kárahnjúkar Hydropower Plant|A lake made by people. The dam of Kárahnjúkar holds back the meltwater of Brúarjökull, for the electricity of one aluminium smelter. Iceland argued about it for years.
+river|6|Kleifarvatn|63.9263|-21.9789|Kleifarvatn|After the earthquakes of June 2000 this lake began to shrink: the water ran away through cracks in the bottom. It lost about a fifth of its surface.
+river|5|Dettifoss|65.8142|-16.3847|Dettifoss|44 metres high and a hundred metres wide. Only the falls of the Rhine compete with it for the most powerful waterfall of Europe. The water is grey, because it is melted glacier.
+river|5|Gullfoss|64.3277|-20.1213|Gullfoss|The golden falls. A hundred years ago people wanted to build a power station here. Sigríður, a farmer's daughter, fought it for years. The falls are still there.
+river|6|Goðafoss|65.6828|-17.55|Goðafoss|The falls of the gods. A story from the 19th century says that around the year 1000, when Iceland became Christian, the lawspeaker threw his statues of the old gods into it. The old books don't mention it.
+river|6|Dynjandi|65.7328|-23.1997|Dynjandi|The largest waterfall of the Westfjords: a hundred metres high, and wider at the bottom than at the top. The name means thundering.
+river|6|Skógafoss|63.5321|-19.5115|Skógafoss|Sixty metres straight down, over a cliff that once stood in the sea. The land rose, and the coast lies kilometres away now.
+river|6|Glymur|64.391|-21.253|Glymur|198 metres. It was the highest waterfall of Iceland until a glacier melted and showed a higher one, Morsárfoss.
+river|6|Morsárfoss|64.111|-16.90|Morsárfoss|The highest waterfall of Iceland, and nobody had ever seen it. It came out from behind the ice of the glacier Morsárjökull around 2007, when that grew thinner. In 2011 it was measured: well over 220 metres.
+island|3|Grímsey|66.5441|-18.0003|Grímsey|The only piece of Iceland on the Arctic Circle. The circle itself moves north, some 14 metres a year, and will leave the island around the middle of this century. A stone ball of eight tonnes marks the place and has to be rolled along.
+island|4|Kolbeinsey|67.1491|-18.6872|Kolbeinsey|A last piece of rock, some 75 kilometres north of Grímsey, and the northernmost land of Iceland. The waves are eating it. In 1616 it was 700 metres long. Now it is only just above the water.
+island|4|Vestmannaeyjar|63.40|-20.33|Vestmannaeyjar|The Westman Islands, some fifteen islands made by volcanoes. Several hundred thousand pairs of puffins nest here. In August children take the young ones that got lost in the town, and let them go at the sea.
+island|5|Heimaey|63.4303|-20.2745|Heimaey|In the night of 23 January 1973 the ground opened beside the town. The fishing boats were in the harbour, so nearly all 5,300 people got away that same night. Later they pumped sea water on the lava for months, and saved the harbour.
+island|4|Surtsey|63.3008|-20.6082|Surtsey|Born in November 1963. A cook on a fishing boat saw smoke on the sea, and it was a new island. Only scientists may go there, to see how life comes to bare rock.
+island|5|Eldey|63.7408|-22.9583|Eldey|On this rock the last two great auks that we know of were killed, in June 1844. The bird could not fly. Now one of the largest colonies of gannets lives here.
+island|6|Flatey|65.376|-22.915|Flatey, Breiðafjörður|The best known island of Breiðafjörður, without cars. The Flateyjarbók, a great book of sagas from the 14th century, was kept here.
+island|6|Drangey|65.944|-19.6945|Drangey|A rock with cliffs of some 180 metres on all sides. In the saga the outlaw Grettir the Strong lived on it for years, until his enemies got him with the help of a witch.
+island|6|Hrísey|65.9974|-18.3783|Hrísey|The second largest island of Iceland, in Eyjafjörður. No foxes live here, so the ptarmigans walk through the village.
+island|6|Papey|64.591|-14.167|Papey|The island of the monks. Old Icelandic books say that Irish hermits lived in this land before the Vikings came.
+island|6|Viðey|64.1604|-21.8422|Viðey|The island before Reykjavík. Every autumn, from John Lennon's birthday on, a tower of light shines into the sky here, made by Yoko Ono.
+land|3|Vestfirðir (Westfjords)|65.75|-22.60|Westfjords|The oldest land of Iceland, some 14 to 16 million years, cut to pieces by the glaciers of the ice ages. It hangs on the rest of the country by a neck of only a few kilometres.
+land|5|Hornstrandir|66.40|-22.55|Hornstrandir|The far north-west. The last people left around 1950. Now it belongs to the arctic foxes, and nobody may hunt them there.
+land|5|Látrabjarg|65.502|-24.53|Látrabjarg|Fourteen kilometres of cliffs, up to 440 metres high, the western end of Iceland. Millions of seabirds nest here: razorbills, guillemots and puffins.
+land|4|Snæfellsnes|64.90|-22.95|Snæfellsnes|The long arm of land between two bays, with the volcano Snæfellsjökull at its end.
+land|4|Reykjanes|63.90|-22.35|Reykjanes|Here the Mid-Atlantic Ridge comes out of the sea, and you can walk on it. After almost 800 quiet years the volcanoes of this peninsula woke up in 2021.
+land|5|Tröllaskagi|65.80|-18.90|Tröllaskagi|The peninsula of the trolls: mountains of more than a thousand metres between two fjords, with some 150 small glaciers in the shade of the valleys.
+land|5|Melrakkaslétta|66.40|-16.20||The plain of the arctic fox, flat and empty. Its tip lies only a few kilometres south of the Arctic Circle.
+land|5|Langanes|66.2906|-14.9953|Langanes|The long nose, a thin strip of land in the north-east. Drift ice from the Arctic used to come ashore here in cold years.
+land|5|Ódáðahraun|65.1528|-16.84||The largest lava desert of Iceland, some 4,400 square kilometres. The name means lava of the evil deeds: outlaws were said to hide in it.
+land|5|Sprengisandur|64.8121|-18.1425|Sprengisandur|The bare middle of the country, between Vatnajökull and Hofsjökull. Riders used to cross it as fast as they could, afraid of outlaws and ghosts. The first part of the name is about riding a horse until it can't go on.
+land|5|Skeiðarársandur|63.90|-17.25|Skeiðarársandur|A plain of black sand, washed out by the floods from under the ice. In November 1996 some 45,000 cubic metres a second came down here, for a few hours one of the largest rivers on Earth.
+land|6|Mýrdalssandur|63.53|-18.75|Mýrdalssandur|The black desert that Katla made. Every great eruption sends a flood over it.
+land|6|Landmannalaugar|63.9943|-19.0611|Landmannalaugar|Mountains in yellow, red and green, with a warm stream to bathe in, beside a wall of black lava.
+place|4|Þingvellir|64.256|-21.13|Þingvellir|From the year 930 people from the whole of Iceland came here every summer to make their laws, in the open air. The Althing is one of the oldest parliaments that still exist. It stands in the valley that sinks where America and Europe move apart.
+place|5|Geysir|64.3143|-20.3011|Geysir|All geysers in the world are named after this one. It rarely erupts now. Its neighbour Strokkur does it every few minutes.
+place|6|Ásbyrgi|66.005|-16.4978|Ásbyrgi|A canyon in the shape of a horseshoe, with walls of a hundred metres. The old story says that Odin's horse with eight legs put a foot down here. Science says: a gigantic flood from Vatnajökull.
+place|4|Akureyri|65.6835|-18.0878|Akureyri|The capital of the north, a hundred kilometres from the Arctic Circle.
+place|5|Ísafjörður|66.0747|-23.1349|Ísafjörður|The main town of the Westfjords, on a bank of gravel in the middle of the fjord. In winter the sun stays behind the mountains for about two months. When it comes back, in late January, people eat pancakes.
+place|5|Húsavík|66.0449|-17.3389|Húsavík|The town of the whales, on the bay Skjálfandi.
+place|6|Siglufjörður|66.1519|-18.9081|Siglufjörður|Once the herring capital of the Atlantic. In 1969 the herring did not come back: too much had been caught, and the sea in the north had become colder.
+place|6|Stykkishólmur|65.0753|-22.7297|Stykkishólmur|The oldest weather station of Iceland. The temperature has been measured here since 1845.
+place|5|Grindavík|63.8384|-22.4393|Grindavík|On 10 November 2023 all 3,700 people had to leave in one night, because magma was moving under the town. In January 2024 lava reached the first houses.
+place|6|Raufarhöfn|66.4542|-15.9511|Raufarhöfn|The most northern village on the mainland of Iceland. It is also the coldest. On the hill stands the Arctic Henge, a circle of stone gates for the midnight sun.
+place|5|Höfn|64.2538|-15.2121|Höfn|The harbour in the south-east, with four tongues of Vatnajökull in view.
+place|6|Egilsstaðir|65.2668|-14.3948|Egilsstaðir|The main town of the east, on the long lake Lögurinn.
+place|6|Vík|63.4186|-19.006|Vík í Mýrdal|The most southern village of Iceland, beside a black beach. When Katla erupts, people go to the church on the hill.
+place|6|Keflavík|64.0049|-22.5624|Keflavík|The town beside the great airport. The Americans built that in the Second World War.
+place|6|Selfoss|63.9331|-20.9971|Selfoss (town)|The largest town of the south, on the river Ölfusá.
+place|3|Reykjavík|64.147|-21.94|Reykjavík|The most northern capital of any country in the world. The name means bay of smoke, after the steam of the hot springs. Hot water from the ground heats nearly all its houses.

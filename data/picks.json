@@ -1,0 +1,23 @@
+{
+  "_how_to_add": "Add a paper with its DOI, or anything else with a title and url. Put it in the right section. The note is a short line on why it's worth reading.",
+  "sections": [
+    {
+      "title": "Key papers",
+      "items": [
+        { "doi": "10.1088/1748-9326/aade56", "note": "A clear overview of how Arctic sea ice is changing in every season." },
+        { "doi": "10.1029/2019GL086749", "note": "What the latest generation of climate models (CMIP6) says about Arctic sea ice." },
+        { "doi": "10.1088/1748-9326/aae3ec", "note": "Sixty years of thickness, volume and multiyear ice, from submarines to satellites." }
+      ]
+    },
+    {
+      "title": "Best of the forum",
+      "items": []
+    },
+    {
+      "title": "Good explainers",
+      "items": [
+        { "title": "All about sea ice", "source": "NSIDC", "url": "https://nsidc.org/learn/parts-cryosphere/sea-ice", "note": "The basics, from how sea ice forms to why it matters." }
+      ]
+    }
+  ]
+}

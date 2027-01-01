@@ -1,0 +1,20 @@
+# the Faroe Islands, the same columns as iceland.txt; read by iceland.py
+land|2|Faroe Islands|62.05|-6.90|Faroe Islands|Eighteen islands with steep green mountains and hardly a tree, halfway between Scotland and Iceland. Some 55,000 people live here. Warm water of the Atlantic flows past on its way to the Arctic, so the sea never freezes. The name probably means sheep islands.
+strait|4|Faroe Bank Channel|61.40|-8.40||The deepest gap in the wall under the sea between Greenland and Scotland, some 840 metres. Ice-cold water from the north pours through it into the deep Atlantic, all the time, about two million cubic metres a second. It is one of the engines of the great ocean circulation, and scientists from the Faroes have measured it since 1995.
+place|4|Tórshavn|62.0097|-6.7716|Tórshavn|Thor's harbour, one of the smallest capitals in the world. On the rocks of Tinganes, in the middle of the harbour, the Vikings held their parliament. The government still sits there, in red wooden houses with grass on the roof.
+island|5|Mykines|62.1034|-7.6042|Mykines, Faroe Islands|The island of the puffins, the most western of the Faroes. Thousands of them dig their holes in the grass above the cliffs. Only a handful of people live here all year.
+island|5|Suðuroy|61.5179|-6.8304|Suðuroy|The most southern island, and the only one with coal. People have dug it here for centuries.
+island|5|Eysturoy|62.2158|-6.8775|Eysturoy|Since December 2020 a tunnel under the sea joins this island to Tórshavn. In the middle, deep under the water, is a roundabout: the first one under a sea anywhere.
+island|6|Vágar|62.0946|-7.2600|Vágar|British soldiers built an airfield here in the Second World War. It is still the only airport of the Faroes.
+island|6|Kalsoy|62.3133|-6.7600|Kalsoy|A long, thin island with so many tunnels that people call it the recorder. In its old story a seal takes off her skin to dance as a woman, and a farmer hides it.
+island|6|Nólsoy|61.9806|-6.6478|Nólsoy|One of the largest colonies of storm petrels in the world: some 50,000 pairs. These birds are hardly larger than a sparrow, and they only come to land at night.
+island|6|Lítla Dímun|61.6315|-6.7075|Lítla Dímun|The smallest of the eighteen islands, and the only one where nobody lives. Only sheep and seabirds. The owners climb up along ropes.
+island|6|Stóra Dímun|61.6922|-6.7556|Stóra Dímun|One island, one farm. A few people live here, high above the sea, on ground that seabirds have made rich for thousands of years.
+mountain|5|Slættaratindur|62.2950|-7.0308|Slættaratindur|880 metres, the highest mountain of the Faroes. On a clear day you can see all the islands from the top.
+mountain|6|Enniberg|62.3922|-6.5659|Cape Enniberg|A cliff of some 750 metres, straight up from the sea, at the northern end of the islands. One of the highest sea cliffs in the world.
+mountain|6|Risin og Kellingin|62.3230|-7.1020|Risin og Kellingin|The giant and the witch, two rocks in the sea. The story says that they came from Iceland to pull the Faroes home. They worked too long, the sun came up, and they turned into stone.
+river|6|Sørvágsvatn|62.0499|-7.2361|Sørvágsvatn|The largest lake of the Faroes. From the right place it seems to hang high above the ocean, on the edge of a cliff. In truth it lies only some thirty metres above the sea.
+place|6|Gásadalur|62.1124|-7.4325|Gásadalur|Until 2004 you could only get to this village on foot over the mountain, or by boat. The postman walked it too. Then came a tunnel. Eleven people lived here in 2020, beside a waterfall that drops into the sea.
+place|6|Saksun|62.2482|-7.1724|Saksun|Once a good harbour, until a storm filled it with sand. Now the sea only comes in with the tide.
+place|6|Kirkjubøur|61.9561|-6.7936|Kirkjubøur|The farmhouse here is some 900 years old, one of the oldest wooden houses in which people still live. Beside it stand the walls of a cathedral from around 1300.
+place|6|Klaksvík|62.2266|-6.5890|Klaksvík|The second town of the Faroes, and the heart of its fishing.

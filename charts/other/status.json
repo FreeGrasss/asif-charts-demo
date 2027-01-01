@@ -1,0 +1,29 @@
+{
+ "snow": {
+  "snow_week": "2026 week 48",
+  "snow_month": "November 2026",
+  "month_value": 32.19,
+  "month_rank_low": 12,
+  "month_years": 60,
+  "month_avg": 35.05
+ },
+ "sst_world": {
+  "date": "2026-12-31",
+  "value": 21.14,
+  "anomaly": 0.9,
+  "rank_warm": 1,
+  "years": 46
+ },
+ "ao": {
+  "date": "2026-12-30",
+  "value": 0.35
+ },
+ "ao_forecast": {
+  "run": "2027-01-01",
+  "in_a_week": -0.08,
+  "end": -0.71,
+  "end_date": "2027-01-16",
+  "low": -3.45,
+  "high": 3.02
+ }
+}

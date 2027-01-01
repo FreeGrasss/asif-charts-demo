@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-30",
+ "value": 17.776,
+ "rank_low": 2,
+ "years": 47,
+ "arctic": 11.95,
+ "antarctic": 5.83,
+ "anomaly": -2.82,
+ "arctic_anomaly": -1.19,
+ "antarctic_anomaly": -1.62,
+ "last_min": {
+  "year": 2026,
+  "value": 16.73,
+  "rank_low": 7
+ },
+ "last_max": {
+  "year": 2026,
+  "value": 23.95,
+  "rank_low": 4
+ },
+ "area": {
+  "date": "2026-12-31",
+  "value": 14.525,
+  "rank_low": 1,
+  "years": 47
+ }
+}

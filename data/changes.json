@@ -1,0 +1,1936 @@
+[
+ {
+  "date": "2027-01-01",
+  "items": [
+   {
+    "what": "The daily report looks further back",
+    "note": "It says how many days the ice is behind the 2000s, the 1990s and the 1980s too, not only the 2010s.",
+    "more": "On 30 December the ice was as large as it usually was on 14 December in the 2010s: 16 days late. For the 2000s that is 21 days, for the 1990s 30 and for the 1980s 36 (NSIDC extent). It is the same sum for every decade: on which day did the average of those ten years have as much ice as there is now? In summer it works the other way round, and then it says how many days the melt is ahead.",
+    "page": "charts.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-31",
+  "items": [
+   {
+    "what": "An iceberg broke off, and you can watch it",
+    "note": "Iceberg C-41 came loose from the Shackleton Ice Shelf in East Antarctica between 24 and 26 December. The radar page has that place now.",
+    "more": "It is the end of the tongue of Scott Glacier, about 33 by 20 km. The crack behind it was already there a year ago. On the radar page you can lay the weeks before and after over each other, or play them as a film. A new picture comes in every few days, so you can follow the iceberg when it drifts away. The same place is on Our tiny blue dot, with the other radar pictures.",
+    "page": "radar.html"
+   },
+   {
+    "what": "The forecast flies to the place it talks about",
+    "note": "“Watch the forecast” on Our tiny blue dot has fewer words now, and more to see: one place at a time, with one large number.",
+    "more": "Under every number stands which weather model says what, and a storm has its road in all four models, each in a colour of its own. The ice gets more time. The temperature of the air, the wind and the water show why the sea freezes over in one place, and why it doesn’t in another, where the water is too warm. The camera goes close by, so you can see the new ice come in turquoise.",
+    "page": "earth.html?story=forecast"
+   },
+   {
+    "what": "The Arctic forecast starts with what really happened",
+    "note": "“Watch the forecast” is a weather forecast now: first the past day, as 58 airports and weather stations around the Arctic measured it, then the next three days, and the ice at the end.",
+    "more": "Everything about the coming days is said as “between this and that”. Those are the lowest and the highest of four weather models, laid side by side: from the United States, Europe, Canada and the United Kingdom. Day four and five are told in one sentence, as less sure. The names of the towns stand on the map with their numbers. And we check ourselves: from 2 January the forecast also says for how many places it was right. The same words stand on the weather page and on the front page.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The forecast in words looks five days ahead, not ten",
+    "note": "It is about the next three days now. Day four and five are only told when something stronger may come, and always as less sure.",
+    "more": "Nobody knows what the weather of the Arctic does in ten days, so we don’t pretend to any more. The lows, the highs, the wind and the snow are those of the next three to five days, and the text still says until which day the European and the American model agree.",
+    "page": "weather.html#words"
+   },
+   {
+    "what": "New story: The sea is turning sour",
+    "note": "Forty years of the acid in the sea, on Our tiny blue dot. The sea takes more than a quarter of our carbon dioxide, and that changes the water.",
+    "more": "A map for every year since 1985, from Copernicus Marine: the pH of the surface went from 8.11 to 8.04, and that is 16% more acid. You see where the water is most acid and why, what happens to shells, and how the growers of oysters in Oregon saved theirs. The map is also in the menu, under Sea, “Acid”. The Baltic and the Black Sea are left out, because the way it is counted is made for the ocean.",
+    "page": "earth.html?story=acid"
+   },
+   {
+    "what": "The ice forecast: new ice, sea by sea",
+    "note": "“Watch the forecast” on Our tiny blue dot goes round the Arctic now, to the seas that will gain or lose the most ice in the next five days.",
+    "more": "The measured ice stays white. New ice that we expect is turquoise, ice that will go is orange, and the yellow line is the edge on the last map. The forecast is our own. It learned from the ice and the weather of the years since 2021, and we tried it on 241 forecasts that it had never seen: after five days the amount of ice was about 80,000 km² off. If you say that nothing changes, you are 280,000 off. Every forecast is kept, so we can see how close it was. You can switch the new ice off under “On the map”.",
+    "page": "earth.html"
+   },
+   {
+    "what": "How warm and how salty the sea is, down to 5.5 kilometres",
+    "note": "The temperature of the sea has eight depths on Our tiny blue dot, and salt is a new map.",
+    "more": "Under Sea, “Temperature” and “Salt”, then choose how deep. Look at the Arctic at 400 metres: under the ice and the cold water lies warmer water from the Atlantic. At a kilometre deep you can see the salty water of the Mediterranean flow out past Gibraltar. The numbers come from NOAA’s ocean model, which is corrected every day with satellites, ships and the diving robots of Argo.",
+    "page": "earth.html?side=sea"
+   },
+   {
+    "what": "Zoom in on the buoys",
+    "note": "The film of the drifting buoys can be zoomed and dragged now. Click a buoy and a small card opens on the map with its numbers.",
+    "more": "Zoom with the buttons, two fingers, or the wheel after a click on the map (in full screen the wheel works straight away). Close by, the buoys get their names. The card shows temperature, air pressure, speed and place, and the whole way of that buoy lights up. “Details” goes to the list with everything we have about it, and “Back to the map” brings you back. The small map of one buoy in the list can be zoomed too.",
+    "page": "buoys.html#film"
+   },
+   {
+    "what": "The real picture from space",
+    "note": "Our tiny blue dot shows what NASA’s satellite really saw, every day of the past month, at both poles. Also in the polar night.",
+    "more": "It’s under Ice, “Real picture”. Where the sun is up you see the real colours: ice, open water, clouds. In the dark the satellite looks at the warmth. Cold is white and warm is dark, so the leads show as dark lines in the ice, even in the middle of winter. The pictures come straight from NASA, the same ones as in Worldview. Zoom in and they get sharper. Clouds are in the way in both, that’s why our other ice maps use instruments that look through them.",
+    "page": "earth.html#real"
+   },
+   {
+    "what": "A new story: the way out",
+    "note": "How much ice leaves the Arctic through Fram Strait, between Greenland and Svalbard? Our tiny blue dot shows it, and counts it for every winter since 2012.",
+    "more": "On an ordinary winter day about 2,900 km² goes out, more than the whole of Luxembourg. From October to April it becomes about 600,000 km². No institute gives this number every winter, so it is our own count: from the ice that we saw move from day to day, and from the radar of Sentinel-1 on the days that it looked. We laid it beside the radar count of Norwegian researchers for 2012 to 2014: the months go up and down together, and ours is 8% lower. One winter can be 12% off.",
+    "page": "earth.html?story=out"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-30",
+  "items": [
+   {
+    "what": "All energy, not only electricity",
+    "note": "The energy map on the globe has two buttons now: the electricity a country makes, or everything it uses, with heating, cars, planes and factories.",
+    "more": "It makes a big difference. In 2024, 59% of the world’s electricity came from coal, gas and oil, but 81% of all its energy. Norway makes almost all its electricity without them, and still gets 28% of all its energy from oil, gas and coal. The numbers are from the Energy Institute, for about 80 countries, by way of Our World in Data. Water, wind, sun and nuclear are counted there as the fuel it would take to do the same.",
+    "page": "earth.html?side=climate"
+   },
+   {
+    "what": "The Earth twenty times sharper",
+    "note": "Zoom in on Our tiny blue dot: fjords, glaciers, lakes and mountains, down to 460 metres a dot, with the real coast on every map.",
+    "more": "This is how we made it. The land comes from NASA’s Blue Marble, put together from satellite pictures, and the heights from NOAA. We laid light and shadow on every mountain ourselves. The whole Earth has 3.7 billion dots that way, so eight computers of GitHub, which lends them to open projects for free, each made one piece, in about twenty minutes. The result is cut in some 6,000 small squares, in four steps from coarse to fine. Your browser only fetches the squares you look at, so it stays fast. The weather and the sea follow the real coast now too.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Our tiny blue dot in the menu, once",
+    "note": "It is a button of its own now, and no longer in three folders.",
+    "more": "On a phone the menu stays two rows, so there “News & research” is just “News”.",
+    "page": "earth.html"
+   },
+   {
+    "what": "False ice along warm coasts is gone",
+    "note": "On the globe, the coasts of Denmark, Iceland and the Baltic no longer have ice that isn’t there.",
+    "more": "A dot of the satellite map is three kilometres wide. Along a coast there is land in it, and that looks a little like ice. Where NOAA measures water warmer than 3 °C we take that ice away, as the institutes do in their own numbers. It was half a percent of all the ice on the map. The charts did not change.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Where electricity comes from",
+    "note": "A new map on the globe, under Climate: every country in the colour of its largest source, and a click opens its whole mix since 2000.",
+    "more": "The map before it only showed the sun and the wind, so Norway, with its water power, and France, with its nuclear power, looked as if they did nothing. Now you can choose: the largest source, all clean power together, or water, wind, sun, nuclear, and coal, gas and oil one by one. The numbers are from Ember, by way of Our World in Data. It is about the electricity that a country makes itself.",
+    "page": "earth.html?side=climate"
+   },
+   {
+    "what": "Maps without a time stand still",
+    "note": "The dial of the IPCC, the sea floor and the map of the rising sea no longer play by themselves on the globe.",
+    "more": "They have no days or years to show, so there was nothing to watch. The dial opens at the warming of today, and you can still pull the slider to turn it up. The sea floor opens with all its water. Two years side by side have no play button any more either.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe in three folders of the menu",
+    "note": "\"Our tiny blue dot\" stands on top of Sea ice, Weather and Climate now, and each one opens on its own side.",
+    "more": "It was only under Climate, and people who looked for the ice could not find it. It is one and the same globe: from any side you can go to the others in its menu. The Map of the Arctic is first again under More.",
+    "page": "earth.html"
+   },
+   {
+    "what": "A better GIF, and a video",
+    "note": "On the globe, the small arrow on the bar now makes a calm GIF for the forum, and a large video of any map.",
+    "more": "A GIF of a long period was a mess: the wind jumped from day to day, and two maps of the ice lay half over each other. Now it shows one picture a day, without the wind, so you can watch the ice grow or melt. The video is new: 30 pictures a second, large, with the wind, exactly as the map plays. Your own browser makes both, nothing is sent anywhere.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Why the ice looks different on some days",
+    "note": "Between 19 October and 17 November 2026 the moving ice on the globe comes from another map: the one we use has a gap there.",
+    "more": "The ice that moves on the globe is made from the maps of the Alfred Wegener Institute (AWI), with the leads in it. For almost a month in autumn, and for 8 December, there are no maps of AWI. On those days we show the map of the University of Bremen. It is measured by the same satellite, but made in another way: it is smoother and hardly shows the leads. How the ice moved can't be measured on it, so for those days the wind says it. The map itself tells you when you look at such a day. When AWI fills the gap, their maps take the place by themselves.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Watch the forecast",
+    "note": "The globe now tells the Arctic forecast as a story, new after every run of the weather model: a short one, and one in detail.",
+    "more": "Two days back and five days ahead: the storms, the ice that moves with the wind, the cold, the sea and the snow. The words are made from the numbers of the day, with fixed sentences. The ice after the last measured day is our own estimate from the wind of the forecast, with the last measured leads in it. The first days of a forecast are good, the last ones much less.",
+    "page": "weather.html#weather-head"
+   },
+   {
+    "what": "The ice of Greenland, from top to ground",
+    "note": "Put your mouse on Greenland on the Map of the Arctic, and it says how high the ice is, how thick, and where the ground lies.",
+    "more": "The map only gave a height, and that was the top of the ice. A forum member asked whether it was the ground under it. Now you see both. In the middle of the island the ground lies below the level of the sea. The numbers come from NOAA's ETOPO 2022, a fixed map: it does not change from day to day. Between the lines that planes flew with their radar the ground is an estimate.",
+    "page": "map.html"
+   },
+   {
+    "what": "See the ice move",
+    "note": "On the globe, under Ice, the ice of the Arctic now moves the way it really does, with its openings, two days back and almost a week ahead.",
+    "more": "The maps come from the Alfred Wegener Institute (AWI), 3 km a point. We measure ourselves how far the ice went, by looking for the same pattern a day later, and we laid that beside the drifting buoys. In the days to come the wind of the forecast carries the ice on. Mind you: the openings (leads) in the forecast are the last ones that were measured, moved along. New ones are not in it. Zoom in on Fram Strait, next to Greenland, to see it best.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The wind on or off",
+    "note": "A small button on the bar of the globe switches the wind lines off, to look at the ice in peace.",
+    "more": "It works on every map with moving lines, also the currents. The globe remembers what you chose.",
+    "page": "earth.html"
+   },
+   {
+    "what": "See the photo behind the title",
+    "note": "Click the name of the photo, at the bottom right of the title, and it opens large.",
+    "more": "Every page has its own photo behind the title, all of them by NASA. The menu and the title used to stand in front of it.",
+    "page": "glaciers.html"
+   },
+   {
+    "what": "The small menu stays small",
+    "note": "In full screen, a menu that slides away by itself comes back the way you left it.",
+    "more": "It always came back large, also when you had made it small. This only matters when you switched on that the menu slides away by itself. A click on the bar opens it.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Stories moved in the menu",
+    "note": "You find all stories under More, at the top of the list.",
+    "more": "The menu is shorter that way. The stories are also on the front page and in the menu of the globe.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The Atlantic comes in, told anew",
+    "note": "The story of the Barents Sea now shows the river in the sea, and the place where it splits in two.",
+    "more": "The sea of one day is all whirls, so the road of the Atlantic water is drawn along the strongest water of the whole year in the model. You also see the usual edge of the ice in March, in the 1980s and in the last ten years, and the road that the warm water takes in the deep, all around the Arctic Ocean.",
+    "page": "earth.html?story=barents"
+   },
+   {
+    "what": "A story you have seen leaves the globe",
+    "note": "The points of the stories stand still now, and only stories that you haven't seen have one.",
+    "more": "Prefer to see them all, or none? In the menu of the globe, under On the map. All stories stay in the menu under Stories. The title of a story is larger too, and a click copies it.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Maps that show something at once",
+    "note": "Power from sun and wind, the ozone layer and the heat for the corals open on the newest year.",
+    "more": "They used to begin in their first year, when there was hardly anything to see. The globe also turns to the right place: Antarctica for the ozone layer, the warm seas for the corals. Play starts at the first year.",
+    "page": "earth.html"
+   },
+   {
+    "what": "See the charts of a sea large",
+    "note": "Click one of the two charts under Where does one sea end?, and it opens large.",
+    "more": "The line of the 1980s in the first chart is smoother too: the satellite of those years measured every other day, and that gave it teeth.",
+    "page": "regional.html#masks"
+   },
+   {
+    "what": "The daily report says the lowest what",
+    "note": "It now says whether it is about the extent or the area of the sea ice.",
+    "more": "The report said \"The lowest until now was 2024\", and not everyone knows that this is about the sea ice extent. The numbers are the same as before.",
+    "page": "charts.html"
+   },
+   {
+    "what": "A new story: the road over the top",
+    "note": "Two ships sail from Shanghai to Europe: one through the Suez Canal, one along the coast of Siberia.",
+    "more": "On which days was that northern road free of ice this year, and since when? We looked at the ice of every summer since 1979: before 2000 the road was open in only four of them, since 2005 in every one. The line on the map is worked out from the ice of that day and the depth of the sea. You also see who sails there, who doesn't want to, and why it is so different on the other side, past Canada.",
+    "page": "earth.html?story=route"
+   },
+   {
+    "what": "The land that came out of the water",
+    "note": "In the story of the Bering Strait the sea goes down by 130 metres, as in the last ice age, and Asia and America become one land.",
+    "more": "The floor of the sea is measured (NOAA ETOPO 2022), so you see where people and mammoths could walk. And on a larger screen the charts in all the stories now stand beside the text, so that more of the Earth is seen.",
+    "page": "earth.html?story=bering"
+   },
+   {
+    "what": "Drawings for what a map can't show",
+    "note": "A seal that dives under the ice of Antarctica, two satellites that weigh Greenland, and the tower of Antwerp in the Bering Strait.",
+    "more": "Some things happen under the water, high above the Earth, or too slowly to see. Five stories now have a drawing for that: also the pull of the ice on the sea, and the warm and the cold river of the Atlantic with the instruments that measure it. Every drawing says that it is one, and the numbers in it come from the researchers named under the sentence.",
+    "page": "stories.html"
+   },
+   {
+    "what": "More room for the globe on a phone",
+    "note": "The words above the map are smaller, and in a story the place it talks about stands in the free part of the picture.",
+    "more": "On a small screen the title of the map covered a quarter of the picture, and the top of Greenland or the kelp forest of San Diego lay under it. We looked at every sentence of all the stories on a phone, and moved the camera where that was needed.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Your turn: the stories wait for you now",
+    "note": "In fifteen stories the film stops for a moment, and you turn the Earth, pull a slider or look for something yourself.",
+    "more": "How warm was the year you were born, in your own town? In which winter did the ice stay away? Where did the sea go down instead of up? The story waits until you click Go on. If you don't touch anything, it goes on by itself. The films that you can download are complete without it.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The land under the sea, made anew",
+    "note": "A dive to the floor of the sea, in 3D: Hawaii, the Mariana Trench, Iceland, and the Arctic without its ice.",
+    "more": "Every height is measured (NOAA ETOPO 2022, and GEBCO 2020 for the Mariana Trench). Only the heights are drawn larger, and the story says how much. You can turn every piece, and point at the ground to see how deep it lies. At the end fifteen glowing points wait for you, all around the Earth.",
+    "page": "earth.html?story=bed"
+   },
+   {
+    "what": "Point at the map, and it says the number",
+    "note": "That works on the maps of the climate too now.",
+    "more": "For example how much of its electricity your country gets from the sun and the wind, how much warmer your region gets when the whole Earth is two degrees warmer, or how fast the sea rises where you live.",
+    "page": "earth.html"
+   },
+   {
+    "what": "A new story: the whirlpool that never goes away",
+    "note": "West of the Lofoten islands of Norway the sea has been turning since at least the 1970s.",
+    "more": "Satellites measure how high the water stands. We laid the days on top of each other until only one spot was left, and did that for every year since 1993: it is always there. Then we look at it from the side, a bowl of warm water almost a kilometre deep, and you see how it swallowed another whirl in April 2023.",
+    "page": "earth.html?story=whirl"
+   },
+   {
+    "what": "A story plays like a film now",
+    "note": "One click stops it or lets it go on; a double click is full screen, and it plays on.",
+    "more": "Until now a double click made the picture large but stopped the story, and only the small play button could start it again. Drag the globe to look around: the story waits, and one click brings you back. The title of the story now stands above the text.",
+    "page": "stories.html"
+   },
+   {
+    "what": "No more long lines across the maps",
+    "note": "For a few hours lines shot across the globe and the Map of the Arctic when you moved them. That was a mistake of ours.",
+    "more": "The lines of the wind and the water are drawn by the graphics card since 29 December. Lines that were born while the map moved had no beginning, so their first piece ran from where another line had been. Now there is a test that moves the map before anything goes live.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The Map of the Arctic is lighter for your computer",
+    "note": "The currents ran slow on an older computer. They keep their speed now.",
+    "more": "Two things made it heavy. The whole sea with its colours was painted again for every step of the moving lines; now the graphics card does that work. And the rings that beat round the story points made the browser paint all the names again, sixty times a second. The map looks the same as before.",
+    "page": "map.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-29",
+  "items": [
+   {
+    "what": "The ice today is higher on the front page",
+    "note": "The numbers of the five institutes now stand right under Today at a glance; the stories come after the maps.",
+    "more": "Every new part of the front page pushed the ice a little further down, and on a site about ice it should be the first thing you see.",
+    "page": "index.html#ice-today"
+   },
+   {
+    "what": "The globe is much faster, also on an older computer",
+    "note": "About twice as fast, and with the icebergs on more than ten times.",
+    "more": "All 1,500 icebergs were drawn line by line in every picture, and the wind slowed down with them. Now each one is a stamp, and the Earth under the moving lines is painted once for every two pictures. A computer that still can't keep up gets fewer lines and a slightly softer map by itself; the wind keeps its speed. Nothing is gone from the map. We measured it on an older computer without a separate graphics card.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe has a new menu",
+    "note": "Four sides on top (Ice, Weather, Sea, Climate), the maps of one of them, and four quiet lines for the rest.",
+    "more": "The old menu had sixteen headings and was three times as long as the globe. Now it is never longer than the globe: \"On the map\", \"Stories\", \"Fly to\" and \"Settings\" each open a page of their own, and the arrow brings you back. \"Nothing\", \"Calm\" and \"Lots\" change everything on the map in one click. The days moved to the bar under the globe, beside the slider: there you also look back, up to three months. After a story you come back to the map you had.",
+    "page": "earth.html"
+   },
+   {
+    "what": "A story card that you close stays closed",
+    "note": "When you closed a card on the globe, the next one popped up at once.",
+    "more": "One click on the cross is enough now, also for your next visit. The glowing points and the names in bold still open when you click them. Do you want the cards back? In the menu, under \"On the map\", switch on \"Pop-up cards\".",
+    "page": "earth.html"
+   },
+   {
+    "what": "The short report puts \"No data\" at the bottom",
+    "note": "An institute without a new day now stands under the numbers of the others, not between them.",
+    "more": "On days when NSIDC is late, its line stood in the middle of the list and was easy to miss.",
+    "page": "index.html"
+   },
+   {
+    "what": "One globe for the ice and the weather",
+    "note": "The weather page now shows the same globe as \"Our tiny blue dot\", and the menu takes you from one side to the other.",
+    "more": "The weather opens on the weather, the globe on the ice, and one click takes you to the other side. New: the real ice lies under every weather map as a white veil, measured every day by the University of Bremen, so you see where the storm meets the ice. In the menu, under \"On the map\", you can switch it off or take the pink line of the ice edge. Old links to the weather map keep working.",
+    "page": "weather.html"
+   },
+   {
+    "what": "A map that falls asleep says so",
+    "note": "When many maps are open at once, a browser stops drawing the oldest ones; that looked like a crash.",
+    "more": "The globe and the film of El Niño now tell you what happened and give you a button to start again. Closing tabs with maps that you don't use helps too.",
+    "page": "earth.html"
+   },
+   {
+    "what": "One way to move the globe and the weather map",
+    "note": "Drag to move, hold the right mouse button to turn, and the compass puts it back.",
+    "more": "There were five ways to choose from, and that was four too many. What stays is our own: you push the map around and it never turns by itself. The right mouse button, or Shift with the left one, turns it like a steering wheel; on a phone you turn two fingers. A click on the compass puts Greenland down again in the Arctic and north up elsewhere.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The Lofoten Basin Eddy has a name on the map",
+    "note": "The big whirlpool west of Norway is real: it never goes away, and it reaches deeper than a kilometre.",
+    "more": "A visitor saw it on the Map of the Arctic, from the surface down to 1000 metres, and asked what it was. It was first seen in the 1970s; ships, gliders and floats have followed it since. Click its name for the story.",
+    "page": "map.html"
+   },
+   {
+    "what": "Eight stories on the Map of the Arctic",
+    "note": "Glowing points show where the stories of the globe happen; click one and the globe tells it.",
+    "more": "From the Bering Strait to the land under the North Sea. The names in bold keep their own short stories. Don't want the points? Switch off Stories under \"Choose yourself\".",
+    "page": "map.html"
+   },
+   {
+    "what": "The globe shows you around, and it opens calm",
+    "note": "A tour of two and a half minutes, and one click for more or less on the map.",
+    "more": "Press \"Show me around\" and the globe flies along everything it can do: the names, the radar, two years side by side, the icebergs, the weather, the sea, the warming and the stories. \"On the map\" in the menu has ready choices, from Nothing to Lots, and the single ones under them. From far away you see only the next story that you haven't seen; come closer and the others appear. The Map of the Arctic has the same kind of choices now, and opens as it always did.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Moving lines don't stay in a knot any more",
+    "note": "After zooming in and out again, the lines of the small piece stayed together in the middle of the map.",
+    "more": "On the Map of the Arctic this made a white spot that took seconds to go away. The lines are now shared out again over the whole picture as soon as you zoom out. The globe and the weather map had the same mistake, only shorter, and are repaired too.",
+    "page": "map.html"
+   },
+   {
+    "what": "More than 220 new names and stories",
+    "note": "Iceland, the Faroe Islands, Svalbard, Lapland, the Russian islands, Alaska and Labrador, on the Map of the Arctic and on the globe: glaciers, volcanoes, fjords, waterfalls, islands and towns, each with a story.",
+    "more": "Zoom in and click a name. You can read about the glacier that was declared dead, the island that was born in 1963, the waterfall that nobody had seen until the ice melted, and the stone ball that has to follow the Arctic Circle. The places come from GeoNames, and we laid them beside the coordinates of Wikipedia.",
+    "page": "map.html"
+   },
+   {
+    "what": "Weather stations: the normal of the month is in the table",
+    "note": "Beside the average of this month you now see the normal for the same days, and how many days are in it.",
+    "more": "A reader on the forum saw -31.8 for Yakutsk with a difference of +6.1 and found it hard to follow. The numbers were right: the open files have only 8 days of this December for Yakutsk, from 21 December, and those were mild, while -37.9 is normal for them. The table did not say so. Now it does.",
+    "page": "weather.html#stations"
+   },
+   {
+    "what": "Icebergs on the globe",
+    "note": "Tick \"Icebergs, last week\" beside the globe to see where radar satellites found icebergs, and how long they are.",
+    "more": "The Danish Meteorological Institute lets a computer look for icebergs on radar pictures, in the open water outside the sea ice. Most of them lie off West Greenland, where the great glaciers let them go. We show each one from the newest picture of its place, and leave out the seas where icebergs never come: the largest \"iceberg\" near Norway turned out to be an oil platform. A few of the others may still be ships or thick floes, so this is not a map for sailing.",
+    "page": "earth.html#ice/-52,69,5/72/air-ice-bergs"
+   },
+   {
+    "what": "The ice on the globe drifts a little slower",
+    "note": "We laid it beside the drift that radar satellites measure. It was about 17% too fast, now it has the right speed.",
+    "more": "Between the measured days, and in the forecast, the ice on the globe moves with the drift of the US Navy's model. That model lets the ice go too fast, so we slow it down: until now by 30%, from today by 40%. On 11 days of December, in 46,000 places, the ice then goes as fast on average as radar satellites measured: 7 kilometres a day. We tried two European models as well, and they did not do it better.",
+    "page": "earth.html#flow/-45,85,1.8"
+   },
+   {
+    "what": "European ice thickness for Antarctica",
+    "note": "The European ice thickness on the globe now covers the south too, with a forecast for about a week.",
+    "more": "In the Arctic it is the ice model neXtSIM. Around Antarctica it is the model of Mercator Ocean, which covers all the oceans of the world. Both are models, not measurements.",
+    "page": "earth.html#euro/0,-88,1.1"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-28",
+  "items": [
+   {
+    "what": "The globe has a second ice model: Europe's neXtSIM",
+    "note": "Under Ice you can now choose between the thickness of the US Navy's model and that of the European one.",
+    "more": "Both look about a week ahead, and both are models, not measurements. They don't agree: on 27 December the ice north of 80° N was 1.65 metres thick on average in the European model and 1.03 in the Navy's. The satellites measured 1.69 in the week before. In winter the European model is fed with that same satellite thickness, so it should come close; in summer it has to do without.",
+    "page": "earth.html"
+   },
+   {
+    "what": "A new story: The sea in two thousand years",
+    "note": "The IPCC also looked far ahead. See what 3, 6 and 20 metres mean for four low coasts.",
+    "more": "At 1.5 °C of warming the sea rises 2 to 3 metres in the next 2,000 years, at 2 °C 2 to 6, and at 5 °C 19 to 22 metres (IPCC, low confidence). The maps show land that is joined to the sea and lies lower than that. Dikes are left out, because they are too narrow for this map: so it shows what they would have to hold back.",
+    "page": "stories.html"
+   },
+   {
+    "what": "A new story: The robots that dive",
+    "note": "Every robot of Argo on the globe, how they dive, and what they measured under El Niño.",
+    "more": "About 4,400 robots drift through the oceans. On the equator, just west of the Galápagos, they found water of 27.8 °C at 100 metres in November 2026; normal is 15.4 °C. That is our own average of 56 dives, and it fits what the scientists of Argo say.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The stories say where you can read more",
+    "note": "At the end of some stories there is a link to the people who wrote about it first.",
+    "more": "It says: Read the story online. It stands at the end of the stories about the robots, the kelp forest and the corals. The sources of every number stay under the sentences, as before.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The temperature of the North Atlantic is up to date",
+    "note": "The chart was two weeks behind; now it goes on to yesterday or the day before.",
+    "more": "The source keeps the newest two weeks apart, as preliminary values that can still change a little. Our script skipped them for the North Atlantic, but not for the whole ocean. The numbers that were shown were right, only old. Found while going through all pages.",
+    "page": "world.html"
+   },
+   {
+    "what": "The map of the ice drift is much clearer",
+    "note": "The colour of the ice shows how fast it moves, and small arrows show which way.",
+    "more": "Before this the arrows were large and lay on top of each other, and the ice itself was missing under them, because OSI SAF brings out the ice a day later than the drift. Now the map takes the newest ice there is. Ice without a measurement of the drift is grey.",
+    "page": "maps.html"
+   },
+   {
+    "what": "The short daily report always says in which seas the ice grew",
+    "note": "Those lines were missing when the report was made right after new data came out.",
+    "more": "The numbers per sea were only fetched a few hours later, with the big update. Now they are fetched before the report is written. If a sea is still a day behind, the report says up to which day it goes.",
+    "page": "charts.html"
+   },
+   {
+    "what": "A new story from the news: The forest under the sea",
+    "note": "The kelp forest of San Diego from space, a picture of every year since 1986 and the clear days of 2026.",
+    "more": "We looked for the kelp in several hundred Landsat pictures and painted it yellow. It was gone in 1998, large again in 2001, and after 2015 it never became large again. Since the end of August 2026 we see nothing at the surface any more. The size is our own count: kelp that stays under water is not seen from space.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The menu comes along",
+    "note": "Scroll up a little on any page, and the menu slides in at the top.",
+    "more": "You no longer have to go all the way back up on a long page. When you scroll down it disappears again, so it is never in the way.",
+    "page": "index.html"
+   },
+   {
+    "what": "The globe: two radar pictures side by side",
+    "note": "Fly to a glacier or the edge of the ice, and pull the line between two dates.",
+    "more": "In the menu of the globe, under the places to fly to, for instance Petermann Glacier. The line begins with the oldest and the newest picture that we have; the arrows beside a date take the one before or after. The pictures are those of the European Sentinel-1 satellites.",
+    "page": "earth.html"
+   },
+   {
+    "what": "A new story: The summer of 2012",
+    "note": "The summer with the least ice, from June to September, with NASA's pictures of the great storm of August.",
+    "more": "The ice of every third day, from the maps of NSIDC, with 2007 and the normal beside it. On 16 September there were 3.34 million km² left. The storm moves hour by hour, with the real wind and air pressure of those days (Copernicus, ERA5). And the question that everybody asked: was it the storm? For about 5%, scientists found. The ice had already become thin.",
+    "page": "stories.html"
+   },
+   {
+    "what": "Four more stories: the sun, the ozone hole, the corals, and the sea that isn't flat",
+    "note": "Each of them two minutes, with new maps on the globe.",
+    "more": "Is it the sun? The satellites say no. The ozone hole shows what happens when the whole world agrees. The corals have had more and more heat since 1986. And the sea rises faster in one place than in another. Three of the maps are in the menu of the globe: the ozone hole and the rise of the sea under Climate, the heat for the corals under Sea.",
+    "page": "stories.html"
+   },
+   {
+    "what": "A story about something that works: Power from the sky",
+    "note": "How much electricity comes from the sun and the wind, in every country, every year since 2000.",
+    "more": "From 0.2% of the world's electricity to 17.3%. The story also tells what the sun and the wind can't do yet, and what else helps the most, in the words of the IPCC. The map itself is in the menu of the globe under Climate. The numbers are those of Ember, by way of Our World in Data.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The globe: the floor of the sea",
+    "note": "Under Sea in the menu, Sea floor. Move the slider and the water goes down, from today to 6,000 metres lower.",
+    "more": "At 130 metres you see the land of the last ice age, at 2,500 metres the mountains in the middle of the oceans. The depths are those of NOAA (ETOPO 2022). Point at a place to read how deep it is. Much of the floor was never measured from a ship and comes from satellites, so it is less sharp there.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Two new stories: The land under the sea, and The corner that stayed",
+    "note": "What you see when the water goes away, and the Aral Sea every summer since 2000.",
+    "more": "For the Aral Sea we measured the water on NASA's own pictures. The northern part grew by almost a fifth after the dam of 2005, but lost most of that again in the dry years since 2019. The larger numbers that you may read elsewhere come from the government of Kazakhstan.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The globe: the world with and without us, side by side",
+    "note": "Open that map from the menu and it shows two Earths with a line between them. Pull the line to see one or the other.",
+    "more": "Before, it began as a film, and it was not clear what you were looking at. Now it stands still at 2010 to 2019, with a name on each side.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe: the wind keeps blowing when you come close",
+    "note": "The moving lines disappeared when you zoomed in far, for example on Antarctica. Now they stay.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Every page has its own photo behind the title",
+    "note": "Melt ponds, glaciers, northern lights, the eye of a hurricane: real photos of NASA, with the place, the date and who took it.",
+    "more": "They were taken by scientists on the ice, from research planes and from the space station. They are NASA's own and free to use. Only a dark layer lies over them, so that you can read the words. The front page keeps the wind of today."
+   },
+   {
+    "what": "The globe: come close, and the stories pop up",
+    "note": "Zoom in on Panama, Greenland or the Barents Sea and the story of that place appears. In the Arctic more than 1,000 names come up as you zoom in, and a click tells you about them.",
+    "more": "The names and their stories are those of our Map of the Arctic, which stays as it is. Choose Currents under Sea and the names of the currents appear too. Every story also stands in the menu of the globe now. The small round button on the bar switches the stories off, and \"Names of the Arctic\" in the menu switches the names off.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe has a name and a picture: Our tiny blue dot",
+    "note": "With Earthrise behind the title, the photo that Apollo 8 brought home.",
+    "more": "Bill Anders took it on 24 December 1968, on the way round the Moon. It is the real picture of NASA, only a little darker behind the words. The address of the globe stays the same.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The world without us: how do they know that it is people?",
+    "note": "Twelve climate models calculate the same Earth twice, from 1850: once with everything, and once with only the sun and the volcanoes. The globe shows both, with a line between them.",
+    "more": "For 2010 to 2019 the models say 1.06 degrees warmer with people, and 0.07 without. The thermometers say 1.06. The story also looks at the other suspects, the sun and the volcanoes, and it says how far the models differ from each other. In the menu under Climate you can move the line and the years yourself.",
+    "page": "earth.html?story=without"
+   },
+   {
+    "what": "The dial: the report of the IPCC on the globe",
+    "note": "A map without a date, but with a temperature: how much warmer every place gets when the whole Earth is 1.5, 2 or 3 degrees warmer. With a story that explains it.",
+    "more": "The numbers come from the atlas that the IPCC published with its report: 58 regions and 34 climate models. You can turn it yourself in tenths of a degree, in the menu under Climate. The story also says where we are now (almost 1.4 degrees), where the policies of today lead (about 2.8), and that the dial can turn back as well.",
+    "page": "earth.html?story=dial"
+   },
+   {
+    "what": "A link to a story starts it at once",
+    "note": "On a small phone the story only started after you scrolled down to the globe.",
+    "more": "The globe waits until it is in view, to save your battery and your data. With a link to a story that made no sense: the visitor saw the top of the page, and nothing happened. Now the globe comes into view by itself and the story begins.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The globe: the charts of a weather station open again",
+    "note": "The button \"Charts, forecast and records\" on the card of a station did nothing on the globe.",
+    "more": "It pointed at a part of the page that only the weather page has. Now it opens the weather page in a new tab, with the charts of that station already open.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Four new stories: the Fram, Larsen B, Antarctica and the place that stayed cold",
+    "note": "A ship that let itself freeze in, an ice shelf that broke in five weeks, the sea ice around Antarctica that suddenly turned, and a piece of the Atlantic that doesn't warm up.",
+    "more": "The Fram and the Polarstern drift over the globe along their real roads, 126 years apart. Larsen B is told with real pictures of NASA's satellites, from 2002 and from twenty years later. The sea ice around Antarctica had its four smallest winters since 2023. In the Atlantic south of Greenland the last ten years were not warmer than the years 1880 to 1909, while the whole Earth warmed. The stories say what scientists know, and what they still argue about.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The stories on the globe can be hidden",
+    "note": "A small button on the bar at the bottom takes the glowing points away, and brings them back.",
+    "more": "Your browser remembers what you chose. The stories stay in the row above the globe. Only the first story that you have not seen yet carries its name on the globe; the others show it when you point at them.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Links show a picture",
+    "note": "When you share a page on Twitter, Facebook or WhatsApp, people see a picture and a title now.",
+    "more": "Every story has its own short link with its own picture, for example asif-charts.github.io/story/methane. A small button in the story copies that link for you.",
+    "page": "stories.html"
+   },
+   {
+    "what": "A download button on the globe",
+    "note": "A small arrow on the bar at the bottom: take what you see as a picture, a GIF or a link.",
+    "more": "The picture is 1600 pixels wide or more, with the date, the scale and the source in it. The GIF plays the period that you chose, and is light enough for a post on the forum. The link opens the globe at the same place with the same map.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Two new stories: the Bering Strait and the Barents Sea",
+    "note": "The two places where warm water comes into the Arctic, with the ice of every March since 1979.",
+    "more": "In the Bering Sea the winter ice almost stayed away in 2018, and then came back. In the Barents Sea it goes down: the last ten Marches had 35% less ice than the first ten. The numbers are NSIDC's own per sea, and every sentence has its source. The page about Atlantification starts with that story now.",
+    "page": "stories.html"
+   },
+   {
+    "what": "We look for a voice",
+    "note": "The films of the stories have no voice yet. Who reads well?",
+    "more": "Pick a story and read a few sentences of it. How it works is on the page Help out & requests.",
+    "page": "contribute.html#voice"
+   },
+   {
+    "what": "The short report for the forum",
+    "note": "All extents stand together now, and then the areas.",
+    "more": "The small text on the page with the daily numbers, ready to copy: JAXA, NSIDC and OSI SAF extent under each other, and below that the area of NSIDC and OSI SAF. That makes it easier to compare.",
+    "page": "charts.html"
+   },
+   {
+    "what": "A new story: Greenland",
+    "note": "The globe tells how much ice Greenland lost since 2002, and how you weigh an island.",
+    "more": "The maps are those of NASA's satellites GRACE and GRACE-FO, one for every year. The numbers are the same as on the page about glaciers. The blocks on the map are not a mistake: they are the smallest pieces that these satellites can tell apart.",
+    "page": "earth.html?story=greenland"
+   },
+   {
+    "what": "Download a story, and go on to the next",
+    "note": "At the end of a story there is a button to download it as a film.",
+    "more": "Twelve stories are ready in full HD: the Arctic, the Fram, the Bering Strait, the Barents Sea, Greenland, Antarctica, Larsen B, the place that stayed cold, Panama, methane, the dial of the IPCC and the world without us. The newest ones follow. For your own town your browser makes the film itself: it plays the story once more, about a minute. The button \"Next story\" is always there, and takes one that you haven't seen yet.",
+    "page": "earth.html"
+   },
+   {
+    "what": "All seas at a glance, with the newest borders",
+    "note": "The fourteen small charts open with NSIDC's borders of 2023 now.",
+    "more": "NSIDC gives no numbers of its own for these borders, so we count them from the map behind its official numbers; the total of every day is equal to NSIDC's. With one click on \"NSIDC 2007\" you see the official numbers per sea again. The other borders and sources are still there.",
+    "page": "regional.html#seas"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-27",
+  "items": [
+   {
+    "what": "Greenland down, everywhere",
+    "note": "The weather map and the globe turn as on our charts now, unless you chose another way yourself.",
+    "more": "In the Arctic Greenland is always at the bottom, and further south north is up. When you let go, the map turns itself the right way. The other ways to turn it are still in the menu, and a double click on the compass puts north up.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Stories have a page of their own",
+    "note": "El Niño, Panama, the Arctic, methane and your own town, with a picture for each.",
+    "more": "They are in the menu and on the front page. New is the story of methane, which starts with Antarctica: its ice holds air of 800,000 years ago. Every story now ends with the next one. And after a remark from a reader, the pictures with two years side by side first show the whole of the old year, before the line brings in the new one.",
+    "page": "stories.html"
+   },
+   {
+    "what": "Tell me a story about my town",
+    "note": "On the globe every town can tell its own story: the weather now, and how much warmer it got since 1880.",
+    "more": "Look up a town with \"Your own town\", or click on a name, and choose \"Tell me a story about this place\". The weather comes from the European model. The years come from NASA's record of the warming, for the region around the town; the oldest years are left out where there were too few thermometers. The link in the address bar opens the same story again, so you can share it.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe tells a second story: Panama",
+    "note": "The cold water that didn't come in 2025, and what that did to the fish.",
+    "more": "Every year from January to April cold water comes up in the Gulf of Panama. In 2025 it stayed away for the first time in more than forty years. The maps are NOAA's sea temperature since 1985; the numbers of the wind and the fish come from two studies by the scientists in Panama. Why it happened is not known yet.",
+    "page": "earth.html?story=panama"
+   },
+   {
+    "what": "El Niño: the date beside the numbers",
+    "note": "The page now says which week the newest number is from.",
+    "more": "Without a date it looked as if the numbers could be old. NOAA brings out a new week every Monday; we look several times a day.",
+    "page": "enso.html"
+   },
+   {
+    "what": "Experimental: the globe, and the story of the Arctic",
+    "note": "Everything on one Earth, and the globe tells you what happened to the ice.",
+    "more": "Measured ice of every day and every year since 1979, the age of the ice, the warming since 1880, the weather and the sea, on one globe. The story takes about two and a half minutes, and it waits when you turn the globe. It is an experiment: things can still change or break. More stories are coming.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Click a town for its weather",
+    "note": "On the weather map: the temperature now, the wind, and the coming days with their rain.",
+    "more": "Put \"Capitals and towns\" on in the menu: the closer you come, the more towns you see. With the magnifying glass you find any town of more than 15,000 people. The numbers come from the European model (ECMWF), with NOAA's one click away, for a square of 25 km: calculated, not measured. The weather stations around the Arctic show measured temperatures, as before.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "A Full screen button beside every map",
+    "note": "The weather map, HYCOM, the Map of the Arctic, Under the sea, the buoys and the radar pictures.",
+    "more": "A double click on the map still does the same. On an iPhone the button is only there where full screen is possible.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "New page: Radar close-up",
+    "note": "Thwaites, Fram Strait, Nares Strait, Petermann Glacier and the ice north of Greenland, so sharp that you see single icebergs and floes.",
+    "more": "The pictures come from the European radar satellites Sentinel-1, which see through clouds and in the dark. Two dates lie side by side with a line to drag, and the last weeks play as a film. The pictures of the past year are being added little by little.",
+    "page": "radar.html"
+   },
+   {
+    "what": "The space bar plays and pauses",
+    "note": "In the El Niño story, on the weather map, HYCOM and in the films.",
+    "more": "In full screen it always works. Otherwise it is for the map or film you clicked last. In the El Niño story it could leave full screen instead of pausing: that is over.",
+    "page": "enso.html#how"
+   },
+   {
+    "what": "Antarctica and the buoys on real land",
+    "note": "The ice maps of Antarctica and the map of the buoys have mountains and ice sheets now, in place of flat brown.",
+    "more": "The Arctic maps had them already. The numbers under the maps are the same as before: only the land and the colours changed. Click a map to see it large.",
+    "page": "antarctica.html"
+   },
+   {
+    "what": "Forum search: only ice, climate and nature first",
+    "note": "\"Ice and science\" no longer shows threads about other subjects.",
+    "more": "A thread about population, for example, stood between the posts about the ice. With \"The whole forum\", with a board or with a search you still find everything.",
+    "page": "forum.html"
+   },
+   {
+    "what": "The Top button stays out of the way",
+    "note": "It only appears when you scroll back up, so it no longer lies on the buttons of the maps.",
+    "more": "On the way down it covered the full screen button of the El Niño story and of some maps, above all on a phone.",
+    "page": "enso.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-26",
+  "items": [
+   {
+    "what": "El Niño: Full screen beside the title",
+    "note": "The story of 1997 has a Full screen button next to its title.",
+    "more": "The story is at its best in full screen, and the small button at the bottom of the picture was easy to miss. The story starts to play when you click it.",
+    "page": "enso.html#how"
+   },
+   {
+    "what": "The maps tell new visitors about full screen",
+    "note": "\"Double click for full screen\" appears on a map for a few seconds, the first time you see it.",
+    "more": "Every kind of map says it once. If you have been in full screen before, you won't see it again. On a phone it doesn't appear, because a double click doesn't work there.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "The short daily text for the forum: no old numbers",
+    "note": "When an institute has no new day yet, the text says \"No data\" with its name.",
+    "more": "It used to give the number of the day before, with that date behind it, and that was easy to miss. The other numbers and sentences come from the newest day only.",
+    "page": "index.html#ice-today"
+   },
+   {
+    "what": "With or without snow, on all the ice maps",
+    "note": "One click changes every map on the page, and your choice is kept.",
+    "more": "The button used to work on the large map only. Without snow you see the mountains, the forests and the tundra. The nine small maps of earlier years are always without it.",
+    "page": "maps.html"
+   },
+   {
+    "what": "The ice maps lie on real land, with the snow of the day",
+    "note": "The changes of a week and a year, the concentration, the drift, the buoys, the ice type and the age of the ice have the same good map under them now.",
+    "more": "The land is NASA's photo with the light of NOAA's height map on it, and the snow comes from the daily map of the US National Ice Center. The map of the age of the ice has the snow of its own week, and Greenland lies at the bottom now, as on all our maps. The ice data and the numbers under the maps are the same as before; only the drawing is new, with the edges between the 25 kilometre squares made smooth. The nine small maps of earlier years show the land without snow, because we don't have the snow of 1980.",
+    "page": "maps.html"
+   },
+   {
+    "what": "El Niño: Niño 3.4 in the story",
+    "note": "The story of El Niño shows the piece of sea that the whole world looks at, and how warm it is there week by week.",
+    "more": "Niño 3.4 lies in the middle of the Pacific, from 170 to 120 degrees west, close to the equator. The box is drawn on the sea now, and the number beside it is NOAA's official one for that week. You can watch it climb in 1997, fall in 1998 and climb again in 2026. The film to download has it too.",
+    "page": "enso.html#how"
+   },
+   {
+    "what": "HYCOM: a circle every 5 degrees",
+    "note": "The circles of latitude on the HYCOM maps come every 5 degrees now, up to 85° N.",
+    "more": "They used to come every 10 degrees. The new ones in between are a little thinner, so the map stays easy to read. You can switch them off under \"Lines\".",
+    "page": "hycom.html#maps"
+   },
+   {
+    "what": "The weather map lets you go where you want",
+    "note": "With the navigation \"As on our charts\" the map no longer pulls back while you drag. \"Fly to\" stands at the top of the menu.",
+    "more": "The map used to turn towards Greenland while you were still dragging, and that made North America nearly impossible to reach. Now it waits until you let go. Then it turns itself the right way up, and the place in the middle stays in the middle.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Full screen beside the title of the chart",
+    "note": "The charts where you choose the period have their Full screen button at the top now.",
+    "more": "It used to stand under the chart, where hardly anybody saw it. A double click on the chart still works too.",
+    "page": "charts.html#years"
+   },
+   {
+    "what": "Cyclones in the story of El Niño",
+    "note": "The cyclones that came with the push are now in the picture, seen from above.",
+    "more": "They turn where they really were, day by day, from the official storm tracks (NOAA IBTrACS): Fern and Fergus in December 1996, Maila, Vaianu and Sinlaku in April 2026. North of the equator they turn against the clock, south of it with the clock. Only the speed of the turning is ours. An El Niño doesn't need cyclones: other weather can turn the wind around too, and the story says so.",
+    "page": "enso.html"
+   },
+   {
+    "what": "El Niño: the film to download",
+    "note": "The whole story as a video. Teachers can show it as often as they like.",
+    "more": "Full HD, seven and a half minutes. The story has two new parts: the cyclones that turned the wind around, in December 1996 and in April 2026. A leap in time now shows its month in the picture.",
+    "page": "enso.html#how"
+   },
+   {
+    "what": "Regional seas: the numbers match the official ones",
+    "note": "Every day and every sea since 1978 was counted again, from the map behind NSIDC's official numbers.",
+    "more": "The charts open with the official numbers of NSIDC, OSI SAF and MASIE. For other borders we count ourselves. With NSIDC's own borders our count was laid beside NSIDC's numbers 436,268 times: the largest difference is rounding. Our count for MASIE is 0.3% below its own total on average, because our borders miss narrow strips along the coast. Bremen gives no numbers per sea; ours are close, and the page says how close.",
+    "page": "regional.html#seas"
+   },
+   {
+    "what": "Weather stations: a table you can follow",
+    "note": "Every difference stands beside the two numbers it comes from.",
+    "more": "The difference compares the average of the last 24 hours with what is normal for the date. That average was not in the table, so a station could be colder than normal now and still show a plus. The month has an average and a difference of its own. In American units the table says °F at the top now.",
+    "page": "weather.html#stations"
+   },
+   {
+    "what": "The sharp ice maps have real land, with today's snow",
+    "note": "Mountains, forests and ice sheets in place of a flat brown, and the snow as it lies now.",
+    "more": "The land comes from NASA's Blue Marble, a picture of the Earth without clouds made from many satellite photos. The light on the mountains comes from NOAA's map of heights. Where snow lies is measured every day by the US National Ice Center, so in spring you can watch it melt. With one button you take the snow away.",
+    "page": "maps.html#sharp"
+   },
+   {
+    "what": "The film of the buoys fills the whole screen",
+    "note": "In full screen a part of the map was missing at the bottom.",
+    "more": "The film kept room for a text that it doesn't have. Wide screens now also show the buoys north of Greenland and Canada, which fell off the bottom of the map.",
+    "page": "buoys.html#film"
+   },
+   {
+    "what": "Weather map: search a place",
+    "note": "Click the magnifying glass, type a name, and the map flies there.",
+    "more": "Every town with more than 15,000 people, and the seas, islands and glaciers of the Arctic. Other names work too, like Cologne for Köln. The number of the map stands next to the place and moves along with the time.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Why the numbers differ: one day, two satellites",
+    "note": "The same day counted from OSI SAF's old and new satellite: 14.37 against 13.92 million km².",
+    "more": "We read all the daily maps of OSI SAF since 1978 to count them per sea. Up to 2024 they fit OSI SAF's own numbers almost perfectly. From 2025 on the maps come from a sharper satellite and show less ice along the edge, so we don't put them in one series with the older ones. OSI SAF's own totals don't show that step.",
+    "page": "differences.html"
+   },
+   {
+    "what": "A chart says so when its source is silent",
+    "note": "When an institute's server doesn't answer, the chart now shows a notice after a few days.",
+    "more": "Before, only a source that answered with old data was noticed. Now the last date is kept and counted from, for every source on the site. The list of all sources and their last day is on the page with links.",
+    "page": "links.html"
+   },
+   {
+    "what": "News: better top stories",
+    "note": "The headline has to be about the ice or the climate now, and politics stay out.",
+    "more": "The search machines also send articles that only have the words somewhere in the text. This night the top stories were crocodiles and a former prime minister. Now the ice comes first, then the climate, and a story that many outlets tell counts more.",
+    "page": "news.html"
+   },
+   {
+    "what": "Drifting buoys: a film",
+    "note": "More than a hundred buoys that drift with the ice, day by day, with their speed and their temperature.",
+    "more": "Point at a buoy for its speed, click it for its whole story. The list under it is short now, with a button for the rest, and a barometer that says something very different from the buoys around it gets a question mark.",
+    "page": "buoys.html#film"
+   },
+   {
+    "what": "The ice at 3 kilometres",
+    "note": "Our own map from the sharpest satellite data there is every day, for the Arctic and for Antarctica.",
+    "more": "Made from the open data of the University of Bremen. Click it and zoom in: one point is one cell of the satellite map. It takes the place of pictures that we borrowed from Bremen and NSIDC. The map of the world's sea temperature is our own now too.",
+    "page": "maps.html#sharp"
+   },
+   {
+    "what": "Weather map: currents deep in the sea",
+    "note": "Under Currents you can now go down, from the surface to 5.5 kilometres deep, in eight steps.",
+    "more": "The great streams go on far below the surface, and in the Arctic you see the warm water from the Atlantic follow the edge of the deep basins. The deeper you go, the more the mountains under the sea come through. Dark grey is land, or a place where the sea isn't that deep. A map a day from NOAA's ocean model RTOFS, five days ahead.",
+    "page": "weather.html#cur400/-45,72,0.92,0,O/72/air-ice"
+   },
+   {
+    "what": "El Niño: the story of 1997, in 3D",
+    "note": "The real Pacific, cut open at the equator: the water, the wind, the currents and the rain of 1997, every five days, with the story told in the picture.",
+    "more": "Eight chapters, seven minutes: why the sea has a slope, how the wind pushed, what the wave did, why El Niño feeds itself, and how it ended. The last chapter shows our own El Niño with the same numbers, up to the newest day. In full screen the space bar pauses, and the arrow keys go a sentence back or forward.",
+    "page": "enso.html#how"
+   },
+   {
+    "what": "The weather map opens as a globe",
+    "note": "You see the Earth as from space now, with Greenland down, and you turn it with your mouse or finger.",
+    "more": "The flat map of before is still there: open Projection in the menu and choose Stereographic. Your browser remembers what you choose. Old links open the way they always did.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "El Niño: the forecast of five models",
+    "note": "Every run of the five North American climate models in one chart, for the middle of the Pacific and for the coast of Peru.",
+    "more": "It takes the place of a picture from NOAA with one model. The numbers come from the NMME, once a month, around the 8th.",
+    "page": "enso.html#next"
+   },
+   {
+    "what": "El Niño under the surface",
+    "note": "The real temperature of the water under the equator, down to 300 metres, month by month, for the four great ones.",
+    "more": "Watch the warm water flatten out and slide towards South America, and the cold come up again at the end. From NOAA's GODAS: measurements of buoys, floats and ships, filled in by an ocean model.",
+    "page": "enso.html#real"
+   },
+   {
+    "what": "Map of the Arctic: the same look as the weather map and HYCOM",
+    "note": "One bar at the bottom, with the speed of the water, the depth of the sea and the place under your mouse, and in full screen the same menu.",
+    "more": "In full screen you can now switch the names, the rivers and the currents on and off, in the menu. The menu can slide away there too. On land you see how high it is.",
+    "page": "map.html"
+   },
+   {
+    "what": "El Niño explained",
+    "note": "How it starts, how it feeds itself and how it ends, with a moving drawing, and the four great ones on four globes.",
+    "more": "Also: whether it can come back in June, what it did to people in 1876, 1997 and now, and what nobody knows yet. Behind every claim is a link to where it comes from. The numbers of today stay at the top, and all the charts stand below it. With Save GIF you take the film of the four globes along to the forum.",
+    "page": "enso.html"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-25",
+  "items": [
+   {
+    "what": "Map of the Arctic: the islands and straits of northern Canada",
+    "note": "47 new names in the Canadian Archipelago, each with a few words about it.",
+    "more": "From Borden Island to Eureka Sound, after a map that was once drawn on the forum. Nearly all were checked against the official Canadian database of place names. Zoom in on the islands to see them all, or type a name in the search box.",
+    "page": "map.html"
+   },
+   {
+    "what": "HYCOM looks like the weather map now",
+    "note": "The name of the map and the day stand on the map itself, and the value under your mouse is in the bar at the bottom, next to the scale.",
+    "more": "The speed is one button in the bar: click it for the next speed. The buttons to save a picture or a GIF moved below the map.",
+    "page": "hycom.html#maps"
+   },
+   {
+    "what": "The menu can slide away in full screen",
+    "note": "Switch it on in the menu of the weather map or HYCOM. Move your mouse to that side, and the menu comes back.",
+    "more": "It stands at the top of the menu in full screen: \"The menu slides away by itself\". You only have to choose it once, for both maps. On a phone or a tablet a tap on the small strip at the side brings the menu back.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "The site has a home of its own",
+    "note": "The new address is asif-charts.github.io, and the word \"demo\" is gone.",
+    "more": "The old address will send everybody on to the same page here, so the links on the forum keep working. Everything else stays the same: free, no accounts and no advertising, and all talk about the ice is on the forum.",
+    "page": "index.html"
+   },
+   {
+    "what": "Read the site in your own language",
+    "note": "At the bottom of every page is \"Translate\": pick a language, and an automatic translator shows the page in it.",
+    "more": "The maps keep working, and so does the menu: every page you go to stays in your language. It is a machine, so it makes mistakes, and names on the maps and words inside pictures stay in English. The English page is always the right one.",
+    "page": "index.html"
+   },
+   {
+    "what": "Metric or American: you choose",
+    "note": "On your first visit the site asks how you measure. After that it is °C, metres and kilometres, or °F, feet and miles, on every page.",
+    "more": "You can change it at the bottom of every page, and it stays that way in your browser. The numbers, the texts, the weather stations, the charts with a choice of period and all the maps that move follow: the weather map, HYCOM, Under the sea, the Map of the Arctic and the drifting buoys. The area and the volume of the ice stay in km² and km³, because the whole world of sea ice uses those. The charts that are pictures stay metric too.",
+    "page": "index.html"
+   },
+   {
+    "what": "Map of the Arctic: search a name",
+    "note": "Type a few letters, and the map flies to the sea, the island, the current or the glacier.",
+    "more": "All the names are in it, and also the older and Danish names of the glaciers of Greenland. Accents and letters like æ and ø don't matter. A name that is not on the map yet? Tell us on the forum.",
+    "page": "map.html"
+   },
+   {
+    "what": "The maps remember your settings",
+    "note": "Choose a projection, a navigation, units or lines once, and you find them back the next time.",
+    "more": "On the weather map: projection, navigation, units, what lies on the map, period, model and speed. On HYCOM: period, lines, speed and forecast. It is kept in your own browser and nowhere else, so on another computer you choose once more. When somebody sends you a link to a view, you see his view, and your own settings stay as they are.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Weather map: your own units",
+    "note": "Wind in m/s, km/h, mph or knots, temperature in °C or °F, and the time in UTC or your own time.",
+    "more": "They are in the menu of the map, under Units. The map remembers your choice in your own browser. The scale, the value under your mouse, the weather stations on the map, the pictures and the GIFs all follow. In full screen the menu now starts small: click it, and it opens.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Weather map: the wind under your mouse",
+    "note": "Next to the temperature you now also see how hard it blows, and from where.",
+    "more": "On every weather map with moving wind lines: temperature, pressure, rain and snow and the others. High in the sky it is the wind at that height. On the wind map itself the direction is new.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "A tidier site",
+    "note": "The four favourites stand large on the front page, and what was double is gone.",
+    "more": "The weather map, HYCOM, the Map of the Arctic and the graph with every year are now the first thing you see under the numbers. Global sea ice moved to the page of Antarctica. The volume page links to HYCOM instead of showing the whole map a second time. The pages for daily extent, volume, weather and world temperature have a clear way to the forum. And on this page the older days are folded.",
+    "page": "./#favourites"
+   },
+   {
+    "what": "Ice maps: the leads moved up",
+    "note": "The card with the leads and the link to the animation of Lars Kaleschke now stands right under the first maps.",
+    "more": "It stood far down the page, while many people use it every day.",
+    "page": "maps.html#leads"
+   },
+   {
+    "what": "Map of the Arctic: blue only means cold",
+    "note": "The sea is grey now, so that red, blue and purple stand for the currents and nothing else.",
+    "more": "Slow water used to be blue as well, the same colour as a cold current, and that was confusing. Now dark grey is slow water and light grey is fast water. Red is a warm current, blue a cold one, and purple is water that drifts along with the ice.",
+    "page": "map.html"
+   },
+   {
+    "what": "New page: Atlantification",
+    "note": "Why the warm water under the ice is coming up, why that is a danger for the ice, how far it is, and what nobody knows yet.",
+    "more": "With a moving drawing of the lid of fresher water, then and later, and the numbers that were measured on the spot. Every claim has a link to the paper behind it. The chart of the Barents Sea in March is made from the numbers of NSIDC and gets a new point every April.",
+    "page": "atlantification.html"
+   },
+   {
+    "what": "Under the sea: full screen with a double click",
+    "note": "Double click the map or the side view. On the map, the map itself becomes large. A click on a dot opens the profile of that instrument over the side view. Dots that lie close together pop open first.",
+    "more": "There is also a new ready-made cut from the Laptev Sea to the Pole, through the region where scientists have measured the warm water for more than twenty years.",
+    "page": "under.html"
+   },
+   {
+    "what": "Another story about the same place",
+    "note": "On the Map of the Arctic, 274 names now have more than one story: click a name, and ask for another one.",
+    "more": "Every click on Tell me another story about this place brings a different piece of its article on Wikipedia: who found it, where the name comes from, ships, animals, the ice. The text is read at the moment you ask for it, so it is always the newest version, with a link to the whole article.",
+    "page": "map.html"
+   },
+   {
+    "what": "Save a picture of the map",
+    "note": "The Map of the Arctic has a button that saves what you see, with the names, the legend and the sources.",
+    "more": "Zoom in to the place you want, choose the depth and the names you like, and click the arrow under the full screen button. The picture has the same shape as the map on your screen, so in full screen it is wide. The names stay sharp, and the strip below says what the colours mean and where everything comes from, ready to post on the forum.",
+    "page": "map.html"
+   },
+   {
+    "what": "Map of the Arctic: every glacier of Greenland",
+    "note": "All 733 official names, more of them the closer you come, and a story for the eight best known.",
+    "more": "The names come from the list that Bjørk, Kruse and Michaelsen published in 2015 with the authorities of Greenland. A click also gives the older and the Danish names, and says whether the glacier comes from the ice sheet or stands on its own. In Greenlandic, sermeq and sermia mean glacier. Switch them off with the button Glaciers.",
+    "page": "map.html"
+   },
+   {
+    "what": "New page: Under the sea",
+    "note": "Draw a line on the map and see the Arctic Ocean from the side, from the ice to the bottom.",
+    "more": "Cold, fresh water on top, the halocline as a lid, and the warm Atlantic water below it, in the US Navy's model. Turn the cut round, play the months, or go down to the sea floor. Beside it the real measurements: the instruments of Woods Hole that hang under the ice, with their newest profile and what they saw on their way.",
+    "page": "under.html"
+   },
+   {
+    "what": "Weather map: choose how you move it",
+    "note": "Five ways: paper on a table, grab and throw, north stays up, a ball in your hand, or as on our charts.",
+    "more": "Open Navigation in the menu of the map. Your choice is remembered in your own browser. With grab and throw and the ball you can throw the map and it glides on, and the right mouse button or two fingers turn it.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Map of the Arctic: shallow sea no longer looks like ice",
+    "note": "At 80, 300 and 1,000 metres the shelves were pale blue, as if there was ice. Now they are grey-blue.",
+    "more": "There is no ice on this map. Most of the Siberian shelf and the Barents Sea is less than 300 metres deep, so at that depth there is no water to show. The same colour stands along some coasts at the surface, where the model has no water.",
+    "page": "map.html"
+   },
+   {
+    "what": "Map of the Arctic: the full story behind a name",
+    "note": "Under the short story there is now a link to the article on Wikipedia, and for towns and seas to our own weather and ice.",
+    "more": "Click a name for the short story, then go on to the full one. A town with a weather station links to the weather there now, a sea with its own numbers to the ice in it. The legend became one small line as well.",
+    "page": "map.html"
+   },
+   {
+    "what": "Bar charts: what the red bars mean",
+    "note": "Nine bar charts gave some years another colour without saying why. Now it is in the chart.",
+    "more": "In the chart of the yearly rise of CO₂ the red bars are the strongest tenth of all years. For methane, nitrous oxide and SF₆ red is the strongest rise, for the yearly lowest and highest sea ice it is the lowest year, and for snow, glaciers and the temperature since 1850 it is the newest year.",
+    "page": "climate.html"
+   },
+   {
+    "what": "Map of the Arctic: a legend on the map",
+    "note": "What the colours mean is now on the map itself, also in full screen.",
+    "more": "Dark blue is water that hardly moves, pale green is fast: 30 cm a second or more. Red is a warm current, light blue a cold one, purple goes along with the drift of the ice. With Moving water and Currents switched off, the legend shows the depth of the sea.",
+    "page": "map.html"
+   },
+   {
+    "what": "Map of the Arctic: a real full screen",
+    "note": "Double click the map, or use the button, and it fills the whole screen, on a phone too.",
+    "more": "It hardly grew before, and on a phone it became smaller. Now the map takes the shape of your screen. Zoom with the wheel or two fingers, drag to move, and click a name: its story lies over the map and closes with the cross. Escape or another double click brings you back.",
+    "page": "map.html"
+   },
+   {
+    "what": "Map of the Arctic: the real currents, no more drawn arrows",
+    "note": "The great currents are now painted in the moving water itself, red where it is warm and blue where it is cold.",
+    "more": "The thick arrows were a rough sketch on top of the real thing. Now every current shows as it is in the Navy's model: narrow along Greenland, broad and broken up off Norway, with its eddies. Zoom in, click a current for its story, and pick a depth: at 300 metres the warm Atlantic water runs round under the ice.",
+    "page": "map.html"
+   },
+   {
+    "what": "HYCOM: clear circles of latitude",
+    "note": "The lines were so thin that you hardly saw them, least of all on the ice.",
+    "more": "They have a dark edge now and larger numbers, also in the picture and the GIF you save. Under Lines you can still choose the borders of the seas, or nothing.",
+    "page": "hycom.html#maps"
+   },
+   {
+    "what": "See El Niño on the weather map",
+    "note": "A new map on the weather map: the sea temperature anomaly, warmer or colder than normal, over a whole year.",
+    "more": "Open Sea, and click Temp. anomaly. The red band along the equator in the Pacific is El Niño, and you can watch it grow since last winter. The numbers are NOAA's daily sea temperatures (OISST), a map every three days, each the mean of nine days; normal is the mean of 1971 to 2000. You can also play three or six months, and make a GIF of it.",
+    "page": "weather.html#anom/-150,0,0.8/y/none"
+   },
+   {
+    "what": "The peak wave period",
+    "note": "How long the waves are: short ones from wind close by, long ones from storms far away.",
+    "more": "A big storm sends out long waves that run right across an ocean, ahead of the weather. Colours show the time between two waves, from NOAA's wave model, two days back and five days ahead.",
+    "page": "weather.html#swell/-30,30,0.6/120/hl"
+   },
+   {
+    "what": "Sharper GIFs from the weather map",
+    "note": "The GIF you make yourself is larger, smoother and has finer colours.",
+    "more": "It is drawn twice as large and then made smaller, with eight pictures a second instead of six, and without bands in the colours. The GIFs of HYCOM have the finer colours too.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "The ice edge stays on the sea",
+    "note": "The pink line no longer runs over land.",
+    "more": "The ice under that line was a coarse map of one degree, so the line cut across coasts and islands. The map is four times finer now, and there is no line on land any more.",
+    "page": "weather.html#temp/-45,85,1.6/72/ice"
+   },
+   {
+    "what": "Links go straight to the map",
+    "note": "A link to a map or a chart now opens on that map, not at the top of the page.",
+    "more": "Pages fill in while they load, and that pushed the map away from where the link pointed. Now the page keeps the right place in view until you scroll yourself. Handy for the forum: weather.html#map, hycom.html#maps, regional.html#seas and charts.html#years.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "A card for every weather station on the map",
+    "note": "Click a station: first its numbers, and with a second click its charts, forecast and records.",
+    "more": "The card shows the temperature now, the last 24 hours, what is normal for the date, and how warm this month and this year are so far. The name of a station can be clicked too, not only its dot.",
+    "page": "weather.html#temp/-45,90,1.25/72/air-spots"
+   }
+  ]
+ },
+ {
+  "date": "2026-12-24",
+  "items": [
+   {
+    "what": "Nine projections",
+    "note": "Choose how the ball is laid flat: the globe is back, with a world map, a butterfly and more.",
+    "more": "It is the same weather map, only the last step is different. On the globe and on Atlantis you can turn the Earth any way you like; on the world maps left and right turns the Earth and north stays up. The map always opens in the stereographic one, unless you pin another.",
+    "page": "weather.html#temp/-45,72,0.92,0,O/72/air-hl-ice"
+   },
+   {
+    "what": "The weather films and the waves are gone",
+    "note": "The map does everything the films did, and more.",
+    "more": "The films of the forecast and of the last month, and their ready-made GIFs, are deleted. Make a GIF on the map itself, of any place and any period. Old links to the films open the same thing on the map. The map of the waves is out: it was no use for the ice.",
+    "page": "weather.html"
+   },
+   {
+    "what": "More pressure numbers on the weather map",
+    "note": "The number now pops up every time a storm turns, not once in its life.",
+    "more": "A storm can deepen, weaken and deepen again. Every time it is at its deepest, or a high at its highest, the pressure shows, as long as it differs by at least 3 hPa.",
+    "page": "weather.html"
+   },
+   {
+    "what": "The value under your mouse, on the weather map",
+    "note": "It stands next to the scale now, and keeps counting while the weather passes by.",
+    "more": "Hold the mouse still on one place and watch a storm go over it. You can read it on every colour, and it no longer hides behind the menu in full screen. Do you want it next to your mouse instead? There is a switch in the menu, and your browser remembers it. On a phone it shows after a tap.",
+    "page": "weather.html"
+   },
+   {
+    "what": "The weather stations on the weather map",
+    "note": "Switch them on, and see what the thermometers say now. A click opens the station.",
+    "more": "Our 69 stations around the Arctic and on Antarctica. A coloured dot is a thermometer that reported today, in the colours of the temperature map, so you can see at once whether the model agrees. An open dot is a station whose numbers come in later.",
+    "page": "weather.html"
+   },
+   {
+    "what": "A shorter menu on the weather map",
+    "note": "The basics are always there; the rest opens with a click.",
+    "more": "The menu had grown so long that the map seemed to hang when you scrolled down the page. Now one group is open at a time. A double click on the compass always puts north up.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Eleven more maps on the weather map",
+    "note": "Clouds, humidity, dew point, what it feels like, gusts, wind power, the heat from the sky, and more, under “More weather”.",
+    "more": "The heat from the sky is the one to watch in winter: warm, damp clouds send much more warmth down to the ice than a clear sky, and then it grows more slowly. The air at three kilometres came in with the levels high in the sky. The new maps are in NOAA's forecast; looking back works for the main ones.",
+    "page": "weather.html#down/-45,90,1.25/72/air-hl-ice"
+   },
+   {
+    "what": "The weather map goes back in time",
+    "note": "Play the last week, two weeks, a month or days of your own choice, on the map itself.",
+    "more": "These were finished films. Now they are numbers that your browser draws, so you can push last month's storms around, zoom in on one, and make a GIF of what you see. The edge of the ice is the one of that day. The archive grows by itself until it holds three months.",
+    "page": "weather.html#temp/-45,90,1.25/m/air-hl-ice"
+   },
+   {
+    "what": "High in the sky, on the weather map",
+    "note": "The air at 1.5 kilometres, the wind at 5.5, and the polar vortex at 18 and 30 kilometres.",
+    "more": "These levels were films too. Now you can look at them anywhere on Earth, also over Antarctica. The polar vortex is the ring of wind that keeps the cold locked in; when it breaks, winter can come south weeks later.",
+    "page": "weather.html#w10/-45,90,1/72/air"
+   },
+   {
+    "what": "Borders and capitals",
+    "note": "Two new switches on the weather map, both off when it opens.",
+    "more": "The best known capitals show first, and more appear when you zoom in. Borders that are disputed or not fixed are fainter. Everything comes from Natural Earth.",
+    "page": "weather.html"
+   },
+   {
+    "what": "GIFs from the weather map: slower",
+    "note": "A GIF now runs as fast as the map itself.",
+    "more": "It ran about three times too fast. The speed button on the map counts for the GIF too: choose ½× first if you want it slower still.",
+    "page": "weather.html"
+   },
+   {
+    "what": "One weather map for everything",
+    "note": "The map without edges and the weather films are one now, with one menu and the same colours.",
+    "more": "Two maps of the same weather was one too many. The map is drawn live in your browser. What only exists as a film plays in the same box: the levels high in the sky, the ice with the wind, and looking back a week, two weeks or a month. Snow and rain have their own colours now, and the menu says what the pink line is: the edge of the ice. Old links go to the same place.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Atmospheric rivers",
+    "note": "A new layer on the weather map: where the wind carries the most water vapour.",
+    "more": "Asked on the forum. It shows the vapour that passes every second, from the ground up to nine kilometres, from NOAA's weather model. A long narrow band above 250 is called an atmospheric river. In winter they bring warm, damp air over the ice.",
+    "page": "weather.html#river/-20,65,1.4/72/air-hl-ice"
+   },
+   {
+    "what": "The whole-year charts: years you can tell apart",
+    "note": "Last year and the five years with the lowest minimum, each in its own colour, with the name at the end of the line.",
+    "more": "These charts had the last ten years in ten nearly equal greens. Every other year is still in the light blue band, and in the chart with any year you can light up the ones you want. The same look for the Arctic, the Antarctic and the whole world.",
+    "page": "charts.html"
+   },
+   {
+    "what": "All seas at a glance: compare a sea with any year",
+    "note": "Click a sea, and light up the years you want in the large chart.",
+    "more": "Until now the large chart only had this year and the average. Now it opens with 2012, 2020 and last year, every other year is a click away, and a list has ready-made choices such as the lowest on this date or the lowest per decade. The numbers of the day under your pointer stand above the chart. It works for all four sources and all five masks, and your years stay when you open another sea.",
+    "page": "regional.html"
+   },
+   {
+    "what": "A weather map without edges",
+    "note": "Drag it anywhere, also over the poles, and it never turns by itself. The place you look at always has its true shape.",
+    "more": "It comes in place of the globe and has everything the globe had: weather from four models, the sea, gases, smoke and dust, a week long. But this one is flat and fills the whole screen. The map is drawn again for every place you look at, so only things far away get stretched. The wheel zooms in on the place you point at. Old links to the globe open the same view here.",
+    "page": "weather.html"
+   },
+   {
+    "what": "The ice today: larger buttons, and a chart that opens",
+    "note": "Two clear buttons lead to all charts and all ice maps, and the chart of the five institutes opens large with a click, with zoom.",
+    "more": "The way to the daily charts was a small line in the corner, and there was no way to the ice maps at all in that part of the front page.",
+    "page": "index.html"
+   },
+   {
+    "what": "The season charts: full lines, with the year at the end of every line",
+    "note": "The dots are gone, and you no longer have to look up the colours under the chart.",
+    "more": "The daily gain and loss shows every day of this year as a bar, and all lines there are the mean of seven days now: with single days it was a knot of zigzags. The grey-blue band is what happens on four days in five. In the other chart the scale follows the ice you see, so the lines lie further apart. Last year is always gold.",
+    "page": "charts.html"
+   },
+   {
+    "what": "The ranking and the outlook are live",
+    "note": "Choose any day since 1979, and see where the ice stood and where it could end.",
+    "more": "The two data sheets were pictures of today. Now you can choose the day, sort every column, and open a year to see its line. The outlook takes the ice of the day you chose and lets it do what every earlier year still did after that date. For a day in the past it also shows what really happened. The pictures are still there for posts on the forum.",
+    "page": "charts.html#sheets"
+   },
+   {
+    "what": "Visits are counted, without cookies",
+    "note": "GoatCounter counts how many people come here and which pages they open.",
+    "more": "GoatCounter is a small, open counter that puts no cookies on your computer and follows nobody from site to site. It only runs on the pages of this site.",
+    "page": "index.html"
+   },
+   {
+    "what": "The chart with any year: let the years light up",
+    "note": "Thirty-two ready-made choices, with arrows to go through them, or Surprise me. The buttons became three menus.",
+    "more": "New are for example the years least like this one, every new record low, the earliest and latest minimum, whole decades, strong La Niñas and the years after big volcanoes. A click on a year still switches it on or off.",
+    "page": "charts.html"
+   },
+   {
+    "what": "New colours for all charts",
+    "note": "The background is almost white, blue is for the past, last year is gold, and only this year is a warm orange-red.",
+    "more": "Light blue is long ago and dark blue is recent, so you see the decades go by. The pictures are drawn again one by one, so for half an hour you may see both sets of colours.",
+    "page": "charts.html"
+   },
+   {
+    "what": "Choose your own dates for the weather films",
+    "note": "Under Period you find Choose the dates: any piece of the last thirty days.",
+    "more": "The page remembers your dates in your own browser. Today at a glance also has a new number: how many days until the Sun comes back at the North Pole, or goes down.",
+    "page": "weather.html"
+   },
+   {
+    "what": "A highlight brings you to its own chart",
+    "note": "A click on a highlight goes to the chart it is about, and the chart lights up for a moment.",
+    "more": "Before, the four highlights on the front page all went to the page with highlights.",
+    "page": "highlights.html"
+   },
+   {
+    "what": "Look back at the weather of the last month",
+    "note": "With Period on the weather page you play the last week, two weeks or whole month, for all films of the Arctic and Antarctica.",
+    "more": "The films of the past have a picture for every hour and are made once a day. You see the storms come and go, and the edge of the ice move.",
+    "page": "weather.html"
+   },
+   {
+    "what": "The ice today: all institutes together",
+    "note": "The front page shows JAXA, NSIDC, OSI SAF, Bremen and MASIE in one table and one chart, instead of only the report of JAXA.",
+    "more": "The extents can't be compared, because every institute measures in its own way. How far each one is from its own average of the 2010s can be, and there they agree very well. Click an institute for the same date in other years. With the button under the summary you copy the short report for the forum. The daily reports themselves are on the page with the daily charts.",
+    "page": "index.html"
+   },
+   {
+    "what": "The HYCOM GIF no longer gets squashed",
+    "note": "When the map on the screen changed size while a GIF was being made, the rest of the GIF came out deformed. That is fixed.",
+    "more": "The GIF is drawn on a canvas of its own now. So you can go on looking around while it is being made: full screen, another map or another period, nothing changes in the GIF.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "Borders of the seas on the HYCOM maps",
+    "note": "With Lines, under the map, you choose what lies over it: the circles of latitude, nothing, or the borders of the seas from one of the five masks.",
+    "more": "The five masks are those of the regional page: Cryosphere Today, NSIDC 2007 and 2023, MASIE and the official limits. The borders also come along in the picture and the GIF.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "A tidier menu for HYCOM, with the speed in it",
+    "note": "Period, speed and forecast stand on one line now, and in full screen they are rows in the menu.",
+    "more": "All periods are in one list: the latest days at the top, the months and the melting season below. In full screen, with the menu closed, a small speed button stays beside the slider.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "Weather films: Antarctica has them all, and you choose the period",
+    "note": "Two buttons, Arctic and Antarctica, with the same twelve films behind both, and a list with periods.",
+    "more": "It opens with two days back and five days ahead, as before. A film stops when it is off the screen and goes on when you come back. Antarctica had only three films; new are snow and rain, water vapour, the jet stream, the polar vortex, and the sea ice under the wind.",
+    "page": "weather.html"
+   },
+   {
+    "what": "The age of the ice as a film",
+    "note": "Forty-two years of ice, every second week since 1984, in 75 seconds: the ice older than four years nearly disappears.",
+    "more": "The bars beside the map show how much ice there is of every age, with a line for the same time in 1984. There are two GIFs for the forum: every March and every September.",
+    "page": "maps.html"
+   },
+   {
+    "what": "The volume chart opens with the measured ice",
+    "note": "The chart of any year and any period starts with CryoSat-2 + SMOS now: every winter since 2010, up to this week.",
+    "more": "PIOMAS comes second, because it has brought out nothing new since 28 February 2026, and the Navy's model last, because it only goes back to August 2024. It shows January to December, so a line that stopped in February is not taken for a whole year.",
+    "page": "volume.html"
+   },
+   {
+    "what": "Which thickness should I use?",
+    "note": "The table at the bottom of the thickness page opens now: a click on a source tells how it works, where it is strong and where it is weak.",
+    "more": "Two of the four are measured from space and two are calculated by a model. That is why they never give exactly the same number.",
+    "page": "volume.html"
+   },
+   {
+    "what": "HYCOM: the map first on small screens",
+    "note": "On a phone or in a narrow window the large map stands at the top now, and the small ones to choose from below it.",
+    "more": "A click on a small map brings you back to the large one.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "Forecast on or off in HYCOM",
+    "note": "A switch under the map leaves the forecast out, so you only see what really happened.",
+    "more": "The switch works for every period from 5 days to 2 months, and your browser remembers it. With the forecast off, the film ends on the newest day that is over.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "Back in time with HYCOM",
+    "note": "Under the map you can pick any month of the past year now, or the whole melting season of 2026.",
+    "more": "The melting season shows the thickness of every third day from March to September, a month shows every day, or the concentration of every week. It works with the player, the zoom, your own colours, and the picture and the GIF to save. The melting seasons stay in the archive, so next year you can lay two beside each other.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "A small front page, and a new menu",
+    "note": "The front page shows today in short and the way to everything else. The menu goes by subject: sea ice, weather, climate, news.",
+    "more": "The season charts, the daily report and the chart with every year have their place on Daily extent & area, the page to bookmark for the ice. The weather films are on Weather, HYCOM has its own page, and the leads are on Ice maps. Old links to parts of the front page go to the new place by themselves.",
+    "page": "./"
+   },
+   {
+    "what": "Nothing twice any more",
+    "note": "Maps and charts that stood on two pages now stand on one.",
+    "more": "All maps of the thickness are on Volume & thickness. Snow moved to Arctic temperature & snow, and Greenland to Glaciers & ice sheets. Drought, fire & floods is called Rivers & fire now: the world maps of drought and the list of floods are gone, because they were too far from the ice.",
+    "page": "volume.html"
+   },
+   {
+    "what": "The site says when an institute corrects its numbers",
+    "note": "OSI SAF changes one day about two weeks back every day. The line above its charts tells which one.",
+    "more": "Every update lays the new numbers beside the old ones. When a number changes during the day, the line says when and how much. Since 19 December only OSI SAF corrected something, and only together with a new day.",
+    "page": "charts.html#osisaf-extent"
+   },
+   {
+    "what": "Charts made: the first time counts",
+    "note": "The line above the season charts says when the newest day was in our charts for the first time.",
+    "more": "The charts are drawn again every few hours, and the time jumped along with that, so a chart that was there early in the morning seemed to be made just now.",
+    "page": "charts.html"
+   },
+   {
+    "what": "The globe is out of the menu",
+    "note": "The site is about the ice, and the globe took it a step too far for now.",
+    "more": "The page still works for who kept the link, and nothing is thrown away. The weather films, HYCOM and the map of the Arctic stay where they are.",
+    "page": "weather.html"
+   },
+   {
+    "what": "Season charts checked",
+    "note": "A check of the season charts and the daily report found some mistakes; they are corrected, and the charts have the same look as the rest.",
+    "more": "The average date of the maximum was a fixed date instead of a calculated one, the trend line was fitted over the wrong period, and NSIDC's area for the autumn of 1987 was 0.88 million km² too high. Everything that was wrong is on the page with checks and corrections. The report card now says of how many years the ranking is, because the first years of the record have gaps.",
+    "page": "check.html"
+   },
+   {
+    "what": "Forum posts only on the front page",
+    "note": "The list with the latest posts from the forum was on two pages; now it is only on the front page.",
+    "more": "The News page is for news from outside and new research. The page to search the forum stays where it was, under About.",
+    "page": "news.html"
+   },
+   {
+    "what": "One look for the charts",
+    "note": "Some 130 charts have the letters of the site now, and all of them write dates, minus signs and CO₂ in the same way.",
+    "more": "The letters are clearer when a chart is small, above all on a phone. The season charts, the whole-year charts and the daily report cards followed later the same day.",
+    "page": "charts.html"
+   },
+   {
+    "what": "New page: World temperature",
+    "note": "The air and the oceans of the whole Earth have a page of their own. They stood at the bottom of Greenhouse gases.",
+    "more": "It is in the menu under Charts, Climate. Greenhouse gases is only about the gases now. The number World sea surface on the front page led to the snow page by mistake; it leads here now.",
+    "page": "world.html"
+   },
+   {
+    "what": "All pages looked over",
+    "note": "Links in the dark titles that you could not read, tables that were cut off, half-empty rows, dates and minus signs written in different ways: made the same on every page.",
+    "more": "Every page was looked at on a computer and on a phone. A chart that stood alone beside an empty half now has the whole width, dates are written as 22 Dec 2026 everywhere, and the front page and the weather page count the same weather stations.",
+    "page": "index.html"
+   },
+   {
+    "what": "Broken thermometers on the drifting buoys",
+    "note": "A buoy that is far from everything around it is grey now, with a question mark.",
+    "more": "Some buoys said 20 or 30 degrees above zero in the middle of the winter: a broken sensor, or a buoy that lies in a warm room on land. One of them held the title of the coldest report with −43 °C. They no longer count.",
+    "page": "buoys.html"
+   },
+   {
+    "what": "34 currents with a name on the map of the Arctic",
+    "note": "Fixed arrows now, like the rivers: warm in red, cold in blue, the drift of the ice in purple. Click one for its story.",
+    "more": "The lines follow the strongest water of the Navy's ocean model, so they lie where the water really goes. Fourteen are new on the map, from the Norwegian Coastal Current to the Kamchatka Current. The moving water still flows over them, and has a button of its own to switch it off.",
+    "page": "map.html"
+   },
+   {
+    "what": "A compass on the globe",
+    "note": "Click it and north is up again; drag it round to turn the globe the way you like.",
+    "more": "Dragging the globe no longer makes it tilt: north stays where it is. Only close to a pole the globe still rolls freely, because there every direction is south. When it hangs a little crooked after that, it straightens itself.",
+    "page": "globe.html"
+   },
+   {
+    "what": "Make a GIF of a HYCOM map",
+    "note": "A button above the map makes a GIF of the period you chose, ready for the forum.",
+    "more": "It takes what you see: the map, the zoom and your colours. The title, the date and the scale are under it. Both buttons, for a picture and for a GIF, are in the menu in full screen too. Your own computer makes the GIF, so give it a moment.",
+    "page": "hycom.html"
+   },
+   {
+    "what": "Turn the globe any way you like, and keep your own start position",
+    "note": "You can drag over the poles now. The pin keeps the position on your screen: the globe opens there, and the house brings you back.",
+    "page": "globe.html",
+    "more": "Until now north always stayed up. On a phone two fingers turn the globe as well. The position stays in your own browser; a second click on the pin removes it. A link keeps the tilt too."
+   },
+   {
+    "what": "A menu that floats in full screen, on the globe and in HYCOM",
+    "note": "Click the bar to open or close it, drag it to where it is not in the way.",
+    "page": "globe.html",
+    "more": "The map fills the whole screen now. The bar remembers its place and whether it was open. In HYCOM all the maps, the periods and the colours are in it."
+   },
+   {
+    "what": "A hundred and fifty new stories on the map of the Arctic",
+    "note": "Click a name, or \"Tell me a story\" and see where you end up: a forest of two million years old, a waterfall under the sea, a ship that became a desk.",
+    "page": "map.html",
+    "more": "There are 174 places with a story now; there were 108, and most of those have a second part with things that few people know. The button takes you to a place you have not seen yet. Do you know a better one, or is something not right? Tell us in the ASIG thread."
+   },
+   {
+    "what": "Highs and lows on the globe as in the weather films",
+    "note": "The letter waits where its storm is at its deepest, the number pops up there and fades while the letter moves on. A click on the globe plays or pauses.",
+    "page": "globe.html#press/-20,60,1.6/72/air-iso-hl",
+    "more": "The numbers used to travel along with the letters, and all of them appeared when the film was paused. A double click is full screen, as with the films."
+   },
+   {
+    "what": "The sea on the globe",
+    "note": "Waves, currents and water temperature of the whole Earth, also the currents under the ice of the Arctic.",
+    "page": "globe.html#cur/-20,82,1.9/72/air-ice",
+    "more": "The waves come from NOAA's wave model, every three hours. The currents and the temperature of the water come from NOAA's ocean model RTOFS, a map a day, in steps of about 25 kilometres. The moving lines follow the water or the waves instead of the wind."
+   },
+   {
+    "what": "Four weather models on the globe",
+    "note": "NOAA, ECMWF (Europe), Canada and the UK: one click changes the model, at the same place and hour.",
+    "page": "globe.html",
+    "more": "Every model makes its own forecast from its own calculation. When all four show the same storm, the forecast is more certain; when they differ, it is still open. The UK Met Office gives fewer maps away: no jet stream, moisture or snow depth. Canada has no moisture. What a model does not have is grey."
+   },
+   {
+    "what": "The globe is sharper when you zoom in",
+    "note": "The weather comes in steps of fifty kilometres instead of a hundred as soon as you come closer, and a film rests a moment on its last picture before it starts again.",
+    "page": "globe.html#temp/-40,72,3.2/72/air-hl-ice",
+    "more": "The finer maps are only fetched when you zoom in, so the globe still opens as fast as before."
+   },
+   {
+    "what": "Better wind lines on the globe",
+    "note": "The wind on the globe is drawn like in the weather films: long soft tails, bright where it blows hard and faint where it is calm.",
+    "page": "globe.html#wind/-20,60,2/72/air-hl",
+    "more": "All lines used to be equally bright, so a storm did not stand out from a breeze. The currents, the waves and the jet stream have the same lines now."
+   },
+   {
+    "what": "Real currents on the map of the Arctic",
+    "note": "The drawn arrows are gone. The lines now move with the water, at four depths, so sharp that you can find the Keldysh Current.",
+    "page": "map.html",
+    "more": "The currents come from the US Navy's ocean model HYCOM: the average of one day in every month of 2026, at the surface and at 80, 300 and 1,000 metres. Zoom in on the Barents and Kara Seas to see how the warm Atlantic water finds its way into the Arctic Ocean. The Keldysh Current and the two Atlantic branches have a name and a story now."
+   },
+   {
+    "what": "Calmer buttons",
+    "note": "All buttons on the site are smaller and quieter: a row of choices is one soft bar in which only the chosen one lights up.",
+    "page": "globe.html",
+    "more": "Every choice used to be a box of its own, all equally loud. On the globe there is now a list with the colours of each map beside its name, and a button for the speed of the film."
+   },
+   {
+    "what": "The globe",
+    "note": "The whole Earth to spin, zoom and play: wind, temperature, jet stream, rain, moisture, pressure and snow, and also methane, CO2, carbon monoxide, ozone, smoke and dust.",
+    "page": "globe.html",
+    "more": "The weather comes from NOAA, two days back and five days ahead. The gases, smoke and dust come from NASA's forecast of the air. Highs and lows travel with their storm. What is on the screen can be saved as a picture or as a GIF for the forum, and a link keeps the view."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-23",
+  "items": [
+   {
+    "what": "The Sea of Okhotsk in HYCOM",
+    "note": "The map of the Arctic will reach down to Japan, with the whole Sea of Okhotsk on it.",
+    "page": "hycom.html",
+    "more": "The map used to be cut off halfway that sea. First we planned a map of its own; one larger map is simpler. The older days are filled in little by little, because the Navy's server is slow."
+   },
+   {
+    "what": "Much more about El Niño",
+    "note": "Week by week up to last week, the official index, the trade winds, the clouds and NOAA's forecast.",
+    "page": "enso.html",
+    "more": "The old chart seemed to stop in October, because each of its points is the mean of three months. The new one shows every week. Beside it stands the relative index, which NOAA made official in February 2026: it takes the warming of the whole tropics off first. By the water itself this El Niño is the warmest since 1950; by the relative index it is second for the time of year, after 1997, and it has not peaked yet."
+   },
+   {
+    "what": "The volume page is new",
+    "note": "How much ice there is in four numbers, one chart for all sources, and the same colours on every map of thickness.",
+    "page": "volume.html",
+    "more": "The page was a pile of charts from four sources. Now it starts with the answer, then the large chart, the map of the US Navy that you can play, the measurements from space, and what is gone since 1979. A colour means the same thickness on every map now, so a model and a measurement can be laid side by side."
+   },
+   {
+    "what": "All seas at a glance, with your own choice of borders",
+    "note": "Choose who measured the ice and who drew the borders between the seas.",
+    "page": "regional.html",
+    "more": "The fourteen small charts are drawn in the page now, from the ice maps themselves. Pick one of five masks, extent or area, and click a sea for a large chart. The ice can come from NSIDC, OSI SAF, the sharp maps of Bremen (since 2012) or MASIE (since 2006). Bremen's own total and ours are almost the same on every day."
+   },
+   {
+    "what": "A new look",
+    "note": "The wind of today behind the title, and a dark stage for the films and HYCOM.",
+    "page": "index.html",
+    "more": "The picture behind the title on every page is our own film of the wind over the Arctic, as it is today; it changes four times a day. Everything that moves stands on a dark band now, because colours show better there. The charts stay on white. The rest became calmer, with larger numbers at the top of the front page."
+   },
+   {
+    "what": "New weather films, made by ourselves",
+    "note": "Fifteen of them: storms, wind, snow, the jet stream, the polar vortex, Antarctica, and for the first time the ice together with the weather.",
+    "page": "weather.html",
+    "more": "They are drawn from the numbers of the weather model (NOAA GFS), no longer from screenshots of Nullschool, so the wind really flows on from picture to picture. Highs and lows glide along with their storm; at its deepest or highest point the letter stops and the pressure pops out. The ice is that of the US Navy's HYCOM model. They took the place of the old animations and of the forecast maps on the weather page. The forecast in words, and the forecast of every weather station (click a station), still look ten days ahead. Every film also has a GIF for the forum."
+   },
+   {
+    "what": "Graphs in the fire report, and countries that open",
+    "note": "The fires per day, where they burned, and the year against all other years. Click a country for its own map.",
+    "page": "drought.html",
+    "more": "Behind every country of the week: a map of its fires, the days of the week, and how much burned there every year since 2012. NASA gives only the last seven days; we keep the count of every day from now on, so the graph grows longer by itself."
+   },
+   {
+    "what": "The borders between the seas: five masks to choose from",
+    "note": "Cryosphere Today, NSIDC 2007, NSIDC 2023, MASIE and the official limits, over the same ice, every day since 1979.",
+    "page": "regional.html#masks",
+    "more": "Everybody draws the line between two seas somewhere else, so the Beaufort Sea is twice as large in one mask as in another. Pick a mask and the map, the table and the charts change with it. The mask of Cryosphere Today, the one with the large CAB, was thought lost with its website; it is recovered from an old picture. The count was checked against the numbers of NSIDC and OSI SAF themselves."
+   },
+   {
+    "what": "HYCOM always opens in the standard colours",
+    "note": "For the thickness those are the colours of the Navy. Colours of your own stay saved in the box, one click away.",
+    "page": "hycom.html",
+    "more": "Until now the page came back with the last colours you had played with, which was a surprise more often than a help. Now everybody starts with the same map. The sets that you saved are still there, under “Your own”."
+   },
+   {
+    "what": "New page: Glossary",
+    "note": "CAB, MYI, SSW and some 130 other short words of the forum, each in one plain sentence.",
+    "page": "glossary.html",
+    "more": "Under About. Type a word and it comes up, or pick a subject. Most of them have a link to the page where you can see the thing itself. Made after the glossary thread on the forum, which exists since 2013."
+   },
+   {
+    "what": "A map of the Arctic to click",
+    "note": "Seas, straits, islands, rivers, mountains, the sea floor and the currents, with the story behind the name.",
+    "more": "You can zoom and drag, and switch every layer on and off. The closer you come, the more names appear. Click a name in bold, or an arrow of a current, to read what it is. The map itself is made from Natural Earth data; the currents are drawn by hand and simplified.",
+    "page": "map.html"
+   },
+   {
+    "what": "New page: Drought, fire & floods",
+    "note": "The great Arctic rivers, a fire report every day, burnt area per country, drought maps and flood warnings.",
+    "page": "drought.html",
+    "more": "Under Topics. The rivers come with their normal for the date, every year since 1997 and a forecast for a month. The fire report counts NASA's hot spots of the last whole day, and can be copied for the forum. The drought maps are from Copernicus. Click a row in a table for the years behind it."
+   },
+   {
+    "what": "Extra sunlight per sea",
+    "note": "How much more sun every Arctic sea took in because it had less ice than normal.",
+    "page": "regional.html#sunlight-head",
+    "more": "A sea that loses its ice in June, when the sun is high, takes in much more warmth than one that opens in August. The chart shows that for every sea, for every year since 2005, and every summer since 1979 behind a click. It is our own simple version of the albedo-warming potential of Nico Sun."
+   },
+   {
+    "what": "Million by million",
+    "note": "How many days the ice needs for every million km², for every year since 1979. For the freezing season and the melting season.",
+    "page": "charts.html#million",
+    "more": "Every year is a bar and every colour is one million km². Click a year for the dates, how it compares with the 2010s, and its place among all years. With NSIDC, JAXA or OSI SAF, and as a picture for the forum. After a chart that Jim Pettit made in 2017."
+   },
+   {
+    "what": "The new satellite: who changed in 2026?",
+    "note": "Only OSI SAF uses AMSR3 for its newest days. NSIDC stays with AMSR2, and plans AMSR3 for 2027.",
+    "page": "differences.html#amsr3",
+    "more": "The Japanese AMSR3 takes over from AMSR2, the instrument behind almost all sea ice numbers. The page says for each source which one it uses, how we know that, and what it does to the numbers. In OSI SAF's own test the new satellite gives about 0.2% less extent: a very small step."
+   },
+   {
+    "what": "More tables that open with a click",
+    "note": "Click a row for the story or the years behind it. A small cross closes it again.",
+    "page": "differences.html",
+    "more": "New: every September of each source, how steady the distance between two sources is, the days behind the ice volume, every year of a weather station, the months behind Lows & highs, and how each number is checked, with the file of the institute itself. The cross stays in view while you scroll, and Escape works too. The large close button at the weather stations is gone."
+   },
+   {
+    "what": "What each source is: click for the whole story",
+    "note": "Who makes the numbers, how, what each source is good at, and what it is not.",
+    "page": "differences.html#who",
+    "more": "The table had room for one line a source. Now every row opens: NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM, with links to their own manuals. New there: the years before 2003 in the Bremen series are not Bremen's own method but numbers from NSIDC."
+   },
+   {
+    "what": "Daily report: the same years every day",
+    "note": "\"On the same date\" now always shows last year, 2020, 2016 and 2012, and one more year that was low on that date.",
+    "page": "charts.html#season",
+    "more": "2012 and 2020 had the two lowest minimums in extent, and 2016 had a very low winter as well as a low summer. The extra year is the lowest of all the others for the date, so it can change from day to day. Before this, the years were chosen by their maximum in winter and by their minimum in summer."
+   },
+   {
+    "what": "Lighter pictures",
+    "note": "The charts are about 65% lighter, so the pages load faster. You shouldn't see any difference.",
+    "page": "./",
+    "more": "Every picture now has at most 256 colours, and the ones that are used most stay exactly the same. For all the charts together that is 21 MB instead of 60. A HYCOM map or animation that plays while nobody is looking at it now waits."
+   },
+   {
+    "what": "HYCOM: more periods",
+    "note": "1 day, 5 days, 2 months and only the forecast, next to 2 weeks and 1 month.",
+    "page": "./#hycom-head",
+    "more": "1 day goes back and forth between yesterday and today, so you see what changed. Two months are there for the thickness first; the other maps follow when their older days have come in from the Navy's server. A map that is not made every day, or has no forecast, doesn't show the periods that it can't fill."
+   },
+   {
+    "what": "The Navy's own colours are back",
+    "note": "The ice thickness starts in the colours of the Navy's maps from 2018 to 2024. Colours like those of the older HYCOM maps are there too.",
+    "page": "./#hycom-head",
+    "more": "The standard colours are read straight off the scale of one of the Navy's own maps: thin ice white and purple, a dark edge at about 1.4 metres, very thick ice yellow and red. In the other set, Navy classic, thin ice is red and thick ice purple. Every map now has four ready sets; for anything else there is the box with the colour settings."
+   },
+   {
+    "what": "HYCOM: one box for all the colour settings",
+    "note": "The ready colours never change any more. Change something, and you get a set of your own, with steps of any size.",
+    "page": "./#hycom-head",
+    "more": "Click Colour settings. Choose smooth colours or steps, make the steps smaller or bigger, and pick one colour, two, three or as many as 24. Every setting is explained in the box, and a line under the colours says what you are looking at. You can keep eight sets of your own; they stay in your own browser. The palette on the map opens the same box, also in full screen. Changes are only kept when you save them; if you leave them behind, you are asked first. Save as a new one leaves the old one as it was."
+   },
+   {
+    "what": "Why the numbers differ",
+    "note": "A new page explains why NSIDC, JAXA, OSI SAF, Bremen, MASIE and HYCOM give different numbers for the same ice.",
+    "page": "differences.html",
+    "more": "With the size of the differences for every month, the methods of each source, what you can safely compare, and links to the scientific papers and the manuals behind it. The tables and charts are renewed with the data. Click a source in the first table to see how far it lies from each of the others, month by month, and why."
+   },
+   {
+    "what": "How fresh are the season charts?",
+    "note": "Every tab shows the newest day of data, and a line below says when the charts were made.",
+    "page": "charts.html#arrivals",
+    "more": "The site looks every quarter of an hour at JAXA, NSIDC and OSI SAF, and makes the season charts as soon as a new day comes out. A table shows when each of them is usually out, and how often it is late."
+   },
+   {
+    "what": "HYCOM in steps",
+    "note": "Steps cut the colours of the map into flat bands, for example every 25 cm of ice.",
+    "page": "./#hycom-head",
+    "more": "Choose Steps, and the colours run from low to high in clear steps. The edges between them are like the height lines on a map, so small differences become easy to see. The size of the steps is in the colour settings."
+   },
+   {
+    "what": "Charts and pictures fit your screen",
+    "note": "Click a chart, map or daily report: it fits the screen, and you zoom in with the wheel of the mouse.",
+    "page": "./",
+    "more": "The controls are the same as those of the animations. Drag to move around, and double-click to go back to the whole picture. Another double click fills the screen. The season charts, their tables and the daily report are drawn as shapes in this view, so they stay sharp however far you zoom in."
+   },
+   {
+    "what": "New page: HYCOM",
+    "note": "The ice and ocean model of the US Navy, at full resolution and full screen: thickness, leads, drift, salinity, temperature, currents, and the water at 100, 300 and 700 metres.",
+    "page": "./#hycom-head",
+    "more": "The old maps on the Navy's page stopped in September 2024. Zoom with the wheel after a click on the map, drag it with the mouse, also while it plays, and double-click for full screen. Choose one of four sets of colours, or a pattern that you colour yourself with the sliders (you can save up to four of your own), and move the contrast sliders to see more detail in thin or in thick ice. The mark on the slider shows where the forecast begins. The button beside it sets the speed. Choose two weeks or a month. The older HYCOM maps on the Ice maps page are gone: this takes their place. The map of the leads is worked out from the drift of the ice."
+   },
+   {
+    "what": "Why old and new HYCOM maps can't be compared",
+    "note": "The Navy replaced its model in 2018 and in 2024. We measured what the last change did to the ice.",
+    "page": "hycom.html#history",
+    "more": "In August 2024 the old and the new model ran side by side. The volume was almost the same, but the new model has less ice north of Greenland and more in the Beaufort Sea. So compare years only within one model."
+   },
+   {
+    "what": "Zoom in on the animations",
+    "note": "The weather animations show more land around the ocean, and you can zoom in and drag them, also while they play.",
+    "page": "./#weather-head",
+    "more": "Use the buttons at the left of the picture, or the wheel of the mouse in full screen. A double click goes back to the whole picture. The animations are now only on the front page, so the weather page is shorter: the forecast maps, the stations and the Arctic Oscillation."
+   },
+   {
+    "what": "All the weather animations on the front page",
+    "note": "One animation, and all the others as small previews beside it, for the Arctic and Antarctica. Click one to play it, double-click for full screen.",
+    "page": "./#weather-head",
+    "more": "Until now there were two large ones, and the rest was only on the weather page. An animation is loaded when you play it, so the page stays light."
+   },
+   {
+    "what": "The menu at the top",
+    "note": "The menu is at the very top of every page now.",
+    "page": "./",
+    "more": "It used to be under the title. It scrolls away with the page, so it doesn't get in the way."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-22",
+  "items": [
+   {
+    "what": "Easier to close a weather station",
+    "note": "Double-click anywhere in an open station, or use the Close button that stays in view at the bottom of the screen.",
+    "page": "weather.html#stations",
+    "more": "The details of a station have become long. In the big chart a double click still opens full screen; the Escape key closes the station too."
+   },
+   {
+    "what": "Where is that weather station?",
+    "note": "Hover over the coldest or warmest station for a small map, or click its name to open it. Every station has a map in its details now.",
+    "page": "weather.html#stations",
+    "more": "Not everybody knows where Cambridge Bay or Kangerlussuaq is. The red dot shows the station, the small blue dots are the others."
+   },
+   {
+    "what": "A short daily summary for the forum",
+    "note": "Under the daily report: \"Copy the short version\", a few lines about NSIDC and OSI SAF together, ready to post.",
+    "page": "./",
+    "more": "It has the four numbers with their place for the date, where the ice grew or shrank, something special when there is something, and how many days ahead or behind the season is. The full report for each source is still there."
+   },
+   {
+    "what": "Double-click for full screen",
+    "note": "The big charts go full screen with a double click, and back with another one, just like the animations.",
+    "page": "./",
+    "more": "When you are zoomed in, a double click first takes you back to the whole period. The next one opens or closes full screen."
+   },
+   {
+    "what": "About menu in a new order",
+    "note": "Recent changes first, then the checks and corrections, helping out, the data, the links and the forum search.",
+    "page": "./",
+    "more": "\"Find it on the forum\" is now called Forum search, and is in the About menu."
+   },
+   {
+    "what": "More news shared on the forum",
+    "note": "Articles posted in the threads about floods, El Niño, heatwaves, wind and solar energy, batteries and the climate summits are now shown too.",
+    "page": "./",
+    "more": "Until now only links from the ice and science boards were collected. Threads about other subjects, like AI and politics, stay out, also from the newest forum posts on the news page. Forum search still finds everything. The news is asked for more often, because GitHub skipped the hourly runs."
+   },
+   {
+    "what": "See who writes about a story",
+    "note": "On the news page the number of outlets can be clicked: every one of them, with its own headline and a link.",
+    "page": "news.html",
+    "more": "Top stories are ranked by how many different news outlets write about the same subject. Until now you only saw the number. The computer puts articles together by the words in their headlines, so now and then one is in the list that is about something else."
+   },
+   {
+    "what": "The daily report",
+    "note": "Rewritten in plain English, with the last week, the seas where the ice grew or shrank, how many days ahead or behind the ice is, and how sure the projection is.",
+    "page": "./",
+    "more": "On a special day the report says why, for example when the ice passes a whole million km² later than in any other year. It also says which years had less ice and where most is missing. The projection comes with the lowest and highest outcome when the ice grows as it did in each of the last ten years. \"Copy for the forum\" copies the new text."
+   },
+   {
+    "what": "Webcams",
+    "note": "Live pictures from 24 webcams: eight in Antarctica, the South Pole included, one on South Georgia, two in northern Alaska and thirteen at glaciers in the Alps.",
+    "page": "webcams.html",
+    "more": "The pictures come straight from their owners, so they cost this site no traffic. Each one says how old it is, and one that has been silent for more than a day and a half is not shown. For webcams that we may not show, there are links: McMurdo, the penguins of Palmer, Ilulissat, Svalbard and Mount Everest."
+   },
+   {
+    "what": "The stations of Antarctica",
+    "note": "All 82 of them on a map: who runs them, since when, how many people, and what is special about them.",
+    "page": "antarctica.html#stations",
+    "more": "The list comes from COMNAP, the council of the national Antarctic programmes. For more than thirty stations we also read the temperature, 27 of them new on the weather page, with their whole record and the forecast."
+   },
+   {
+    "what": "All the weather on one page",
+    "note": "The weather stations are on the weather page now, under the forecast maps.",
+    "page": "weather.html#stations",
+    "more": "The forecast, the temperature now, the animations and the Arctic Oscillation belong together. The tables of the stations have buttons, so you see one at a time: Arctic, Antarctica, the stations that come in late, the warmest year and the long records. Old links to the station page still work."
+   },
+   {
+    "what": "News: how fresh it is, and more often",
+    "note": "The news now says how many minutes or hours ago it came out, and is collected every hour.",
+    "page": "news.html",
+    "more": "It used to be twice a day, with only the date. Some newspapers give no time, only a day; then you see today, yesterday or the date. The newest posts of the forum and the news that members shared come along every hour too. All news and new papers also have a link to post them on the forum, or a link to the post when a member shared them already."
+   },
+   {
+    "what": "Forum search",
+    "note": "Search all threads of the forum by title, or see the newest posts and the most read and most discussed threads.",
+    "page": "forum.html",
+    "more": "The forum has almost 3,000 threads and its own search is hard to use. This page holds a list of all of them, read from the public board pages: title, board, replies, how often it was read and the last post. Type a few words, or sort by what is new, most read or most discussed. It does not look inside older posts; for that there are buttons to Google and DuckDuckGo. No posts are copied."
+   },
+   {
+    "what": "Ice thickness measured from space, every day",
+    "note": "CryoSat-2, Sentinel-3 and SMOS: maps, and the thickness and volume of every winter since 2010.",
+    "page": "volume.html#measured",
+    "more": "The radar of CryoSat-2 and Sentinel-3 measures how high the ice floats, and SMOS sees the thin ice that the radar misses. The Alfred Wegener Institute joins them into one map a day. We read those maps, add up the volume and the mean thickness, and did the same for every winter since 2010, so this winter can be laid beside any other. The second map shows where the ice is thicker or thinner than usual. Mid October to mid April only: on melting ice it does not work."
+   },
+   {
+    "what": "Station temperatures: more stations, more to choose",
+    "note": "16 more stations, with the Russian islands, Jan Mayen and Vostok. Click a station for any year, highs, lows, rain and snow, and its forecast.",
+    "page": "weather.html#stations",
+    "more": "Sixteen stations that are not in the open hourly feed, read from NOAA's archives: eleven in the Arctic, with Kotelny, Wrangel, Novaya Zemlya and Severnaya Zemlya, and five on Antarctica, with Vostok. Most Russian records stop on 24 August 2025, and the page says so. Every station now opens with the same big chart as the front page: mean, lowest, highest, rain and snow depth, in any year."
+   },
+   {
+    "what": "Weather page: the forecast at every weather station",
+    "note": "Ten days ahead beside the normal for the date. Choose Places & stations.",
+    "page": "weather.html#fc-places",
+    "more": "The temperature for the next ten days at each station, from the European and the American model, with the normal for the date behind it. Where the two lines part, the forecast is less sure. The same chart is in the details of a station on the station page."
+   },
+   {
+    "what": "Latest research: much more of it",
+    "note": "New papers from more than sixty journals, by topic, with a search box. Click a paper for its summary.",
+    "page": "news.html#research",
+    "more": "The old list had only the titles of one journal. Now the site asks Crossref, the open register of scientific papers, twice a day for new papers about the ice and sorts them into seven topics. The summary is shown when the licence allows it, and a label tells which papers are free to read and which are not yet peer reviewed."
+   },
+   {
+    "what": "Any year, any period: more to compare with",
+    "note": "The lowest and highest years, also per decade, the biggest melt, the years most like this one, the big El Niño years, or every year at once.",
+    "page": "./",
+    "more": "The buttons choose the years for you, worked out from the numbers of the source that is on the screen. There is also the lowest and the highest year of every decade, the lowest averages and the biggest melt. 'Most like this year' looks for the three years that ran closest to this one over the last 60 days. 'Every year' draws them all, from light blue long ago to dark blue now. The newest value stands in red on the scale."
+   },
+   {
+    "what": "Any year, any period: the Antarctic and both poles together",
+    "note": "Choose Arctic, Antarctic or Global above the chart. Also on the Antarctica and Global sea ice pages.",
+    "page": "./",
+    "more": "The same chart, with three regions. Global is the Arctic and the Antarctic of the same day and the same source added up."
+   },
+   {
+    "what": "The leads animation on the front page",
+    "note": "A link to the forum favourite at seaice.de, with a NASA picture that shows what leads look like.",
+    "page": "./#leads",
+    "more": "Leads are the lanes of open water in the pack ice. The animation is made by Lars Kaleschke from the AMSR2 satellite. It is his work, so the site only links to it as long as he has not said that we may show it. The picture beside it is from NASA: a script looks every day for a clear view of leads, and puts a new one there when it finds one."
+   },
+   {
+    "what": "Download the data: look inside a file first",
+    "note": "Click a row for a chart, the newest lines and what every column means.",
+    "page": "data.html",
+    "more": "Click a row and you see the newest lines of the file, a chart of any column and what each column means, before you download anything."
+   },
+   {
+    "what": "Checks & corrections: the story behind every mistake",
+    "note": "Click a mistake for what went wrong and why, how it was fixed, and the change in the code.",
+    "page": "check.html",
+    "more": "Every mistake that was live on the site stays in the list. A click shows how it was found, what it did to the charts, how it was repaired, and the exact change in the code."
+   },
+   {
+    "what": "Station temperatures: is this the warmest year?",
+    "note": "This year laid beside every earlier year at each station, and said plainly when it is too close to call.",
+    "page": "weather.html#warmest",
+    "more": "Every day is first compared with its own normal, then the same part of every year with each other. That way a few missing days do not tilt the result. Differences under 0.3 degrees are called too close to call, because the way a daily mean is made has changed over the years."
+   },
+   {
+    "what": "Station temperatures: Greenland filled in",
+    "note": "Nuuk, Ilulissat, Kangerlussuaq and Tasiilaq now have their missing days, from the open data of the Danish Meteorological Institute.",
+    "page": "weather.html#stations",
+    "more": "NOAA's files miss many recent days of the Greenland stations. The Danish Meteorological Institute, which runs the network there, gives them as open data. On the days that both have, the two agree to within about 0.1 degrees."
+   },
+   {
+    "what": "New page: Recent changes",
+    "note": "This one.",
+    "page": "",
+    "more": "So that everybody can see what happened since the last visit. Click a line for the explanation."
+   },
+   {
+    "what": "New page: Download the data",
+    "note": "Every file behind the charts in one place, with the whole daily records of the weather stations.",
+    "page": "data.html",
+    "more": "Every file that the charts are drawn from, as CSV, with the period, the size and the source. The weather stations have their whole daily record, for some of them more than a century."
+   },
+   {
+    "what": "Any year, any period: Bremen and MASIE",
+    "note": "Three more buttons on the chart where you pick your own years.",
+    "page": "./",
+    "more": "The University of Bremen sees more detail than the other sources, with AMSR2. MASIE is drawn by the ice analysts of the US National Ice Center. A few days with an obvious fault in the Bremen series are left out."
+   },
+   {
+    "what": "NSIDC averages named",
+    "note": "NSIDC's area and its regional seas are 5-day trailing averages. Every chart that shows them now says so.",
+    "page": "regional.html",
+    "more": "NSIDC gives its area, and the extent and area of the regional seas, as the average of the last five days. Its extent of the whole Arctic is a value for a single day. That matters when you compare them, so it is now written under the charts."
+   },
+   {
+    "what": "Any year, any period",
+    "note": "A chart where every year is a button: compare any years, in any period, zoom in, go full screen.",
+    "page": "./",
+    "more": "The first version of the big chart on the front page. The years are lined up by date, the normal of 1991-2020 lies behind them, and the chart is drawn in your own browser from the data files."
+   },
+   {
+    "what": "Weather page rebuilt",
+    "note": "One large forecast map at a time with a slider through ten days: the whole hemisphere, jet stream, moisture, 500 hPa. Plus the forecast in words.",
+    "page": "weather.html",
+    "more": "One large map instead of many small ones, and you stay at the same moment when you change the map. The forecast in words is written by fixed rules straight from the numbers of the models. Nobody edits it, and no AI writes it."
+   },
+   {
+    "what": "Charts with a choice of period",
+    "note": "From three months to everything, on eight pages.",
+    "page": "volume.html",
+    "more": "Many charts had one fixed period. With the buttons you choose it yourself, from three months to the whole series."
+   },
+   {
+    "what": "Help out, requests and old charts on one page",
+    "note": "What members asked for, what is done and where help is wanted.",
+    "page": "contribute.html",
+    "more": "There were three pages about this. Now one page says how you can help, what members asked for and which charts of the old ASIG page are back."
+   },
+   {
+    "what": "The whole site read through",
+    "note": "Titles, texts and labels corrected. Mistakes in the data are listed on the page Checks & corrections.",
+    "page": "check.html",
+    "more": "Every page was read and compared with the data behind it. What was wrong in the numbers is on the page Checks & corrections; the rest were titles, texts and labels."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-21",
+  "items": [
+   {
+    "what": "New page: Station temperatures",
+    "note": "26 weather stations in the Arctic and on Antarctica. Click one for its last days, last twelve months and whole record.",
+    "page": "weather.html#stations",
+    "more": "Real thermometers next to the models and the satellites. The page reads the hourly reports of the stations and lays them beside the normal of each station for the date."
+   },
+   {
+    "what": "New page: Lows & highs",
+    "note": "How many days of the year were the lowest or highest for the date, for the Arctic, the Antarctic and both together.",
+    "page": "records.html",
+    "more": "For every day of the year: was it the lowest or the highest for that date in all the years measured? Counted per month, for three regions and several sources."
+   },
+   {
+    "what": "New page: Drifting buoys",
+    "note": "Where the buoys are and what they measure. Click one for its track.",
+    "page": "buoys.html",
+    "more": "The buoys of the International Arctic Buoy Programme drift along with the ice and report air pressure, temperature and position. The page draws their tracks and says which ones are silent."
+   },
+   {
+    "what": "New page: Checks & corrections",
+    "note": "The site lays its numbers beside those of the institutes at every update, and lists its own mistakes.",
+    "page": "check.html",
+    "more": "At every update a second script, with code of its own, fetches the files of the institutes again and compares fifteen numbers with those on the site. The result is shown as it is, also when something differs."
+   },
+   {
+    "what": "New page: Glaciers & ice sheets",
+    "note": "Greenland and Antarctic mass, the world's glaciers, sea level, and forecast maps for the mountains.",
+    "page": "glaciers.html",
+    "more": "The mass of Greenland and Antarctica comes from the GRACE satellites, which feel the ice through its gravity. The mountain glaciers come from the World Glacier Monitoring Service, and the forecast maps show the snow and rain that will fall on them."
+   },
+   {
+    "what": "New page: The climate through history",
+    "note": "From 800,000 years of ice cores to the thermometers of today.",
+    "page": "history.html",
+    "more": "Ice cores, other traces of old climates, and thermometers, each on its own time scale, and the climate spirals that show every month since 1850."
+   },
+   {
+    "what": "New page: Global sea ice",
+    "note": "Both poles added up.",
+    "page": "global.html",
+    "more": "The Arctic and the Antarctic of the same day added up, for extent and area."
+   },
+   {
+    "what": "Forecast maps",
+    "note": "Ten days ahead for the Arctic and Antarctic, from the European and the American model.",
+    "page": "weather.html",
+    "more": "Drawn for this site three times a day from the open data of the European and the American weather model."
+   },
+   {
+    "what": "Today at a glance",
+    "note": "The numbers of the day at the top of the front page.",
+    "page": "./",
+    "more": "Nine numbers of the day, each a link to its own charts, and the Arctic weather for the days ahead."
+   },
+   {
+    "what": "Ice age is back",
+    "note": "NSIDC's weekly map, and ice by age since 1984.",
+    "page": "maps.html",
+    "more": "NSIDC follows every patch of ice from week to week, and so knows how old it is. Old ice is thicker and survives the summer more easily. There is not much of it left."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-20",
+  "items": [
+   {
+    "what": "Animations",
+    "note": "The weather over the Arctic, made three times a day.",
+    "page": "weather.html",
+    "more": "Made with the same generator as the videos that have been posted on the forum: temperature, wind, jet stream and more."
+   },
+   {
+    "what": "Ice maps",
+    "note": "Where the ice grew and retreated, the drift, the ice type and the thickness, drawn from the data every day.",
+    "page": "maps.html",
+    "more": "The maps are drawn by the site itself from the files of NSIDC, OSI SAF and the US Navy model, so they always carry their own date. The live pictures of the institutes stand below them."
+   },
+   {
+    "what": "Highlights",
+    "note": "Records and striking numbers, found automatically.",
+    "page": "highlights.html",
+    "more": "A script goes through all the series after every update and picks what stands out, such as a day that is the lowest for the date in all the years measured."
+   },
+   {
+    "what": "Regional seas, snow and Greenland",
+    "note": "Fourteen seas one by one, the snow on land and the ice sheet of Greenland.",
+    "page": "regional.html",
+    "more": "NSIDC and OSI SAF both measure the seas separately, so you can switch between the two. The snow cover comes from Rutgers University and Greenland from the Danish Polar Portal."
+   },
+   {
+    "what": "Ice volume, every day",
+    "note": "From the ice model of the US Navy, next to PIOMAS.",
+    "page": "volume.html",
+    "more": "PIOMAS came out once a month. The model of the US Navy runs every day, and we add up its thickness and concentration into a volume."
+   },
+   {
+    "what": "Greenhouse gases",
+    "note": "CO2, methane, nitrous oxide and SF6, and the temperature of the air and the oceans.",
+    "page": "climate.html",
+    "more": "From the measurements of NOAA, with the stations in the Arctic apart."
+   },
+   {
+    "what": "El Niño and La Niña, and Tara Polar Station",
+    "note": "The first two topic pages.",
+    "page": "enso.html",
+    "more": "El Niño has a page because it moves the temperature of the whole world. The page about Tara follows the station that drifts through the ice, with its buoys and the news about it."
+   }
+  ]
+ },
+ {
+  "date": "2026-12-19",
+  "items": [
+   {
+    "what": "The first version",
+    "note": "Season charts, PIOMAS, Arctic temperature, live images from the institutes, news and links.",
+    "page": "./",
+    "more": "The old Arctic Sea Ice Graphs page had fallen behind. This site takes over its idea: everything about the ice in one place, updated by itself, with the forum as the place to talk about it."
+   }
+  ]
+ }
+]
