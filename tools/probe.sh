@@ -1,2 +1,2 @@
-date -u
-for p in north south; do U=https://noaadata.apps.nsidc.org/NOAA/G02135/$p/daily/data/$(echo $p | sed 's/north/N/;s/south/S/')_seaice_extent_daily_v4.0.csv; curl -sI "$U" | grep -i -E "^HTTP|last-modified"; curl -s "$U" | tail -n 5 | cut -c1-130; done
+curl -s -o /tmp/s -w "%{http_code} %{content_type}\n" https://asif-charts.github.io/sitemap.xml; grep -c "<loc>" /tmp/s; curl -s https://asif-charts.github.io/robots.txt | tail -2
+for u in $(grep -o 'https://asif[^<]*' /tmp/s); do echo "$(curl -s -o /dev/null -w '%{http_code}' $u) $u"; done | grep -v "^200" || echo "every page opens"
