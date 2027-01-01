@@ -1,3 +1,2 @@
 U=https://asif-charts.github.io
-{ for f in sitemap.xml robots.txt google25fe13ef695f870b.html BingSiteAuth.xml; do echo "== $f"; curl -s -o /tmp/x -w "%{http_code} %{content_type} %{size_download} %{time_total}s\n" -A "Mozilla/5.0 (compatible; asif-charts check)" $U/$f; done
-curl -s $U/sitemap.xml | python3 -c "import sys,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.buffer.read()); print('valid xml,',len(r),'pages,',r.tag)"; curl -s $U/BingSiteAuth.xml; curl -s $U/google25fe13ef695f870b.html; } > probe.csv 2>&1
+{ for f in index.html earth.html changes.html; do echo "$f $(curl -s $U/$f | grep -c 'Not a member of the forum') $(curl -s $U/$f | grep -o 'style.css?v=[0-9]*' | head -1)"; done; curl -s "$U/style.css?v=20261341" | grep -c 'mailto'; curl -s $U/data/changes.json | head -c 120; } > probe.csv 2>&1
