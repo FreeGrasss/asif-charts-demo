@@ -1,3 +1,4 @@
-pip install -q rasterio pyproj opencv-python-headless scipy pillow numpy 2>&1 | tail -1
-T="$(cd "$(dirname "$0")" && pwd)"
-timeout 2600 python $T/c41.py
+date -u
+curl -s https://freegrasss.github.io/asif-hycom/euro/euro.json | head -c 1500; echo
+curl -s https://freegrasss.github.io/asif-hycom/hycom.json | python3 -c "
+import json,sys; d=json.load(sys.stdin); print(d['now'], d['ahead']); print('thick days', sorted(k[:10] for k in d.get('made',{}) if k.endswith('/thick'))[:3], '...', len([k for k in d.get('made',{}) if k.endswith('/thick')]))"
