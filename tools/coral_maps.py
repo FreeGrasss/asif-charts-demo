@@ -28,7 +28,8 @@ for f in R or []:
 print(len(P), "regions"); out = []
 def save(v, key, name, y):
     b = v.reshape(720, 5, 1440, 5).transpose(0, 2, 1, 3).reshape(720, 1440, 25); no = np.isnan(b).mean(2) > .6; m = np.nan_to_num(np.nanmean(b, 2)); m = np.round(m * 2) / 2
-    Image.fromarray(np.dstack([np.clip(m * 10, 0, 250).astype(np.uint8), no * np.uint8(0), no * np.uint8(255)])).save(O / f"{key}.webp", lossless=True, method=6)
+    la = 90 - (np.arange(720) + .5) / 4; no = np.maximum(no * 255., (np.clip((abs(la) - 33) / 5, 0, 1) * 255)[:, None]); m = np.where(no == 255, 0, m)      # reefs live in the warm belt; further away the numbers mean nothing for them
+    Image.fromarray(np.dstack([np.clip(m * 10, 0, 250).astype(np.uint8), no.astype(np.uint8) * 0, no.astype(np.uint8)])).save(O / f"{key}.webp", lossless=True, method=6)
     q = [np.nanpercentile(v[j, i], 90) if (~np.isnan(v[j, i])).any() else np.nan for _, j, i in P]; q = np.array(q); q = q[~np.isnan(q)]; r = [y, name, key, round(100 * float((q >= 4).mean()), 1), round(100 * float((q >= 8).mean()), 1)] if len(q) else [y, name, key, None, None]; print(r, flush=True); return r, q
 for y in range(1986, datetime.date.today().year):
     try: out.append(save(grid(f"{B}annual/ct5km_dhw-max_v3.1_{y}.nc"), f"c{y}", f"The highest of {y}", y)[0])
