@@ -1,21 +1,14 @@
-pip install -q playwright pillow >/dev/null 2>&1; python3 -m playwright install --with-deps chromium >/dev/null 2>&1
-cat > /tmp/p.py <<'P'
-import base64,io
-from playwright.sync_api import sync_playwright as S
+date -u; pip install -q playwright pillow 2>&1 | tail -1; python -m playwright install --with-deps chromium 2>&1 | tail -1
+sudo apt-get install -y -qq fonts-inter >/dev/null 2>&1; mkdir -p /tmp/w; tar xzf ../tools/pack_live2.tgz -C /tmp/w; OUT=$PWD; cd /tmp/w; timeout 3000 python shots.py jobs.json 2>&1 | tail -80
+python - <<'Q'
+import glob, json, re
 from PIL import Image
-def out(n,b,w=900):
-    i=Image.open(io.BytesIO(b)).convert('RGB'); i=i.resize((w,int(w*i.height/i.width))); f=io.BytesIO(); i.save(f,'JPEG',quality=72); print(f'IMG{n},'+base64.b64encode(f.getvalue()).decode())
-with S() as p:
-    b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    for n,u in [('tour','earth.html?story=tour'),('berg','earth.html#ice/-52,69,5/72/air-ice-bergs')]:
-        c=b.new_context(viewport={'width':1366,'height':768}); g=c.new_page(); E=[]
-        g.on('pageerror',lambda e:E.append(str(e)[:200])); g.add_init_script("localStorage.setItem('asif-units','metric');localStorage.setItem('asif-full-hint','x')")
-        g.route('**/gc.zgo.at/**',lambda r:r.abort())
-        g.goto('https://asif-charts.github.io/'+u,wait_until='domcontentloaded'); g.evaluate("document.querySelector('#moving').scrollIntoView()"); g.wait_for_function('window.asifMap',timeout=90000)
-        g.wait_for_timeout(30000); g.evaluate("document.querySelector('#moving').scrollIntoView();window.scrollBy(0,-12)"); g.wait_for_timeout(2500); out(n,g.screenshot())
-        print(n,'errors',E,'gear',g.evaluate("localStorage.getItem('asif-pace')"),'new',g.evaluate("fetch('https://freegrasss.github.io/asif-globe/test/globe.js').then(r=>r.text()).then(t=>t.includes('long9'))")); c.close()
-    g=b.new_page(); g.route('**/gc.zgo.at/**',lambda r:r.abort())
-    for u in ['earth.html','stories.html','radar.html','map.html','maps.html','changes.html','contribute.html#voice']:
-        r=g.goto('https://asif-charts.github.io/'+u,wait_until='domcontentloaded'); a=u.split('#')[1] if '#' in u else ''; print(u,r.status if r else '-',g.title(), g.evaluate("a=>!a||!!document.getElementById(a)",a))
-P
-python3 /tmp/p.py
+for J in json.load(open("jobs.json")):
+    F = sorted((glob.glob(J["name"] + "_*.png") + glob.glob(J["name"] + "_[0-9]*.jpg")), key=lambda f: int(re.findall(r"_(\d+)\.(?:png|jpg)", f)[-1])); im = [Image.open(f).convert("RGB") for f in F]
+    if not im: continue
+    phone = J.get("size") == "phone"; h = 760 if phone else 560; cols = 4 if phone else 2; im = [x.resize((int(x.width * h / x.height), h), Image.LANCZOS) for x in im]; w = max(x.width for x in im); rows = -(-len(im) // cols); o = Image.new("RGB", (cols * w + 8 * (cols - 1), rows * h + 8 * (rows - 1)), "white")
+    for i, x in enumerate(im): o.paste(x, ((i % cols) * (w + 8), (i // cols) * (h + 8)))
+    o.save(f"{J['name']}_s0.jpg", quality=86)
+Q
+cp B_*.jpg $OUT/; cp *_s*.jpg $OUT/ 2>/dev/null; cp *.gif $OUT/ 2>/dev/null; ls $OUT
+for f in /tmp/w*/pE_0.png /tmp/w*/pF_0.png; do [ -f "$f" ] && cp "$f" "$OUT/raw_$(basename $f)"; done # RAW_KEEP
