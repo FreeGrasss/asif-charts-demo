@@ -1,1 +1,10 @@
-{ T=https://www.ncei.noaa.gov/thredds; curl -s "$T/catalog/OisstBase/NetCDF/V2.1/AVHRR/202612/catalog.xml" | grep -oE 'urlPath="[^"]*"' | tail -14; curl -s "$T/catalog/OisstBase/NetCDF/V2.1/AVHRR/202701/catalog.xml" | grep -oE 'urlPath="[^"]*"' | tail -5; curl -s "$T/catalog/OisstBase/catalog.xml" | head -30; for d in 20261215 20261220 20261230; do for t in "" _preliminary; do curl -s -o /tmp/o.nc -w "$d$t %{http_code} %{size_download} %{time_total}\n" "$T/fileServer/OisstBase/NetCDF/V2.1/AVHRR/202612/oisst-avhrr-v02r01.$d$t.nc"; done; done; P=https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station; curl -sI $P/ | head -3; curl -s $P/NOE00105483.csv.gz -o /tmp/g.gz -w '%{http_code} %{size_download}\n'; zcat /tmp/g.gz | head -3; zcat /tmp/g.gz | tail -3; G=https://noaa-ghcn-pds.s3.amazonaws.com; curl -s "$G/?list-type=2&max-keys=3&prefix=csv/by_station/" | sed 's/></>\n</g' | grep -E "Key>|LastM"; curl -s $G/csv/by_station/NOE00105483.csv -o /tmp/g.csv -w '%{http_code} %{size_download}\n'; head -3 /tmp/g.csv; tail -2 /tmp/g.csv; } > probe.csv 2>&1
+pip install -q numpy netCDF4 2>&1 | tail -1; O=$PWD; B=https://noaa-cdr-ocean-heat-content-pds.s3.amazonaws.com; cd /tmp; for f in yearly pentad monthly; do curl -sf -o $f.nc $B/data/derived/heat_content_anomaly_0-2000_$f.nc; done; ls -la *.nc; python - <<'Q'
+import netCDF4 as nc, numpy as np
+for f in ("yearly","pentad","monthly"):
+    d=nc.Dataset(f+".nc"); print("=====",f); print({k:str(getattr(d,k))[:300] for k in d.ncattrs()})
+    for v in d.variables.values(): print(v.name, v.dimensions, v.shape, {k:str(getattr(v,k))[:160] for k in v.ncattrs() if k not in ("_FillValue",)})
+    h=[v for v in d.variables.values() if v.ndim==4][0]; a=np.ma.filled(h[:,0].astype("f4"),np.nan); t=np.array(d["time"][:]); print(h.name,a.shape,t[:3],t[-3:],np.nanmin(a),np.nanmax(a))
+    if f!="monthly": np.savez_compressed("/tmp/"+f+".npz",a=a,t=t,lat=np.array(d["lat"][:]),lon=np.array(d["lon"][:]))
+    out={v.name:[None if not np.isfinite(x) else round(float(x),3) for x in np.ma.filled(v[:].astype("f8"),np.nan)] for v in d.variables.values() if v.ndim==1 and "_WO" in v.name or v.name=="time"}; import json; json.dump(out,open(f"/tmp/{f}_line.json","w"))
+Q
+cp yearly.npz $O/yearly.npz.json; cp pentad.npz $O/pentad.npz.json; cp *_line.json $O/; ls -la $O/*.npz.json
