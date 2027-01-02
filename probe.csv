@@ -1,0 +1,5 @@
+bremen 2026 364
+[masks] no answer: https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/netcdf/2027/
+[masks] bremen: 3 days read, newest 2026-12-31
+2012 2026 364
+-rw-r--r-- 1 runner runner 1481089 Jan  2 03:05 masks_c.tgz.json
