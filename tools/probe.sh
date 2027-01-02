@@ -1,3 +1,6 @@
-F=https://github.com/FreeGrasss/asif-globe/releases/download/weather/Arctic_Weather_Forecast_Jan_1_-_Jan_4_2027.mp4; O=$PWD; cd /tmp; curl -sL -o f.mp4 $F
-for t in $(seq 40 2 76); do ffmpeg -y -loglevel error -ss $t -i f.mp4 -frames:v 1 -vf scale=640:-2 -q:v 4 $O/k_$t.jpg; done
-ffmpeg -y -loglevel error -i f.mp4 -vf "fps=1/2,scale=320:-2,tile=8x13" -frames:v 1 -q:v 4 $O/sheet.jpg; mkdir -p x; for t in 52 54 56 58 60 62 64; do ffmpeg -y -loglevel error -ss $t -i f.mp4 -frames:v 1 -q:v 2 $O/big_$t.jpg; done
+pip install -q tifffile imagecodecs netCDF4 scipy numpy 2>&1 | tail -1; cp ../tools/masks.py ../tools/masks_more.py ../scripts/; mkdir -p ../data/masks; cp ../tools/index25.npz ../tools/masks25.npz ../data/masks/; python ../scripts/masks_more.py --history bremen 2026 2>&1 | tail -12
+python - <<'Q'
+import json
+h=json.load(open("masks/bremen/nsidc2023/5.json")); print(min(h),max(h),sum(v is not None for v in h["2026"]["e"]))
+Q
+tar czf masks_c.tgz.json masks/bremen masks/glance; ls -la masks_c.tgz.json
